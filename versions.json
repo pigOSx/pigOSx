@@ -226,11 +226,11 @@
         {
           "package": "pigfiledialog",
           "component": "pigFileDialog",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "channel": "pilot",
           "date": "2026-12-27",
           "publisher": "pigOSx",
-          "changelog": "Version pilote 0.1.0 : grille, liste, détails, miniatures, aperçu, recherche, favoris, préférences persistantes et portail XDG réversible pour les logiciels compatibles."
+          "changelog": "Version pilote 0.1.1 : intégration directe à pigMail et API GTK3 commune ; grille, liste, détails, miniatures, aperçu, recherche, favoris, préférences persistantes et portail XDG réversible pour les logiciels compatibles."
         }
       ]
     }
