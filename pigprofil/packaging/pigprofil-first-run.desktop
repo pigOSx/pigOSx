@@ -6,4 +6,4 @@ Exec=pigprofil --first-run
 Icon=/usr/share/icons/hicolor/256x256/apps/pigprofil.png
 Terminal=false
 NoDisplay=true
-X-PigOSx-Version=0.1.2
+X-PigOSx-Version=0.1.3

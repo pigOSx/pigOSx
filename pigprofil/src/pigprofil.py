@@ -192,6 +192,12 @@ def main():
         if args.set_profile:
             print("Profil enregistré : " + core.save_profile(args.set_profile).name)
             return 0
+        # On normal launch and session first-run, refresh only pigProfil artwork.
+        # Never fail to open the profile merely because a legacy shortcut is protected.
+        import os
+        if os.geteuid()!=0:
+            try:logo.repair()
+            except (OSError,ValueError):pass
         if args.first_run:
             try:
                 if core.read_profile() is not None:

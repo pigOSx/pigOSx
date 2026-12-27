@@ -1,4 +1,5 @@
 """Repair this application's logo in known user-local shortcuts and the old pigHub."""
+import ast
 import datetime
 import os
 from pathlib import Path
@@ -76,6 +77,48 @@ def desktop_roots(home,data,desktop_dir=None):
     else:roots.append(Path(desktop_dir))
     return list(dict.fromkeys(roots))
 
+def hub_rewrite(path,icon):
+    """Prioritize the official PNG for pigProfil only; leave all other keys intact."""
+    src=path.read_text(encoding="utf-8")
+    mark="# pigProfil official icon 0.1.3"
+    if mark in src:return None
+    tree=ast.parse(src)
+    functions=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="icon_candidates"]
+    if len(functions)!=1:return None
+    f=functions[0]
+    if not f.args.args or f.args.args[0].arg!="r":return None
+    if not any(isinstance(n,ast.ImportFrom) and n.module=="pathlib" and any(a.name=="Path" and a.asname is None for a in n.names) for n in tree.body):return None
+    body=f.body
+    if isinstance(body[0],ast.Expr) and isinstance(body[0].value,ast.Constant) and isinstance(body[0].value.value,str):body=body[1:]
+    if not body:return None
+    lines=src.splitlines(keepends=True)
+    pos=body[0].lineno-1
+    indent=lines[pos][:len(lines[pos])-len(lines[pos].lstrip())]
+    if not indent:return None
+    block=[
+        mark,
+        "_profil_names = [r.get('key', ''), r.get('name', '')]",
+        "_profil_app = r.get('app')",
+        "if _profil_app is not None:",
+        "    for _method in ('get_id', 'get_name'):",
+        "        try: _profil_names.append(getattr(_profil_app, _method)())",
+        "        except (AttributeError, TypeError): pass",
+        "for _profil_name in _profil_names:",
+        "    if not isinstance(_profil_name,str): continue",
+        "    _profil_key = _profil_name.strip().casefold().removeprefix('desktop:').removesuffix('.desktop')",
+        "    for _prefix in ('org.pigosx.', 'org.caussens.', 'fr.caussens.', 'pigapp-'):",
+        "        _profil_key = _profil_key.removeprefix(_prefix)",
+        "    if _profil_key == 'pigprofil':",
+        "        _profil_icon = Path("+repr(str(icon))+")",
+        "        if _profil_icon.is_file(): yield _profil_icon",
+        "        break",
+        "# Fin pigProfil official icon",
+    ]
+    lines[pos:pos]=[indent+line+"\n" for line in block]
+    out="".join(lines)
+    compile(out,str(path),"exec")
+    return out.encode("utf-8")
+
 def repair(home=None,data=None,icon=ICON,desktop_dir=None):
     home=Path(home or Path.home()).resolve()
     data=Path(data or os.environ.get("XDG_DATA_HOME",str(home/".local/share"))).absolute()
@@ -85,10 +128,16 @@ def repair(home=None,data=None,icon=ICON,desktop_dir=None):
         raise ValueError("Logo du paquet invalide")
     changed=[]
     skipped=[]
-    paths=[data/"icons/hicolor/256x256/apps/pigprofil.png",home/".local/share/icons/hicolor/256x256/apps/pigprofil.png"]
+    paths=[root/"icons/hicolor/256x256/apps"/n for root in (data,home/".local/share") for n in ("pigprofil.png","pigapp-pigprofil.png")]
     for root in (data,home/".local/share"):
         hub=root/"pigHub/app"
-        if (hub/"pighub.py").is_file():paths.append(hub/"assets/pigprofil.png")
+        if (hub/"pighub.py").is_file():
+            paths.extend([hub/"assets/pigprofil.png",hub/"signature04/pigprofil.png"])
+            try:
+                p=checked(hub/"pighub.py",home)
+                result=hub_rewrite(p,icon)
+                if result is not None and atomic(p,result,home):changed.append(str(p))
+            except (OSError,ValueError,SyntaxError,UnicodeError) as e:skipped.append(str(e))
     for p in dict.fromkeys(paths):
         try:
             if atomic(p,raw,home):changed.append(str(p))

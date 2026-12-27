@@ -1,8 +1,8 @@
-# pigProfil 0.1.2 — pilote
+# pigProfil 0.1.3 — pilote
 
 ![Logo de pigProfil](assets/pigprofil.png)
 
-La version 0.1.2 conserve le logo Signature approuvé et donne au lanceur et à la fenêtre un chemin absolu vers son fichier PNG. Après installation, exécuter `pigprofil --repair-logo` **sans sudo** pour réparer les raccourcis personnels existants et la tuile de l’ancien pigHub ; les anciens fichiers sont sauvegardés et les autres applications ne sont pas modifiées. Les profils enregistrés sont conservés.
+La version 0.1.3 conserve le logo Signature approuvé et donne au lanceur et à la fenêtre un chemin absolu vers son fichier PNG. Après installation, exécuter `pigprofil --repair-logo` **sans sudo** pour réparer les raccourcis personnels existants et la tuile de l’ancien pigHub ; les anciens fichiers sont sauvegardés et les autres applications ne sont pas modifiées. La banque Signature04 et la fonction historique de résolution des icônes de pigHub donnent désormais la priorité au logo officiel de pigProfil, uniquement pour cette application. Une réparation idempotente est déclenchée à l’ouverture de pigProfil et lors de son autodémarrage. Les profils enregistrés sont conservés.
 
 Assistant de sélection des profils pigOSx. Cette version pilote est destinée aux tests sous Linux Mint Cinnamon 64 bits. Elle ne constitue pas encore une version stable ni une installation complète de pigOSx.
 
@@ -17,7 +17,7 @@ Assistant de sélection des profils pigOSx. Cette version pilote est destinée a
 
 ## Tester le paquet pilote
 
-Le [paquet .deb pilote](pilot/pigprofil_0.1.2_all.deb) et sa [somme SHA-256](pilot/SHA256SUMS) sont disponibles ici. Ce paquet n'est pas encore distribué par notre futur dépôt APT signé.
+Le [paquet .deb pilote](pilot/pigprofil_0.1.3_all.deb) et sa [somme SHA-256](pilot/SHA256SUMS) sont disponibles ici. Ce paquet n'est pas encore distribué par notre futur dépôt APT signé.
 
 Sur une machine de test Linux Mint compatible, vérifiez l'empreinte du fichier, puis ouvrez le paquet dans le gestionnaire de paquets. Il nécessite Python 3 et GTK 3 via les dépendances indiquées dans le paquet. Le premier lancement graphique sur Cinnamon reste à valider.
 

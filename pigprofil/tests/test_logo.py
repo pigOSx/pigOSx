@@ -1,4 +1,5 @@
 import os
+import ast
 from pathlib import Path
 import sys
 import tempfile
@@ -24,6 +25,22 @@ class LogoTests(unittest.TestCase):
             self.assertEqual(next(apps.glob("*.avant-logo-*")).read_text(),before)
             self.assertEqual((hub/"assets/pigprofil.png").read_bytes(),icon.read_bytes())
             self.assertEqual((data/"icons/hicolor/256x256/apps/pigprofil.png").read_bytes(),icon.read_bytes())
+            self.assertEqual(logo.repair(h,data,icon,h/"Bureau")[0],[])
+    def test_priority_in_legacy_hub(self):
+        with tempfile.TemporaryDirectory() as d:
+            h=Path(d);data=h/".local/share";hub=data/"pigHub/app";hub.mkdir(parents=True)
+            icon=h/"official.png";icon.write_bytes(b"\x89PNG\r\n\x1a\nTEST")
+            code=hub/"pighub.py"
+            code.write_text("from pathlib import Path\ndef icon_candidates(r):\n    yield Path('/generic.png')\n")
+            changed,skipped=logo.repair(h,data,icon,h/"Bureau")
+            self.assertFalse(skipped)
+            self.assertEqual((hub/"signature04/pigprofil.png").read_bytes(),icon.read_bytes())
+            source=code.read_text();f=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef))
+            scope={"Path":Path};exec(compile(ast.Module(body=[f],type_ignores=[]),"<test>","exec"),scope)
+            resolve=scope["icon_candidates"]
+            for key in ("pigprofil","desktop:pigapp-pigprofil.desktop","desktop:org.pigosx.pigprofil.desktop"):
+                self.assertEqual(next(resolve({"key":key,"app":None})),icon)
+            self.assertEqual(next(resolve({"key":"pigmail","app":None})),Path("/generic.png"))
             self.assertEqual(logo.repair(h,data,icon,h/"Bureau")[0],[])
     def test_symlink_is_preserved(self):
         with tempfile.TemporaryDirectory() as d:

@@ -7,4 +7,4 @@ Icon=/usr/share/icons/hicolor/256x256/apps/pigprofil.png
 Terminal=false
 Categories=Settings;DesktopSettings;
 StartupNotify=true
-X-PigOSx-Version=0.1.2
+X-PigOSx-Version=0.1.3

@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import shutil
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 COMMON = ("pigHub", "pigUpdate", "pigRepair", "pigBackup")
 OFFICE = ("pigMail", "pigWord", "pigPDF", "pigOffice")
 
