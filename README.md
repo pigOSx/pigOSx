@@ -1,26 +1,36 @@
-# pigOSx
+# pigOSx — Couenne
 
-Centre officiel de distribution, d'installation et de mise à jour de pigOSx pour Linux.
+Un environnement de bureau et d'applications pour Linux Mint, avec une identité propre et une ambition simple : rendre Linux plus agréable, accessible et pratique.
 
-**État : infrastructure en construction.** Aucun installateur public ni paquet stable n'est encore disponible. Ne téléchargez pas de prétendu installateur pigOSx depuis un site tiers.
+**État : projet en construction.** Ni l'image ISO ni les installateurs publics ne sont encore disponibles.
 
-## Ambition
+## Linux Mint reste Linux Mint
 
-pigOSx est un projet d'environnement de bureau et d'applications pour Linux Mint, développé progressivement en français. Le premier objectif est une installation reproductible et une mise à jour sûre, sans réinstaller les applications à la main.
+pigOSx ne remplace ni le noyau, ni les dépôts officiels, ni le gestionnaire de mises à jour de Linux Mint. Il ajoute une identité graphique, des personnalisations et des applications complémentaires, en préservant les mises à jour officielles du système, des pilotes et de sécurité.
+
+Deux parcours sont prévus :
+
+- **Depuis Windows** (ou un autre système) : télécharger une image ISO pigOSx basée sur une édition prise en charge de Linux Mint Cinnamon, démarrer sur une clé USB, essayer l'environnement puis choisir de l'installer. Toute installation sur le disque doit rester volontaire et être précédée d'une sauvegarde.
+- **Depuis Linux Mint** : installer la couche pigOSx sur une version compatible, sans réinstaller tout le système.
+
+Le socle initial cible les PC Intel et AMD 64 bits. La compatibilité de chaque version sera documentée selon les essais effectivement réalisés. Les configurations ARM et les autres architectures ne sont pas promises à ce stade.
+
+## Les applications
 
 - **pigHub** : catalogue et accès aux applications.
-- **pigUpdate** : gestion des mises à jour stables et état des installations.
+- **pigUpdate** : gestion des mises à jour propres à pigOSx.
 - **pigRepair** : diagnostic, sauvegarde et restauration avant intervention.
 - **pigStyle** : personnalisation de l'environnement.
 - **pigMail**, **pigWord**, **pigChronos** et les autres applications de l'écosystème.
 
 ## Informations techniques
 
-- [Catalogue des applications](catalogue.json) : liste informative, sans téléchargement actif.
-- [Architecture de distribution](docs/distribution.md) : projet d'installation, publication et mise à jour.
-- [Versions publiées](https://github.com/pigOSx/pigOSx/releases) : les installateurs validés seront publiés ici.
+- [Plan de construction de l'image ISO](docs/iso.md)
+- [Catalogue des applications](catalogue.json) (sans téléchargement actif)
+- [Architecture de distribution](docs/distribution.md)
+- [Versions publiées](https://github.com/pigOSx/pigOSx/releases)
 
-La distribution publique sera ouverte progressivement après vérification des licences, des dépendances, de la sécurité et de la compatibilité. Les données privées, comptes, mots de passe et configurations des utilisateurs ne doivent jamais être publiés ici.
+La distribution publique sera ouverte progressivement après vérification des licences et marques, des dépendances, de la sécurité et de la compatibilité. Les données privées, comptes, mots de passe et configurations des utilisateurs ne doivent jamais être publiés ici.
 
 ## Vérification du catalogue
 

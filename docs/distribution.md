@@ -6,6 +6,12 @@ Ce dépôt public centralise les informations de distribution. Il ne contient pa
 
 Les dépôts des applications peuvent rester privés le temps du développement. Ne jamais copier le dossier personnel, les courriels, les clés ou les configurations utilisateurs dans GitHub.
 
+## Indépendance des mises à jour
+
+Linux Mint reste le socle officiel : conserver ses sources de paquets, son gestionnaire de mises à jour, les pilotes, le noyau et les mises à jour de sécurité. pigOSx ajoute ses propres paquets et une source APT dédiée, sans remplacer ni désactiver les mécanismes de maintenance du système. Les mises à niveau majeures de Linux Mint nécessiteront une vérification de compatibilité de la couche pigOSx.
+
+La livraison vise une image ISO essayable depuis une clé USB ainsi qu'une installation séparée de la couche pigOSx pour les personnes déjà sous Linux Mint. Voir [le plan ISO](iso.md).
+
 ## Circuit envisagé
 
 1. Développer et tester chaque application sur une branche dédiée.
@@ -26,7 +32,7 @@ Les dépôts des applications peuvent rester privés le temps du développement.
 - Prévoir un retour à la version précédente lorsque la compatibilité des données le permet. Ne jamais annoncer une restauration automatique tant qu'elle n'a pas été testée.
 - pigRepair, pigHub et pigUpdate devront interagir avec le gestionnaire de paquets sans modifier les règles générales de mise à jour Linux Mint.
 - Un canal expérimental séparé ne sera créé qu'une fois le canal stable prêt.
-- L'ISO complète constitue un chantier distinct ; sa publication doit respecter les licences et les limites de l'hébergement.
+- L'ISO complète est le chantier prioritaire ; sa publication doit respecter les licences, les marques et les limites de l'hébergement.
 
 ## Références techniques
 
