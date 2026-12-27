@@ -20,11 +20,11 @@
         {
           "package": "pighub-central",
           "component": "pigHub Central",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "channel": "pilot",
           "date": "2026-12-27",
           "publisher": "pigOSx",
-          "changelog": "Premier tableau central, détection locale, catalogue GitHub, intégration réversible."
+          "changelog": "Correction des logos des paquets système (pigProfil, pigZone32 et futures applications), intégration réversible au hub existant."
         }
       ]
     },

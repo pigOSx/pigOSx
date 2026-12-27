@@ -1,7 +1,9 @@
-# pigHub Central 0.1.0 — pilote
+# pigHub Central 0.1.1 — pilote
 
 Tableau de versions complémentaire à pigHub. Il ne remplace ni son catalogue local, ni ses favoris, ni les logiciels installés. Il affiche les versions de paquets installés, les déclarations X-PigOSx-Version des lanceurs, et les constructions annoncées dans versions.json. Les versions legacy non déclarées ne sont pas inventées.
 
 Sur Linux Mint, installer le paquet pilote .deb avec le gestionnaire de paquets. Lancer `pighub-central` ou l'entrée « Versions et mises à jour — pigHub ». Pour ajouter le bouton dans un pigHub 1.4.4 compatible, lancer une fois `pighub-central --integrate`, sans sudo, puis relancer pigHub. Cette opération vérifie la structure Python et sauvegarde le fichier local ; elle refuse de modifier une structure non reconnue. Le menu indépendant reste accessible dans ce cas. Pour revenir en arrière, restaurer le fichier sauvegardé indiqué par la commande.
 
 Le pilote ne configure aucun dépôt, ne fait aucune installation automatique, et ne modifie pas Timeshift. Le dépôt signé de production reste à réaliser. Conçu pour GTK 3 sous Cinnamon.
+
+La version 0.1.1 ajoute une recherche des icônes explicites des paquets installés dans /usr/share/icons/hicolor et /usr/local/share/icons/hicolor, après la banque Signature locale mais avant le logo générique. Relancer pighub-central --integrate pour mettre à niveau l'intégration déjà réalisée.

@@ -101,6 +101,8 @@ class Window(Gtk.ApplicationWindow):
             if query not in (row["name"]+" "+row["id"]).casefold(): continue
             line=Gtk.Box(spacing=12,margin=10)
             icon=row["icon"] or row["id"]
+            packaged=core.system_icon(icon)
+            if packaged:icon=str(packaged)
             theme=Gtk.IconTheme.get_default()
             image=Gtk.Image()
             try:

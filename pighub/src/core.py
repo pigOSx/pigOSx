@@ -10,7 +10,7 @@ import urllib.request
 from urllib.parse import urlsplit
 from pig_catalogue import discover, is_installed
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/versions.json"
 MAX_BYTES = 2_000_000
 ID = re.compile(r"pig[a-z0-9]{1,80}\Z")
@@ -142,3 +142,15 @@ def save_cache(data):
         os.replace(name,p)
     finally:
         if os.path.exists(name): os.unlink(name)
+
+def system_icon(name, roots=None):
+    """Use packaged pig artwork even if a custom GTK theme omits hicolor."""
+    if not isinstance(name,str) or not re.fullmatch(r"pig[a-z0-9-]{1,80}",name):
+        return None
+    roots=roots or (Path("/usr/share/icons/hicolor"),Path("/usr/local/share/icons/hicolor"))
+    for root in roots:
+        for size in ("512x512","256x256","128x128","scalable","96x96","64x64","48x48"):
+            for ext in (".png",".svg",".webp"):
+                p=Path(root)/size/"apps"/(name+ext)
+                if p.is_file():return p
+    return None

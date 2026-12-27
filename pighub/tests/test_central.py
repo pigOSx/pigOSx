@@ -5,9 +5,13 @@ from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
 import core
-from integrate import patch_source, integrate
+from integrate import patch_source, patch_icons, integrate
 from pig_catalogue import discover
-SAMPLE='''class Hub(Gtk.ApplicationWindow):
+SAMPLE='''def icon_candidates(r):
+    key=r['key']
+    yield ASSETS/(key+'.png')
+
+class Hub(Gtk.ApplicationWindow):
     def __init__(self,application):
         controls=Gtk.Box()
         self.hidden_count=label('', 'muted');controls.pack_start(self.hidden_count,True,True,0)
@@ -20,6 +24,16 @@ class CentralTests(unittest.TestCase):
         self.assertEqual(patch_source(patched),patched)
         self.assertIn("self.refresh()",patched)
         with self.assertRaises(ValueError):patch_source("x=1")
+    def test_system_icons(self):
+        patched=patch_icons(SAMPLE)
+        self.assertIn("/usr/share/icons/hicolor",patched)
+        self.assertEqual(patch_icons(patched),patched)
+        self.assertLess(patched.index("/usr/share/icons/hicolor"),patched.index("yield ASSETS"))
+        with tempfile.TemporaryDirectory() as d:
+            f=Path(d)/"256x256/apps/pigprofil.png"
+            f.parent.mkdir(parents=True);f.write_bytes(b"test")
+            self.assertEqual(core.system_icon("pigprofil",[Path(d)]),f)
+            self.assertIsNone(core.system_icon("../pigprofil",[Path(d)]))
     def test_backup(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"pighub.py"
