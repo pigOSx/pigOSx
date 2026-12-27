@@ -28,6 +28,13 @@ jobs:
           python3 -m unittest discover -s tests -v
       - name: Tester et construire les paquets enregistrés
         run: python3 tools/build_packages.py --out "${{ runner.temp }}/pig-packages"
+      - name: Installer et vérifier pigFileDialog en environnement graphique isolé
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth dbus-x11
+          sudo apt-get install -y -qq "${{ runner.temp }}"/pig-packages/pilot/pigfiledialog_*.deb
+          xvfb-run -a /usr/bin/pigfiledialog --smoke-test
+          xvfb-run -a dbus-run-session -- /usr/bin/python3 /usr/lib/pigfiledialog/portal_smoke.py
       - name: Tester la signature APT avec une clé jetable
         run: |
           set -eu
@@ -69,7 +76,11 @@ jobs:
         with:
           name: pigOSx-versions-${{ github.sha }}
           path: validated
-      - name: Publier uniquement le catalogue validé
+      - uses: actions/download-artifact@v4
+        with:
+          name: pigOSx-packages-${{ github.sha }}
+          path: validated-packages
+      - name: Publier le catalogue validé et le paquet pilote pigFileDialog
         run: |
           set -eu
           git fetch origin main
@@ -78,9 +89,10 @@ jobs:
             exit 0
           fi
           cp validated/versions.json versions.json
-          git add versions.json
+          python3 tools/publish_pilot.py --packages validated-packages --id pigfiledialog
+          git add versions.json pigfiledialog/pilot
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Actualiser les versions construites"
+          git commit -m "Actualiser les versions construites et le pilote pigFileDialog"
           git push origin HEAD:main

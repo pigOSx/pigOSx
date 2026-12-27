@@ -1,0 +1,10 @@
+Package: pigfiledialog
+Version: 0.1.0
+Architecture: all
+Section: utils
+Priority: optional
+Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0, gir1.2-gdkpixbuf-2.0, xdg-desktop-portal (>= 1.17), xdg-desktop-portal-gtk
+Maintainer: pigOSx
+Description: Sélecteur de fichiers et portail de bureau pigOSx
+ Grille, miniatures, liste, détails et favoris. Intégration XDG
+ réversible et indépendante du gestionnaire de fichiers.

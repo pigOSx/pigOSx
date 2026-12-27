@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=pigFileDialog
+Comment=Sélecteur de fichiers pigOSx — grille, liste, détails et aperçus
+Exec=/usr/bin/pigfiledialog --demo
+Icon=pigfiledialog
+Categories=Utility;FileTools;
+Terminal=false
+X-PigOSx-Version=0.1.0

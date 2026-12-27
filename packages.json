@@ -18,6 +18,12 @@
       "source": "pigzone32",
       "package": "pigzone32",
       "channel": "pilot"
+    },
+    {
+      "id": "pigfiledialog",
+      "source": "pigfiledialog",
+      "package": "pigfiledialog",
+      "channel": "pilot"
     }
   ]
 }
