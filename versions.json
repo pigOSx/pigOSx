@@ -182,11 +182,11 @@
         {
           "package": "pigprofil",
           "component": "pigProfil",
-          "version": "0.1.2",
+          "version": "0.1.3",
           "channel": "pilot",
           "date": "2026-12-27",
           "publisher": "pigOSx",
-          "changelog": "Logo Signature avec chemin absolu indépendant du thème, affiché dans la fenêtre ; commande de réparation ciblée des raccourcis locaux et du logo de pigHub. Profil existant conservé."
+          "changelog": "Logo Signature prioritaire dans toutes les variantes connues de pigHub, y compris Signature04 et les raccourcis historiques. Réparation au démarrage et commande explicite. Profil existant conservé."
         }
       ]
     },
