@@ -1,0 +1,1009 @@
+#!/usr/bin/python3
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Gdk, GdkPixbuf, Gio, GLib
+import os, tempfile, stat, hashlib, contextlib, html
+from pathlib import Path
+from datetime import datetime
+import subprocess
+import shutil
+import json
+import re
+import sys
+import time
+import fcntl
+import signal
+import importlib.util
+
+home = Path.home()
+config = home / ".config"
+
+themes = {
+    "Reveillon": ("pigOSx-Reveillon", "prefer-dark"),
+    "Noel": ("pigOSx-Noel", "prefer-light"),
+    "Signature": ("pigOSx-Glass", "default"),
+    "Pearl": ("pigOSx-Pearl", "prefer-light"),
+    "Midnight": ("pigOSx-Midnight", "prefer-dark")
+}
+
+
+def gsettings(schema, required=True):
+    source=Gio.SettingsSchemaSource.get_default()
+    spec=source.lookup(schema,True) if source else None
+    if spec is None:
+        if required: raise RuntimeError("Schéma absent : "+schema)
+        return None
+    return Gio.Settings.new_full(spec,None,None)
+
+def has_key(s,key):
+    return s is not None and s.props.settings_schema.has_key(key)
+
+def cinnamon_call(method, signature=None, values=()):
+    bus=Gio.bus_get_sync(Gio.BusType.SESSION,None)
+    return bus.call_sync("org.Cinnamon","/org/Cinnamon","org.Cinnamon",method,
+        GLib.Variant(signature,values) if signature else None,None,
+        Gio.DBusCallFlags.NO_AUTO_START,3500,None)
+
+def restart_cinnamon():
+    cinnamon_call("RestartCinnamon","(b)",(False,))
+
+adaptive_file=config/"pigOSx/adaptive.json"
+
+def read_pref(p,defaults):
+    if not p.exists():return dict(defaults)
+    try:
+        d=json.loads(p.read_bytes())
+        if not isinstance(d,dict):raise ValueError("objet JSON attendu")
+        return dict(defaults,**d)
+    except (ValueError,OSError) as exc:
+        raise ValueError(f"Préférences illisibles : {p.name} ({exc})") from exc
+
+def load_adaptive():
+    d=read_pref(adaptive_file,{"enabled":False,"morning":"06:00","evening":"18:00","night":"22:00"})
+    for k in ("morning","evening","night"):
+        d[k]=datetime.strptime(d[k],"%H:%M").strftime("%H:%M")
+    if not d["morning"]<d["evening"]<d["night"]:raise ValueError("Horaires adaptatifs dans le désordre.")
+    d["enabled"]=d["enabled"] is True
+    return d
+
+def save_adaptive(d):
+    transaction({adaptive_file:json_bytes(d)},"adaptatif")
+
+def adaptive_mode(d,now=None):
+    now=now or datetime.now().strftime("%H:%M")
+    if d["morning"]<=now<d["evening"]:return "Pearl"
+    if d["evening"]<=now<d["night"]:return "Signature"
+    return "Midnight"
+
+def explorer_module():
+    path=home/".local/share/pigOSx/pigfiles.py"
+    spec=importlib.util.spec_from_file_location("pigfiles",path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module
+
+def adaptive_tick():
+    with locked():
+        d=load_adaptive()
+        if d["enabled"]:
+            mode=adaptive_mode(d)
+            target=themes[mode][0]
+            if active_mode()!=target or gtk_mode()!=target:
+                result=_apply_theme(mode)
+                print(datetime.now(),result,flush=True)
+        explorer_module().sync_current()
+
+def adaptive_loop():
+    p=safe(config/"pigOSx/adaptive.lock")
+    p.parent.mkdir(parents=True,exist_ok=True)
+    with p.open("a") as lock:
+        try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:return
+        while True:
+            try:adaptive_tick()
+            except Exception as exc:print(datetime.now(),exc,flush=True)
+            time.sleep(10)
+
+BODY = {'trait': '\n<g fill="none" stroke="#df89a8" stroke-width="8.2" stroke-linejoin="round" stroke-linecap="round">\n  <path d="M29 43C17 54 12 69 12 84 12 107 34 119 64 119S116 107 116 84C116 69 111 54 99 43M39 32Q64 23 89 32"/>\n  <path d="M33 42 21 55Q17 59 12 53L3 41Q0 37 4 33L24 15Q29 11 34 15Q39 19 38 25Z"/>\n  <path d="M95 42 107 55Q111 59 116 53L125 41Q128 37 124 33L104 15Q99 11 94 15Q89 19 90 25Z"/>\n  <rect x="37" y="77" width="54" height="31" rx="15.5"/>\n  <path d="M53 88v9M75 88v9"/>\n</g>\n<g fill="none" stroke="#ce7093" stroke-width="7" stroke-linecap="round">\n  <path d="M37 63l9 5M91 63l-9 5"/>\n</g>\n', 'silhouette': '\n<path fill="#e69ab4" d="M31 33Q24 12 14 17L4 29Q0 35 5 42L18 60C10 72 9 84 14 97 23 114 43 120 64 120S105 114 114 97C119 84 118 72 110 60L123 42Q128 35 124 29L114 17Q104 12 97 33Q64 22 31 33Z"/>\n<rect fill="#fbe0e9" x="36" y="78" width="56" height="32" rx="16"/>\n<g fill="none" stroke="#293e54" stroke-width="6.8" stroke-linecap="round">\n  <path d="M39 65l9 5M89 65l-9 5M53 88v10M75 88v10"/>\n</g>\n', 'signature': '\n<g fill="#e69ab4">\n  <path d="M8 32 40 14Q46 11 50 17 53 22 49 28L28 60Q24 66 18 62L4 44Q0 38 8 32Z"/>\n  <path d="M120 32 88 14Q82 11 78 17 75 22 79 28L100 60Q104 66 110 62L124 44Q128 38 120 32Z"/>\n  <rect x="21" y="65" width="86" height="50" rx="25"/>\n</g>\n<g fill="#293e54"><rect x="45" y="79" width="11" height="23" rx="5.5"/><rect x="72" y="79" width="11" height="23" rx="5.5"/></g>\n'}
+
+# pigStyle 3.0 • Atelier des apparences
+STATE = home / ".local/state/pigStyle30"
+DATA = home / ".local/share/pigOSx"
+BANK = home / ".icons/pigOSx-Integral-11/scalable/applications"
+menu_pref = config / "pigOSx/menu-style.json"
+osd_pref = config / "pigOSx/osd-style.json"
+PREVIOUS_SHA = "724948a3ceb1f78a62c66d1937c0b875fb78b801fd1e623a4d3aa9b2460d35dd"
+VERSION="3.3"
+INSTALL_TARGET=home/".local/bin/pigstyle"
+VARIANTS = {"original": "Classique", "trait": "Trait", "silhouette": "Silhouette", "signature": "Signature"}
+MODES = {"Signature": ("Glass Signature", "Bleu ardoise et verre clair", "#142d43", "#e7eefb", "#5b9cda"),
+         "Pearl": ("Glass Pearl", "Nacre et lumière", "#dce6ee", "#ffffff", "#84a8c9"),
+         "Midnight": ("Glass Midnight", "Bleu nuit profond", "#091421", "#233b51", "#6db3e0"),
+         "Noel": ("Glass Noël", "Ambiance festive", "#245749", "#f2f5ee", "#b65159"),
+         "Reveillon": ("Glass Réveillon", "Ambiance de fête", "#252e47", "#c5d3e4", "#d891ad")}
+BEGIN = "/* pigStyle30 OSD compact debut */"
+END = "/* pigStyle30 OSD compact fin */"
+COMPACT = """
+.osd-window, #osdWindow, #osd-window, .media-keys-osd {
+  padding: 8px 13px;
+  spacing: 10px;
+  border-radius: 20px;
+}
+.osd-window StIcon, #osdWindow StIcon, #osd-window StIcon, .media-keys-osd StIcon { icon-size: 24px; }
+.osd-window .level, #osdWindow .level, #osd-window .level, .media-keys-osd .level { width: 140px; height: 7px; }
+.osd-window .level-bar, #osdWindow .level-bar, #osd-window .level-bar, .media-keys-osd .level-bar { border-radius: 4px; }
+"""
+
+def safe(p):
+    p = Path(p)
+    if not p.is_absolute() or not p.resolve().is_relative_to(home.resolve()) or p.is_symlink():
+        raise ValueError("Chemin non modifiable : " + str(p))
+    if p.exists() and (not p.is_file() or p.stat().st_uid != os.getuid()):
+        raise ValueError("Fichier non modifiable : " + str(p))
+    return p
+
+def put(p, b, mode=0o600):
+    p = safe(p)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=p.parent, delete=False) as t:
+        t.write(b)
+        t.flush()
+        os.fsync(t.fileno())
+        tmp = Path(t.name)
+    try:
+        os.chmod(tmp, stat.S_IMODE(p.stat().st_mode) if p.exists() else mode)
+        os.replace(tmp, p)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+def write_json(p, d):
+    put(p, (json.dumps(d, ensure_ascii=False, indent=4) + "\n").encode())
+
+@contextlib.contextmanager
+def locked():
+    p = safe(STATE / "verrou")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+def transaction(changes, label):
+    # Vérifier avant toute modification, sauvegarder les contenus exacts.
+    changes = {safe(p): b for p, b in changes.items()}
+    old = {p: p.read_bytes() if p.exists() else None for p in changes}
+    changes = {p: b for p, b in changes.items() if old[p] != b}
+    if not changes:
+        return
+    folder = STATE / "reglages" / (datetime.now().strftime("%Y%m%d-%H%M%S-%f") + "-" + label)
+    for p in changes:
+        if old[p] is not None:
+            put(folder / p.relative_to(home), old[p])
+    write_json(folder / "manifest.json", {str(p): old[p] is not None for p in changes})
+    done = []
+    try:
+        for p, b in changes.items():
+            current = p.read_bytes() if p.exists() else None
+            if current != old[p]:
+                raise RuntimeError("Modification simultanée : " + str(p))
+            put(p,b)
+            done.append(p)
+    except BaseException:
+        for p in reversed(done):
+            if p.exists() and p.read_bytes() == changes[p]:
+                if old[p] is None: p.unlink()
+                else: put(p,old[p])
+        raise
+
+def json_bytes(d):
+    return (json.dumps(d,ensure_ascii=False,indent=4)+"\n").encode()
+
+
+def active_menu_ids():
+    s=gsettings("org.cinnamon")
+    if not has_key(s,"enabled-applets"):raise RuntimeError("Liste des applets indisponible.")
+    ids=[]
+    for item in s.get_strv("enabled-applets"):
+        parts=item.split(":")
+        if "menu@cinnamon.org" not in parts:continue
+        pos=parts.index("menu@cinnamon.org")
+        if pos+1<len(parts) and parts[pos+1].isdigit():
+            if parts[pos+1] not in ids:ids.append(parts[pos+1])
+    if not ids:raise RuntimeError("Aucun menu Cinnamon standard actif dans le panneau.")
+    return ids
+
+def menus():
+    for instance in active_menu_ids():
+        candidates=[config/"cinnamon/spices/menu@cinnamon.org"/(instance+".json"),
+                    home/".cinnamon/configs/menu@cinnamon.org"/(instance+".json")]
+        path=next((x for x in candidates if x.is_file()),None)
+        if path is None:raise RuntimeError("Configuration du menu actif "+instance+" introuvable.")
+        safe(path)
+        d=json.loads(path.read_bytes())
+        for key in ("menu-icon","menu-custom"):
+            if not isinstance(d.get(key),dict) or "value" not in d[key]:
+                raise RuntimeError(f"Menu {instance} : clé {key} absente.")
+        yield path,d
+
+def original_icon():
+    candidates=[DATA/"menu13/pigosx-menu-pastel-14.png",BANK/"pigosx.svg"]
+    try:
+        old=json.loads((home/".local/state/pigMenu23/menu.json").read_bytes())
+        candidates += [Path(r["icon"]) for r in old.values() if isinstance(r,dict) and r.get("icon")]
+    except (OSError,ValueError,TypeError,AttributeError):pass
+    try:
+        for _,d in menus():
+            v=d["menu-icon"]["value"]
+            if isinstance(v,str) and not any(x in v for x in ("menu23/","menu-studio/","menu-studio31/","menu-noel","menu-reveillon")):
+                candidates.append(Path(v).expanduser())
+    except Exception:pass
+    for p in candidates:
+        try:
+            if p.is_file() and p.suffix.lower() in (".png",".svg",".xpm",".jpg",".webp"):return str(p)
+        except (OSError,TypeError):pass
+    return ""
+
+def load_menu():
+    d={"variant":"original","size":67,"original":original_icon(),"festive":False}
+    try:
+        for _,m in menus():
+            current=str(m["menu-icon"]["value"])
+            mat=re.search(r"/menu23/menu-(trait|silhouette|signature)\.png$",current)
+            if mat:d["variant"]=mat[1];break
+            mat=re.search(r"/menu-studio(?:31)?/(original|trait|silhouette|signature)-(\d+)(?:-[0-9a-f]+)?\.png$",current)
+            if mat:d["variant"],d["size"]=mat[1],int(mat[2]);break
+    except Exception:pass
+    d=read_pref(menu_pref,d)
+    if d.get("variant") not in VARIANTS:d["variant"]="trait"
+    d["size"]=max(45,min(80,int(d["size"])))
+    p=str(d.get("original") or "")
+    if not p or "menu-studio" in p or not Path(p).is_file():d["original"]=original_icon()
+    d["festive"]=d.get("festive") is True
+    return d
+
+def pixbuf_for(variant, size, original):
+    if variant == "original":
+        if not original: raise ValueError("Logo classique introuvable.")
+        pix=GdkPixbuf.Pixbuf.new_from_file_at_scale(original,256,256,True)
+    else:
+        loader=GdkPixbuf.PixbufLoader.new_with_type("svg")
+        svg='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">'+BODY[variant]+'</svg>'
+        loader.write(svg.encode())
+        loader.close()
+        pix=loader.get_pixbuf()
+    if pix.get_has_alpha():
+        w,h=pix.get_width(),pix.get_height()
+        raw,rs,n=pix.get_pixels(),pix.get_rowstride(),pix.get_n_channels()
+        xs=[];ys=[]
+        for y in range(h):
+            for x in range(w):
+                if raw[y*rs+x*n+n-1]>16: xs.append(x);ys.append(y)
+        if xs: pix=pix.new_subpixbuf(min(xs),min(ys),max(xs)-min(xs)+1,max(ys)-min(ys)+1)
+    target=round(256*size/100)
+    scale=target/max(pix.get_width(),pix.get_height())
+    w,h=max(1,round(pix.get_width()*scale)),max(1,round(pix.get_height()*scale))
+    pix=pix.scale_simple(w,h,GdkPixbuf.InterpType.BILINEAR)
+    if not pix.get_has_alpha(): pix=pix.add_alpha(False,0,0,0)
+    canvas=GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB,True,8,256,256)
+    canvas.fill(0)
+    pix.copy_area(0,0,w,h,canvas,(256-w)//2,(256-h)//2)
+    return canvas
+
+
+def festive_icon(d,mode):
+    if d.get("festive") and mode in ("Noel","Reveillon"):
+        p=BANK/("pigosx-menu-"+mode.lower()+".svg")
+        if p.is_file():return str(p)
+    return ""
+
+def selected_pixbuf(d,mode):
+    seasonal=festive_icon(d,mode)
+    if seasonal:return pixbuf_for("original",d["size"],seasonal)
+    return pixbuf_for(d["variant"],d["size"],d["original"])
+
+def menu_icon_path(d,mode=None):
+    pix=selected_pixbuf(d,mode)
+    ok,b=pix.save_to_bufferv("png",[],[])
+    if not ok:raise RuntimeError("Impossible de produire le bouton.")
+    b=bytes(b)
+    prefix=mode.lower() if festive_icon(d,mode) else d["variant"]
+    p=DATA/"menu-studio31"/f"{prefix}-{d['size']}-{hashlib.sha256(b).hexdigest()[:12]}.png"
+    if not p.is_file() or p.read_bytes()!=b:put(p,b,0o644)
+    return str(p)
+
+def set_menu_value(d,icon):
+    if not all(isinstance(d.get(k),dict) and "value" in d[k] for k in ("menu-icon","menu-custom")):
+        raise ValueError("Configuration du menu incompatible.")
+    changed=d["menu-icon"]["value"]!=icon or d["menu-custom"]["value"] is not True
+    d["menu-icon"]["value"]=icon
+    d["menu-custom"]["value"]=True
+    return changed
+
+def get_mode(schema,key):
+    try:
+        name=gsettings(schema).get_string(key)
+        return next((m for m,(t,_) in themes.items() if t==name),None)
+    except Exception:return None
+
+def active_mode():return get_mode("org.cinnamon.theme","name")
+def gtk_mode():return get_mode("org.cinnamon.desktop.interface","gtk-theme")
+
+def notify_menu(targets):
+    errors=[]
+    for p,m in targets:
+        try:
+            # Identique au mécanisme de notification du panneau natif.
+            for key in ("menu-custom","menu-icon"):
+                cinnamon_call("updateSetting","(ssss)",
+                    ("menu@cinnamon.org",p.stem,key,json.dumps(m[key]["value"])))
+        except Exception as exc:errors.append(str(exc))
+    if errors:
+        try:cinnamon_call("ReloadXlet","(ss)",("menu@cinnamon.org","APPLET"))
+        except Exception as exc:return "Fichier enregistré, mais notification Cinnamon non confirmée. Utilise Actualiser Cinnamon."
+    return ""
+
+def verify_menu(targets,icon):
+    for p,_ in targets:
+        d=json.loads(p.read_bytes())
+        if d["menu-icon"]["value"]!=icon or d["menu-custom"]["value"] is not True:
+            raise RuntimeError(f"Menu {p.stem} : le réglage a été écrasé par un autre processus.")
+
+def _apply_menu(d,mode=None,save=True):
+    targets=list(menus())
+    icon=menu_icon_path(d,mode if mode is not None else active_mode())
+    changes={}
+    for p,m in targets:
+        if set_menu_value(m,icon):changes[p]=json_bytes(m)
+    if save:changes[menu_pref]=json_bytes(d)
+    transaction(changes,"menu")
+    warning=notify_menu(targets)
+    verify_menu(targets,icon)
+    return warning or f"Bouton enregistré et notification Cinnamon envoyée ({len(targets)} menu(s) actif(s))."
+
+def apply_menu(d):
+    with locked():return _apply_menu(d)
+
+def theme_files():
+    seen=set()
+    for root in (home/".themes",home/".local/share/themes"):
+        for p in sorted(root.glob("pigOSx-*/cinnamon/cinnamon.css")):
+            try:
+                safe(p)
+                if p.is_file() and p.resolve() not in seen:
+                    seen.add(p.resolve());yield p
+            except ValueError: continue
+
+def osd_rewrite(s,compact):
+    if s.count(BEGIN)!=s.count(END) or s.count(BEGIN)>1:raise ValueError("Marqueur OSD incomplet.")
+    if BEGIN in s:
+        before,tail=s.split(BEGIN,1)
+        _,after=tail.split(END,1)
+        if not before.endswith("\n\n"):raise ValueError("Bloc OSD inattendu.")
+        s=before[:-2]+after.removeprefix("\n")
+    return s+("\n\n"+BEGIN+"\n"+COMPACT+END+"\n" if compact else "")
+
+def apply_osd(compact):
+    with locked():
+        changes={}
+        for p in theme_files():
+            changes[p]=osd_rewrite(p.read_text(),compact).encode()
+        if not changes:raise ValueError("Aucun thème Cinnamon pigOSx local.")
+        changes[osd_pref]=json_bytes({"compact":bool(compact)})
+        transaction(changes,"osd")
+
+
+def theme_dir(theme):
+    for root in (home/".themes",home/".local/share/themes"):
+        p=root/theme
+        if (p/"cinnamon/cinnamon.css").is_file() and (p/"gtk-3.0/gtk.css").is_file():return p
+    raise FileNotFoundError("Thème Cinnamon/GTK3 incomplet : "+theme)
+
+def _apply_theme(mode):
+    theme,scheme=themes[mode]
+    root=theme_dir(theme)
+    changes={};warnings=[];settings=[]
+    def add_setting(schema,key,value,required=False):
+        s=gsettings(schema,required)
+        if not has_key(s,key):
+            if required:raise RuntimeError(f"Réglage requis absent : {schema}/{key}")
+            return
+        if not s.is_writable(key):
+            if required:raise RuntimeError(f"Réglage verrouillé : {key}")
+            warnings.append(key+" verrouillé");return
+        old=s.get_value(key)
+        new=value if isinstance(value,GLib.Variant) else GLib.Variant(old.get_type_string(),value)
+        if not old.equal(new):settings.append((s,schema,key,old,new))
+    add_setting("org.cinnamon.desktop.interface","gtk-theme",theme,True)
+    add_setting("org.cinnamon.theme","name",theme,True)
+    if (root/"metacity-1").is_dir():
+        add_setting("org.cinnamon.desktop.wm.preferences","theme",theme)
+    add_setting("org.gnome.desktop.interface","color-scheme",scheme)
+
+    profile=config/"pigOSx/gtk4"/(mode+".css")
+    if profile.is_file():changes[config/"gtk-4.0/gtk.css"]=profile.read_bytes()
+    else:warnings.append("profil GTK4 absent")
+    for qt in ("qt5ct","qt6ct"):
+        folder=config/qt;conf=folder/(qt+".conf")
+        name="Glass" if mode=="Signature" else mode
+        palette=folder/"colors"/("pigOSx-"+name+".conf")
+        if conf.is_file() and palette.is_file():
+            old=conf.read_text()
+            if re.search(r"(?m)^color_scheme_path=",old):
+                changes[conf]=re.sub(r"(?m)^color_scheme_path=.*$","color_scheme_path="+str(palette),old).encode()
+            else:warnings.append(qt+" : palette non configurée")
+    blur=config/"cinnamon/spices/BlurCinnamon@klangman/BlurCinnamon@klangman.json"
+    if blur.is_file():
+        try:
+            d=json.loads(blur.read_bytes())
+            desired={"popup-blendColor": "rgb(240,246,252)" if mode in ("Pearl","Noel") else "rgb(19,45,67)",
+                "popup-opacity":95 if mode in ("Pearl","Noel") else 90,"popup-accent-opacity":95,
+                "enable-panels-effects":mode not in ("Noel","Reveillon")}
+            for k,v in desired.items():
+                if isinstance(d.get(k),dict) and "value" in d[k]:d[k]["value"]=v
+            changes[blur]=json_bytes(d)
+        except (OSError,ValueError):warnings.append("BlurCinnamon non modifié")
+    wallpaper=DATA/"wallpapers"/(mode+".jpg")
+    if wallpaper.is_file():
+        bg=gsettings("org.cinnamon.desktop.background",False)
+        if has_key(bg,"picture-uri-list"):
+            old=bg.get_value("picture-uri-list")
+            if old.get_type_string()=="aa{sv}" and old.n_children():
+                items=[]
+                for i in range(old.n_children()):
+                    item=old.get_child_value(i)
+                    d={key:item.lookup_value(key,None) for key in item.keys()}
+                    d["picture-uri"]=GLib.Variant("s",wallpaper.as_uri());items.append(d)
+                add_setting("org.cinnamon.desktop.background","picture-uri-list",GLib.Variant("aa{sv}",items))
+            elif has_key(bg,"picture-uri"):
+                add_setting("org.cinnamon.desktop.background","picture-uri",wallpaper.as_uri())
+        elif has_key(bg,"picture-uri"):
+            add_setting("org.cinnamon.desktop.background","picture-uri",wallpaper.as_uri())
+    if osd_pref.is_file():
+        compact=bool(read_pref(osd_pref,{"compact":False})["compact"])
+        p=root/"cinnamon/cinnamon.css"
+        changes[p]=osd_rewrite(p.read_text(),compact).encode()
+
+    changes={safe(p):b for p,b in changes.items()}
+    old_files={p:p.read_bytes() if p.exists() else None for p in changes}
+    # Sauvegarde des valeurs GSettings AVANT intervention.
+    stamp=STATE/"reglages"/(datetime.now().strftime("%Y%m%d-%H%M%S-%f")+"-theme-gsettings.json")
+    write_json(stamp,[{"schema":schema,"key":key,"type":old.get_type_string(),"old":old.print_(True)} for _,schema,key,old,new in settings])
+    transaction(changes,"theme")
+    applied=[]
+    try:
+        for s,schema,key,old,new in settings:
+            if not s.set_value(key,new):raise RuntimeError("Réglage refusé : "+schema+"/"+key)
+            applied.append((s,key,old))
+        Gio.Settings.sync()
+        for s,schema,key,old,new in settings:
+            if not s.get_value(key).equal(new):raise RuntimeError("Réglage non confirmé : "+key)
+    except Exception:
+        for s,key,old in reversed(applied):s.set_value(key,old)
+        Gio.Settings.sync()
+        restore={p:b for p,b in old_files.items() if b is not None and p.exists() and p.read_bytes()==changes[p]}
+        if restore:transaction(restore,"rollback-theme")
+        for p,b in old_files.items():
+            if b is None and p.exists() and p.read_bytes()==changes[p]:p.unlink()
+        raise
+    try:
+        if menu_pref.exists():
+            result=_apply_menu(load_menu(),mode,save=False)
+            if "non confirmée" in result:warnings.append("menu : actualisation requise")
+    except Exception as exc:warnings.append("cochon conservé : "+str(exc))
+    try:explorer_module().sync_current()
+    except Exception as exc:warnings.append("Explorateur : "+str(exc))
+    return MODES[mode][0]+" actif." + (" Remarques : "+ " ; ".join(warnings) if warnings else "")
+
+def apply_theme(mode,manual=True):
+    with locked():
+        if manual:
+            data=load_adaptive()
+            save_adaptive(dict(data,enabled=False))
+            try:return _apply_theme(mode)
+            except Exception:
+                save_adaptive(data)
+                raise
+        return _apply_theme(mode)
+
+def cursor_settings():
+    source=Gio.SettingsSchemaSource.get_default()
+    schema=source.lookup("org.cinnamon.desktop.interface",True) if source else None
+    if schema is None:raise RuntimeError("Schéma Cinnamon indisponible.")
+    s=Gio.Settings.new_full(schema,None,None)
+    keys=s.props.settings_schema.list_keys()
+    if not all(k in keys for k in ("cursor-theme","cursor-size")):
+        raise RuntimeError("Réglages du pointeur non disponibles.")
+    return s
+
+def cursor_themes():
+    found=set()
+    for root in (home/".icons",home/".local/share/icons",Path("/usr/share/icons")):
+        for p in root.glob("*/cursors"):
+            if p.is_dir():found.add(p.parent.name)
+    return sorted(found,key=lambda v:(not v.lower().startswith("pig"),v.casefold()))
+
+def apply_cursor(theme,size):
+    s=cursor_settings()
+    old=(s.get_string("cursor-theme"),s.get_int("cursor-size"))
+    try:
+        if not s.set_string("cursor-theme",theme) or not s.set_int("cursor-size",size):
+            raise RuntimeError("Le système a refusé le réglage.")
+        Gio.Settings.sync()
+        if s.get_string("cursor-theme")!=theme or s.get_int("cursor-size")!=size:raise RuntimeError("Pointeur non confirmé.")
+    except Exception:
+        s.set_string("cursor-theme",old[0]);s.set_int("cursor-size",old[1]);Gio.Settings.sync()
+        raise
+
+
+def restart_async():
+    # Confirmation D-Bus, au lieu de jeter les erreurs dans /dev/null.
+    restart_cinnamon()
+
+def stop_old_adaptive():
+    stopped=[]
+    for p in Path("/proc").iterdir():
+        if not p.name.isdigit():continue
+        try:
+            if p.stat().st_uid!=os.getuid():continue
+            args=(p/"cmdline").read_bytes().split(b"\0")
+            args=[os.fsdecode(x) for x in args if x]
+            if len(args) in (2,3) and args[-1]=="--adaptive" and Path(args[-2]).resolve()==INSTALL_TARGET.resolve():
+                os.kill(int(p.name),signal.SIGTERM);stopped.append(int(p.name))
+        except (OSError,ValueError):continue
+    return stopped
+
+def ensure_worker():
+    # Le verrou garantit qu'il n'y a qu'un service, même après plusieurs lancements.
+    log=STATE/"adaptive.log"
+    safe(log);log.parent.mkdir(parents=True,exist_ok=True)
+    with log.open("a") as f:
+        subprocess.Popen(["/usr/bin/python3",str(INSTALL_TARGET),"--adaptive"],
+            stdin=subprocess.DEVNULL,stdout=f,stderr=f,start_new_session=True)
+
+def ensure_autostart():
+    folder=config/"autostart"
+    for p in folder.glob("*.desktop"):
+        try:
+            text=p.read_text()
+            if any(line.startswith("Exec=") and "pigstyle" in line.lower() and "--adaptive" in line for line in text.splitlines()) and not re.search(r"(?im)^Hidden=true$",text):return
+        except (OSError,ValueError):pass
+    path=folder/"pigStyle31-adaptatif.desktop"
+    line=str(INSTALL_TARGET)
+    for char in (chr(92), chr(34), "$", chr(96)):
+        line=line.replace(char,chr(92)+char)
+    line=line.replace("%","%%")
+    text='[Desktop Entry]\nType=Application\nName=pigStyle — mode adaptatif\nExec=/usr/bin/python3 "'+line+'" --adaptive\nOnlyShowIn=X-Cinnamon;Cinnamon;\nTerminal=false\nX-PigStyle31=true\n'
+    if path.exists() and "X-PigStyle31=true" not in path.read_text():raise RuntimeError("Lanceur adaptatif déjà utilisé.")
+    put(path,text.encode(),0o644)
+
+def install(restore=False):
+    target=safe(INSTALL_TARGET)
+    backup=STATE/"installation31"/"pigstyle-3.0.py"
+    manifest=STATE/"installation31"/"manifest.json"
+    sha=lambda b:hashlib.sha256(b).hexdigest()
+    if not target.is_file():raise ValueError("pigStyle installé introuvable.")
+    with locked():
+        current=target.read_bytes()
+        source=Path(__file__).read_bytes()
+        compile(source,str(target),"exec")
+        if restore:
+            rec=json.loads(manifest.read_bytes())
+            if sha(current)!=rec["installed"]:raise ValueError("pigStyle a changé : retour annulé.")
+            original=backup.read_bytes()
+            if sha(original)!=rec["previous"]:raise ValueError("Sauvegarde non conforme.")
+            put(target,original)
+        elif current!=source:
+            old_manifest=STATE/"installation"/"manifest.json"
+            accepted=sha(current)==PREVIOUS_SHA
+            if old_manifest.is_file():
+                rec=json.loads(old_manifest.read_bytes())
+                accepted=accepted or (rec.get("installed")==sha(current) and b"pigStyle 3.0" in current)
+            if not accepted:raise ValueError("Version 3.0 non reconnue. Aucun changement.")
+            if backup.exists() and sha(backup.read_bytes())!=sha(current):raise ValueError("Sauvegarde de la 3.0 différente : arrêt.")
+            put(backup,current,0o700)
+            put(target,source,0o755)
+            try:write_json(manifest,{"previous":sha(current),"installed":sha(source)})
+            except Exception:
+                put(target,current)
+                raise
+        stopped=stop_old_adaptive()
+    if restore:
+        print("pigStyle 3.0 restauré ; reconnecte ta session pour réactiver son service adaptatif.")
+        return
+    try:
+        if load_adaptive()["enabled"]:
+            ensure_autostart()
+            ensure_worker()
+        elif stopped:ensure_worker()
+    except Exception as exc:print("Installation réussie ; démarrage adaptatif non confirmé :",exc)
+    print("pigStyle 3.1 installé. Sauvegarde 3.0 :",backup)
+    print("Ouvre pigStyle dans le menu. Le choix du cochon n'est appliqué qu'à ta demande.")
+
+def diagnostic():
+    print("pigStyle",VERSION)
+    print("Thème Cinnamon :",active_mode(),"GTK :",gtk_mode())
+    print("Mode adaptatif :",load_adaptive())
+    print("Explorateur :",explorer_module().load())
+    print("Préférence du bouton :",load_menu())
+    for p,d in menus():
+        print("Menu actif",p.stem,"—",d["menu-icon"]["value"],"— personnalisé",d["menu-custom"]["value"])
+    try:
+        bus=Gio.bus_get_sync(Gio.BusType.SESSION,None)
+        info=bus.call_sync("org.Cinnamon","/org/Cinnamon","org.freedesktop.DBus.Introspectable","Introspect",None,None,Gio.DBusCallFlags.NO_AUTO_START,3000,None)
+        print("Cinnamon D-Bus :", "updateSetting" in info.unpack()[0])
+    except Exception as exc:print("Cinnamon D-Bus indisponible :",exc)
+
+def box(vertical=True,spacing=12):
+    return Gtk.Box(orientation=Gtk.Orientation.VERTICAL if vertical else Gtk.Orientation.HORIZONTAL,spacing=spacing)
+
+def label(text,style=None,wrap=False):
+    w=Gtk.Label(label=text,xalign=0)
+    if style:w.get_style_context().add_class(style)
+    if wrap:w.set_line_wrap(True)
+    return w
+
+def section(title,detail=""):
+    w=box(spacing=5)
+    w.pack_start(label(title,"ps-title"),False,False,0)
+    if detail:w.pack_start(label(detail,"ps-muted",True),False,False,0)
+    return w
+
+def card():
+    w=box(spacing=10)
+    w.get_style_context().add_class("ps-card")
+    return w
+
+def btn(title,callback,*args,primary=False):
+    w=Gtk.Button(label=title)
+    if primary:w.get_style_context().add_class("suggested-action")
+    w.connect("clicked",callback,*args)
+    return w
+
+class Preview(Gtk.DrawingArea):
+    def __init__(self,width=200,height=64):
+        super().__init__()
+        self.set_size_request(width,height)
+        self.pix=None
+        self.connect("draw",self.render)
+    def render(self,_,cr):
+        w,h=self.get_allocated_width(),self.get_allocated_height()
+        for i,(bg,fg) in enumerate((((.89,.93,.97),(.20,.29,.39)),((.075,.125,.18),(.77,.85,.93)))):
+            y=i*h/2
+            cr.set_source_rgb(*bg);cr.rectangle(0,y,w,h/2);cr.fill()
+            if self.pix:
+                p=self.pix.scale_simple(40,40,GdkPixbuf.InterpType.BILINEAR)
+                Gdk.cairo_set_source_pixbuf(cr,p,7,y+(h/2-40)/2);cr.paint()
+            cr.set_source_rgb(*fg);cr.set_line_width(1.7)
+            for x in (60,78,96):
+                cr.rectangle(x,y+h/4-5,10,10);cr.stroke()
+            cr.arc(w-18,y+h/4,4,0,6.29);cr.stroke()
+        return False
+
+class ThemeSample(Gtk.DrawingArea):
+    def __init__(self,colors):
+        super().__init__()
+        self.colors=colors
+        self.set_size_request(180,65)
+        self.connect("draw",self.render)
+    def render(self,_,cr):
+        w,h=self.get_allocated_width(),self.get_allocated_height()
+        def fill(c,x,y,width,height):
+            rgb=tuple(int(c[j:j+2],16)/255 for j in (1,3,5))
+            cr.set_source_rgb(*rgb);cr.rectangle(x,y,width,height);cr.fill()
+        base,panel,accent=self.colors
+        fill(base,0,0,w,h);fill(panel,w*.09,9,w*.82,h-21)
+        fill(accent,w*.09,9,w*.82,7)
+        fill(accent,w*.18,h-29,w*.27,5);fill(base,w*.18,25,w*.51,3)
+        fill(base,0,h-8,w,8);fill(accent,w*.12,h-6,9,4)
+        return False
+
+class PigStyle(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="pigStyle — Atelier des apparences")
+        self.set_default_size(940,690)
+        self.set_size_request(690,500)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        self.connect("destroy",Gtk.main_quit)
+        
+        self.get_style_context().add_class("pigstyle30")
+        logo=BANK/"pigstyle.svg"
+        if logo.is_file():
+            try:self.set_icon_from_file(str(logo))
+            except GLib.Error:pass
+        provider=Gtk.CssProvider()
+        provider.load_from_data(b"""
+            .pigstyle30 .ps-title { font-size: 23px; font-weight: bold; }
+            .pigstyle30 .ps-brand { font-size: 22px; font-weight: bold; }
+            .pigstyle30 .ps-subtitle { font-size: 15px; font-weight: bold; }
+            .pigstyle30 .ps-muted { opacity: 0.78; }
+            .pigstyle30 .ps-card { padding: 14px; border: 1px solid alpha(currentColor,0.19); border-radius: 12px; }
+            .pigstyle30 .ps-sidebar { padding: 17px 10px; }
+            .pigstyle30 .ps-status { padding: 10px 15px; }
+            .pigstyle30 drawingarea { border-radius: 6px; }
+        """)
+        Gtk.StyleContext.add_provider_for_screen(self.get_screen(),provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        outer=box(spacing=0);self.add(outer)
+        top=box(False,12);top.set_border_width(18)
+        if logo.is_file():
+            try:top.pack_start(Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(str(logo),48,48,True)),False,False,0)
+            except GLib.Error:pass
+        brand=box(spacing=2);brand.pack_start(label("pigStyle","ps-brand"),False,False,0)
+        brand.pack_start(label("Personnalisation de pigOSx","ps-muted"),False,False,0)
+        top.pack_start(brand,True,True,0)
+        top.pack_end(label(VERSION,"ps-muted"),False,False,0)
+        outer.pack_start(top,False,False,0);outer.pack_start(Gtk.Separator(),False,False,0)
+        body=box(False,0);outer.pack_start(body,True,True,0)
+        self.stack=Gtk.Stack()
+        self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        self.stack.set_transition_duration(140)
+        sidebar=Gtk.StackSidebar();sidebar.set_stack(self.stack);sidebar.set_size_request(185,-1)
+        sidebar.get_style_context().add_class("ps-sidebar")
+        body.pack_start(sidebar,False,False,0)
+        body.pack_start(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL),False,False,0)
+        body.pack_start(self.stack,True,True,0)
+        self.status=label("Prêt. Les aperçus ne modifient pas le système.",wrap=True)
+        self.status.get_style_context().add_class("ps-status")
+        footer=box(False,8)
+        footer.pack_start(self.status,True,True,0)
+        reload=btn("Actualiser Cinnamon",self.reload_shell)
+        reload.set_margin_end(12);reload.set_valign(Gtk.Align.CENTER)
+        footer.pack_end(reload,False,False,0)
+        outer.pack_start(Gtk.Separator(),False,False,0);outer.pack_end(footer,False,False,0)
+        self.add_page("themes","Thèmes",self.theme_page())
+        self.add_page("menu","Bouton Démarrer",self.menu_page())
+        self.add_page("details","Indicateurs et pointeur",self.details_page())
+        self.add_page("adaptive","Mode adaptatif",self.adaptive_page())
+        self.add_page("explorer","Explorateur",self.explorer_page())
+
+    def explorer_page(self):
+        p=box(spacing=14)
+        p.pack_start(section("Explorateur","Une identité ambre et ardoise, adaptée aux thèmes pigOSx."),False,False,0)
+        module=explorer_module()
+        previews=box(False,14)
+        for variant,title in (("light","Clair"),("dark","Sombre")):
+            item=card();item.pack_start(label(title,"ps-subtitle"),False,False,0)
+            icons=box(False,10)
+            for name in ("folder","folder-documents","folder-pictures"):
+                path=module.ROOT/module.NAMES[variant]/"scalable/places"/(name+".svg")
+                if path.is_file():
+                    icons.pack_start(Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(str(path),64,64,True)),True,True,0)
+            item.pack_start(icons,False,False,0);previews.pack_start(item,True,True,0)
+        p.pack_start(previews,False,False,0)
+        controls=card()
+        combo=Gtk.ComboBoxText()
+        for key,title in (("auto","Automatique — suit le thème"),("light","Toujours clair"),("dark","Toujours sombre"),("off","Icônes et apparence d’origine")):
+            combo.append(key,title)
+        combo.set_active_id(module.load()["mode"])
+        controls.pack_start(combo,False,False,0)
+        def apply(*_):
+            try:
+                with locked():result=module.sync_current(combo.get_active_id())
+                self.report(result+". Réouvre les fenêtres de fichiers si nécessaire.")
+                ensure_worker()
+            except Exception as exc:self.report("Explorateur : "+str(exc))
+        controls.pack_start(btn("Appliquer",apply,primary=True),False,False,0)
+        controls.pack_start(btn("Ouvrir l’explorateur",lambda *_:subprocess.Popen(["nemo"])),False,False,0)
+        p.pack_start(controls,False,False,0)
+        return p
+
+    def add_page(self,name,title,p):
+        p.set_border_width(20)
+        sc=Gtk.ScrolledWindow()
+        sc.set_policy(Gtk.PolicyType.NEVER,Gtk.PolicyType.AUTOMATIC)
+        sc.add(p)
+        self.stack.add_titled(sc,name,title)
+
+    def report(self,text):
+        self.status.set_text(text)
+
+    def reload_shell(self,*_):
+        try:
+            restart_async()
+            self.report("Cinnamon a reçu la demande de rechargement.")
+        except Exception as e:self.report("Erreur : "+str(e))
+
+    def theme_page(self):
+        p=box(spacing=14);p.pack_start(section("Thèmes","Choisis une ambiance complète. Le bouton Démarrer reste indépendant."),False,False,0)
+        g=Gtk.Grid(column_spacing=12,row_spacing=12,column_homogeneous=True)
+        self.theme_buttons={}
+        current=active_mode()
+        for i,(mode,(name,desc,*colors)) in enumerate(MODES.items()):
+            w=card();w.pack_start(ThemeSample(colors),False,False,0)
+            w.pack_start(label(name,"ps-subtitle"),False,False,0)
+            w.pack_start(label(desc,"ps-muted",True),False,False,0)
+            b=btn("Actif" if current==mode else "Appliquer",self.change,mode,primary=True)
+            b.set_sensitive(True);self.theme_buttons[mode]=b
+            w.pack_start(b,False,False,0);g.attach(w,i%2,i//2,1,1)
+        p.pack_start(g,False,False,0)
+        return p
+
+    def menu_page(self):
+        p=box(spacing=14);p.pack_start(section("Bouton Démarrer","Choisis le cochon du menu uniquement. Les logos des applications restent inchangés."),False,False,0)
+        try:self.menu_data=load_menu()
+        except Exception as e:
+            self.menu_data={"variant":"trait","size":67,"original":original_icon(),"festive":False}
+            self.report("Préférences du cochon : "+str(e))
+        g=Gtk.Grid(column_spacing=10,row_spacing=10,column_homogeneous=True)
+        self.radios={};self.thumbnails={}
+        for i,(v,name) in enumerate(VARIANTS.items()):
+            w=card()
+            im=Gtk.Image()
+            try:im.set_from_pixbuf(pixbuf_for(v,70,self.menu_data["original"]).scale_simple(76,76,GdkPixbuf.InterpType.BILINEAR))
+            except Exception:im.set_from_icon_name("image-missing",Gtk.IconSize.DIALOG)
+            w.pack_start(im,False,False,0)
+            r=Gtk.RadioButton.new_with_label_from_widget(next(iter(self.radios.values()),None),name)
+            self.radios[v]=r;w.pack_start(r,False,False,0);g.attach(w,i%2,i//2,1,1)
+        self.radios[self.menu_data["variant"]].set_active(True)
+        p.pack_start(g,False,False,0)
+        w=card();w.pack_start(label("Taille du dessin","ps-subtitle"),False,False,0)
+        self.size=Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL,45,80,5)
+        self.size.set_value(self.menu_data["size"]);self.size.set_digits(0);self.size.set_round_digits(0)
+        self.size.connect("format-value",lambda _,n:f"{n:.0f} %")
+        self.size.add_mark(60,Gtk.PositionType.BOTTOM,"Discret")
+        w.pack_start(self.size,False,False,0)
+        w.pack_start(label("Aperçu sur panneau clair et sombre","ps-muted"),False,False,0)
+        self.preview=Preview(height=80);w.pack_start(self.preview,False,False,0)
+        self.festive=Gtk.CheckButton(label="Priorité aux cochons saisonniers (Noël / Réveillon)")
+        self.festive.set_active(bool(self.menu_data["festive"]));w.pack_start(self.festive,False,False,0)
+        w.pack_start(btn("Appliquer le bouton",self.save_menu,primary=True),False,False,0)
+        p.pack_start(w,False,False,0)
+        for r in self.radios.values():r.connect("toggled",self.manual_preview)
+        self.size.connect("value-changed",self.manual_preview)
+        self.festive.connect("toggled",self.menu_preview)
+        self.menu_preview()
+        return p
+
+    def manual_preview(self,w,*_):
+        if isinstance(w,Gtk.RadioButton) and not w.get_active():return
+        if self.festive.get_active():self.festive.set_active(False)
+        self.menu_preview()
+
+    def menu_preview(self,*_):
+        try:
+            v=next(v for v,r in self.radios.items() if r.get_active())
+            self.preview.pix=selected_pixbuf(dict(self.menu_data,variant=v,size=round(self.size.get_value()),festive=self.festive.get_active()),active_mode())
+            self.preview.queue_draw()
+        except Exception as e:
+            self.preview.pix=None;self.preview.queue_draw();self.report(str(e))
+
+    def save_menu(self,*_):
+        try:
+            d=dict(self.menu_data,variant=next(v for v,r in self.radios.items() if r.get_active()),size=round(self.size.get_value()),festive=self.festive.get_active())
+            result=apply_menu(d);self.menu_data=d
+            self.report(result)
+        except Exception as e:self.report("Erreur : "+str(e))
+
+    def details_page(self):
+        p=box(spacing=14);p.pack_start(section("Indicateurs et pointeur","Personnalise la taille sans modifier les couleurs des thèmes ni les autres icônes."),False,False,0)
+        w=card();w.pack_start(label("Volume et luminosité","ps-subtitle"),False,False,0)
+        self.osd_standard=Gtk.RadioButton.new_with_label_from_widget(None,"Standard — disposition du thème")
+        self.osd_compact=Gtk.RadioButton.new_with_label_from_widget(self.osd_standard,"Glass Compact — indicateur réduit")
+        try:
+            if read_pref(osd_pref,{"compact":False})["compact"]:self.osd_compact.set_active(True)
+        except Exception as e:self.report(str(e))
+        w.pack_start(self.osd_standard,False,False,0);w.pack_start(self.osd_compact,False,False,0)
+        preview=Gtk.DrawingArea();preview.set_size_request(240,78)
+        def draw(_,cr):
+            W,H=preview.get_allocated_width(),preview.get_allocated_height()
+            compact=self.osd_compact.get_active();width=204 if compact else 260;height=42 if compact else 54
+            x=(W-width)/2;y=(H-height)/2;r=height/2
+            cr.new_sub_path();cr.arc(x+width-r,y+r,r,-1.571,1.571);cr.arc(x+r,y+r,r,1.571,4.712);cr.close_path()
+            cr.set_source_rgb(.075,.15,.23);cr.fill_preserve();cr.set_source_rgb(.38,.57,.72);cr.set_line_width(1);cr.stroke()
+            cr.set_source_rgb(.82,.9,.98);cr.move_to(x+18,y+height/2-4);cr.line_to(x+23,y+height/2-4);cr.line_to(x+30,y+height/2-10);cr.line_to(x+30,y+height/2+10);cr.line_to(x+23,y+height/2+4);cr.line_to(x+18,y+height/2+4);cr.close_path();cr.fill()
+            cr.arc(x+30,y+height/2,11,-.72,.72);cr.stroke()
+            cr.set_line_cap(1);cr.set_line_width(5);cr.set_source_rgb(.27,.38,.49);cr.move_to(x+52,y+height/2);cr.line_to(x+width-18,y+height/2);cr.stroke()
+            cr.set_source_rgb(.54,.77,.94);cr.move_to(x+52,y+height/2);cr.line_to(x+width*.62,y+height/2);cr.stroke()
+            return False
+        preview.connect("draw",draw);self.osd_compact.connect("toggled",lambda *_:preview.queue_draw())
+        w.pack_start(preview,False,False,0);w.pack_start(btn("Appliquer l’indicateur",self.save_osd,primary=True),False,False,0)
+        p.pack_start(w,False,False,0)
+        w=card();w.pack_start(label("Pointeur","ps-subtitle"),False,False,0)
+        try:
+            s=cursor_settings();current=s.get_string("cursor-theme")
+            self.cursor=Gtk.ComboBoxText()
+            for v in sorted(set(cursor_themes()+[current]),key=str.casefold):self.cursor.append(v,v)
+            self.cursor.set_active_id(current)
+            w.pack_start(label("Thème du pointeur"),False,False,0);w.pack_start(self.cursor,False,False,0)
+            self.cursor_size=Gtk.SpinButton.new_with_range(16,64,2);self.cursor_size.set_value(s.get_int("cursor-size"))
+            row=box(False);row.pack_start(label("Taille (pixels)"),True,True,0);row.pack_end(self.cursor_size,False,False,0);w.pack_start(row,False,False,0)
+            w.pack_start(btn("Appliquer le pointeur",self.save_cursor,primary=True),False,False,0)
+        except Exception as e:w.pack_start(label("Pointeur indisponible : "+str(e),wrap=True),False,False,0)
+        p.pack_start(w,False,False,0)
+        return p
+
+    def save_osd(self,*_):
+        try:
+            apply_osd(self.osd_compact.get_active())
+            try:
+                restart_cinnamon()
+                self.report("Indicateur enregistré ; Cinnamon a reçu la demande de rechargement.")
+            except Exception as e:self.report("Indicateur enregistré. Reconnexion nécessaire : "+str(e))
+        except Exception as e:self.report("Erreur : "+str(e))
+
+    def save_cursor(self,*_):
+        try:
+            apply_cursor(self.cursor.get_active_id(),self.cursor_size.get_value_as_int())
+            self.report("Pointeur enregistré. Certaines applications nécessitent une reconnexion.")
+        except Exception as e:self.report("Erreur : "+str(e))
+
+    def adaptive_page(self):
+        p=box(spacing=14);p.pack_start(section("Mode adaptatif","Trois ambiances évoluent avec l’heure de la journée."),False,False,0)
+        try:data=load_adaptive()
+        except Exception as e:
+            data={"enabled":False,"morning":"06:00","evening":"18:00","night":"22:00"}
+            self.report(str(e))
+        w=card()
+        row=box(False);row.pack_start(label("Changer automatiquement de thème","ps-subtitle",True),True,True,0)
+        self.auto=Gtk.Switch();self.auto.set_active(data["enabled"]);self.auto.set_valign(Gtk.Align.CENTER);row.pack_end(self.auto,False,False,0);w.pack_start(row,False,False,0)
+        w.pack_start(Gtk.Separator(),False,False,0)
+        self.hours={}
+        for key,title,desc in [("morning","Pearl","Matin"),("evening","Signature","Soirée"),("night","Midnight","Nuit")]:
+            row=box(False);l=box(spacing=3);l.pack_start(label(title,"ps-subtitle"),False,False,0);l.pack_start(label(desc,"ps-muted"),False,False,0)
+            row.pack_start(l,True,True,0)
+            e=Gtk.Entry();e.set_width_chars(6);e.set_max_length(5);e.set_text(data[key]);e.set_valign(Gtk.Align.CENTER);self.hours[key]=e;row.pack_end(e,False,False,0);w.pack_start(row,False,False,0)
+        w.pack_start(btn("Appliquer le mode adaptatif",self.save_hours,primary=True),False,False,0)
+        p.pack_start(w,False,False,0)
+        p.pack_start(label("Une sélection manuelle de thème suspend le mode adaptatif. Le bouton Démarrer et les préférences du pointeur restent indépendants.","ps-muted",True),False,False,0)
+        return p
+
+
+    def save_hours(self,*_):
+        try:
+            d={k:datetime.strptime(e.get_text(),"%H:%M").strftime("%H:%M") for k,e in self.hours.items()}
+            if not d["morning"]<d["evening"]<d["night"]:raise ValueError("Vérifie l’ordre des trois horaires.")
+            d["enabled"]=self.auto.get_active()
+            with locked():
+                if d["enabled"]:
+                    ensure_autostart()
+                    old=load_adaptive()
+                    save_adaptive(d)
+                    try:result=_apply_theme(adaptive_mode(d))
+                    except Exception:save_adaptive(old);raise
+                else:
+                    save_adaptive(d);result="Mode adaptatif arrêté. Le thème actuel est conservé."
+            if d["enabled"]:ensure_worker()
+            self.refresh_buttons()
+            self.menu_preview()
+            self.report(result)
+        except Exception as e:self.report("Erreur : "+str(e))
+
+    def refresh_buttons(self):
+        mode=active_mode()
+        for k,b in self.theme_buttons.items():
+            b.set_label("Actif" if k==mode else "Appliquer")
+            b.set_sensitive(True)
+
+    def change(self,button,mode):
+        try:
+            result=apply_theme(mode,manual=True)
+            self.auto.set_active(False)
+            self.refresh_buttons()
+            self.menu_preview()
+            self.report(result+" Mode adaptatif suspendu.")
+        except Exception as e:self.report("Erreur : "+str(e))
+
+
+def discover_profiles():
+    for root in (home/".themes",home/".local/share/themes"):
+        for path in sorted(root.glob("pigOSx-*")):
+            name=path.name.removeprefix("pigOSx-")
+            if not re.fullmatch(r"[A-Za-z0-9_-]+",name) or path.name in {t for t,_ in themes.values()} or name in themes:continue
+            if not (path/"cinnamon/cinnamon.css").is_file() or not (path/"gtk-3.0/gtk.css").is_file():continue
+            scheme="prefer-dark" if any(k in name.casefold() for k in ("dark","nuit","midnight")) else "default"
+            themes[name]=(path.name,scheme)
+            MODES[name]=(name,"Profil pigOSx installé","#142d43","#e7eefb","#5b9cda")
+
+def main():
+    if os.getuid()==0:raise ValueError("Lancer sans sudo.")
+    args=sys.argv[1:]
+    if args in ([],["--adaptive"],["--diagnostic"]):discover_profiles()
+    if args in (["--installer"],["--retour-installation"]):raise ValueError("Utilise le programme de mise à jour pigOSx complet (option --rollback pour revenir en arrière).")
+    elif args==["--adaptive"]:adaptive_loop()
+    elif args==["--diagnostic"]:diagnostic()
+    elif not args:
+        if not Gtk.init_check()[0]:raise ValueError("Session graphique Cinnamon indisponible.")
+        w=PigStyle();w.show_all();Gtk.main()
+    else:raise ValueError("Options : --installer, --retour-installation, --adaptive, --diagnostic")
+
+if __name__=="__main__":
+    try:main()
+    except Exception as error:sys.exit("pigStyle — "+str(error))
