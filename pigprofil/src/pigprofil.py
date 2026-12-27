@@ -3,11 +3,12 @@
 import argparse
 import sys
 import core
+import logo
 
 def gui(first_run=False):
     import gi
     gi.require_version("Gtk", "3.0")
-    from gi.repository import Gtk, Gio
+    from gi.repository import Gtk, Gio, GdkPixbuf, GLib
     if not Gtk.init_check()[0]:
         print("pigProfil : aucune session graphique GTK accessible.", file=sys.stderr)
         return 2
@@ -30,7 +31,8 @@ def gui(first_run=False):
             super().__init__(application=application, title="pigProfil")
             self.set_default_size(850, 580)
             self.set_position(Gtk.WindowPosition.CENTER)
-            self.set_icon_name("pigprofil")
+            try:self.set_icon_from_file(str(logo.ICON))
+            except (OSError,GLib.Error):self.set_icon_name("pigprofil")
             self.current = None
             self.load_error = False
             try:
@@ -38,7 +40,11 @@ def gui(first_run=False):
             except (OSError, ValueError):
                 self.load_error = True
 
-            header = Gtk.HeaderBar(title="pigProfil", subtitle="Votre environnement, votre choix")
+            header = Gtk.HeaderBar(title="pigProfil", subtitle="Votre environnement, votre choix · "+core.VERSION)
+            try:
+                image=Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(str(logo.ICON),38,38,True))
+                header.pack_start(image)
+            except (OSError,GLib.Error):pass
             header.set_show_close_button(True)
             self.set_titlebar(header)
 
@@ -162,9 +168,19 @@ def main():
     group.add_argument("--list-profiles", action="store_true")
     group.add_argument("--show-profile", action="store_true")
     group.add_argument("--set-profile", choices=tuple(core.BY_ID))
+    group.add_argument("--repair-logo", action="store_true", help="Réparer le logo dans les raccourcis locaux et pigHub, sans sudo.")
     group.add_argument("--version", action="version", version=core.VERSION)
     args = parser.parse_args()
     try:
+        if args.repair_logo:
+            import os
+            if os.geteuid()==0:raise ValueError("Exécuter --repair-logo sans sudo, dans votre session.")
+            changed,skipped=logo.repair()
+            print("Logo pigProfil : "+str(len(changed))+" fichier(s) actualisé(s).")
+            for path in changed:print("  "+path)
+            for msg in skipped:print("Conservé : "+msg)
+            print("Fermer/réouvrir pigHub ; si le menu conserve l'ancienne icône, fermer puis rouvrir la session.")
+            return 0
         if args.list_profiles:
             for profile in core.PROFILES:
                 print(f"{profile.id}\t{profile.name}")

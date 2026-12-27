@@ -17,6 +17,8 @@ CSS = b"""
 .zone-root .brand { font-size:26px; font-weight:bold; color:#f0fff2; }
 .zone-root .heading { font-size:30px; font-weight:bold; color:#f0fff2; }
 .zone-root .story-title { font-size:23px; font-weight:bold; color:#effff0; }
+.zone-root .narrative { font-size:15px; }
+.zone-root .dialogue { font-size:15px; font-weight:bold; color:#b6f38b; }
 .zone-root .subtitle { color:#9bb9ae; font-size:13px; }
 .zone-root .warning { color:#ffb6ca; font-weight:bold; }
 .zone-root .number { color:#b6f38b; font-size:21px; font-weight:bold; }
@@ -87,7 +89,7 @@ def gui(smoke=False):
             main=box(14,vertical=False);main.set_margin_top(12);add(root,main,True)
             sidebar=box(8,"zone-sidebar");sidebar.set_size_request(212,-1);add(main,sidebar)
             add(sidebar,label("POSTE DE CONTRÔLE","section"))
-            menu=[("jour","Rapport du jour"),("laboratoire","Laboratoire porcin"),("antenne","Antenne martienne"),("terrain","Patrouille rurale"),("bureau","Bureau des conneries"),("cantine","Cantine contaminée"),("canon","Registre officiel"),("archives","Archives locales")]
+            menu=[("jour","Le bordel du jour"),("laboratoire","Laboratoire porcin"),("antenne","Antenne martienne"),("terrain","La campagne en folie"),("bureau","Bureau des conneries"),("cantine","Cantine contaminée"),("canon","Registre officiel"),("archives","Archives locales")]
             for key, name in menu:
                 w=button(name,lambda _w,k=key:self.navigate(k))
                 w.set_halign(Gtk.Align.FILL);self.nav[key]=w;add(sidebar,w)
@@ -136,7 +138,7 @@ def gui(smoke=False):
             if feed:
                 self.feed=feed;self.origin="Édition GitHub "+feed["edition"]
                 if self.view=="canon":self.render()
-                elif self.view=="jour" and self.chosen is None:
+                elif self.view=="jour" and self.chosen is None and self.story_origin in ("Édition hebdomadaire","Génération locale du jour"):
                     self.story,self.story_origin=core.daily(feed);self.render()
             return False
 
@@ -161,28 +163,37 @@ def gui(smoke=False):
             add(self.content,label(title,"heading"));add(self.content,label(subtitle,"subtitle"))
 
         def story_view(self):
-            today=self.view=="jour"
-            self.heading("Rapport du jour" if today else SECTORS[self.view],self.story_origin+"  •  "+self.story["date"])
             s=self.story
-            metrics=box(8,vertical=False)
-            for name,value in [("NIVEAU D’ALERTE",s["level"]),("SECTEUR",SECTORS[s["sector"]])]:
-                card=box(5,"panel");add(card,label(name,"section"));add(card,label(value,"number"));add(metrics,card,True)
-            add(self.content,metrics)
-            report=box(9,"panel")
-            add(report,label("DOSSIER "+s["id"].upper(),"section"))
+            self.heading("En direct de Caussens" if self.view=="jour" else SECTORS[self.view],self.story_origin+"  •  "+s["date"])
+            add(self.content,label(s["level"]+"  ·  "+SECTORS[s["sector"]],"warning"))
+            report=box(11,"panel")
             add(report,label(s["title"],"story-title"))
-            add(report,label(s["report"]))
+            scene, sep, reference = s["report"].partition("\n\nArchive officielle consultée")
+            for paragraph in scene.split("\n\n"):
+                cell=label(paragraph,"dialogue" if paragraph.startswith("—") else "narrative")
+                cell.set_selectable(True)
+                add(report,cell)
+            if sep:
+                add(report,label("Archive officielle consultée"+reference,"subtitle"))
             add(self.content,report)
-            add(self.content,label("Décision présipautaire","section"))
-            for i,c in enumerate(s["choices"]):
-                w=button(c["label"],lambda _w,n=i:self.decide(n), "primary" if i==0 else None)
-                w.set_sensitive(self.chosen is None);add(self.content,w)
-            if self.chosen is not None:
-                result=box(7,"result");add(result,label("RÉSULTAT DE L’OPÉRATION","warning"));add(result,label(s["choices"][self.chosen]["result"]));add(self.content,result)
-            add(self.content,button("Déclencher un autre incident",self.new_story))
+            if self.chosen is None:
+                add(self.content,label("Et maintenant, tu fais quoi ?","section"))
+                for i,c in enumerate(s["choices"]):
+                    add(self.content,button(c["label"],lambda _w,n=i:self.decide(n),"primary" if i==0 else None))
+            else:
+                result=box(9,"result")
+                add(result,label("ET LÀ, C’EST LE BORDEL…","warning"))
+                add(result,label(s["choices"][self.chosen]["result"],"narrative"));add(self.content,result)
+                add(self.content,button("Pousser le bordel plus loin",self.follow_story,"primary"))
+            add(self.content,button("Déclencher une autre connerie",self.new_story))
+
+        def follow_story(self,*_):
+            if self.chosen is None:return
+            self.story=core.followup(self.story,self.chosen,self.feed["canon"])
+            self.story_origin="La suite du feuilleton";self.chosen=None;self.render()
 
         def new_story(self,*_):
-            self.story=core.random_story(self.view if self.view in SECTORS else None,self.feed["canon"])
+            self.story=core.random_story(self.view if self.view in SECTORS else None,self.feed["canon"],self.story["title"])
             self.story_origin="Simulation locale inédite";self.chosen=None;self.render()
 
         def decide(self,n):
@@ -260,7 +271,10 @@ def gui(smoke=False):
                 win.navigate("jour")
                 win.new_story()
                 win.decide(1)
-                assert len(core.read_archive())==len(SECTORS)+1
+                win.follow_story()
+                assert win.chosen is None
+                win.decide(2)
+                assert len(core.read_archive())==len(SECTORS)+2
                 print("GUI smoke: five sectors, choices, archives, canon and daily report OK")
                 self.smoke_result=0
             except Exception:

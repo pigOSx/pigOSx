@@ -1,8 +1,8 @@
-# pigZone32 — 0.1.0 pilote
+# pigZone32 — 0.2.0 pilote
 
 Le Centre de Recherche Nucléaire et d’Insémination Porcine de la Présipauté de Caussens. Une **fiction interactive satirique**, sans simulation d'actions nucléaires ni d'expériences réelles.
 
-- Rapport quotidien, cinq services et décisions à conséquences absurdes.
+- Feuilletons vécus, dialogues ruraux, cinq services, 25 scènes originales à variantes et décisions aux conséquences absurdes. Une décision peut ouvrir une nouvelle scène dans le même secteur.
 - Incidents générés localement, même hors connexion. Chaque décision peut être enregistrée dans les archives locales.
 - Registre de la fiction officielle (personnages, faits) distinct des incidents inventés. Le point de départ vient des archives narratives connues ; ce n'est pas une collecte exhaustive de Facebook.
 - Calendrier de sept rapports renouvelé par GitHub le lundi (horaire indicatif). Le client vérifie les données à son ouverture et toutes les heures pendant son fonctionnement ; il renouvelle localement le rapport du jour même si GitHub est indisponible.

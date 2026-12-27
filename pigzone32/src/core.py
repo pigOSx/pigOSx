@@ -7,9 +7,9 @@ import re
 import tempfile
 import urllib.request
 from urllib.parse import urlsplit
-from stories import SECTORS, generate
+from stories import SECTORS, generate, followup as next_episode
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 VERSION_DATE = "2026-12-27"
 URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/live.json"
 GROUP = "https://www.facebook.com/groups/182669237891358"
@@ -71,8 +71,15 @@ def validate_feed(data):
 def build_feed(canon, today):
     validate_canon(canon)
     monday=today-dt.timedelta(days=today.weekday())
-    return validate_feed({"schema_version":1,"edition":monday.isoformat(),"canon":canon,
-        "daily":[generate((monday+dt.timedelta(days=i)).isoformat(),nonce=f"edition-{canon['revision']}",canon=canon) for i in range(7)]})
+    daily=[]
+    for i in range(7):
+        day=(monday+dt.timedelta(days=i)).isoformat()
+        used={s["title"] for s in daily}
+        for attempt in range(50):
+            s=generate(day,nonce=f"edition-{canon['revision']}-{attempt}",canon=canon)
+            if s["title"] not in used:break
+        daily.append(s)
+    return validate_feed({"schema_version":1,"edition":monday.isoformat(),"canon":canon,"daily":daily})
 
 def read_json(p):
     with Path(p).open("rb") as f: content=f.read(MAX_BYTES+1)
@@ -129,9 +136,15 @@ def daily(feed,today=None):
         if story["date"]==key:return story,"Édition hebdomadaire"
     return generate(key,nonce="local-jour-"+str(feed["canon"]["revision"]),canon=feed["canon"]),"Génération locale du jour"
 
-def random_story(sector=None,canon=None):
+def random_story(sector=None,canon=None,previous_title=None):
     import secrets
-    return generate(dt.date.today().isoformat(),sector,secrets.token_hex(16),canon=canon)
+    return generate(dt.date.today().isoformat(),sector,secrets.token_hex(16),canon=canon,previous_title=previous_title)
+
+def followup(story,choice,canon=None):
+    validate_story(story)
+    need(type(choice) is int and 0<=choice<3,"Choix invalide")
+    import secrets
+    return validate_story(next_episode(story,choice,canon,secrets.token_hex(12)))
 
 def read_archive(path=None):
     p=Path(path or user_data()/"archives.json")

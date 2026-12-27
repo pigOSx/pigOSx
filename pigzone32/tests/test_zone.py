@@ -19,19 +19,21 @@ class ZoneTests(unittest.TestCase):
     def test_week_calendar_and_determinism(self):
         self.assertEqual(self.feed["edition"],"2026-12-21")
         self.assertEqual(len(self.feed["daily"]),7)
+        self.assertEqual(len({s["title"] for s in self.feed["daily"]}),7)
         self.assertEqual(self.feed,core.build_feed(self.canon,dt.date(2026,12,27)))
         self.assertNotEqual(self.feed,core.build_feed(self.canon,dt.date(2026,12,28)))
         self.assertEqual(core.daily(self.feed,dt.date(2026,12,27))[1],"Édition hebdomadaire")
         self.assertEqual(core.daily(self.feed,dt.date(2027,1,1))[1],"Génération locale du jour")
     def test_many_scenarios_and_choices(self):
-        unique=set()
+        unique=set(); titles=set()
         for sector in SECTORS:
             for n in range(100):
                 r=core.validate_story(generate("2026-12-27",sector,str(n),self.canon))
                 self.assertEqual(r["sector"],sector)
-                unique.add(r["title"])
+                unique.add(r["report"]); titles.add(r["title"])
                 self.assertIn("Archive officielle consultée",r["report"])
         self.assertGreater(len(unique),150)
+        self.assertGreaterEqual(len(titles),25)
     def test_new_character_and_fact(self):
         post={"event":{"id":"nouveau-fait","title":"Le frigo interplanétaire","date":"2026-12-27","summary":"Le frigo demande un visa.","characters":["nouveau"],"source":"Publication validée par Jean"},"new_characters":[{"id":"nouveau","name":"Zork de Test","role":"Agent fictif","note":"Nouvel agent."}]}
         new=register(self.canon,post)
@@ -42,6 +44,14 @@ class ZoneTests(unittest.TestCase):
         self.assertTrue(any("frigo interplanétaire" in r for r in reports))
         self.assertTrue(any("Zork de Test" in r for r in reports))
         with self.assertRaises(ValueError):register(new,post)
+    def test_followup_keeps_the_decision(self):
+        story=self.feed["daily"][0]
+        next=core.followup(story,1,self.canon)
+        self.assertNotEqual(story["id"],next["id"])
+        self.assertNotEqual(story["title"],next["title"])
+        self.assertEqual(story["sector"],next["sector"])
+        self.assertIn(story["choices"][1]["label"],next["report"])
+        self.assertIn("UNE HEURE PLUS TARD",next["report"])
     def test_bad_content_rejected(self):
         broken=json.loads(json.dumps(self.feed))
         broken["daily"][0]["commands"]=["rm"]

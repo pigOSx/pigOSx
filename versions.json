@@ -182,11 +182,11 @@
         {
           "package": "pigprofil",
           "component": "pigProfil",
-          "version": "0.1.1",
+          "version": "0.1.2",
           "channel": "pilot",
           "date": "2026-12-27",
           "publisher": "pigOSx",
-          "changelog": "Assistant pilote de sélection et modification locale du profil."
+          "changelog": "Logo Signature avec chemin absolu indépendant du thème, affiché dans la fenêtre ; commande de réparation ciblée des raccourcis locaux et du logo de pigHub. Profil existant conservé."
         }
       ]
     },
@@ -200,11 +200,11 @@
         {
           "package": "pigzone32",
           "component": "pigZone32",
-          "version": "0.1.0",
+          "version": "0.2.0",
           "channel": "pilot",
           "date": "2026-12-27",
           "publisher": "pigOSx",
-          "changelog": "Première version : cinq secteurs interactifs, rapport quotidien, registre de la Présipauté et éditions de contenu hebdomadaires indépendantes du logiciel."
+          "changelog": "Version 0.2.0 : scènes rurales et martiennes vivantes, dialogues grossiers, 25 épisodes à variantes, choix spécifiques et suites interactives ; registre et renouvellement GitHub conservés."
         }
       ]
     },

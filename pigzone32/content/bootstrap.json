@@ -333,170 +333,170 @@
   },
   "daily": [
     {
-      "id": "z32-2dfee1d3798133",
+      "id": "z32-c41bceff19e5c4",
       "date": "2026-12-21",
-      "sector": "cantine",
-      "level": "CROTTE ALPHA",
-      "title": "Un yaourt à l'arôme de vestiaire oublié a provoqué une manifestation de nappes en papier",
-      "location": "le porte-avions sans mer",
-      "witness": "Fulbert Caniveau",
-      "report": "Signalement reçu — secteur : le porte-avions sans mer. Selon le scénario fictif du jour, un yaourt à l'arôme de vestiaire oublié a provoqué une manifestation de nappes en papier. Le menu a été classé dans la catégorie 'on aurait préféré ne pas savoir'.\n\nResponsable de permanence : Fulbert Caniveau. Le bureau du Président attend une décision, de préférence avant l'apparition d'un deuxième problème encore plus con.\n\nArchive officielle consultée : « Dindon hybride ». Le Centre tente un rapprochement fictif avec ce dossier.\nPersonnage du registre en liaison : Gwenaël Vinci-Leborgne (Personnage historique).",
+      "sector": "terrain",
+      "level": "INCLASSABLE MAIS TAMPONNÉ",
+      "title": "Le sanglier ne veut pas rendre les clés du tracteur",
+      "location": "la Zone 32",
+      "witness": "Raymonde Lefort",
+      "report": "Entre deux réunions, à Caussens. Un agent de la Présipauté demande si tout ce cirque compte comme heures supplémentaires. La permanence du Centre signale l'arrivée de Raymonde Lefort.\n\nUn sanglier en gilet de chasse a pris le tracteur imaginaire du comité des fêtes. Il ne conduit pas : il est assis dessus et traite tous les engins agricoles de merdes à roulettes. Le tracteur trouve ça un peu vexant.\n\n— Descends de là, trou du cul à poils, tu vas encore demander la carte grise à ton gland !\n\nLe sanglier présente un permis délivré par un chêne du Gers, signé de trois glands et d'une crotte de lapin.\n\nLe secrétaire de permanence lève les yeux : « Faudra écrire ça dans le compte rendu, ah con. »\n\nArchive officielle consultée : « Des gambas dans les lits ». Rapprochement fictif.\nPersonnage du registre en liaison : Fulbert Caniveau (Ministre de la Culture).",
       "choices": [
         {
-          "label": "Retirer le menu imaginaire",
-          "result": "Le menu s'est caché derrière le mot 'végétarien'."
+          "label": "Vérifier le permis auprès du chêne",
+          "result": "Le chêne reconnaît sa signature mais refuse de payer l'amende : il est enraciné à titre permanent. Le sanglier demande un recours devant les haies.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         },
         {
-          "label": "Publier le résultat culinaire",
-          "result": "Le critique martien demande la recette de l'extincteur à nausées, objet entièrement inventé."
+          "label": "Lui créer une licence de tracteur d'honneur",
+          "result": "Il devient moniteur de conduite statique. La première leçon consiste à ne jamais bouger, puis dire que c'est la faute du carburant.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         },
         {
-          "label": "Convoquer le jury gastronomique",
-          "result": "Le jury décerne le Grand Prix du Dégoût Présipautaire."
+          "label": "Négocier la restitution des clés",
+          "result": "Le sanglier veut un panier de glands labellisés Présipauté. Il repart à pied en insultant les feux rouges, qui n'existent même pas dans son champ.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
         }
       ]
     },
     {
-      "id": "z32-825d052715c484",
+      "id": "z32-6564ebd8411430",
       "date": "2026-12-22",
-      "sector": "terrain",
-      "level": "INCLASSABLE MAIS TAMPONNÉ",
-      "title": "Une bouse avec gps intégré a demandé le droit de vote aux vers de terre",
-      "location": "le porte-avions sans mer",
-      "witness": "Boris de la Soucoupe, assistant martien",
-      "report": "Signalement reçu — secteur : le porte-avions sans mer. Selon le scénario fictif du jour, une bouse avec GPS intégré a demandé le droit de vote aux vers de terre. Trois témoins ont vu le phénomène, dont un qui n'était pas né.\n\nResponsable de permanence : Boris de la Soucoupe, assistant martien. Le bureau du Président attend une décision, de préférence avant l'apparition d'un deuxième problème encore plus con.\n\nArchive officielle consultée : « Alerte aux escabeaux sauvages ». Le Centre tente un rapprochement fictif avec ce dossier.\nPersonnage du registre en liaison : Blanche Démoreange (Figure des archives).",
-      "choices": [
-        {
-          "label": "Recueillir un témoignage",
-          "result": "Le seul témoin fiable est une vieille poule qui n'a rien vu."
-        },
-        {
-          "label": "Envoyer une patrouille imaginaire",
-          "result": "Elle revient avec un escabeau en laisse et des nouvelles de Mars."
-        },
-        {
-          "label": "Mettre un panneau",
-          "result": "Le panneau réclame une prime de pénibilité."
-        }
-      ]
-    },
-    {
-      "id": "z32-bb72b5ac970684",
-      "date": "2026-12-23",
       "sector": "cantine",
-      "level": "NUISANCE DIPLOMATIQUE",
-      "title": "Une soupe de chaussettes de martien a donné une conférence sur la diarrhée quantique",
-      "location": "le Centre de Recherche",
-      "witness": "Augustine",
-      "report": "Signalement reçu — secteur : le Centre de Recherche. Selon le scénario fictif du jour, une soupe de chaussettes de Martien a donné une conférence sur la diarrhée quantique. Un échantillon a demandé un changement de famille biologique.\n\nResponsable de permanence : Augustine. Le bureau du Président attend une décision, de préférence avant l'apparition d'un deuxième problème encore plus con.\n\nArchive officielle consultée : « Le tuyau inconnu de la grand-rue ». Le Centre tente un rapprochement fictif avec ce dossier.\nPersonnage du registre en liaison : Jacquesmin de la Ourthe (Champignonnier caussensois).",
-      "choices": [
-        {
-          "label": "Convoquer le jury gastronomique",
-          "result": "Le jury décerne le Grand Prix du Dégoût Présipautaire."
-        },
-        {
-          "label": "Retirer le menu imaginaire",
-          "result": "Le menu s'est caché derrière le mot 'végétarien'."
-        },
-        {
-          "label": "Appeler le service d'hygiène fictif",
-          "result": "Le laboratoire réclame un dessert pour faire passer l'enquête."
-        }
-      ]
-    },
-    {
-      "id": "z32-7e804157bccc29",
-      "date": "2026-12-24",
-      "sector": "cantine",
-      "level": "CROTTE ALPHA",
-      "title": "Un jambon sans jambes, sans bon et sans avenir a demandé un remboursement en papier hygiénique",
-      "location": "le PrésiBazar",
-      "witness": "Gwenaël Vinci-Leborgne",
-      "report": "Signalement reçu — secteur : le PrésiBazar. Selon le scénario fictif du jour, un jambon sans jambes, sans bon et sans avenir a demandé un remboursement en papier hygiénique. L'inspecteur a attribué une étoile Michelin à l'éponge, pas au repas.\n\nResponsable de permanence : Gwenaël Vinci-Leborgne. Le bureau du Président attend une décision, de préférence avant l'apparition d'un deuxième problème encore plus con.\n\nArchive officielle consultée : « Le Gros Porc Caussensois ». Le Centre tente un rapprochement fictif avec ce dossier.\nPersonnage du registre en liaison : Jean-Fifi Delatruie (Personnage historique).",
-      "choices": [
-        {
-          "label": "Retirer le menu imaginaire",
-          "result": "Le menu s'est caché derrière le mot 'végétarien'."
-        },
-        {
-          "label": "Publier le résultat culinaire",
-          "result": "Le critique martien demande la recette de l'extincteur à nausées, objet entièrement inventé."
-        },
-        {
-          "label": "Appeler le service d'hygiène fictif",
-          "result": "Le laboratoire réclame un dessert pour faire passer l'enquête."
-        }
-      ]
-    },
-    {
-      "id": "z32-f6512f44ec0c5c",
-      "date": "2026-12-25",
-      "sector": "antenne",
-      "level": "INCLASSABLE MAIS TAMPONNÉ",
-      "title": "Un diplomate de la galaxie du cassoulet a répondu 'merde' à toutes les fréquences",
+      "level": "GRAVITÉ LICENCIEUSE",
+      "title": "Le jambon a un diplôme de philosophie",
       "location": "la salle des fêtes",
-      "witness": "Augustine",
-      "report": "Signalement reçu — secteur : la salle des fêtes. Selon le scénario fictif du jour, un diplomate de la galaxie du Cassoulet a répondu 'merde' à toutes les fréquences. La négociation intergalactique est suspendue pour cause de digestif.\n\nResponsable de permanence : Augustine. Le bureau du Président attend une décision, de préférence avant l'apparition d'un deuxième problème encore plus con.\n\nArchive officielle consultée : « Rectorat et cantine porcine ». Le Centre tente un rapprochement fictif avec ce dossier.\nPersonnage du registre en liaison : Pr Éléonore Brésin (Chercheuse du Centre).",
+      "witness": "Momo Bercier",
+      "report": "Entre deux réunions, à Caussens. Un agent de la Présipauté demande si tout ce cirque compte comme heures supplémentaires. La permanence du Centre signale l'arrivée de Momo Bercier.\n\nUn jambon en forme de postérieur dessiné se met à parler de l'existence. Il demande si la vie vaut la peine d'être vécue en tranches et pourquoi les radis volent toujours la vedette.\n\n— Té, le jambon philosophe ! On n'a déjà pas assez de cons vivants qui causent pour rien ?\n\nIl veut donner une conférence intitulée « Je pense donc je suis un cul ».\n\nLe téléphone du Centre sonne. Le message dit : « Si c'est encore une connerie, j'y suis pour rien. »\n\nArchive officielle consultée : « Augustine dit non à la fibre ». Rapprochement fictif.\nPersonnage du registre en liaison : Marcel Vopillo (Personnage historique).",
       "choices": [
         {
-          "label": "Classer secret cosmique",
-          "result": "Le dossier est si secret que le placard nie son existence."
+          "label": "Inviter un philosophe martien fictif",
+          "result": "Le visiteur ne connaît que deux mots : « oui » et « pâté ». Le colloque dure douze heures et conclut à l'importance de la moutarde.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
         },
         {
-          "label": "Envoyer un ambassadeur fictif",
-          "result": "Le protocole d'accueil prévoit désormais deux groins par personne."
+          "label": "Organiser la conférence",
+          "result": "Un cornichon contredit le jambon sur le sens de l'Être. Les couverts débattent du vide, la salière applaudit à contretemps.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
         },
         {
-          "label": "Ouvrir le canal diplomatique",
-          "result": "La réponse est : 'Votre interlocuteur est actuellement aux chiottes.'"
+          "label": "Créer une université de la charcuterie",
+          "result": "Le jambon devient doyen. Le saucisson a raté son oral parce qu'il tournait en rond. La salade réclame le droit de penser.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
         }
       ]
     },
     {
-      "id": "z32-9c9686ec5dbf05",
-      "date": "2026-12-26",
-      "sector": "cantine",
-      "level": "INCLASSABLE MAIS TAMPONNÉ",
-      "title": "Un gâteau d'anniversaire pour le caca du président a exigé d'être déclaré légume d'utilité publique",
-      "location": "le Centre de Recherche",
-      "witness": "Ginette",
-      "report": "Signalement reçu — secteur : le Centre de Recherche. Selon le scénario fictif du jour, un gâteau d'anniversaire pour le caca du Président a exigé d'être déclaré légume d'utilité publique. L'inspecteur a attribué une étoile Michelin à l'éponge, pas au repas.\n\nResponsable de permanence : Ginette. Le bureau du Président attend une décision, de préférence avant l'apparition d'un deuxième problème encore plus con.\n\nArchive officielle consultée : « Augustine dit non à la fibre ». Le Centre tente un rapprochement fictif avec ce dossier.\nPersonnage du registre en liaison : Hamza la Douane (Stagiaire dans le récit caussensois).",
-      "choices": [
-        {
-          "label": "Retirer le menu imaginaire",
-          "result": "Le menu s'est caché derrière le mot 'végétarien'."
-        },
-        {
-          "label": "Appeler le service d'hygiène fictif",
-          "result": "Le laboratoire réclame un dessert pour faire passer l'enquête."
-        },
-        {
-          "label": "Convoquer le jury gastronomique",
-          "result": "Le jury décerne le Grand Prix du Dégoût Présipautaire."
-        }
-      ]
-    },
-    {
-      "id": "z32-76f17a6be836ff",
-      "date": "2026-12-27",
+      "id": "z32-df8b3eca3ce6fd",
+      "date": "2026-12-23",
       "sector": "terrain",
-      "level": "PANNE DE BON SENS",
-      "title": "Une colonie de gambas en pantoufles a séquestré un formulaire de stationnement",
-      "location": "le local technique d'Energipoue",
-      "witness": "Gustave Pétarou, expert fictif en flatulométrie",
-      "report": "Signalement reçu — secteur : le local technique d'Energipoue. Selon le scénario fictif du jour, une colonie de gambas en pantoufles a séquestré un formulaire de stationnement. L'analyse du terrain révèle une forte concentration de n'importe quoi.\n\nResponsable de permanence : Gustave Pétarou, expert fictif en flatulométrie. Le bureau du Président attend une décision, de préférence avant l'apparition d'un deuxième problème encore plus con.\n\nArchive officielle consultée : « Alerte aux escabeaux sauvages ». Le Centre tente un rapprochement fictif avec ce dossier.\nPersonnage du registre en liaison : Kévin Dubail (Collaborateur du Centre).",
+      "level": "GRAVITÉ LICENCIEUSE",
+      "title": "L'escabeau sauvage refuse de travailler",
+      "location": "l'ancien local de la météo universelle",
+      "witness": "Zblort-32, stagiaire venu d'une lune inconnue",
+      "report": "Au moment de la belote, à Caussens. Quelqu'un crie « atout » ; le laboratoire répond « merde ». La permanence du Centre signale l'arrivée de Zblort-32, stagiaire venu d'une lune inconnue.\n\nUn escabeau à trois pattes est assis au milieu d'un passage rural. Il dit que grimper dessus constitue une insulte à sa vie privée. Tout autour, des poules le regardent comme s'il venait de découvrir le feu.\n\n— Eh, espèce de marche branlante, c'est pas parce que t'as trois pieds que t'es ministre !\n\nIl produit une carte professionnelle : psychologue diplômé des échelles dépressives.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nPersonnage du registre en liaison : Germain Bique (Personnage historique).",
       "choices": [
         {
-          "label": "Mettre un panneau",
-          "result": "Le panneau réclame une prime de pénibilité."
+          "label": "Créer un refuge d'échelles",
+          "result": "Le refuge reçoit cinq chaises, deux tabourets et une poutre qui se prend pour un arbre. Les dons sont en chewing-gum imaginaire.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
         },
         {
-          "label": "Recueillir un témoignage",
-          "result": "Le seul témoin fiable est une vieille poule qui n'a rien vu."
+          "label": "Faire venir un autre escabeau",
+          "result": "Les deux se traitent de tabourets ratés. Un troisième escabeau propose un congrès international des marches vexées.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
         },
         {
-          "label": "Envoyer une patrouille imaginaire",
-          "result": "Elle revient avec un escabeau en laisse et des nouvelles de Mars."
+          "label": "Lui demander une consultation",
+          "result": "L'escabeau explique que notre problème vient d'un manque de hauteur. Il facture deux vis et un compliment sincère.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+        }
+      ]
+    },
+    {
+      "id": "z32-48c1d6e1f87d7f",
+      "date": "2026-12-24",
+      "sector": "laboratoire",
+      "level": "CROTTE ALPHA",
+      "title": "Le cochon qui chie des arrêtés préfectoraux",
+      "location": "l'ancien local de la météo universelle",
+      "witness": "Bérangère Lamoule",
+      "report": "Dans le courant d'air de la grand-rue, à Caussens. Un béret traverse la cour, poursuivi par un formulaire sans propriétaire. La permanence du Centre signale l'arrivée de Bérangère Lamoule.\n\nUne truie fluorescente est entrée dans le laboratoire en traînant une chemise cartonnée. Elle vient de pondre par le cul un arrêté de 47 pages interdisant le dimanche aux gens dont le slip est mal repassé. Le papier est encore tiède et sent le vieux pneu.\n\n— Putain de bordel, vous vous rendez compte ? Elle nous a chié le règlement intérieur en recto verso ! \n\nUne seconde liasse sort avec un cachet officiel. Le chef de service se demande lequel des deux doit être titularisé : le porc, ou son derrière.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Centre de Recherche Nucléaire et d'Insémination Porcine ». Rapprochement fictif.\nPersonnage du registre en liaison : Bérangère Lamoule (Personnage historique).",
+      "choices": [
+        {
+          "label": "Faire lire la merde au scanner officiel",
+          "result": "Le scanner affiche : « Document déjà digéré ». Il s'imprime lui-même un arrêt maladie et demande à être muté au service des odeurs.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+        },
+        {
+          "label": "Contester le décret devant le Conseil du Groin",
+          "result": "Le recours revient sous forme de bouse A4. Le greffier compte les pages avec des pincettes imaginaires et facture 18 euros de frais de démerdage.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
+        },
+        {
+          "label": "Nommer le derrière chef de bureau",
+          "result": "Le derrière obtient une secrétaire, une voiture de fonction et le droit de signer les congés. Le reste du cochon n'est toujours que contractuel. « Ah bé, finalement, c'est pas le plus con de la direction. »\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+        }
+      ]
+    },
+    {
+      "id": "z32-b2a8705b6fdaa6",
+      "date": "2026-12-25",
+      "sector": "bureau",
+      "level": "DÉMERDAGE MAXIMAL",
+      "title": "Le ministère de la putain de Virgule",
+      "location": "la salle des fêtes",
+      "witness": "Bérangère Lamoule",
+      "report": "Au premier café, à Caussens. Un tracteur passe dehors et un chien aboie contre une poubelle. La permanence du Centre signale l'arrivée de Bérangère Lamoule.\n\nUn décret a été refusé à cause d'une virgule placée entre 'merde' et 'alors'. Pour résoudre le problème, la Présipauté imagine un ministère entier de la virgule, avec trois armoires et quatre secrétaires en papier.\n\n— Merde, alors ! On va où, là ? Ah non, attendez : où doit être la virgule ?\n\nLa virgule se déclare indépendante et veut un drapeau dont elle sera la seule image.\n\nLe secrétaire de permanence lève les yeux : « Faudra écrire ça dans le compte rendu, ah con. »\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nPersonnage du registre en liaison : Jean-Fifi Delatruie (Personnage historique).",
+      "choices": [
+        {
+          "label": "Supprimer la virgule fictive du décret",
+          "result": "Le décret reste bloqué parce que le mot 'virgule' contient une virgule conceptuelle. Le ministère crée un comité du bordel syntaxique.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+        },
+        {
+          "label": "Demander l'arbitrage du point d'exclamation",
+          "result": "Le point d'exclamation tape du poing virtuel. Toute la pièce se met à parler en majuscules jusqu'à l'heure du café.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
+        },
+        {
+          "label": "Reconnaître l'indépendance de la virgule",
+          "result": "Elle fait payer un droit de passage à chaque phrase. Le point-virgule dépose un dossier pour devenir son Premier ministre.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+        }
+      ]
+    },
+    {
+      "id": "z32-437383ad17f255",
+      "date": "2026-12-26",
+      "sector": "laboratoire",
+      "level": "PANNE DE BON SENS",
+      "title": "La morille qui avait un trou du cul",
+      "location": "le PrésiBazar",
+      "witness": "La mère Lapluche",
+      "report": "Dans le courant d'air de la grand-rue, à Caussens. Un béret traverse la cour, poursuivi par un formulaire sans propriétaire. La permanence du Centre signale l'arrivée de La mère Lapluche.\n\nLe champignon de laboratoire se déplace sur deux pantoufles. Il a développé un anus minuscule, une moustache et une opinion sur le prix du gasoil. Chaque fois qu'on dit « champignon », il se vexe et se transforme en préfet pendant neuf secondes.\n\n— Nom de Dieu, on n'avait pas commandé un champignon politique, on avait commandé une morille !\n\nIl monte sur une boîte à œufs et annonce la création du Syndicat des Morilles à Fondement Sensible.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Rectorat et cantine porcine ». Rapprochement fictif.\nPersonnage du registre en liaison : Jacquesmin de la Ourthe (Champignonnier caussensois).",
+      "choices": [
+        {
+          "label": "Lui offrir un poste au ministère",
+          "result": "La morille est nommée chargée des relations avec les champignons et les fesses. Son premier rapport contient un seul mot : « Bouse ».\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+        },
+        {
+          "label": "Demander son avis à la cantine",
+          "result": "La cuisinière refuse de servir un aliment syndiqué. La morille s'inscrit au concours de Miss Soubassement et gagne par défaut.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+        },
+        {
+          "label": "Négocier avec la morille",
+          "result": "Elle exige une prime de panier et des toilettes à sa taille. Le syndicat repart avec un contrat écrit sur une feuille de salade.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
+        }
+      ]
+    },
+    {
+      "id": "z32-fc1f05f9120457",
+      "date": "2026-12-27",
+      "sector": "cantine",
+      "level": "MARTIEN HUMIDE",
+      "title": "Le boudin qui demande sa mère",
+      "location": "le rond-point imaginaire",
+      "witness": "Marcel Vopillo",
+      "report": "Dans le courant d'air de la grand-rue, à Caussens. Un béret traverse la cour, poursuivi par un formulaire sans propriétaire. La permanence du Centre signale l'arrivée de Marcel Vopillo.\n\nLe boudin imaginaire du jour pleurniche dans son assiette. Il appelle sa maman et demande pourquoi les purées le regardent. Le dessert, une pomme qui dit des gros mots, refuse de partager le plateau.\n\n— Mais putain, j'venais bouffer, pas assister à une thérapie familiale de charcuterie !\n\nLe boudin se réclame du Syndicat des Saucisses Inquiètes et veut un psychologue payé en cornichons.\n\nLe reste du personnel vous regarde. « Allez, Président, démerdez-vous avec ça ! »\n\nArchive officielle consultée : « Le grand magasin pigazar ». Rapprochement fictif.\nPersonnage du registre en liaison : Bernard Dette (Personnage historique).",
+      "choices": [
+        {
+          "label": "Organiser un regroupement familial des boudins",
+          "result": "Deux andouillettes adoptent le boudin. La purée devient marraine et réclame des chaussures adaptées aux assiettes.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+        },
+        {
+          "label": "Lui offrir une médaille de boudin courageux",
+          "result": "Le boudin refuse la médaille parce qu'elle lui rappelle un rond de saucisson. Il a droit à une journée de repos sur une planche imaginaire.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
+        },
+        {
+          "label": "Mettre le menu en grève",
+          "result": "Le menu entraîne toutes les fourchettes dans une manifestation silencieuse. Les couteaux réclament un rendez-vous de conciliation.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
         }
       ]
     }

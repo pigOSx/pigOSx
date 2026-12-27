@@ -6,8 +6,7 @@ on:
     branches: [main]
     paths:
       - pigzone32/content/canon.json
-      - pigzone32/src/stories.py
-      - pigzone32/src/core.py
+      - pigzone32/src/**
       - tools/zone32_edition.py
       - .github/workflows/zone32-edition.yml
   workflow_dispatch:
