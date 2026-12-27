@@ -128,6 +128,21 @@ window.background.nemo-desktop-window,
     background-image: none;
     box-shadow: none;
 }
+/* Contraste des noms des icones du bureau, quelles que soient les couleurs du theme. */
+.nemo-desktop.nemo-canvas-item,
+.nemo-desktop .nemo-canvas-item,
+.nemo-desktop-window .nemo-canvas-item,
+.nemo-desktop-window.nemo-window .nemo-canvas-item,
+.nemo-desktop-window .nemo-desktop.view,
+.nemo-desktop-window .view label,
+.nemo-desktop-window .nemo-desktop label,
+.nemo-desktop.nemo-canvas-item:selected,
+.nemo-desktop-window .nemo-canvas-item:selected,
+.nemo-desktop-window.nemo-window .nemo-canvas-item:selected {
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.98), 0 0 3px rgba(0,0,0,0.92);
+}
 """ + CSS_END + b"\n"
 
 def css_guard(data):
@@ -151,4 +166,17 @@ def patch(src):
         raise ValueError("Version 3.4 inattendue.")
     result=result.replace('VERSION="3.4"','VERSION="3.4.1"')
     compile(result,"pigstyle-3.4.1","exec")
+    return result
+
+
+_patch341 = patch
+def patch(src):
+    if 'VERSION="3.4.2"' in src and "# pigStyle 3.4 — galerie de fonds" in src:
+        compile(src,"pigstyle-3.4.2","exec")
+        return src
+    result=_patch341(src)
+    if result.count('VERSION="3.4.1"')!=1:
+        raise ValueError("Version 3.4.1 inattendue.")
+    result=result.replace('VERSION="3.4.1"','VERSION="3.4.2"')
+    compile(result,"pigstyle-3.4.2","exec")
     return result

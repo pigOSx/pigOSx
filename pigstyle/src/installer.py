@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-# pigStyle 3.4.1 — quatre fonds d’écran, installateur autonome et réversible.
+# pigStyle 3.4.2 — quatre fonds d’écran, installateur autonome et réversible.
 import argparse, base64, datetime, hashlib, io, json, os, re, shutil, signal, stat, subprocess, sys, tempfile, time, types, zipfile
 from pathlib import Path
 HOME=Path.home().resolve()
@@ -179,6 +179,7 @@ def self_test(files):
     patched=patcher.css_guard(test)
     assert patched.startswith(test) and patched==patcher.css_guard(patched)
     assert patched.count(patcher.CSS_BEGIN)==1
+    assert b".nemo-desktop.nemo-canvas-item" in patched and b"color: #ffffff" in patched
     compile(files["pigwallpapers.py"],"pigwallpapers.py","exec")
     with tempfile.TemporaryDirectory() as td:
         for name in NAMES:
@@ -222,7 +223,7 @@ def install(files):
         restore_settings(settings)
         if rec["worker"]:start_worker()
         raise
-    note("✓ pigStyle 3.4.1 installé. Quatre nouveaux fonds disponibles.")
+    note("✓ pigStyle 3.4.2 installé. Quatre nouveaux fonds disponibles.")
     note(r.stdout.strip() or "✓ Réglages du fond vérifiés.")
     note("✓ Changement automatique actif selon ta préférence — aucun redémarrage nécessaire.")
     note("Ouvre pigStyle → Fonds d’écran pour choisir un fond fixe ou automatique.")
@@ -245,7 +246,7 @@ def rollback():
     note("✓ Version précédente de pigStyle et ancien fond restaurés.")
     refresh_desktop()
 def main():
-    parser=argparse.ArgumentParser(description="pigStyle 3.4.1 — fonds d’écran")
+    parser=argparse.ArgumentParser(description="pigStyle 3.4.2 — fonds d’écran")
     group=parser.add_mutually_exclusive_group()
     group.add_argument("--self-test",action="store_true")
     group.add_argument("--rollback",action="store_true")

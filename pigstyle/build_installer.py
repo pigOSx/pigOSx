@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Reconstruit l'installateur autonome de pigStyle 3.4.1 à partir des sources locales."""
+"""Reconstruit l'installateur autonome de pigStyle 3.4.2 à partir des sources locales."""
 import argparse,base64,hashlib,io,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 ap=argparse.ArgumentParser(description=__doc__)
-ap.add_argument("--out",type=Path,default=ROOT/"build"/"pigStyle-3.4.1-Fonds.py")
+ap.add_argument("--out",type=Path,default=ROOT/"build"/"pigStyle-3.4.2-Fonds.py")
 args=ap.parse_args()
 files={n:(ROOT/"src"/n).read_bytes() for n in ("patchstyle.py","pigwallpapers.py")}
 for p in sorted((ROOT/"wallpapers").glob("*.jpg")):files["wallpapers/"+p.name]=p.read_bytes()
