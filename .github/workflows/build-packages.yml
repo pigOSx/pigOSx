@@ -1,0 +1,47 @@
+name: Construction et tests pigOSx
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Vérifier le catalogue
+        run: |
+          python3 tools/validate_catalogue.py
+          python3 -m unittest discover -s tests -v
+      - name: Tester et construire les paquets enregistrés
+        run: python3 tools/build_packages.py --out "${{ runner.temp }}/pig-packages"
+      - name: Tester la signature APT avec une clé jetable
+        run: |
+          set -eu
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          trap 'gpgconf --kill gpg-agent || true; rm -rf "$GNUPGHOME"' EXIT
+          gpg --batch --pinentry-mode loopback --passphrase "" --quick-generate-key "pigOSx TEST ONLY <test@example.invalid>" ed25519 sign 1d
+          fingerprint="$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1=="fpr"{print $10;exit}')"
+          python3 tools/build_apt_repo.py --packages "${{ runner.temp }}/pig-packages/pilot" --out "${{ runner.temp }}/apt-test" --channel pilot --fingerprint "$fingerprint"
+          gpg --verify "${{ runner.temp }}/apt-test/dists/pilot/InRelease"
+      - name: Archiver les paquets de construction
+        uses: actions/upload-artifact@v4
+        with:
+          name: pigOSx-packages-${{ github.sha }}
+          path: ${{ runner.temp }}/pig-packages/
+          if-no-files-found: error
+          retention-days: 14

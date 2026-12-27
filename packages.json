@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "packages": [
+    {
+      "id": "pigprofil",
+      "source": "pigprofil",
+      "package": "pigprofil",
+      "channel": "pilot"
+    }
+  ]
+}

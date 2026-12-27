@@ -12,6 +12,10 @@ Linux Mint reste le socle officiel : conserver ses sources de paquets, son gesti
 
 La livraison vise une image ISO essayable depuis une clé USB ainsi qu'une installation séparée de la couche pigOSx pour les personnes déjà sous Linux Mint. Voir [le plan ISO](iso.md).
 
+## Couverture de la maintenance
+
+L'objectif est d'automatiser la maintenance de tous les logiciels gérés par le système (Linux Mint, paquets pig, Flatpak et dépôts tiers approuvés), dès que les versions stables sont proposées et que les conditions de mise à jour sont réunies. Timeshift reste un filet de sécurité système ; les données personnelles nécessitent leurs propres sauvegardes. Voir [le plan d'automatisation](automation.md).
+
 ## Circuit envisagé
 
 1. Développer et tester chaque application sur une branche dédiée.

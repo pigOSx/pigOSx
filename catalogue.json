@@ -156,6 +156,13 @@
       "description": "Simulation satirique et fictive du centre de recherche nucléaire et porcin",
       "status": "not_published",
       "stable": null
+    },
+    {
+      "id": "piginstall",
+      "name": "pigInstall",
+      "description": "Installateur complet Linux Mint et pigOSx",
+      "status": "not_published",
+      "stable": null
     }
   ]
 }

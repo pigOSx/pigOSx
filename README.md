@@ -27,7 +27,9 @@ Le socle initial cible les PC Intel et AMD 64 bits. La compatibilité de chaque 
 
 ## Informations techniques
 
+- [pigInstall : installer Linux Mint et pigOSx ensemble](docs/piginstall.md)
 - [Plan de construction de l'image ISO](docs/iso.md)
+- [Automatisation de la maintenance](docs/automation.md)
 - [Catalogue des applications](catalogue.json) (sans téléchargement actif)
 - [Architecture de distribution](docs/distribution.md)
 - [Versions publiées](https://github.com/pigOSx/pigOSx/releases)
