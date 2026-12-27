@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=pigZone32
+Comment=Centre de recherche nucléaire et d’insémination porcine — simulation satirique
+Exec=/usr/bin/pigzone32
+Icon=pigzone32
+Categories=Game;Amusement;
+X-PigOSx-Version=0.1.0
+Terminal=false

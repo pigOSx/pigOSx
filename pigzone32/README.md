@@ -1,0 +1,30 @@
+# pigZone32 — 0.1.0 pilote
+
+Le Centre de Recherche Nucléaire et d’Insémination Porcine de la Présipauté de Caussens. Une **fiction interactive satirique**, sans simulation d'actions nucléaires ni d'expériences réelles.
+
+- Rapport quotidien, cinq services et décisions à conséquences absurdes.
+- Incidents générés localement, même hors connexion. Chaque décision peut être enregistrée dans les archives locales.
+- Registre de la fiction officielle (personnages, faits) distinct des incidents inventés. Le point de départ vient des archives narratives connues ; ce n'est pas une collecte exhaustive de Facebook.
+- Calendrier de sept rapports renouvelé par GitHub le lundi (horaire indicatif). Le client vérifie les données à son ouverture et toutes les heures pendant son fonctionnement ; il renouvelle localement le rapport du jour même si GitHub est indisponible.
+- Mises à jour de contenu strictement limitées à des données JSON validées ; aucune commande de l'édition distante n'est exécutée.
+- Logo Signature et numéro de version visibles ; paquet Debian, lanceur et intégration automatique au catalogue pigHub.
+
+## Ajouter une publication
+
+Jean publie la plupart des articles préparés dans ChatGPT par copier-coller dans son groupe Facebook. Lorsqu'une publication est **validée**, reporter son contenu et les nouveaux personnages dans le registre commun `content/canon.json` (ou utiliser `tools/zone32_record_post.py`).
+
+Le groupe d'origine est https://www.facebook.com/groups/182669237891358 . L'API Groups historique de Meta a été supprimée en 2024 : aucun collecteur Facebook, aucune authentification Facebook ou récupération automatique des messages du groupe n'est installé. Ne jamais prétendre avoir vérifié une publication qui n'a pas été fournie.
+
+Exemple de fichier à préparer pour un nouveau fait (données d'illustration, pas un fait officiel):
+
+```json
+{"event":{"id":"exemple-fait","title":"Titre validé","date":"2026-12-27","summary":"Résumé exact de la fiction validée.","characters":["kevin"],"source":"Article validé par Jean"},"new_characters":[]}
+```
+
+`python3 tools/zone32_record_post.py fichier.json` ajoute la fiche et incrémente la révision, sans modifier les faits précédents. Nouveaux personnages : liste d'objets `id,name,role,note`. Les fiches historiques peuvent avoir une date inconnue (chaîne vide). Le workflow de contenu se déclenche sur la modification du registre sur main ; il reconstruit le flux narratif. Le prochain contrôle de pigZone32 rapatrie l'édition. Les nouveaux faits et personnages sont ensuite sélectionnés comme liaisons narratives par le moteur local.
+
+## Installation et mise à jour
+
+Installer le paquet pilote .deb avec APT sur Linux Mint. Lancer `pigzone32` depuis le menu ou pigHub. `pigzone32 --rapport` affiche le rapport en terminal ; `pigzone32 --version` donne la version.
+
+La distribution des **nouvelles versions du programme** reste pilote, en attendant le dépôt APT de production signé. Les nouvelles **histoires et fiches du registre** sont déjà renouvelées indépendamment du paquet. Aucune modification du système, aucun accès root à l'exécution, aucune transmission des archives privées. Le fichier bootstrap.json est figé pour cette version du paquet ; les éditions distantes ne changent pas le binaire du paquet.

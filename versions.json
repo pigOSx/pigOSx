@@ -196,7 +196,17 @@
       "description": "Simulation satirique et fictive du centre de recherche nucléaire et porcin",
       "status": "not_published",
       "stable": null,
-      "builds": []
+      "builds": [
+        {
+          "package": "pigzone32",
+          "component": "pigZone32",
+          "version": "0.1.0",
+          "channel": "pilot",
+          "date": "2026-12-27",
+          "publisher": "pigOSx",
+          "changelog": "Première version : cinq secteurs interactifs, rapport quotidien, registre de la Présipauté et éditions de contenu hebdomadaires indépendantes du logiciel."
+        }
+      ]
     },
     {
       "id": "piginstall",

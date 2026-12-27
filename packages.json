@@ -12,6 +12,12 @@
       "source": "pighub",
       "package": "pighub-central",
       "channel": "pilot"
+    },
+    {
+      "id": "pigzone32",
+      "source": "pigzone32",
+      "package": "pigzone32",
+      "channel": "pilot"
     }
   ]
 }

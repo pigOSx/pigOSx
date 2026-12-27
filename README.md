@@ -52,3 +52,9 @@ Le catalogue n'est pas une source de confiance pour exécuter des programmes. Le
 - [Norme commune de toutes les applications pig](docs/application-standard.md)
 - [pigHub Central — pilote](pighub/README.md)
 - [Catalogue des constructions validées](versions.json), généré par GitHub Actions après les tests.
+
+## Univers de la Présipauté
+
+- [pigZone32 — pilote interactif](pigzone32/README.md)
+- [Registre des personnages et faits](pigzone32/content/canon.json)
+- [Édition narrative hebdomadaire](pigzone32/content/live.json)

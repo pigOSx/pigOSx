@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "source": "Archives narratives de la Présipauté, d'après les projets et publications évoqués par Jean.",
+  "group_url": "https://www.facebook.com/groups/182669237891358",
+  "characters": [
+    {
+      "id": "jean",
+      "name": "Président Jean Beyrie",
+      "role": "Autorité suprême de la Présipauté",
+      "note": "Signe les décrets et arbitre les crises improbables."
+    },
+    {
+      "id": "firmin",
+      "name": "Firmin Blasquette",
+      "role": "Secrétaire et porte-parole",
+      "note": "Le Bon Cochon, chargé de rendre les communiqués officiellement incompréhensibles."
+    },
+    {
+      "id": "fulbert",
+      "name": "Fulbert Caniveau",
+      "role": "Ministre de la Culture",
+      "note": "Intervient dans les affaires culturelles de la Présipauté."
+    },
+    {
+      "id": "eleonore",
+      "name": "Pr Éléonore Brésin",
+      "role": "Chercheuse du Centre",
+      "note": "Spécialiste des phénomènes extraordinaires et de la météo universelle."
+    },
+    {
+      "id": "kevin",
+      "name": "Kévin Dubail",
+      "role": "Collaborateur du Centre",
+      "note": "Encadre le stagiaire Hamza."
+    },
+    {
+      "id": "hamza",
+      "name": "Hamza la Douane",
+      "role": "Stagiaire dans le récit caussensois",
+      "note": "Affecté auprès de Kévin Dubail, selon la fiction publiée en décembre 2026."
+    },
+    {
+      "id": "pascal",
+      "name": "Pascal Ladouane",
+      "role": "Professeur principal de Kévin",
+      "note": "Figure du lycée dans les archives caussensoises."
+    },
+    {
+      "id": "ginette",
+      "name": "Ginette",
+      "role": "Personnage historique",
+      "note": "Citée dans les archives narratives."
+    },
+    {
+      "id": "marcelv",
+      "name": "Marcel Vopillo",
+      "role": "Personnage historique",
+      "note": "Citée dans les archives narratives."
+    },
+    {
+      "id": "bernard",
+      "name": "Bernard Dette",
+      "role": "Personnage historique",
+      "note": "Cité dans les archives narratives."
+    },
+    {
+      "id": "norbert",
+      "name": "Norbert Tréssangle",
+      "role": "Personnage historique",
+      "note": "Cité dans les archives narratives."
+    },
+    {
+      "id": "germain",
+      "name": "Germain Bique",
+      "role": "Personnage historique",
+      "note": "Cité dans les archives narratives."
+    },
+    {
+      "id": "berangere",
+      "name": "Bérangère Lamoule",
+      "role": "Personnage historique",
+      "note": "Citée dans les archives narratives."
+    },
+    {
+      "id": "augustine",
+      "name": "Augustine",
+      "role": "Personnage historique",
+      "note": "Connue pour son refus de la fibre optique."
+    },
+    {
+      "id": "raymonde",
+      "name": "Raymonde Lefort",
+      "role": "Personnage historique",
+      "note": "Citée dans les archives narratives."
+    },
+    {
+      "id": "momo",
+      "name": "Momo Bercier",
+      "role": "Personnage historique",
+      "note": "Cité dans les archives narratives."
+    },
+    {
+      "id": "marcels",
+      "name": "Marcel Siracuze",
+      "role": "Personnage historique",
+      "note": "Cité dans les archives narratives."
+    },
+    {
+      "id": "jeanfifi",
+      "name": "Jean-Fifi Delatruie",
+      "role": "Personnage historique",
+      "note": "Cité dans les archives narratives."
+    },
+    {
+      "id": "gwenael",
+      "name": "Gwenaël Vinci-Leborgne",
+      "role": "Personnage historique",
+      "note": "Cité dans les archives narratives."
+    },
+    {
+      "id": "lapluche",
+      "name": "La mère Lapluche",
+      "role": "Figure de Caussens",
+      "note": "Liée aux histoires de rencontres extraterrestres et de produits improbables."
+    },
+    {
+      "id": "blanche",
+      "name": "Blanche Démoreange",
+      "role": "Figure des archives",
+      "note": "Son couvre-œuf est entré dans la légende de la Zone 32."
+    },
+    {
+      "id": "jacquesmin",
+      "name": "Jacquesmin de la Ourthe",
+      "role": "Champignonnier caussensois",
+      "note": "Inventeur d'une morille aux usages thérapeutiques imaginaires."
+    }
+  ],
+  "events": [
+    {
+      "id": "zone32-origine",
+      "title": "Zone 32 et ballon-sonde",
+      "date": "",
+      "summary": "Les amis d'ailleurs, les observations d'OVNI et le ballon-sonde font partie du mystère fondateur.",
+      "characters": [],
+      "source": "Archives narratives"
+    },
+    {
+      "id": "couverture-oeuf",
+      "title": "Le couvre-œuf invisible",
+      "date": "2025-12-15",
+      "summary": "Le Président signale un objet invisible ayant appartenu à Blanche Démoreange.",
+      "characters": [
+        "jean",
+        "blanche"
+      ],
+      "source": "Archive de conversation"
+    },
+    {
+      "id": "centre-porcin",
+      "title": "Centre de Recherche Nucléaire et d'Insémination Porcine",
+      "date": "",
+      "summary": "Institution scientifique fictive chargée des hybrides et des recherches impossibles.",
+      "characters": [
+        "eleonore",
+        "kevin"
+      ],
+      "source": "Canon établi"
+    },
+    {
+      "id": "pigfly",
+      "title": "Pigfly et cochon-luciole",
+      "date": "",
+      "summary": "Les hybrides porcins lumineux et volants enrichissent la faune de la Présipauté.",
+      "characters": [],
+      "source": "Archives narratives"
+    },
+    {
+      "id": "borne-meteo",
+      "title": "Borne Météo Universelle",
+      "date": "",
+      "summary": "La recherche scientifique caussensoise s'attaque à la météo universelle.",
+      "characters": [
+        "eleonore",
+        "kevin"
+      ],
+      "source": "Archives narratives"
+    },
+    {
+      "id": "gambas",
+      "title": "Des gambas dans les lits",
+      "date": "",
+      "summary": "Les punaises de lit sont remplacées par une invasion de gambas dans le récit satirique.",
+      "characters": [],
+      "source": "Archives narratives"
+    },
+    {
+      "id": "morses",
+      "title": "Les morses dans l'étable",
+      "date": "",
+      "summary": "La faune agricole de la Présipauté prend une tournure maritime.",
+      "characters": [],
+      "source": "Archives narratives"
+    },
+    {
+      "id": "escabeaux",
+      "title": "Alerte aux escabeaux sauvages",
+      "date": "2026-12-19",
+      "summary": "Les escabeaux deviennent des animaux imprévisibles dans la fiction caussensoise.",
+      "characters": [],
+      "source": "Archive de conversation"
+    },
+    {
+      "id": "augmentation-fibre",
+      "title": "Augustine dit non à la fibre",
+      "date": "",
+      "summary": "Le progrès numérique rencontre une résistance rurale obstinée.",
+      "characters": [
+        "augustine"
+      ],
+      "source": "Archives narratives"
+    },
+    {
+      "id": "hamza-stage",
+      "title": "Le stage à la Présipauté",
+      "date": "2026-12-24",
+      "summary": "Hamza la Douane rejoint le récit caussensois pour un stage auprès de Kévin Dubail.",
+      "characters": [
+        "hamza",
+        "kevin"
+      ],
+      "source": "Archive de conversation"
+    },
+    {
+      "id": "dindon",
+      "title": "Dindon hybride",
+      "date": "2026-12-23",
+      "summary": "Un dindon à groin minuscule et arrière-train porcin est imaginé pour Noël.",
+      "characters": [],
+      "source": "Archive de conversation"
+    },
+    {
+      "id": "energipoue",
+      "title": "Présipautaire Energipoue",
+      "date": "",
+      "summary": "Le système énergétique de la Présipauté fait partie du décor institutionnel.",
+      "characters": [],
+      "source": "Canon établi"
+    },
+    {
+      "id": "port-avions",
+      "title": "Le porte-avions sans mer",
+      "date": "",
+      "summary": "Un porte-avions caussensois existe dans la satire alors que la Présipauté ne dispose pas de littoral.",
+      "characters": [],
+      "source": "Canon établi"
+    },
+    {
+      "id": "statue-romaine",
+      "title": "Statue romaine du Président",
+      "date": "",
+      "summary": "Le Président devient le sujet d'une découverte archéologique imaginaire.",
+      "characters": [
+        "jean"
+      ],
+      "source": "Archives narratives"
+    },
+    {
+      "id": "tuyau",
+      "title": "Le tuyau inconnu de la grand-rue",
+      "date": "2026-11-07",
+      "summary": "Le gouvernement enquête sur un tuyau mystérieux qui traverse la grand-rue.",
+      "characters": [],
+      "source": "Archive de conversation"
+    },
+    {
+      "id": "lapluche-cafe",
+      "title": "Café de Colombie et cochon nucléaire",
+      "date": "2026-12-23",
+      "summary": "La mère Lapluche et les visiteurs extraterrestres se retrouvent mêlés à une histoire de café et de cochon nucléaire imaginaire.",
+      "characters": [
+        "lapluche"
+      ],
+      "source": "Archive de conversation"
+    },
+    {
+      "id": "morille",
+      "title": "L'étrange morille de Jacquesmin",
+      "date": "",
+      "summary": "Jacquesmin de la Ourthe invente une morille aux propriétés absurdes et purement fictives.",
+      "characters": [
+        "jacquesmin"
+      ],
+      "source": "Archive de conversation"
+    },
+    {
+      "id": "pigoujou",
+      "title": "Le grand catalogue PIGOUJOU",
+      "date": "2026-12-23",
+      "summary": "La Présipauté imagine un catalogue de jouets et jeux improbables dans un univers satirique.",
+      "characters": [],
+      "source": "Archive de conversation"
+    },
+    {
+      "id": "pigazar",
+      "title": "Le grand magasin pigazar",
+      "date": "2026-12-19",
+      "summary": "Un magasin caussensois vend une variété impossible de marchandises dans le récit.",
+      "characters": [],
+      "source": "Archive de conversation"
+    },
+    {
+      "id": "cantine",
+      "title": "Rectorat et cantine porcine",
+      "date": "",
+      "summary": "Les écoles de la Présipauté utilisent des cahiers à 111 pages et possèdent une cantine porcine imaginaire.",
+      "characters": [],
+      "source": "Canon établi"
+    },
+    {
+      "id": "gros-porc",
+      "title": "Le Gros Porc Caussensois",
+      "date": "",
+      "summary": "Le burger fictif du même nom fait partie des spécialités culinaires présipautaires.",
+      "characters": [],
+      "source": "Canon établi"
+    }
+  ]
+}

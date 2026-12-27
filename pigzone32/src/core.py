@@ -1,0 +1,153 @@
+"""Versioned read-only content and local archives, independent of package updates."""
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+import urllib.request
+from urllib.parse import urlsplit
+from stories import SECTORS, generate
+
+VERSION = "0.1.0"
+VERSION_DATE = "2026-12-27"
+URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/live.json"
+GROUP = "https://www.facebook.com/groups/182669237891358"
+MAX_BYTES = 2_000_000
+ID = re.compile(r"[a-z0-9][a-z0-9-]{0,80}\Z")
+
+def need(condition, message):
+    if not condition: raise ValueError(message)
+
+def string(value, maximum=2500, empty=False):
+    return isinstance(value,str) and len(value)<=maximum and (empty or bool(value.strip())) and "\x00" not in value
+
+def date(value, empty=False):
+    if empty and value=="": return True
+    if not isinstance(value,str): return False
+    try: return dt.date.fromisoformat(value).isoformat()==value
+    except ValueError: return False
+
+def identifier(value): return isinstance(value,str) and bool(ID.fullmatch(value))
+
+def validate_canon(data):
+    need(isinstance(data,dict) and set(data)=={"schema_version","revision","source","group_url","characters","events"}, "Registre inconnu")
+    need(data["schema_version"]==1 and type(data["revision"]) is int and 1<=data["revision"]<=10**9, "Révision invalide")
+    need(string(data["source"],1000) and data["group_url"]==GROUP,"Source invalide")
+    chars, events=data["characters"],data["events"]
+    need(isinstance(chars,list) and len(chars)<=1000 and isinstance(events,list) and len(events)<=3000,"Registre trop grand")
+    seen=set()
+    for c in chars:
+        need(isinstance(c,dict) and set(c)=={"id","name","role","note"},"Personnage invalide")
+        need(identifier(c["id"]) and c["id"] not in seen and string(c["name"],160) and string(c["role"],200) and string(c["note"],1500),"Personnage invalide ou dupliqué")
+        seen.add(c["id"])
+    eids=set()
+    for e in events:
+        need(isinstance(e,dict) and set(e)=={"id","title","date","summary","characters","source"},"Événement invalide")
+        need(identifier(e["id"]) and e["id"] not in eids and string(e["title"],240) and date(e["date"],True) and string(e["summary"],8000) and string(e["source"],1000),"Événement invalide ou dupliqué")
+        need(isinstance(e["characters"],list) and all(identifier(c) and c in seen for c in e["characters"]),"Personnage de fait non référencé")
+        eids.add(e["id"])
+    return data
+
+def validate_story(s):
+    need(isinstance(s,dict) and set(s)=={"id","date","sector","level","title","location","witness","report","choices"},"Dossier invalide")
+    need(identifier(s["id"]) and date(s["date"]) and isinstance(s["sector"],str) and s["sector"] in SECTORS,"Dossier invalide")
+    for f in ("level","title","location","witness","report"): need(string(s[f],8000 if f=="report" else 400),"Texte invalide")
+    need(isinstance(s["choices"],list) and len(s["choices"])==3,"Choix invalides")
+    for c in s["choices"]:
+        need(isinstance(c,dict) and set(c)=={"label","result"} and string(c["label"],160) and string(c["result"],1500),"Choix invalide")
+    return s
+
+def validate_feed(data):
+    need(isinstance(data,dict) and set(data)=={"schema_version","edition","canon","daily"} and data["schema_version"]==1 and date(data["edition"]),"Édition inconnue")
+    validate_canon(data["canon"])
+    daily=data["daily"]
+    need(isinstance(daily,list) and len(daily)==7,"Édition incomplète")
+    for i, s in enumerate(daily):
+        validate_story(s)
+        need(s["date"]==(dt.date.fromisoformat(data["edition"])+dt.timedelta(days=i)).isoformat(),"Calendrier incohérent")
+    return data
+
+def build_feed(canon, today):
+    validate_canon(canon)
+    monday=today-dt.timedelta(days=today.weekday())
+    return validate_feed({"schema_version":1,"edition":monday.isoformat(),"canon":canon,
+        "daily":[generate((monday+dt.timedelta(days=i)).isoformat(),nonce=f"edition-{canon['revision']}",canon=canon) for i in range(7)]})
+
+def read_json(p):
+    with Path(p).open("rb") as f: content=f.read(MAX_BYTES+1)
+    need(len(content)<=MAX_BYTES,"Fichier trop volumineux")
+    return json.loads(content)
+
+def write_json(path,value):
+    path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
+    fd,tmp=tempfile.mkstemp(dir=path.parent,prefix=".zone32-")
+    try:
+        with os.fdopen(fd,"w",encoding="utf-8") as f:
+            json.dump(value,f,ensure_ascii=False,indent=2);f.write("\n")
+        os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)
+
+def bundled_feed():
+    p=Path(__file__).with_name("live.json")
+    if not p.is_file():p=Path(__file__).resolve().parents[1]/"content/bootstrap.json"
+    return validate_feed(read_json(p))
+
+def user_data():
+    base=Path(os.environ.get("XDG_DATA_HOME",str(Path.home()/".local/share")))
+    return base/"pigzone32"
+
+def cache_path(): return Path(os.environ.get("XDG_CACHE_HOME",str(Path.home()/".cache")))/"pigzone32"/"live.json"
+
+def latest_local():
+    bundled=bundled_feed()
+    try:
+        cached=validate_feed(read_json(cache_path()))
+        if cached["canon"]["revision"]>=bundled["canon"]["revision"] and cached["edition"]>=bundled["edition"]:
+            return cached,"Dernière édition GitHub en cache"
+    except (OSError,ValueError,TypeError): pass
+    return bundled,"Édition embarquée"
+
+def fetch(current):
+    req=urllib.request.Request(URL,headers={"User-Agent":"pigZone32/"+VERSION})
+    with urllib.request.urlopen(req,timeout=12) as res:
+        loc=urlsplit(res.geturl())
+        need(loc.scheme=="https" and loc.hostname=="raw.githubusercontent.com","Hôte inattendu")
+        raw=res.read(MAX_BYTES+1)
+    need(len(raw)<=MAX_BYTES,"Édition trop volumineuse")
+    new=validate_feed(json.loads(raw))
+    need(new["canon"]["revision"]>=current["canon"]["revision"] and new["edition"]>=current["edition"],"Édition distante antérieure")
+    try: write_json(cache_path(),new)
+    except OSError: pass
+    return new
+
+def daily(feed,today=None):
+    today=today or dt.date.today()
+    key=today.isoformat()
+    for story in feed["daily"]:
+        if story["date"]==key:return story,"Édition hebdomadaire"
+    return generate(key,nonce="local-jour-"+str(feed["canon"]["revision"]),canon=feed["canon"]),"Génération locale du jour"
+
+def random_story(sector=None,canon=None):
+    import secrets
+    return generate(dt.date.today().isoformat(),sector,secrets.token_hex(16),canon=canon)
+
+def read_archive(path=None):
+    p=Path(path or user_data()/"archives.json")
+    if not p.exists():return []
+    data=read_json(p)
+    need(isinstance(data,list) and len(data)<=120,"Archives invalides")
+    for a in data:
+        need(isinstance(a,dict) and set(a)=={"story","choice","saved"},"Archive invalide")
+        validate_story(a["story"]);need(type(a["choice"]) is int and 0<=a["choice"]<3 and string(a["saved"],60),"Archive invalide")
+    return data
+
+def record(story,choice,path=None):
+    validate_story(story);need(type(choice) is int and 0<=choice<3,"Choix invalide")
+    p=Path(path or user_data()/"archives.json")
+    rows=read_archive(p)
+    rows=[a for a in rows if a["story"]["id"]!=story["id"]]
+    rows.insert(0,{"story":story,"choice":choice,"saved":dt.datetime.now().astimezone().isoformat(timespec="seconds")})
+    write_json(p,rows[:120])
+    return rows[:120]

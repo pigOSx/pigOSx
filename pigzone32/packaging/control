@@ -1,0 +1,10 @@
+Package: pigzone32
+Version: 0.1.0
+Architecture: all
+Section: games
+Priority: optional
+Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0
+Maintainer: pigOSx
+Description: Le centre de recherche farfelu de la Présipauté de Caussens
+ Simulation satirique, histoires absurdes et registre de personnages.
+ Éditions de contenu séparées des mises à jour du logiciel.
