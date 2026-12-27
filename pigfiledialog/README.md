@@ -1,4 +1,4 @@
-# pigFileDialog — 0.1.0 pilote
+# pigFileDialog — 0.1.1 pilote
 
 Sélecteur de fichiers de pigOSx, indépendant de Nemo. Grille avec miniatures d'images, liste simple, détails, tri, recherche dans le dossier, aperçu, favoris, fichiers cachés et mémorisation de l'affichage. Le logo Signature est installé avec le lanceur. Le thème GTK actif est respecté.
 
@@ -31,3 +31,29 @@ La désactivation restaure les fichiers sauvegardés ; déconnexion/reconnexion 
 - Le catalogue GitHub et la construction CI sont automatiques. Le paquet reste **pilote**, pas une mise à jour système APT signée de production. La mise en service d'un dépôt APT signé avec une clé officielle reste nécessaire avant d'autoriser les mises à niveau automatiques sans intervention.
 
 Tests : `python3 -m unittest discover -s pigfiledialog/tests -v`, puis dans une session de test GTK `xvfb-run -a /usr/bin/python3 pigfiledialog/src/main.py --smoke-test` et `xvfb-run -a dbus-run-session -- /usr/bin/python3 pigfiledialog/src/portal_smoke.py`. Ces tests graphiques utilisent un profil temporaire et un bus de session isolé.
+
+
+## Intégration directe : pigMail et futures applications pig
+
+Le sélecteur GTK intégré dans pigMail 0.6.4 contournait le portail. Pour raccorder
+la fonction d’ouverture et d’enregistrement à pigFileDialog, fermer complètement pigMail puis :
+
+    pigfiledialog --integrate-pigmail
+
+Ce correctif utilisateur vérifie l'empreinte de la fonction reconnue et ne touche
+qu'au code de cette fonction. Une copie privée permet le retour arrière :
+
+    pigfiledialog --restore-pigmail
+
+Le portail n'est pas nécessaire pour cette intégration. Pour les prochaines applications GTK3 :
+
+    from pigfiledialog_ui.api import choose
+    path = choose(parent, "Ouvrir un fichier")
+
+La sélection native prend aussi les paramètres save, name, folder, directory et
+multiple. L'annulation rend None. La connexion directe de pigMail couvre ses
+appels au sélecteur commun (pièces jointes, ouverture et enregistrement) ; le bouton
+de dossier intégré aux préférences et les applications externes ne sont pas
+automatiquement réécrits. Un changement de version de pigMail qui remplace son code
+peut nécessiter une nouvelle intégration. Aucun compte, mot de passe ni message
+ne fait partie du correctif.

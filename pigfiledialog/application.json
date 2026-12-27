@@ -1,5 +1,5 @@
 {
  "name":"pigFileDialog","component":"pigFileDialog","description":"Sélecteur de fichiers et portail de bureau",
  "publisher":"pigOSx","date":"2026-12-27",
- "changelog":"Version pilote 0.1.0 : grille, liste, détails, miniatures, aperçu, recherche, favoris, préférences persistantes et portail XDG réversible pour les logiciels compatibles."
+ "changelog":"Version pilote 0.1.1 : intégration directe à pigMail et API GTK3 commune ; grille, liste, détails, miniatures, aperçu, recherche, favoris, préférences persistantes et portail XDG réversible pour les logiciels compatibles."
 }

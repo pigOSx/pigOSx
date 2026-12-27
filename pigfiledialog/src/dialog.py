@@ -5,11 +5,16 @@ import threading
 import gi
 gi.require_version("Gtk","3.0")
 from gi.repository import Gtk, Gdk, Gio, GLib, GdkPixbuf, Pango
-import core
+if __package__:
+    from . import core
+else:
+    import core
 
 class FileDialog(Gtk.Dialog):
-    def __init__(self,mode="open",title="Ouvrir un fichier",options=None,app_id="",parent_window="",done=None):
+    def __init__(self,mode="open",title="Ouvrir un fichier",options=None,app_id="",parent_window="",done=None,parent=None):
         super().__init__(title=title or "Choisir un fichier")
+        if parent is not None:
+            self.set_transient_for(parent);self.set_destroy_with_parent(True)
         self.set_default_size(1120,700);self.set_size_request(740,480)
         self.set_icon_name("pigfiledialog")
         self.mode=mode;self.opts=options or {};self.done=done;self.app_id=app_id;self.parent_window=parent_window
@@ -166,7 +171,7 @@ class FileDialog(Gtk.Dialog):
                 w=Gtk.CheckButton(label=core.display(caption));w.set_active(initial=="true");self.pack(row,w)
             self.choice_widgets.append((ident,w,items))
         self.writable=None
-        if self.mode=="open":
+        if self.mode=="open" and not self.opts.get("local_client"):
             self.writable=Gtk.CheckButton(label="Autoriser l’application à modifier les éléments sélectionnés")
             self.pack(root,self.writable)
         # The CSS only adjusts our widgets; theme colours and dark mode come from GTK.

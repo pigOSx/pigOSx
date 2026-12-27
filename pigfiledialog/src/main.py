@@ -13,9 +13,15 @@ def main():
     g.add_argument("--enable",action="store_true",help="Activer le portail de fichiers de la session utilisateur")
     g.add_argument("--disable",action="store_true",help="Restaurer la configuration antérieure")
     g.add_argument("--status",action="store_true");g.add_argument("--demo",action="store_true");g.add_argument("--test-portal",action="store_true",help="Tester le véritable portail XDG")
+    g.add_argument("--integrate-pigmail",action="store_true",help="Relier le sélecteur natif à pigMail 0.6.4")
+    g.add_argument("--restore-pigmail",action="store_true",help="Restaurer le sélecteur d’origine de pigMail")
     g.add_argument("--smoke-test",action="store_true",help=argparse.SUPPRESS)
     args=parser.parse_args()
     if args.version:print(core.VERSION);return 0
+    if args.integrate_pigmail or args.restore_pigmail:
+        from migrate_pigmail import run
+        try:print(run(args.restore_pigmail));return 0
+        except (OSError,ValueError,SyntaxError) as e:print("pigFileDialog : "+str(e),file=sys.stderr);return 1
     if args.enable or args.disable or args.status:
         if os.getuid()==0 and (args.enable or args.disable):
             print("Ne lance pas cette commande avec sudo : elle concerne ton compte utilisateur.",file=sys.stderr);return 1

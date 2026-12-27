@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 from dataclasses import dataclass
 
-VERSION="0.1.0"
+VERSION="0.1.1"
 VERSION_DATE="2026-12-27"
 VIEWS=("grid","list","details")
 SORTS=("name","date","size","type")
