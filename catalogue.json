@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "channel": "stable",
+  "distribution_status": "preparation",
+  "applications": [
+    {
+      "id": "pigosx",
+      "name": "pigOSx",
+      "description": "Environnement de bureau",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pighub",
+      "name": "pigHub",
+      "description": "Catalogue des applications",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigrepair",
+      "name": "pigRepair",
+      "description": "Diagnostic et réparation",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigupdate",
+      "name": "pigUpdate",
+      "description": "Mises à jour",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigstyle",
+      "name": "pigStyle",
+      "description": "Personnalisation",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigmail",
+      "name": "pigMail",
+      "description": "Messagerie",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigword",
+      "name": "pigWord",
+      "description": "Traitement de texte",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigchronos",
+      "name": "pigChronos",
+      "description": "Horloge",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigantivirus",
+      "name": "pigAntivirus",
+      "description": "Protection",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigarchive",
+      "name": "pigArchive",
+      "description": "Archives",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigbackup",
+      "name": "pigBackup",
+      "description": "Sauvegarde",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigcadeaux",
+      "name": "pigCadeaux",
+      "description": "Découverte",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigcenter",
+      "name": "pigCenter",
+      "description": "Centre de contrôle",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigcoucou",
+      "name": "pigCoucou",
+      "description": "Utilitaire",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigdiagnostic",
+      "name": "pigDiagnostic",
+      "description": "Diagnostic",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigeasyinstall",
+      "name": "pigEasyInstall",
+      "description": "Installation",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "piginfo",
+      "name": "pigInfo",
+      "description": "Informations système",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigoffice",
+      "name": "pigOffice",
+      "description": "Bureautique",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigpdf",
+      "name": "pigPDF",
+      "description": "Documents PDF",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigspotify",
+      "name": "pigSpotify",
+      "description": "Musique",
+      "status": "not_published",
+      "stable": null
+    }
+  ]
+}
