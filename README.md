@@ -1,5 +1,7 @@
 # pigOSx — Couenne
 
+<img src="branding/pigOSx.png" alt="Logo officiel pigOSx" width="132" />
+
 Un environnement de bureau et d'applications pour Linux Mint, avec une identité propre et une ambition simple : rendre Linux plus agréable, accessible et pratique.
 
 **État : projet en construction.** Ni l'image ISO ni les installateurs publics ne sont encore disponibles.
