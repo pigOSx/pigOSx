@@ -200,11 +200,11 @@
         {
           "package": "pigzone32",
           "component": "pigZone32",
-          "version": "0.2.0",
+          "version": "0.3.0",
           "channel": "pilot",
           "date": "2026-12-27",
           "publisher": "pigOSx",
-          "changelog": "Version 0.2.0 : scènes rurales et martiennes vivantes, dialogues grossiers, 25 épisodes à variantes, choix spécifiques et suites interactives ; registre et renouvellement GitHub conservés."
+          "changelog": "Version 0.3.0 : 50 incidents, dialogues ruraux et orduriers entièrement renforcés, poste de contrôle lunaire bleu nuit, texte agrandi et contrasté, décisions et suites plus lisibles ; renouvellement GitHub et archives conservés."
         }
       ]
     },
