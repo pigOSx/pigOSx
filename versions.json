@@ -215,6 +215,24 @@
       "status": "not_published",
       "stable": null,
       "builds": []
+    },
+    {
+      "id": "pigfiledialog",
+      "name": "pigFileDialog",
+      "description": "Sélecteur de fichiers et portail graphique de bureau",
+      "status": "not_published",
+      "stable": null,
+      "builds": [
+        {
+          "package": "pigfiledialog",
+          "component": "pigFileDialog",
+          "version": "0.1.0",
+          "channel": "pilot",
+          "date": "2026-12-27",
+          "publisher": "pigOSx",
+          "changelog": "Version pilote 0.1.0 : grille, liste, détails, miniatures, aperçu, recherche, favoris, préférences persistantes et portail XDG réversible pour les logiciels compatibles."
+        }
+      ]
     }
   ]
 }
