@@ -1,4 +1,8 @@
-# pigProfil 0.1.0 — pilote
+# pigProfil 0.1.1 — pilote
+
+![Logo de pigProfil](assets/pigprofil.png)
+
+La version 0.1.1 introduit le logo original pigProfil dans le style Signature dans le menu et la fenêtre de l'application. Les profils enregistrés sont conservés.
 
 Assistant de sélection des profils pigOSx. Cette version pilote est destinée aux tests sous Linux Mint Cinnamon 64 bits. Elle ne constitue pas encore une version stable ni une installation complète de pigOSx.
 
@@ -13,7 +17,7 @@ Assistant de sélection des profils pigOSx. Cette version pilote est destinée a
 
 ## Tester le paquet pilote
 
-Le [paquet .deb pilote](pilot/pigprofil_0.1.0_all.deb) et sa [somme SHA-256](pilot/SHA256SUMS) sont disponibles ici. Ce paquet n'est pas encore distribué par notre futur dépôt APT signé.
+Le [paquet .deb pilote](pilot/pigprofil_0.1.1_all.deb) et sa [somme SHA-256](pilot/SHA256SUMS) sont disponibles ici. Ce paquet n'est pas encore distribué par notre futur dépôt APT signé.
 
 Sur une machine de test Linux Mint compatible, vérifiez l'empreinte du fichier, puis ouvrez le paquet dans le gestionnaire de paquets. Il nécessite Python 3 et GTK 3 via les dépendances indiquées dans le paquet. Le premier lancement graphique sur Cinnamon reste à valider.
 

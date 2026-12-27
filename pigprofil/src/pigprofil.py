@@ -30,7 +30,7 @@ def gui(first_run=False):
             super().__init__(application=application, title="pigProfil")
             self.set_default_size(850, 580)
             self.set_position(Gtk.WindowPosition.CENTER)
-            self.set_icon_name("preferences-desktop-personal")
+            self.set_icon_name("pigprofil")
             self.current = None
             self.load_error = False
             try:
