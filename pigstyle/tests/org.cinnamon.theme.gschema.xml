@@ -1,0 +1,8 @@
+<schemalist>
+  <schema id="org.cinnamon.theme" path="/org/cinnamon/theme/">
+    <key name="name" type="s"><default>'pigOSx-Glass'</default></key>
+  </schema>
+  <schema id="org.cinnamon.desktop.interface" path="/org/cinnamon/desktop/interface/">
+    <key name="gtk-theme" type="s"><default>'pigOSx-Glass'</default></key>
+  </schema>
+</schemalist>
