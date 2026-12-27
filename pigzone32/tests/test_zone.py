@@ -10,6 +10,7 @@ sys.path.insert(0,str(ROOT/"src"))
 sys.path.insert(0,str(ROOT.parent/"tools"))
 import core
 from stories import SECTORS,generate
+from episodes import EPISODES
 from zone32_record_post import register
 
 class ZoneTests(unittest.TestCase):
@@ -33,7 +34,10 @@ class ZoneTests(unittest.TestCase):
                 unique.add(r["report"]); titles.add(r["title"])
                 self.assertIn("Archive officielle consultée",r["report"])
         self.assertGreater(len(unique),150)
-        self.assertGreaterEqual(len(titles),25)
+        self.assertEqual(len(titles),50)
+        self.assertEqual(len(EPISODES),5)
+        self.assertTrue(all(len(scenes)==10 for scenes in EPISODES.values()))
+        self.assertTrue(all(dialogue.startswith("—") and len(choices)==3 for scenes in EPISODES.values() for _,_,dialogue,_,choices in scenes))
     def test_new_character_and_fact(self):
         post={"event":{"id":"nouveau-fait","title":"Le frigo interplanétaire","date":"2026-12-27","summary":"Le frigo demande un visa.","characters":["nouveau"],"source":"Publication validée par Jean"},"new_characters":[{"id":"nouveau","name":"Zork de Test","role":"Agent fictif","note":"Nouvel agent."}]}
         new=register(self.canon,post)
@@ -52,6 +56,15 @@ class ZoneTests(unittest.TestCase):
         self.assertEqual(story["sector"],next["sector"])
         self.assertIn(story["choices"][1]["label"],next["report"])
         self.assertIn("UNE HEURE PLUS TARD",next["report"])
+    def test_old_cached_week_does_not_hide_new_dialogue(self):
+        older=json.loads(json.dumps(self.feed))
+        for story in older["daily"]:
+            story["id"]=story["id"].replace("z32-v3-","z32-")
+        with tempfile.TemporaryDirectory() as d:
+            cache=Path(d)/"cache.json"
+            core.write_json(cache,older)
+            with patch.object(core,"cache_path",return_value=cache),patch.object(core,"bundled_feed",return_value=self.feed):
+                self.assertEqual(core.latest_local()[0],self.feed)
     def test_bad_content_rejected(self):
         broken=json.loads(json.dumps(self.feed))
         broken["daily"][0]["commands"]=["rm"]

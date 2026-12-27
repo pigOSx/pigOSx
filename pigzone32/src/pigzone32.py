@@ -10,39 +10,49 @@ import core
 from stories import SECTORS
 
 CSS = b"""
-.zone-root { background-color: #10191a; color: #e7f2ef; }
-.zone-root label { color:#e7f2ef; }
-.zone-sidebar { background-color:#172524; border-radius:14px; padding:16px; }
-.zone-root .section { color:#a0c9b8; font-weight:bold; font-size:11px; }
-.zone-root .brand { font-size:26px; font-weight:bold; color:#f0fff2; }
-.zone-root .heading { font-size:30px; font-weight:bold; color:#f0fff2; }
-.zone-root .story-title { font-size:23px; font-weight:bold; color:#effff0; }
-.zone-root .narrative { font-size:15px; }
-.zone-root .dialogue { font-size:15px; font-weight:bold; color:#b6f38b; }
-.zone-root .subtitle { color:#9bb9ae; font-size:13px; }
-.zone-root .warning { color:#ffb6ca; font-weight:bold; }
-.zone-root .number { color:#b6f38b; font-size:21px; font-weight:bold; }
-.zone-root .panel { background-color:#1a2d29; border:1px solid #315148; border-radius:14px; padding:18px; }
-.zone-root .result { background-color:#3a2540; border:1px solid #a3698c; border-radius:12px; padding:14px; }
-.zone-root button { background-image:none; background-color:#243c35; border:1px solid #41675a; color:#e7f2ef; border-radius:8px; padding:10px 12px; text-shadow:none; box-shadow:none; }
-.zone-root button label { color:#e7f2ef; font-weight:bold; }
-.zone-root button:hover { background-color:#365449; }
-.zone-root button:disabled { background-color:#1c302c; color:#77948a; }
-.zone-root .primary { background-color:#b6f38b; border-color:#b6f38b; }
-.zone-root .primary label { color:#182c22; }
-.zone-root .primary:hover { background-color:#d3fbb9; }
-.zone-root entry { background:#1b2b28; color:#e7f2ef; border:1px solid #41675a; }
-.zone-root list { background:#182925; }
-.zone-root row { border-bottom:1px solid #355046; padding:8px; }
-.zone-root row:selected { background:#365449; }
-.zone-root .active { background-color:#3b5f50; border-color:#a6e990; }
-.zone-root scrollbar { background:#172524; }
+.zone-root, window.zone-window, .zone-root viewport { background-color:#0b1021; color:#f1f5ff; }
+.zone-root label { color:#f1f5ff; text-shadow:none; }
+.zone-root .command-header { background-color:#141e36; border:1px solid #354c77; border-radius:16px; padding:16px; }
+.zone-root .zone-sidebar { background-color:#121b30; border:1px solid #2e4162; border-radius:14px; padding:12px; }
+.zone-root .section { color:#b6c8ed; font-weight:bold; font-size:12px; }
+.zone-root .brand { font-size:30px; font-weight:bold; color:#f6f7ff; }
+.zone-root .heading { font-size:30px; font-weight:bold; color:#f6f7ff; }
+.zone-root .story-title { font-size:25px; font-weight:bold; color:#ffffff; }
+.zone-root .narrative { font-size:17px; color:#f1f5ff; }
+.zone-root .dialogue { font-size:18px; font-weight:bold; color:#ffe3a5; }
+.zone-root .speech { background-color:#30273d; border-left:4px solid #ffc96f; border-radius:8px; padding:15px; }
+.zone-root .subtitle { color:#bdcae5; font-size:13px; }
+.zone-root .warning { color:#ffc96f; font-weight:bold; font-size:14px; }
+.zone-root .number { color:#9fefff; font-size:19px; font-weight:bold; }
+.zone-root .status-panel { background-color:#172743; border:1px solid #456999; border-radius:12px; padding:13px 15px; }
+.zone-root .panel { background-color:#19243a; border:1px solid #394d73; border-radius:15px; padding:20px; }
+.zone-root .result { background-color:#2b2042; border:1px solid #b6a1ff; border-radius:14px; padding:17px; }
+.zone-root button { background-image:none; background-color:#202e49; border:1px solid #476184; color:#f1f5ff; border-radius:9px; padding:11px 13px; text-shadow:none; box-shadow:none; }
+.zone-root button label { color:#f1f5ff; font-weight:bold; font-size:14px; }
+.zone-root button:hover { background-color:#354766; border-color:#9fefff; }
+.zone-root button:focus { border-color:#f8eab9; }
+.zone-root button:disabled { background-color:#202a3c; color:#aab8d2; }
+.zone-root .primary { background-color:#a6e9ff; border-color:#a6e9ff; }
+.zone-root .primary label { color:#0e2035; }
+.zone-root .primary:hover { background-color:#d3f5ff; }
+.zone-root .choice { background-color:#243654; border-color:#647fa5; padding:13px 15px; }
+.zone-root .choice label { font-size:16px; }
+.zone-root .choice:hover { background-color:#3a5074; border-color:#b4edff; }
+.zone-root .active { background-color:#273d65; border-color:#a6e9ff; }
+.zone-root .active label { color:#b9f1ff; }
+.zone-root entry { background:#19243a; color:#f1f5ff; border:1px solid #547194; }
+.zone-root list, .zone-root notebook, .zone-root notebook header, .zone-root notebook stack { background-color:#19243a; color:#f1f5ff; }
+.zone-root row { border-bottom:1px solid #394d73; padding:8px; }
+.zone-root row:selected { background:#354766; }
+.zone-root scrollbar { background:#0d162a; }
+.zone-root scrollbar slider { background:#7186ad; border:2px solid #0d162a; min-height:32px; min-width:8px; border-radius:8px; }
+.zone-root expander { color:#bdcae5; }
 """
 
 def gui(smoke=False):
     import gi
     gi.require_version("Gtk","3.0")
-    from gi.repository import Gtk, Gdk, GLib, Gio
+    from gi.repository import Gtk, Gdk, GLib, Gio, Pango
     if not Gtk.init_check()[0]:
         print("pigZone32 : aucune session graphique GTK accessible.",file=sys.stderr)
         return 2
@@ -50,6 +60,8 @@ def gui(smoke=False):
     def label(text="",cls=None):
         w=Gtk.Label(label=text,xalign=0)
         w.set_line_wrap(True)
+        w.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        w.set_max_width_chars(94 if cls in ("narrative","dialogue") else 70)
         if cls:w.get_style_context().add_class(cls)
         return w
 
@@ -62,15 +74,19 @@ def gui(smoke=False):
         parent.pack_start(child,expand,expand,0);return child
 
     def button(text,cb,cls=None):
-        w=Gtk.Button(label=text)
+        w=Gtk.Button()
+        child=label(text)
+        child.set_xalign(0 if cls=="choice" else 0.5)
+        w.add(child)
         if cls:w.get_style_context().add_class(cls)
         w.connect("clicked",cb);return w
 
     class Window(Gtk.ApplicationWindow):
         def __init__(self,app):
             super().__init__(application=app,title="pigZone32 — Centre de recherche")
-            self.set_default_size(1120,760)
-            self.set_size_request(760,520)
+            self.set_default_size(1220,820)
+            self.set_size_request(760,490)
+            self.get_style_context().add_class("zone-window")
             self.set_icon_name("pigzone32")
             self.feed,self.origin=core.latest_local()
             self.view="jour";self.story,self.story_origin=core.daily(self.feed)
@@ -78,18 +94,20 @@ def gui(smoke=False):
             self.nav={}
             self.provider=Gtk.CssProvider();self.provider.load_from_data(CSS)
             Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),self.provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-            root=box(0, "zone-root");root.set_border_width(14);self.add(root)
-            head=box(13,vertical=False)
+            root=box(10, "zone-root");root.set_border_width(14);self.add(root)
+            head=box(14,"command-header",vertical=False)
             image=Gtk.Image.new_from_icon_name("pigzone32",Gtk.IconSize.DIALOG)
             image.set_pixel_size(64);add(head,image)
-            title=box(2);add(title,label("pigZone32","brand"));add(title,label("Centre de Recherche Nucléaire et d’Insémination Porcine","subtitle"));add(head,title,True)
+            title=box(3);add(title,label("pigZone32","brand"));add(title,label("Centre de Recherche Nucléaire et d’Insémination Porcine","subtitle"));add(title,label("ZONE 32  ·  CAUSSENS  ·  FICTION SATIRIQUE","section"));add(head,title,True)
             add(head,button("À propos",self.about))
             add(root,head)
-            add(root,label("SIMULATION SATIRIQUE  •  PRÉSIPAUTÉ DE CAUSSENS  •  DOSSIERS FICTIFS","warning"))
-            main=box(14,vertical=False);main.set_margin_top(12);add(root,main,True)
-            sidebar=box(8,"zone-sidebar");sidebar.set_size_request(212,-1);add(main,sidebar)
+            main=box(14,vertical=False);add(root,main,True)
+            side_scroll=Gtk.ScrolledWindow()
+            side_scroll.set_policy(Gtk.PolicyType.NEVER,Gtk.PolicyType.AUTOMATIC)
+            side_scroll.set_size_request(226,-1);add(main,side_scroll)
+            sidebar=box(8,"zone-sidebar");side_scroll.add(sidebar)
             add(sidebar,label("POSTE DE CONTRÔLE","section"))
-            menu=[("jour","Le bordel du jour"),("laboratoire","Laboratoire porcin"),("antenne","Antenne martienne"),("terrain","La campagne en folie"),("bureau","Bureau des conneries"),("cantine","Cantine contaminée"),("canon","Registre officiel"),("archives","Archives locales")]
+            menu=[("jour","Le bordel du jour"),("laboratoire","Labo des culs savants"),("antenne","S.O.S. Martiens"),("terrain","Purin & campagne"),("bureau","Bureau des conneries"),("cantine","Cantoche de l’enfer"),("canon","Registre officiel"),("archives","Archives locales")]
             for key, name in menu:
                 w=button(name,lambda _w,k=key:self.navigate(k))
                 w.set_halign(Gtk.Align.FILL);self.nav[key]=w;add(sidebar,w)
@@ -98,7 +116,13 @@ def gui(smoke=False):
             self.sync=add(sidebar,button("Actualiser l’univers",lambda *_:self.refresh()))
             self.sync_status=add(sidebar,label(self.origin,"subtitle"))
             scroll=Gtk.ScrolledWindow();scroll.set_policy(Gtk.PolicyType.NEVER,Gtk.PolicyType.AUTOMATIC);add(main,scroll,True)
-            self.content=box(12);self.content.set_border_width(3);scroll.add(self.content)
+            self.scroll=scroll
+            self.content=box(15);self.content.set_border_width(4);scroll.add(self.content)
+            def limit_width(_widget,allocation):
+                margin=max(4,(allocation.width-1050)//2)
+                if self.content.get_margin_start()!=margin:
+                    self.content.set_margin_start(margin);self.content.set_margin_end(margin)
+            scroll.connect("size-allocate",limit_width)
             footer=box(8,vertical=False);footer.set_margin_top(10)
             self.footer=add(footer,label("Contenus fictifs — aucune expérience réelle.","subtitle"),True)
             add(footer,label("v"+core.VERSION+"  •  "+core.VERSION_DATE,"subtitle"));add(root,footer)
@@ -158,31 +182,44 @@ def gui(smoke=False):
             elif self.view=="archives":self.archive_view()
             else:self.story_view()
             self.content.show_all()
+            self.scroll.get_vadjustment().set_value(0)
 
         def heading(self,title,subtitle):
             add(self.content,label(title,"heading"));add(self.content,label(subtitle,"subtitle"))
 
         def story_view(self):
             s=self.story
-            self.heading("En direct de Caussens" if self.view=="jour" else SECTORS[self.view],self.story_origin+"  •  "+s["date"])
-            add(self.content,label(s["level"]+"  ·  "+SECTORS[s["sector"]],"warning"))
-            report=box(11,"panel")
+            self.heading("Le bordel du jour" if self.view=="jour" else SECTORS[self.view],self.story_origin+"  •  "+s["date"])
+            metrics=box(10,vertical=False)
+            status=box(5,"status-panel")
+            add(status,label("NIVEAU D’ALERTE","section"))
+            add(status,label(s["level"],"warning"));add(metrics,status,True)
+            sector=box(5,"status-panel")
+            add(sector,label("SECTEUR EN VRAC","section"))
+            add(sector,label(SECTORS[s["sector"]],"number"));add(metrics,sector,True)
+            add(self.content,metrics)
+            report=box(14,"panel")
+            add(report,label("DOSSIER "+s["id"].upper(),"section"))
             add(report,label(s["title"],"story-title"))
             scene, sep, reference = s["report"].partition("\n\nArchive officielle consultée")
             for paragraph in scene.split("\n\n"):
                 cell=label(paragraph,"dialogue" if paragraph.startswith("—") else "narrative")
                 cell.set_selectable(True)
-                add(report,cell)
+                if paragraph.startswith("—"):
+                    speech=box(4,"speech");add(speech,cell);add(report,speech)
+                else:add(report,cell)
             if sep:
-                add(report,label("Archive officielle consultée"+reference,"subtitle"))
+                details=Gtk.Expander(label="Liaisons avec les archives de Caussens")
+                info=label("Archive officielle consultée"+reference,"subtitle")
+                info.set_margin_top(8);details.add(info);add(report,details)
             add(self.content,report)
             if self.chosen is None:
-                add(self.content,label("Et maintenant, tu fais quoi ?","section"))
+                add(self.content,label("À toi de démerder cette cagade","story-title"))
                 for i,c in enumerate(s["choices"]):
-                    add(self.content,button(c["label"],lambda _w,n=i:self.decide(n),"primary" if i==0 else None))
+                    add(self.content,button(str(i+1)+"   "+c["label"],lambda _w,n=i:self.decide(n),"choice"))
             else:
-                result=box(9,"result")
-                add(result,label("ET LÀ, C’EST LE BORDEL…","warning"))
+                result=box(10,"result")
+                add(result,label("ET MAINTENANT, LE BORDEL EST COMPLET…","warning"))
                 add(result,label(s["choices"][self.chosen]["result"],"narrative"));add(self.content,result)
                 add(self.content,button("Pousser le bordel plus loin",self.follow_story,"primary"))
             add(self.content,button("Déclencher une autre connerie",self.new_story))
@@ -204,6 +241,12 @@ def gui(smoke=False):
             except (OSError,ValueError,TypeError):
                 self.footer.set_text("Impossible d’enregistrer la décision. Les archives n’ont pas été écrasées.")
             self.render()
+            def scroll_result():
+                if not self.closed:
+                    adj=self.scroll.get_vadjustment()
+                    adj.set_value(max(0,adj.get_upper()-adj.get_page_size()))
+                return False
+            GLib.idle_add(scroll_result)
 
         def canon_view(self):
             c=self.feed["canon"]
@@ -261,6 +304,7 @@ def gui(smoke=False):
             if smoke:GLib.idle_add(self.exercise,win)
         def exercise(self,win):
             try:
+                win.resize(900,600)
                 for key in SECTORS:
                     win.navigate(key)
                     assert win.story["sector"]==key

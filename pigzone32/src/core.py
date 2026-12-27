@@ -9,7 +9,7 @@ import urllib.request
 from urllib.parse import urlsplit
 from stories import SECTORS, generate, followup as next_episode
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 VERSION_DATE = "2026-12-27"
 URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/live.json"
 GROUP = "https://www.facebook.com/groups/182669237891358"
@@ -111,7 +111,11 @@ def latest_local():
     bundled=bundled_feed()
     try:
         cached=validate_feed(read_json(cache_path()))
-        if cached["canon"]["revision"]>=bundled["canon"]["revision"] and cached["edition"]>=bundled["edition"]:
+        if (cached["canon"]["revision"]>=bundled["canon"]["revision"]
+                and cached["edition"]>=bundled["edition"]
+                and (cached["canon"]["revision"]>bundled["canon"]["revision"]
+                     or cached["edition"]>bundled["edition"]
+                     or all(s["id"].startswith("z32-v3-") for s in cached["daily"]))):
             return cached,"Dernière édition GitHub en cache"
     except (OSError,ValueError,TypeError): pass
     return bundled,"Édition embarquée"

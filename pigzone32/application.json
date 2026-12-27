@@ -1,1 +1,8 @@
-{"name": "pigZone32", "component": "pigZone32", "description": "Centre de Recherche Nucléaire et d’Insémination Porcine, simulation satirique", "publisher": "pigOSx", "date": "2026-12-27", "changelog": "Version 0.2.0 : scènes rurales et martiennes vivantes, dialogues grossiers, 25 épisodes à variantes, choix spécifiques et suites interactives ; registre et renouvellement GitHub conservés."}
+{
+  "name": "pigZone32",
+  "component": "pigZone32",
+  "description": "Centre de Recherche Nucléaire et d’Insémination Porcine, simulation satirique",
+  "publisher": "pigOSx",
+  "date": "2026-12-27",
+  "changelog": "Version 0.3.0 : 50 incidents, dialogues ruraux et orduriers entièrement renforcés, poste de contrôle lunaire bleu nuit, texte agrandi et contrasté, décisions et suites plus lisibles ; renouvellement GitHub et archives conservés."
+}
