@@ -22,6 +22,10 @@ La livraison vise une image ISO essayable depuis une clé USB ainsi qu'une insta
 6. Rendre la version stable visible dans le catalogue et dans les Releases.
 7. Le poste utilisateur vérifie les mises à jour APT. L'installation automatique des paquets pigOSx nécessite l'activation explicite par l'utilisateur, et une configuration limitée à l'origine officielle pigOSx.
 
+## Engagement de maintenance
+
+Toutes les applications pig distribuées publiquement, quel que soit le profil choisi, devront rejoindre le mécanisme de mise à jour automatique des versions stables. Un utilisateur pourra suspendre l'automatisation. Les versions pilotes restent exclues ; aucune application installée ne doit cesser de recevoir ses mises à jour parce que le profil a changé. La publication d'une nouvelle version stable exige les vérifications, tests, métadonnées et signature nécessaires. Les mécanismes de maintenance Linux Mint restent indépendants et intacts.
+
 ## Sécurité et limites
 
 - APT est la source de confiance pour l'authentification des paquets, pas le fichier JSON public.

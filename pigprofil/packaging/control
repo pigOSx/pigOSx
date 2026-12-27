@@ -1,0 +1,10 @@
+Package: pigprofil
+Version: 0.1.0
+Architecture: all
+Section: utils
+Priority: optional
+Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0
+Maintainer: pigOSx
+Description: Assistant de profil pour pigOSx sur Linux Mint
+ Choisit localement un ensemble de recommandations d'applications.
+ Ne télécharge, n'installe ni ne supprime aucune autre application.

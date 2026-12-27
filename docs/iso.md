@@ -9,6 +9,7 @@ Une image installable et essayable en mode live, construite à partir d'une imag
 - [ ] Inventorier uniquement les éléments publics à récupérer du poste de référence : thèmes, logos, fonds, lanceurs et code des applications pig. Exclure les courriels, comptes, historiques, identifiants, clés et paramètres personnels.
 - [ ] Choisir une version officielle de Linux Mint encore prise en charge, documenter sa référence et vérifier la signature et l'empreinte de l'image d'origine.
 - [ ] Construire la couche pigOSx sous forme de composants installables, avec versions, dépendances, licences et procédures de retrait.
+- [ ] Intégrer pigProfil afin de proposer un choix de profil au premier démarrage après installation ; vérifier le changement de profil ultérieur sans suppression ni réinstallation des applications.
 - [ ] Installer ces composants sur une machine virtuelle issue de l'image officielle, sans modifier les dépôts ou le gestionnaire de mises à jour de Mint.
 - [ ] Automatiser la construction de l'image personnalisée dans un environnement isolé et reproductible. Vérifier les licences et règles d'usage des marques avant redistribution.
 - [ ] Vérifier le démarrage UEFI et, lorsque pris en charge, le BIOS hérité ; documenter les limites et tester sur plusieurs configurations Intel/AMD.

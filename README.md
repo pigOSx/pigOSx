@@ -17,6 +17,8 @@ Le socle initial cible les PC Intel et AMD 64 bits. La compatibilité de chaque 
 
 ## Les applications
 
+- **[pigProfil](pigprofil/README.md)** : assistant de profil modifiable à tout moment (pilote disponible pour test, non stable).
+- **pigZone32** : projet d'application satirique et fictive du centre de recherche caussensois.
 - **pigHub** : catalogue et accès aux applications.
 - **pigUpdate** : gestion des mises à jour propres à pigOSx.
 - **pigRepair** : diagnostic, sauvegarde et restauration avant intervention.

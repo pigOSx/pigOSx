@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=pigProfil – premier démarrage
+Comment=Choisir son profil au premier démarrage de pigOSx
+Exec=pigprofil --first-run
+Icon=preferences-desktop-personal
+Terminal=false
+NoDisplay=true

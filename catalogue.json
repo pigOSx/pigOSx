@@ -142,6 +142,20 @@
       "description": "Musique",
       "status": "not_published",
       "stable": null
+    },
+    {
+      "id": "pigprofil",
+      "name": "pigProfil",
+      "description": "Assistant de sélection des profils",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigzone32",
+      "name": "pigZone32",
+      "description": "Simulation satirique et fictive du centre de recherche nucléaire et porcin",
+      "status": "not_published",
+      "stable": null
     }
   ]
 }

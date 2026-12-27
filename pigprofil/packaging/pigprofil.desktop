@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=pigProfil
+Comment=Choisir les applications recommandées selon votre profil
+Exec=pigprofil
+Icon=preferences-desktop-personal
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupNotify=true
