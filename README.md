@@ -46,3 +46,9 @@ python3 -m unittest discover -s tests -v
 ```
 
 Le catalogue n'est pas une source de confiance pour exécuter des programmes. Les futures mises à jour s'appuieront sur des paquets et métadonnées APT authentifiés.
+
+## Versions et mises à jour des applications
+
+- [Norme commune de toutes les applications pig](docs/application-standard.md)
+- [pigHub Central — pilote](pighub/README.md)
+- [Catalogue des constructions validées](versions.json), généré par GitHub Actions après les tests.

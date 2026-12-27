@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Versions et mises à jour — pigHub
+Comment=Catalogue central des versions
+Exec=/usr/bin/pighub-central
+Icon=pighub-central
+Categories=System;Settings;
+X-PigOSx-Version=0.1.0
+Terminal=false

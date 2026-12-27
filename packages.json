@@ -6,6 +6,12 @@
       "source": "pigprofil",
       "package": "pigprofil",
       "channel": "pilot"
+    },
+    {
+      "id": "pighub",
+      "source": "pighub",
+      "package": "pighub-central",
+      "channel": "pilot"
     }
   ]
 }
