@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "edition": "2026-12-21",
+  "edition": "2026-12-28",
   "canon": {
     "schema_version": 1,
     "revision": 1,
@@ -333,170 +333,170 @@
   },
   "daily": [
     {
-      "id": "z32-v3-93813e8de0e9df",
-      "date": "2026-12-21",
-      "sector": "cantine",
-      "level": "CAGADE COSMIQUE",
-      "title": "Le flan qui a l'odeur du fond de culotte",
-      "location": "le Présimarché",
-      "witness": "Boris de la Soucoupe, assistant martien",
-      "report": "À l'heure du casse-croûte, à Caussens. On entend une poule râler et une chaise grincer comme un vieux portail.\n\nLe chef présente un flan dessin animé couleur vert de chaussette. Il dégage une odeur fictive si dégueulasse qu'un rideau ferme ses propres narines. Une mouche demande à être mutée pour raisons de santé morale.\n\n— Boudiou ! Ce flan sent le slip d'un cantonnier après huit heures à curer la fosse ! Y a même la cuillère qui demande un masque !\n\nLe flan obtient une note de 19 sur 20 en résistance au bon goût et commence à se prendre pour un dessert gastronomique.\n\nLes bottes du chef de service font prout dans la flaque. Le centre attend votre décision.\n\nArchive officielle consultée : « Zone 32 et ballon-sonde ». Rapprochement fictif.\nPersonnage du registre en liaison : Blanche Démoreange (Figure des archives).",
-      "choices": [
-        {
-          "label": "Le recycler en personnage de série",
-          "result": "Le flan signe un contrat de télévision et annonce qu'il ne veut plus être mangé, seulement admiré de loin.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
-        },
-        {
-          "label": "Organiser une dégustation de mots, pas d'aliments",
-          "result": "Le jury goûte les adjectifs « ignoble », « immonde » et « merdique ». Le dernier obtient l'AOC caussensoise du dégoût imaginaire.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
-        },
-        {
-          "label": "Lui délivrer un diplôme de flan de concours",
-          "result": "Le flan se présente à Miss Dessert. Le podium est équipé d'un grand panneau fictif « Fermer les narines ».\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-08f103fc822f1e",
-      "date": "2026-12-22",
-      "sector": "antenne",
-      "level": "PET DIPLOMATIQUE",
-      "title": "Saturne a perdu son anneau dans les chiottes",
-      "location": "le Centre de Recherche",
-      "witness": "Josiane Pissefroid, inspectrice fictive du ridicule",
-      "report": "Au premier café, à Caussens. Un tracteur passe dehors et un chien aboie contre une poubelle.\n\nL'anneau de Saturne flotte au fond de la cuvette de la soucoupe. Le commandant alien dit qu'il a confondu la galaxie et le dessous de verre de l'apéro. La cuvette veut être reconnue comme nouvelle lune.\n\n— Oh putain de branleur cosmique ! Tu t'es même pas essuyé les antennes et tu nous demandes de retrouver ta putain de planète !\n\nUne planète miniature sort du réservoir et se plaint des conditions de logement.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Le porte-avions sans mer ». Rapprochement fictif.\nPersonnage du registre en liaison : Gwenaël Vinci-Leborgne (Personnage historique).",
-      "choices": [
-        {
-          "label": "Organiser un apéro de réconciliation",
-          "result": "La galaxie se met à tourner à l'envers. Le dessous de verre est sacré Grand Amiral du Ricard imaginaire.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
-        },
-        {
-          "label": "Reconnaître la cuvette comme satellite",
-          "result": "Elle obtient un drapeau à fond blanc et douze ambassadeurs en brosse à chiottes.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
-        },
-        {
-          "label": "Déclarer Saturne célibataire",
-          "result": "Jupiter propose une bague en carton, mais l'anneau fait aussitôt une demande de divorce pour faute de gravité.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-fa45a16d26d61c",
-      "date": "2026-12-23",
+      "id": "z32-v3-773724008c672c",
+      "date": "2026-12-28",
       "sector": "bureau",
-      "level": "BORDEL INTERSIDÉRAL",
-      "title": "Le dossier a demandé une prime de trouduc",
-      "location": "le porte-avions sans mer",
+      "level": "TRUANDERIE DU FUMIER",
+      "title": "Le ministère de la putain de Virgule",
+      "location": "la grand-rue de Caussens",
+      "witness": "Boris de la Soucoupe, assistant martien",
+      "report": "Au moment de la belote, à Caussens. Quelqu'un crie « atout » ; le laboratoire répond « merde ».\n\nUn décret a été refusé à cause d'une virgule placée entre 'merde' et 'alors'. Pour résoudre le problème, la Présipauté imagine un ministère entier de la virgule, avec trois armoires et quatre secrétaires en papier.\n\n— Merde de virgule ! On est à deux doigts d'avoir un ministre délégué aux couilles du point-virgule !\n\nLa virgule se déclare indépendante et veut un drapeau dont elle sera la seule image.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Des gambas dans les lits ». Rapprochement fictif.\nPersonnage du registre en liaison : Bernard Dette (Personnage historique).",
+      "choices": [
+        {
+          "label": "Reconnaître l'indépendance de la virgule",
+          "result": "Elle fait payer un droit de passage à chaque phrase. Le point-virgule dépose un dossier pour devenir son Premier ministre.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
+        },
+        {
+          "label": "Demander l'arbitrage du point d'exclamation",
+          "result": "Le point d'exclamation tape du poing virtuel. Toute la pièce se met à parler en majuscules jusqu'à l'heure du café.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+        },
+        {
+          "label": "Supprimer la virgule fictive du décret",
+          "result": "Le décret reste bloqué parce que le mot 'virgule' contient une virgule conceptuelle. Le ministère crée un comité du bordel syntaxique.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-75b9619d98097e",
+      "date": "2026-12-29",
+      "sector": "cantine",
+      "level": "COUILLE DANS LE POTAGE",
+      "title": "Le fromage pue jusque dans le futur",
+      "location": "la Zone 32",
       "witness": "Gwenaël Vinci-Leborgne",
-      "report": "Après le repas du dimanche fictif, à Caussens. Une sieste collective menace de s'étendre jusqu'à mercredi.\n\nUn parapheur est allé tout seul aux ressources humaines. Il veut une prime au motif qu'il est rempli de conneries depuis vingt-deux ans. L'intercalaire s'est constitué partie civile pour usure des oreilles.\n\n— Ah con de classeur ! Si on payait les dossiers au kilo de foutaises, on pourrait racheter les anneaux de Saturne !\n\nLa calculatrice se met à décompter les pages au rythme des insultes du standard.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nPersonnage du registre en liaison : Pr Éléonore Brésin (Chercheuse du Centre).",
+      "report": "Au cul du tracteur, à Caussens. Le standard fait un bruit de botte qu'on retire du purin.\n\nUn fromage possède une odeur tellement malpolie qu'elle arrive deux jours avant lui. Une mouche de 2047 téléphone pour se plaindre de son salon. Le papier d'emballage a déjà pris des vacances dans le passé.\n\n— Putain, il sent le cul de mule dans une chambre à coucher fermée depuis la guerre des boutons ! Même demain s'est barré en courant !\n\nLe calendrier refuse d'afficher la date de péremption, qui l'a insulté.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Augustine dit non à la fibre ». Rapprochement fictif.\nPersonnage du registre en liaison : Pascal Ladouane (Professeur principal de Kévin).",
       "choices": [
         {
-          "label": "Créer un index de connerie administrative",
-          "result": "L'index déborde de la première page et devient un ministère sans portefeuille mais avec sept armoires.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
+          "label": "Créer l'AOC Fesses du Temps",
+          "result": "Le syndicat du lait réclame un logo et un certificat de bon voisinage avec les narines.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         },
         {
-          "label": "Promouvoir l'intercalaire",
-          "result": "Il sépare avec fierté les problèmes non résolus des problèmes qu'on a oubliés.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
+          "label": "Envoyer une excuse dans le futur",
+          "result": "La lettre revient avec la mention : demain est absent pour cause de fromage.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         },
         {
-          "label": "Verser la prime en trombones",
-          "result": "Le parapheur ouvre une banque de trombones et exige un taux d'intérêt par courbure.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
+          "label": "Proposer le fromage à Neptune",
+          "result": "Neptune demande un bulletin de météo olfactive et la planète s'installe derrière Saturne pour avoir la paix.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         }
       ]
     },
     {
-      "id": "z32-v3-2a9ea36e4194fe",
-      "date": "2026-12-24",
-      "sector": "laboratoire",
-      "level": "TRUANDERIE DU FUMIER",
-      "title": "Une crotte a le don d'ubiquité",
-      "location": "la Zone 32",
-      "witness": "Norbert Croûton, technicien des fréquences à la graisse",
-      "report": "Au moment de la belote, à Caussens. Quelqu'un crie « atout » ; le laboratoire répond « merde ».\n\nLa même crotte est simultanément sur le trottoir, dans un tiroir de laboratoire et sur une photo de mariage de 1932. Elle refuse de dire où elle paie ses impôts. Son ombre s'est inscrite au comité des fêtes.\n\n— Putain de merde quantique de mes deux ! Y en a une seule et j'ai l'impression d'avoir cinquante merdes à ramasser !\n\nChaque fois qu'on dit son nom, un autre exemplaire ouvre un compte bancaire au Luxembourg.\n\nLe reste du personnel vous regarde. « Allez, Président, démerdez-vous avec ça ! »\n\nArchive officielle consultée : « Zone 32 et ballon-sonde ». Rapprochement fictif.\nPersonnage du registre en liaison : Blanche Démoreange (Figure des archives).",
-      "choices": [
-        {
-          "label": "Déclarer la crotte patrimoine de l'espace-temps",
-          "result": "Elle est inscrite dans le patrimoine mondial des trucs qu'on préfère ne pas regarder.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
-        },
-        {
-          "label": "Faire le recensement des crottes",
-          "result": "Le compteur atteint un milliard puis demande d'aller chier. La commission prend sa place et se multiplie aussi.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
-        },
-        {
-          "label": "Envoyer son ombre à la mairie",
-          "result": "L'ombre ouvre un bureau des matières invisibles et fait payer son absence à l'heure.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-c633672003ea1f",
-      "date": "2026-12-25",
-      "sector": "antenne",
-      "level": "TRUANDERIE DU FUMIER",
-      "title": "Le trou noir dans le slip martien",
-      "location": "le rond-point imaginaire",
-      "witness": "Raymonde Lefort",
-      "report": "Au premier grouik de la matinée, à Caussens. Le fax imprime une photo de son propre cul en guise de bonjour.\n\nUn diplomate de la galaxie du Cassoulet débarque avec un slip qui absorbe les compliments mais recrache les insultes. Il veut faire homologuer le vêtement comme aspirateur de bureau.\n\n— C'est quoi ce foutu calbute intersidéral ? On y fout le conseil des ministres et ça fait même pas un pli, cette saloperie !\n\nLe caleçon se détache du diplomate sous forme de personnage de dessin animé et exige la présidence de la commission de propreté.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nPersonnage du registre en liaison : Blanche Démoreange (Figure des archives).",
-      "choices": [
-        {
-          "label": "Lui demander de parler gascon",
-          "result": "Il répond « adishatz, couillon cosmique » et aspire son propre accent. Le canton lui accorde un permis de causer.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
-        },
-        {
-          "label": "Élire le slip président de commission",
-          "result": "Le slip ouvre une séance à huis clos. Les comptes rendus sont uniquement composés de signes de ponctuation effrayés.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
-        },
-        {
-          "label": "Proposer un uniforme aux Martiens",
-          "result": "Le slip lance une ligne de vêtements pour chaises de bureau. Un siège se proclame influenceur intergalactique.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-7f41bb20b52fe4",
-      "date": "2026-12-26",
+      "id": "z32-v3-9c7703a9cb4de4",
+      "date": "2026-12-30",
       "sector": "cantine",
-      "level": "CAGADE COSMIQUE",
-      "title": "Le boudin qui demande sa mère",
-      "location": "la sortie vers Condom",
-      "witness": "Jean-Fifi Delatruie",
-      "report": "Entre deux réunions, à Caussens. Un agent de la Présipauté demande si tout ce cirque compte comme heures supplémentaires.\n\nLe boudin imaginaire du jour pleurniche dans son assiette. Il appelle sa maman et demande pourquoi les purées le regardent. Le dessert, une pomme qui dit des gros mots, refuse de partager le plateau.\n\n— Putain, j'étais venu me remplir la panse, pas servir de père adoptif à un boudin qui chiale dans son jus !\n\nLe boudin se réclame du Syndicat des Saucisses Inquiètes et veut un psychologue payé en cornichons.\n\nTout le monde attend votre décision, sauf le cochon qui attend son casse-croûte.\n\nArchive officielle consultée : « Le Gros Porc Caussensois ». Rapprochement fictif.\nPersonnage du registre en liaison : Kévin Dubail (Collaborateur du Centre).",
+      "level": "NIVEAU TROU DE BALLE",
+      "title": "La saucisse de Toulouse a fait une crise de nouilles",
+      "location": "le PrésiBazar",
+      "witness": "Marcel Vopillo",
+      "report": "Pendant l'apéro, à Caussens. Un verre de l'apéritif fictif du village tremble de honte sur une table en Formica.\n\nUne saucisse pointe ses deux bouts vers le plafond et déclare qu'elle est une nouille qui s'ignore. Elle réclame une casserole à son nom, un diplôme de spaghetti et trois litres de sauce imaginaires pour sa cérémonie de remise.\n\n— Té, espèce de nouille à viande ! Tu vas pas nous faire une conférence sur ton trou de saucisse entre le fromage et le café !\n\nLa passoire réclame le titre de présidente de l'univers des pâtes qui se prennent pour autre chose.\n\nLe registre officiel ouvert à la page 32 affiche : « Ça, c'est une sacrée couille dans le potage. À trancher. »\n\nArchive officielle consultée : « Le grand magasin pigazar ». Rapprochement fictif.\nPersonnage du registre en liaison : Hamza la Douane (Stagiaire dans le récit caussensois).",
       "choices": [
         {
-          "label": "Organiser un regroupement familial des boudins",
-          "result": "Deux andouillettes adoptent le boudin. La purée devient marraine et réclame des chaussures adaptées aux assiettes.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+          "label": "Élire la passoire présidente des nouilles",
+          "result": "Elle parle de transparence absolue. Toutes ses promesses passent à travers ses trous.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
         },
         {
-          "label": "Mettre le menu en grève",
-          "result": "Le menu entraîne toutes les fourchettes dans une manifestation silencieuse. Les couteaux réclament un rendez-vous de conciliation.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
+          "label": "Décerner le diplôme de spaghetti",
+          "result": "La saucisse reçoit sa toque en macaron. Le jury oublie de la faire cuire parce qu'il est déjà au café.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
         },
         {
-          "label": "Lui offrir une médaille de boudin courageux",
-          "result": "Le boudin refuse la médaille parce qu'elle lui rappelle un rond de saucisson. Il a droit à une journée de repos sur une planche imaginaire.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Créer une école de charcuterie philosophique",
+          "result": "Le premier cours porte sur le sens des deux bouts. Un boudin abandonne et ouvre une école de danse.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
         }
       ]
     },
     {
-      "id": "z32-v3-077877d1733a62",
-      "date": "2026-12-27",
-      "sector": "bureau",
-      "level": "CAGADE COSMIQUE",
-      "title": "Le formulaire Cerfa pour péter au marché",
-      "location": "la Zone 32",
-      "witness": "Boris de la Soucoupe, assistant martien",
-      "report": "Au cul du tracteur, à Caussens. Le standard fait un bruit de botte qu'on retire du purin.\n\nUn employé fictif ouvre un guichet pour déclarer les flatulences publiques. Le formulaire fait 32 pages, 31 réservées au cul et une au nom. Un tampon ne fonctionne que quand on lui dit qu'il est beau.\n\n— Mais foutez-moi la paix avec vos Cerfa du trou de balle ! Je vais pas demander l'autorisation à mon préfet pour lâcher une caisse !\n\nLe premier dossier est refusé pour « manque de précision directionnelle ». Un formulaire de rectification de bruit est émis.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nPersonnage du registre en liaison : Président Jean Beyrie (Autorité suprême de la Présipauté).",
+      "id": "z32-v3-53675e19df9fe7",
+      "date": "2026-12-31",
+      "sector": "terrain",
+      "level": "BORDEL INTERSIDÉRAL",
+      "title": "Le sanglier ne veut pas rendre les clés du tracteur",
+      "location": "le Présimarché",
+      "witness": "Raymonde Lefort",
+      "report": "Au premier café, à Caussens. Un tracteur passe dehors et un chien aboie contre une poubelle.\n\nUn sanglier en gilet de chasse a pris le tracteur imaginaire du comité des fêtes. Il ne conduit pas : il est assis dessus et traite tous les engins agricoles de merdes à roulettes. Le tracteur trouve ça un peu vexant.\n\n— Descends de ce foutu tracteur, couille de sanglier à roulettes ! Tu vas nous labourer le Gers en marche arrière !\n\nLe sanglier présente un permis délivré par un chêne du Gers, signé de trois glands et d'une crotte de lapin.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nPersonnage du registre en liaison : Gwenaël Vinci-Leborgne (Personnage historique).",
       "choices": [
         {
-          "label": "Créer la déclaration simplifiée du pet",
-          "result": "On réduit le formulaire à 18 pages, mais on ajoute une enveloppe et une photo d'identité du bruit. Le service affirme avoir gagné du temps.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+          "label": "Vérifier le permis auprès du chêne",
+          "result": "Le chêne reconnaît sa signature mais refuse de payer l'amende : il est enraciné à titre permanent. Le sanglier demande un recours devant les haies.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
         },
         {
-          "label": "Dissoudre le guichet fictif",
-          "result": "Le guichet se transforme en guichet chargé de vérifier la dissolution des guichets. La paperasse se reproduit spontanément dans l'armoire.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+          "label": "Négocier la restitution des clés",
+          "result": "Le sanglier veut un panier de glands labellisés Présipauté. Il repart à pied en insultant les feux rouges, qui n'existent même pas dans son champ.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
         },
         {
-          "label": "Envoyer le formulaire au syndicat des cochons",
-          "result": "Les cochons le retournent avec un commentaire : « On cotise déjà à la caisse de retraite du groin, démerdez-vous ».\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+          "label": "Lui créer une licence de tracteur d'honneur",
+          "result": "Il devient moniteur de conduite statique. La première leçon consiste à ne jamais bouger, puis dire que c'est la faute du carburant.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-b22148ec08ac49",
+      "date": "2027-01-01",
+      "sector": "cantine",
+      "level": "NIVEAU TROU DE BALLE",
+      "title": "Les pruneaux demandent la fermeture anticipée des cabinets",
+      "location": "le Centre de Recherche",
+      "witness": "Fulbert Caniveau",
+      "report": "Après le repas du dimanche fictif, à Caussens. Une sieste collective menace de s'étendre jusqu'à mercredi.\n\nDes pruneaux en béret installés dans un plat dessiné ont ouvert un bureau de réservation de cabinets. Ils refusent de laisser passer les figues qui ont réservé la veille et exigent un supplément le dimanche.\n\n— Merde alors ! On va bientôt prendre rendez-vous sur trois générations pour aller chier après le dessert !\n\nUn pruneau brandit un ticket numéroté 32 et se proclame Directeur Général de la Chiasse Administrative.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Le couvre-œuf invisible ». Rapprochement fictif.\nPersonnage du registre en liaison : Jean-Fifi Delatruie (Personnage historique).",
+      "choices": [
+        {
+          "label": "Décréter la journée du cabinet libre",
+          "result": "Le comité tamponne le décret sur une chasse d'eau en carton. Les pruneaux la rebaptisent « Comité de la Libération des Fesses ».\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+        },
+        {
+          "label": "Nommer un représentant des figues",
+          "result": "Les figues exigent une priorité en période de cours de la constipation quantique. Le comité propose un référendum sans question.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
+        },
+        {
+          "label": "Mettre les réservations sur un agenda fictif",
+          "result": "L'agenda accepte 87 créneaux dans un seul cabinet inexistant. Les pruneaux ont créé le premier embouteillage de PQ de l'histoire du Gers.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-6dd74af8fa1fd6",
+      "date": "2027-01-02",
+      "sector": "terrain",
+      "level": "BORDEL INTERSIDÉRAL",
+      "title": "L'escabeau sauvage refuse de travailler",
+      "location": "le local technique d'Energipoue",
+      "witness": "Raymonde Lefort",
+      "report": "Entre deux réunions, à Caussens. Un agent de la Présipauté demande si tout ce cirque compte comme heures supplémentaires.\n\nUn escabeau à trois pattes est assis au milieu d'un passage rural. Il dit que grimper dessus constitue une insulte à sa vie privée. Tout autour, des poules le regardent comme s'il venait de découvrir le feu.\n\n— Putain d'escabeau de mes deux ! T'es déjà pas foutu d'avoir quatre pattes et tu voudrais faire de la psychanalyse ?\n\nIl produit une carte professionnelle : psychologue diplômé des échelles dépressives.\n\nUne voix de la cour : « Si c'est pour foutre encore plus de merde, j'ai du temps jusqu'à midi. »\n\nArchive officielle consultée : « Le stage à la Présipauté ». Rapprochement fictif.\nPersonnage du registre en liaison : Momo Bercier (Personnage historique).",
+      "choices": [
+        {
+          "label": "Lui demander une consultation",
+          "result": "L'escabeau explique que notre problème vient d'un manque de hauteur. Il facture deux vis et un compliment sincère.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+        },
+        {
+          "label": "Faire venir un autre escabeau",
+          "result": "Les deux se traitent de tabourets ratés. Un troisième escabeau propose un congrès international des marches vexées.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+        },
+        {
+          "label": "Créer un refuge d'échelles",
+          "result": "Le refuge reçoit cinq chaises, deux tabourets et une poutre qui se prend pour un arbre. Les dons sont en chewing-gum imaginaire.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-2701d985719704",
+      "date": "2027-01-03",
+      "sector": "terrain",
+      "level": "TRUANDERIE DU FUMIER",
+      "title": "Le morse de l'étable veut du foin de mer",
+      "location": "le local technique d'Energipoue",
+      "witness": "Raymonde Lefort",
+      "report": "Pendant l'apéro, à Caussens. Un verre de l'apéritif fictif du village tremble de honte sur une table en Formica.\n\nUn morse à béret a pris pension dans l'étable. Il refuse le foin parce qu'il le trouve « pas assez salé », puis réclame une piscine municipale de 14 centimètres sur la place. Les vaches le regardent comme un cousin gênant.\n\n— Oh, couillon à moustaches de balai à chiottes ! Tu vois une mer quelque part entre les poules et le tas de fumier, toi ?\n\nLe morse ouvre un bureau des marées agricoles. Il prévoit la prochaine vague à 17 h 30 dans une bassine.\n\nUn fax sort de la machine : « Démerdez-vous sans nous. Signé : le bon sens, parti chier. »\n\nArchive officielle consultée : « Des gambas dans les lits ». Rapprochement fictif.\nPersonnage du registre en liaison : Marcel Vopillo (Personnage historique).",
+      "choices": [
+        {
+          "label": "Lui délivrer un diplôme de vache marine",
+          "result": "Les vaches exigent une carte de membre de la mer. Le morse est élu président de la Fédération des Bêtes Mal Placées.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
+        },
+        {
+          "label": "L'inviter au concours de belote",
+          "result": "Le morse mélange les cartes avec ses moustaches. Il invente l'atout « patate » et demande un deuxième apéritif fictif.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+        },
+        {
+          "label": "Lui financer une bassine officielle",
+          "result": "La bassine est inaugurée avec un ruban de trois mètres. Le morse demande un maître-nageur de la taille d'un champignon.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
         }
       ]
     }
