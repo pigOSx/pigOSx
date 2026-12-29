@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=pigVPN — indicateur
+Comment=Indicateur VPN sans connexion automatique
+Exec=/usr/bin/pigvpn --tray
+Icon=pigvpn
+Terminal=false
+OnlyShowIn=X-Cinnamon;Cinnamon;
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

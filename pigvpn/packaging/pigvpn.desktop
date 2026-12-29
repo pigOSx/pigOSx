@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=pigVPN
+Comment=Le monde à portée de groin — connexion VPN
+Exec=/usr/bin/pigvpn
+Icon=pigvpn
+Terminal=false
+Categories=Network;Security;
+StartupNotify=true
+StartupWMClass=org.pigosx.pigvpn
+X-PigOSx-Version=0.1.0

@@ -177,6 +177,13 @@
       "description": "Mesure animée du débit et de la qualité de connexion",
       "status": "not_published",
       "stable": null
+    },
+    {
+      "id": "pigvpn",
+      "name": "pigVPN",
+      "description": "Connexion VPN à la demande et choix de pays",
+      "status": "not_published",
+      "stable": null
     }
   ]
 }

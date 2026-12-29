@@ -1,0 +1,8 @@
+{
+  "name": "pigVPN",
+  "component": "pigVPN",
+  "description": "Client VPN de bureau multifournisseur, connexion à la demande",
+  "publisher": "pigOSx",
+  "date": "2026-12-29",
+  "changelog": "Pilote 0.1.0 Globe Trotter : Windscribe CLI (10 pays gratuits), profils WireGuard NetworkManager, globe animé, palette claire/sombre, indicateur Cinnamon, vérification volontaire de l’IP et intégration à pigSpeed. Aucun tunnel automatique. Le mode gratuit hide.me natif reste à valider."
+}

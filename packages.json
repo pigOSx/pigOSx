@@ -30,6 +30,12 @@
       "source": "pigspeed",
       "package": "pigspeed",
       "channel": "pilot"
+    },
+    {
+      "id": "pigvpn",
+      "source": "pigvpn",
+      "package": "pigvpn",
+      "channel": "pilot"
     }
   ]
 }
