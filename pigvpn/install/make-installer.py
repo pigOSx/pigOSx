@@ -5,7 +5,7 @@ import base64
 import hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='0.1.0'
+VERSION='0.1.1'
 DEB=(ROOT/'build'/f'pigvpn_{VERSION}_all.deb').read_bytes()
 HEADER='''#!/usr/bin/env python3
 """pigVPN Globe Trotter — installateur pilote de pigOSx, sans connexion VPN automatique."""
@@ -19,7 +19,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 '''
 BODY='''
 

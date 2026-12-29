@@ -1,23 +1,23 @@
-# pigVPN · Globe Trotter 0.1.0 (pilote)
+# pigVPN · Globe Trotter 0.1.1 (pilote)
 
 Interface GTK 3 native de pigOSx pour Linux Mint/Cinnamon. La fenêtre compacte affiche une carte animée, les dix pays gratuits Windscribe, le quota retourné par le moteur, le protocole et le vrai état de connexion. Le moteur, non pigVPN, réalise le chiffrement et les changements réseau.
 
 ## Installation
 
-Télécharger `install/pigVPN-0.1.0.py` depuis ce dépôt puis exécuter comme utilisateur normal :
+Télécharger `install/pigVPN-0.1.1.py` depuis ce dépôt puis exécuter comme utilisateur normal :
 
 ```bash
-/usr/bin/python3 "$(xdg-user-dir DOWNLOAD)/pigVPN-0.1.0.py"
+/usr/bin/python3 "$(xdg-user-dir DOWNLOAD)/pigVPN-0.1.1.py"
 ```
 
 L'installateur contient le paquet Debian pigVPN, installe les dépendances depuis APT et peut demander le mot de passe système. Il ne connecte aucun VPN. Dans pigVPN :
 
-1. Cliquer **Préparer** pour installer le CLI officiel Windscribe si absent. Cette étape utilise le paquet .deb livré via HTTPS par Windscribe, dont nom/architecture sont contrôlés, sans hachage ou signature indépendante du paquet éditeur. On peut aussi le télécharger soi-même depuis le site officiel. Ne pas installer le CLI et l'application graphique Windscribe côte à côte sans vérifier leur compatibilité.
-2. Après installation, cliquer à nouveau **Préparer**. Déconnecter NordVPN ou tout autre VPN avant cette étape, qui sauvegarde la configuration Windscribe puis applique le mode session : autoconnect désactivé, split tunneling désactivé, DNS du fournisseur, firewall automatique avant connexion. Un firewall permanent existant n'est pas écrasé. Si la connexion automatique de NordVPN est active, la désactiver dans NordVPN ; pigVPN ne modifie pas les autres clients.
-3. Cliquer **Compte**, créer ou utiliser un compte Windscribe gratuit puis s'authentifier dans le CLI officiel (mot de passe et double authentification non interceptés). Valider l'adresse e-mail pour le quota de 10 Go/mois au lieu de 2 Go.
+1. Cliquer **Installer / préparer le VPN** pour installer le CLI officiel Windscribe si absent. La console VTE intégrée affiche la progression et les demandes d’APT ; elle reste ouverte après succès ou erreur. Cette étape utilise le paquet .deb livré via HTTPS par Windscribe, dont nom/architecture sont contrôlés, sans hachage ou signature indépendante du paquet éditeur. On peut aussi le télécharger soi-même depuis le site officiel. Ne pas installer le CLI et l'application graphique Windscribe côte à côte sans vérifier leur compatibilité.
+2. Après installation réussie, fermer la console intégrée : pigVPN prépare le mode session. Déconnecter NordVPN ou tout autre VPN avant cette étape, qui sauvegarde la configuration Windscribe puis applique le mode session : autoconnect désactivé, split tunneling désactivé, DNS du fournisseur, firewall automatique avant connexion. Un firewall permanent existant n'est pas écrasé. Si la connexion automatique de NordVPN est active, la désactiver dans NordVPN ; pigVPN ne modifie pas les autres clients.
+3. L’assistant propose **Compte** après préparation ; créer ou utiliser un compte Windscribe gratuit puis s'authentifier dans le CLI officiel (mot de passe et double authentification non interceptés). Valider l'adresse e-mail pour le quota de 10 Go/mois au lieu de 2 Go.
 4. Sélectionner un pays puis cliquer **C'est parti !**. WireGuard est demandé, `Connect state` et `Firewall state` sont lus. Une connexion non confirmée n'est jamais présentée comme protégée. La sélection « Serveur le plus rapide » utilise le choix par latence de Windscribe, pas une mesure fictive de débit. Les tests de vitesse avec pigSpeed consomment le quota et ne sont lancés qu'à la demande.
 
-Au démarrage, pigVPN affiche seulement l'indicateur Cinnamon, sans ordre de connexion. Une fermeture de fenêtre la masque si la zone de notification est disponible. La déconnexion explicite est conseillée avant de quitter ; l'état effectif du moteur reste visible. Si le réseau est bloqué par le firewall, consulter Windscribe avant d'en modifier le réglage. Le programme ne désactive pas automatiquement un firewall non confirmé, ne modifie pas les règles système lui-même et ne touche pas aux autres VPN. Une modification ultérieure des préférences par un autre client peut invalider le mode session. Le retour au réseau normal au reboot doit être testé sur la machine cible.
+Au démarrage, pigVPN affiche seulement l'indicateur Cinnamon, sans ordre de connexion. Une fermeture de fenêtre la masque si la zone de notification est disponible. La déconnexion explicite est conseillée avant de quitter ; l'état effectif du moteur reste visible. Si le réseau est bloqué par le firewall, consulter Windscribe avant d'en modifier le réglage. Le bouton État du moteur ouvre une console de diagnostic. Le programme ne désactive pas automatiquement un firewall non confirmé, ne modifie pas les règles système lui-même et ne touche pas aux autres VPN. Une modification ultérieure des préférences par un autre client peut invalider le mode session. Le retour au réseau normal au reboot doit être testé sur la machine cible.
 
 ## Autres fournisseurs
 

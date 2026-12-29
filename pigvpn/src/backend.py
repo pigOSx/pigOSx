@@ -12,7 +12,7 @@ import time
 import urllib.request
 import ipaddress
 
-VERSION = '0.1.0'
+VERSION = '0.1.1'
 COUNTRIES = {
     'GB': ('🇬🇧', 'Royaume-Uni', 'United Kingdom', 'UK'),
     'CH': ('🇨🇭', 'Suisse', 'Switzerland'), 'US': ('🇺🇸', 'États-Unis', 'United States', 'US East', 'US West', 'US Central'),
@@ -49,7 +49,7 @@ def run(args, timeout=15, check=True):
     except (OSError, subprocess.TimeoutExpired) as e:
         raise VPNError('Moteur indisponible ou délai dépassé. Vérifiez son état.') from e
     if check and p.returncode:
-        raise VPNError('Le moteur a refusé la commande. Vérifiez votre compte, la connexion et les diagnostics du fournisseur.')
+        raise VPNError(f'La commande {Path(args[0]).name} a échoué (code {p.returncode}). Ouvrez « État du moteur » pour voir son diagnostic réel.')
     return p.stdout, p.returncode
 
 
@@ -65,6 +65,8 @@ def parse_status(raw):
         if 'network interference' in raw.lower() or firewall.lower() != 'on':
             return State('caution',location,detail='Tunnel signalé, contrôle réseau ou firewall nécessaire.',**shared)
         return State('active',location,detail='Tunnel établi selon Windscribe · firewall actif.',**shared)
+    if not s and login.lower() in ('logged out','not logged in','signed out') and firewall.lower()=='off':
+        return State('off',detail='Compte Windscribe à connecter.',**shared)
     if s.lower()=='disconnected':
         return State('off' if firewall.lower()=='off' else 'caution', detail='Windscribe déconnecté' if firewall.lower()=='off' else 'VPN coupé, firewall non confirmé désactivé.',**shared)
     if re.match(r'^(Connecting|Disconnecting|Reconnecting)\b',s,re.I):
@@ -173,12 +175,13 @@ class Windscribe:
         if not self.available(): return State('setup',detail='Installer le moteur officiel Windscribe.')
         if not config_ok(): return State('setup',detail='Préparer le mode session avant la première connexion.')
         out,rc=run(['windscribe-cli','status'],check=False)
-        if rc: return State('unknown',detail='Le moteur ne confirme pas son état.')
+        if rc: return State('unknown',detail=f'Le moteur ne confirme pas son état (code {rc}). Ouvrez État du moteur.')
         return parse_status(out)
     def prepare(self):
         if not self.available(): raise VPNError('Installez le client CLI officiel Windscribe.')
         prepare_config()
         run(['windscribe-cli','preferences','reload'])
+        if not config_ok():raise VPNError('Le moteur a modifié les préférences : auto-connexion désactivée non confirmée.')
         return self.status()
     def locations(self): return run(['windscribe-cli','locations'],timeout=20)[0]
     def connect(self, target):

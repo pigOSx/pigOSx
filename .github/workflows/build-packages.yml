@@ -31,7 +31,7 @@ jobs:
       - name: Installer et vérifier pigFileDialog en environnement graphique isolé
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb xauth dbus-x11 python3-gi-cairo python3-cairo
+          sudo apt-get install -y -qq xvfb xauth dbus-x11 python3-gi-cairo python3-cairo gir1.2-vte-2.91
           sudo apt-get install -y -qq "${{ runner.temp }}"/pig-packages/pilot/pigfiledialog_*.deb
           xvfb-run -a /usr/bin/pigfiledialog --smoke-test
           xvfb-run -a /usr/bin/python3 /usr/lib/pigfiledialog/api_smoke.py

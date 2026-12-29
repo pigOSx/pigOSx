@@ -17,6 +17,17 @@ class BackendTests(unittest.TestCase):
         self.assertEqual('unknown',b.parse_status('Connection request accepted').mode)
     def test_disconnected_firewall(self):
         s=BASE.replace('Connected: London - Custard','Disconnected');self.assertEqual('caution',b.parse_status(s).mode);self.assertEqual('off',b.parse_status(s.replace('Firewall state: On','Firewall state: Off')).mode)
+    def test_account_required_when_reported(self):
+        s=b.parse_status('Login state: Not logged in\nFirewall state: Off\n')
+        self.assertEqual('off',s.mode);self.assertEqual('Not logged in',s.login)
+        self.assertIn('Compte',s.detail)
+        self.assertNotEqual('off',b.parse_status('Login state: Not logged in\nFirewall state: On\n').mode)
+    @patch.object(b.Windscribe,'available',return_value=True)
+    @patch.object(b,'prepare_config')
+    @patch.object(b,'run',return_value=('',0))
+    @patch.object(b,'config_ok',return_value=False)
+    def test_prepare_requires_preferences_still_valid(self,*_):
+        with self.assertRaises(b.VPNError):b.Windscribe().prepare()
     def test_country_requires_reported_location(self):
         self.assertEqual('GB',b.country_from_locations('London - Custard','United Kingdom - London - Custard\nGermany - Frankfurt - Castle'))
         self.assertEqual('',b.country_from_locations('London - Unknown','United Kingdom - London - Custard'))
