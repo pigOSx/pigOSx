@@ -1,4 +1,4 @@
-# pigZone32 — 0.3.0 pilote
+# pigZone32 — 0.3.1 pilote
 
 Le Centre de Recherche Nucléaire et d’Insémination Porcine de la Présipauté de Caussens. Une **fiction interactive satirique**, sans simulation d'actions nucléaires ni d'expériences réelles.
 
@@ -29,3 +29,5 @@ Exemple de fichier à préparer pour un nouveau fait (données d'illustration, p
 Installer le paquet pilote .deb avec APT sur Linux Mint. Lancer `pigzone32` depuis le menu ou pigHub. `pigzone32 --rapport` affiche le rapport en terminal ; `pigzone32 --version` donne la version.
 
 La distribution des **nouvelles versions du programme** reste pilote, en attendant le dépôt APT de production signé. Les nouvelles **histoires et fiches du registre** sont déjà renouvelées indépendamment du paquet. Aucune modification du système, aucun accès root à l'exécution, aucune transmission des archives privées. Le fichier bootstrap.json est figé pour cette version du paquet ; les éditions distantes ne changent pas le binaire du paquet.
+
+La version 0.3.1 intègre la publication automatique du paquet pilote par le circuit commun. Elle ne modifie ni les histoires ni les archives utilisateur.

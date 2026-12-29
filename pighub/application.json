@@ -1,1 +1,8 @@
-{"name": "pigHub", "component": "pigHub Central", "description": "Inventaire local et versions des applications", "publisher": "pigOSx", "date": "2026-12-27", "changelog": "Correction des logos des paquets système (pigProfil, pigZone32 et futures applications), intégration réversible au hub existant."}
+{
+  "name": "pigHub",
+  "component": "pigHub Central",
+  "description": "Inventaire local et versions des applications",
+  "publisher": "pigOSx",
+  "date": "2026-12-29",
+  "changelog": "Version 0.1.2 : catalogue initial figé dans le paquet pour garantir son immutabilité ; catalogue GitHub commun toujours actualisé en ligne, avec les applications présentes et futures. Publication intégrée au circuit partagé."
+}
