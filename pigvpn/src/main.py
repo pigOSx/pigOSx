@@ -16,7 +16,7 @@ gi.require_foreign('cairo')
 from gi.repository import Gtk, Gdk, Gio, GLib, Pango, Vte
 import cairo
 from backend import (VERSION, COUNTRIES, FREE, PROTON, State, Windscribe, Riseup, Nord, NMProfiles, VPNError, get_catalogue,
-                     config_ok, country_from_locations, nm_profiles, check_ip, check_updates)
+                     config_ok, country_from_locations, nm_profiles, check_ip, check_updates, nord_server_id, nord_country_label, nord_destination_label, nord_connect_args, load_profile_providers, save_profile_provider, provider_name)
 
 HERE=Path(__file__).resolve().parent
 ASSETS=HERE/'assets' if (HERE/'assets').exists() else HERE.parent/'assets'
@@ -132,7 +132,7 @@ class PigVPN(Gtk.Application):
     def __init__(self):
         super().__init__(application_id='org.pigosx.pigvpn'+('.Test' if SMOKE or DEMO else ''),flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
         self.add_main_option('tray',0,GLib.OptionFlags.NONE,GLib.OptionArg.NONE,'Afficher seulement l’indicateur',None)
-        self.win=None;self.busy=False;self.setup_open=False;self.work_caption='';self.state=State('setup',detail='Accès direct sans compte.');self.selected='GB';self.source='direct';self.uuid=None;self.managed_uuid=None;self.ip_country='';self.ip='';self.locations_cache='';self.last_key=None;self.generation=0;self.light=False;self.held=False;self.quitting=False;self.wind=Windscribe();self.riseup=Riseup();self.nord=Nord();self.nm=NMProfiles();self.nord_country='best';self.profilevendor='';self.profilelabels={};self.auto_country=False;self.auto_checked=False;self.engine_ready=SMOKE or DEMO or config_ok();self.connection_owned=False;self.nord_auth_url='';self.profile_account_url='https://account.protonvpn.com/';self.update_available=None;self.update_checking=False;self.update_checked=False;self.update_error=''
+        self.win=None;self.busy=False;self.setup_open=False;self.work_caption='';self.state=State('setup',detail='Accès direct sans compte.');self.selected='GB';self.source='direct';self.uuid=None;self.managed_uuid=None;self.ip_country='';self.ip='';self.locations_cache='';self.last_key=None;self.generation=0;self.light=False;self.held=False;self.quitting=False;self.wind=Windscribe();self.riseup=Riseup();self.nord=Nord();self.nm=NMProfiles();self.nord_country='best';self.nord_city='';self.nord_server='';self.nord_country_cache=[];self.profilevendor='';self.saved_vendors,self.profilelabels=([],{}) if SMOKE or DEMO else load_profile_providers();self.auto_country=False;self.auto_checked=False;self.engine_ready=SMOKE or DEMO or config_ok();self.connection_owned=False;self.nord_auth_url='';self.profile_account_url='https://account.protonvpn.com/';self.update_available=None;self.update_checking=False;self.update_checked=False;self.update_error=''
     def do_command_line(self,cmd):
         tray_only=cmd.get_options_dict().contains('tray');self.activate()
         if not tray_only or SMOKE or DEMO:self.win.show_all();self.update();self.win.present()
@@ -160,7 +160,10 @@ class PigVPN(Gtk.Application):
         tabs=box(False,6);fill(left,tabs)
         self.directtab=button('⚡  Direct',lambda *_:self.switch('direct'));self.windtab=button('🌍  Fournisseurs',self.more);self.nmtab=button('🔗  Profils',lambda *_:self.switch('nm'))
         fill(tabs,self.directtab,True);fill(tabs,self.windtab,True);fill(tabs,self.nmtab,True)
-        self.deststack=Gtk.Stack();self.deststack.set_transition_type(Gtk.StackTransitionType.CROSSFADE);fill(left,self.deststack,True)
+        self.deststack=Gtk.Stack();self.deststack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        # Keep every provider action reachable on compact displays without forcing
+        # the entire window to grow to the tallest provider panel.
+        provider_scroll=Gtk.ScrolledWindow();provider_scroll.set_policy(Gtk.PolicyType.NEVER,Gtk.PolicyType.AUTOMATIC);provider_scroll.set_min_content_height(260);provider_scroll.set_propagate_natural_height(False);provider_scroll.add(self.deststack);fill(left,provider_scroll,True)
         direct=box(True,12);self.deststack.add_named(direct,'direct')
         fill(direct,label('✨  Embarquement immédiat','section'))
         fill(direct,label('RiseupVPN  ·  0 €  ·  sans compte','pill'))
@@ -171,10 +174,10 @@ class PigVPN(Gtk.Application):
         fill(direct,button('Découvrir RiseupVPN',lambda *_:webbrowser.open('https://riseup.net/fr/vpn')))
         nordbox=box(True,10);self.deststack.add_named(nordbox,'nord')
         fill(nordbox,label('NordVPN  ·  abonnement personnel','pill'))
-        fill(nordbox,label('Destination','muted'));self.nordcountries=Gtk.ComboBoxText()
-        self.nordcountries.append('best','⚡  Serveur recommandé')
-        for code,(flag,name,*_) in COUNTRIES.items():self.nordcountries.append(code,flag+'  '+name)
-        self.nordcountries.set_active(0);self.nordcountries.connect('changed',self.nord_pick);fill(nordbox,self.nordcountries)
+        fill(nordbox,label('Destination','muted'))
+        self.norddestbtn=button('⚡  Serveur recommandé',self.choose_nord);fill(nordbox,self.norddestbtn)
+        self.nord_server_label=label('Serveur actif : —','pill');self.nord_server_label.set_line_wrap(True);fill(nordbox,self.nord_server_label)
+        fill(nordbox,button('Icône du fournisseur…',self.provider_tray))
         self.nord_account_label=label('État du compte : à vérifier','pill');fill(nordbox,self.nord_account_label)
         fill(nordbox,button('Ouvrir mon espace NordVPN',lambda *_:webbrowser.open('https://my.nordaccount.com/')))
         l=label('Utilisez votre abonnement existant. Identifiez-vous une fois auprès du fournisseur, puis pilotez le tunnel ici.','muted');l.set_line_wrap(True);l.set_max_width_chars(38);fill(nordbox,l)
@@ -186,9 +189,9 @@ class PigVPN(Gtk.Application):
             flag,name,*_=COUNTRIES[code];b=button(f'{flag}  {name}',lambda w,c=code:self.pick(c),'country');self.countrybuttons[code]=b;grid.attach(b,i%2,i//2,1,1);b.set_hexpand(True)
         self.best=button('⚡  Serveur le plus rapide',lambda *_:self.pick('best'),'country');fill(countrybox,self.best);self.countrybuttons['best']=self.best
         fill(countrybox,label('10 Go/mois après validation de l’e-mail.','tiny'))
-        profiles=box(True,9);self.deststack.add_named(profiles,'nm');fill(profiles,label('Profils WireGuard de NetworkManager','muted'))
+        profiles=box(True,9);self.deststack.add_named(profiles,'nm');fill(profiles,label('Profils WireGuard de NetworkManager','muted'));self.profile_vendor_label=label('Fournisseur personnalisé','pill');fill(profiles,self.profile_vendor_label);fill(profiles,button('Mes fournisseurs…',self.custom_vendor_dialog))
         self.profiles=Gtk.ComboBoxText();self.profiles.connect('changed',self.profile_changed);fill(profiles,self.profiles)
-        fill(profiles,button('↻  Actualiser mes profils',self.refresh_profiles));fill(profiles,button('＋  Importer via les paramètres réseau',self.editor))
+        fill(profiles,button('Associer le profil sélectionné',self.associate_profile));fill(profiles,button('↻  Actualiser mes profils',self.refresh_profiles));fill(profiles,button('＋  Importer via les paramètres réseau',self.editor))
         self.profile_account_btn=button('Associer un compte / profil officiel',self.profile_account);fill(profiles,self.profile_account_btn)
         fill(profiles,button('Autres fournisseurs…',self.more))
         warning=label('Profil fourni par votre VPN : désactivez la connexion automatique. Ce mode ne dispose pas du firewall Windscribe.','muted');warning.set_line_wrap(True);warning.set_max_width_chars(40);fill(profiles,warning)
@@ -216,7 +219,7 @@ class PigVPN(Gtk.Application):
         self.tray=Gtk.StatusIcon.new_from_file(str(ASSETS/'tray-off.svg'));self.tray.set_visible(True);self.tray.set_title('pigVPN');self.tray.connect('activate',lambda *_:self.show());self.tray.connect('popup-menu',self.tray_menu)
     def tray_menu(self,icon,button_,time_):
         menu=Gtk.Menu()
-        for text,cb in [('Ouvrir pigVPN',self.show),('Déconnecter',self.disconnect),('Quitter pigVPN',self.quit_clicked)]:
+        for text,cb in [('Ouvrir pigVPN',self.show),('Déconnecter',self.disconnect),('Icônes de notification',self.provider_tray),('Quitter pigVPN',self.quit_clicked)]:
             item=Gtk.MenuItem(label=text);item.connect('activate',lambda w,f=cb:f());menu.append(item)
         menu.show_all();menu.popup(None,None,Gtk.StatusIcon.position_menu,icon,button_,time_)
     def show(self,*_):self.win.show_all();self.update();self.win.present()
@@ -254,11 +257,46 @@ class PigVPN(Gtk.Application):
         if SMOKE or DEMO:return
         try:items=nm_profiles()
         except VPNError as e:self.message('Profils indisponibles',str(e));return
-        self.profiles.remove_all()
-        for uuid,name in items:self.profiles.append(uuid,name)
-        if items:self.profiles.set_active(0)
+        old=self.uuid;self.profiles.remove_all();visible=[]
+        for uuid,name in items:
+            vendor=self.profilelabels.get(uuid,'')
+            if self.profilevendor and vendor and vendor!=self.profilevendor:continue
+            self.profiles.append(uuid,name+(' · '+vendor if vendor else ' · non associé'));visible.append(uuid)
+        if visible:
+            if not old or not self.profiles.set_active_id(old):self.profiles.set_active(0)
         else:self.uuid=None
+        self.update()
     def profile_changed(self,w):self.uuid=w.get_active_id();self.update()
+    def custom_vendor_dialog(self,*_):
+        if SMOKE or DEMO or self.busy or self.setup_open:return
+        if self.state.mode not in ('off','setup'):self.message('Tunnel actif','Déconnectez le tunnel avant de changer de fournisseur.');return
+        d,c=self.dialog('Mes fournisseurs','Ajoutez un fournisseur, même absent du catalogue. Téléchargez ses profils WireGuard officiels, importez-les dans le gestionnaire réseau, puis associez un profil à son nom. pigVPN ne simule pas de moteur ni d’authentification.')
+        choose=Gtk.ComboBoxText()
+        for name in self.saved_vendors:choose.append(name,name)
+        if self.saved_vendors:choose.set_active(0)
+        fill(c,label('Fournisseurs enregistrés','section'));fill(c,choose)
+        entry=Gtk.Entry();entry.set_placeholder_text('Nom du nouveau fournisseur');fill(c,entry)
+        d.add_button('Annuler',0);use=d.add_button('Utiliser',1);use.set_sensitive(bool(self.saved_vendors));d.add_button('Ajouter',2)
+        self.setup_open=True;d.show_all();r=d.run();name=entry.get_text() if r==2 else choose.get_active_id();d.destroy();self.setup_open=False
+        if r not in (1,2) or not name:return
+        try:
+            if r==2:name=save_profile_provider(name)
+        except (OSError,VPNError) as e:self.message('Fournisseur non enregistré',str(e));return
+        self.saved_vendors,self.profilelabels=load_profile_providers()
+        self.profilevendor=name;self.profile_account_url=''
+        if self.source!='nm':self.switch('nm')
+        else:self.refresh_profiles();self.update()
+        if r==2:self.message('Fournisseur ajouté',name+' apparaît désormais dans Mes fournisseurs. Importez un profil WireGuard officiel puis associez-le à ce fournisseur.')
+    def associate_profile(self,*_):
+        if SMOKE or DEMO or self.busy or self.state.mode not in ('off','setup'):return
+        if not self.profilevendor:self.custom_vendor_dialog();return
+        if not self.uuid:self.message('Aucun profil','Importez d’abord un profil WireGuard officiel.');return
+        if not self.message('Associer ce profil ?', 'Associer le profil réseau sélectionné au fournisseur déclaré '+self.profilevendor+' ?',True):return
+        try:
+            save_profile_provider(self.profilevendor,self.uuid)
+            self.saved_vendors,self.profilelabels=load_profile_providers()
+        except (OSError,VPNError) as e:self.message('Association non enregistrée',str(e));return
+        self.refresh_profiles();self.update()
     def editor(self,*_):
         if SMOKE or DEMO:return
         self.message('Ajouter un profil officiel','Téléchargez un fichier WireGuard auprès de votre fournisseur (Proton VPN, par exemple). Importez-le dans les paramètres réseau et désactivez la connexion automatique. Revenez ensuite dans pigVPN et actualisez les profils. Un profil importé peut être immédiatement activé : déconnectez-le avant de le sélectionner ici.')
@@ -268,9 +306,11 @@ class PigVPN(Gtk.Application):
         if SMOKE or DEMO or self.busy:return
         vendor=self.profilevendor or 'votre fournisseur VPN'
         d,c=self.dialog('Associer '+vendor,'Identifiez-vous dans l’espace officiel, téléchargez un profil WireGuard autorisé par votre offre, puis importez-le dans le gestionnaire de connexions. Les clés restent gérées par NetworkManager.')
-        d.add_button('Fermer',0);d.add_button('Espace officiel',1);d.add_button('Importer / gérer mes profils',2);d.add_button('Actualiser',3)
+        d.add_button('Fermer',0)
+        if self.profile_account_url:d.add_button('Espace officiel',1)
+        d.add_button('Importer / gérer mes profils',2);d.add_button('Actualiser',3)
         self.setup_open=True;d.show_all();r=d.run();d.destroy();self.setup_open=False
-        if r==1:webbrowser.open(self.profile_account_url)
+        if r==1 and self.profile_account_url:webbrowser.open(self.profile_account_url)
         if r==2:self.editor()
         if r==3:self.refresh_profiles()
     def country_toggle(self,w):
@@ -278,12 +318,88 @@ class PigVPN(Gtk.Application):
             if not self.message('Détecter automatiquement le pays ?', 'Une requête HTTPS vers ipwho.is sera envoyée après la connexion. Le service verra votre IP de sortie ; pigVPN ne la conservera pas sur disque.',True):
                 w.set_active(False);return
         self.auto_country=w.get_active();self.auto_checked=False
-    def nord_pick(self,w):
-        self.nord_country=w.get_active_id() or 'best';self.update()
+    def choose_nord(self,*_):
+        if SMOKE or DEMO or self.busy or self.setup_open:return
+        if self.state.mode not in ('off','active','caution'):return
+        d,c=self.dialog('Choisir un serveur NordVPN','Sélectionnez le pays et, si vous le souhaitez, une ville. Le meilleur serveur de cette destination est choisi par NordVPN.',560)
+        country=Gtk.ComboBoxText();city=Gtk.ComboBoxText();entry=Gtk.Entry()
+        entry.set_placeholder_text('Ex. fr123 ou uk715 (facultatif)')
+        fill(c,label('Pays','section'));fill(c,country)
+        fill(c,label('Ville','section'));fill(c,city)
+        fill(c,label('Serveur précis','section'));fill(c,entry)
+        helptext=label('Un identifiant de serveur renseigné a priorité sur le pays et la ville.','tiny');helptext.set_line_wrap(True);fill(c,helptext)
+        info=label('Chargement du catalogue NordVPN…','muted');info.set_line_wrap(True);fill(c,info)
+        d.add_button('Annuler',0);d.add_button('Utiliser cette destination',1)
+        alive={'value':True,'generation':0}
+        def populate_countries(rows):
+            old=country.get_active_id() or self.nord_country
+            country.remove_all();country.append('best','⚡  Serveur recommandé')
+            for item in rows:country.append(item,nord_country_label(item))
+            if not country.set_active_id(old):
+                alias=next((x for x in rows if nord_country_label(x)==nord_country_label(old)),None)
+                if not country.set_active_id(alias or 'best'):country.set_active(0)
+        def cities_done(gen,rows,error):
+            if not alive['value'] or gen!=alive['generation']:return False
+            city.remove_all();city.append('','Meilleur serveur de ce pays')
+            for item in rows:city.append(item,item.replace('_',' '))
+            if not city.set_active_id(self.nord_city if country.get_active_id()==self.nord_country else ''):city.set_active(0)
+            city.set_sensitive(bool(rows));info.set_text(error or ('Villes proposées par le moteur NordVPN.' if rows else 'Choix automatique dans le pays.'))
+            return False
+        def country_changed(*_):
+            if not alive['value']:return
+            alive['generation']+=1;gen=alive['generation'];target=country.get_active_id()
+            city.remove_all();city.append('','Meilleur serveur de ce pays');city.set_active(0);city.set_sensitive(False)
+            if not target or target=='best':info.set_text('Le serveur recommandé sera choisi automatiquement.');return
+            info.set_text('Recherche des villes…')
+            def worker():
+                try:rows=self.nord.cities(target);error=''
+                except VPNError as e:rows=[];error=str(e)
+                GLib.idle_add(cities_done,gen,rows,error)
+            threading.Thread(target=worker,daemon=True).start()
+        def countries_done(rows,error):
+            if not alive['value']:return False
+            if rows:self.nord_country_cache=rows;populate_countries(rows)
+            else:info.set_text(error+' Pays habituels disponibles en secours ; liste non confirmée.')
+            return False
+        populate_countries(self.nord_country_cache or list(COUNTRIES))
+        country.connect('changed',country_changed)
+        country_changed();entry.set_text(self.nord_server)
+        self.setup_open=True;d.show_all()
+        def worker():
+            try:rows=self.nord.countries();error=''
+            except VPNError as e:rows=[];error=str(e)
+            GLib.idle_add(countries_done,rows,error)
+        threading.Thread(target=worker,daemon=True).start()
+        r=d.run()
+        target=country.get_active_id() or 'best';selected_city=city.get_active_id() or '';server=entry.get_text().strip()
+        alive['value']=False;d.destroy();self.setup_open=False
+        if r!=1:return
+        try:
+            if server:server=nord_server_id(server)
+            nord_connect_args(target,selected_city,server)
+        except VPNError as e:self.message('Serveur non valide',str(e));return
+        if self.state.mode in ('active','caution'):
+            if not self.message('Changer de serveur maintenant ?', 'Le tunnel actuel sera déconnecté puis reconnecté. Sans kill switch, du trafic pourrait passer en direct pendant cette transition. Continuer ?',True):return
+            self.nord_country,self.nord_city,self.nord_server=target,selected_city,server
+            self.work(lambda:self.nord.change_server(target,selected_city,server),'Changement de serveur NordVPN…')
+        else:
+            self.nord_country,self.nord_city,self.nord_server=target,selected_city,server
+            self.update()
+    def provider_tray(self,*_):
+        if SMOKE or DEMO or self.busy or self.setup_open:return
+        d,c=self.dialog('Icônes de notification','pigVPN conserve sa propre icône dans Cinnamon. NordVPN permet de masquer son icône sans arrêter son moteur. Windscribe CLI et les profils WireGuard n’ajoutent pas d’indicateur de fournisseur dédié. Pour RiseupVPN, le contrôle du masquage n’est pas confirmé : son indicateur reste disponible pour la sécurité.')
+        d.add_button('Fermer',0)
+        if self.nord.available():
+            d.add_button('Afficher NordVPN',1);d.add_button('Masquer NordVPN',2)
+        d.show_all();r=d.run();d.destroy()
+        if r in (1,2):
+            def done(visible):
+                self.message('Indicateur NordVPN','Icône fournisseur '+('affichée' if visible else 'masquée')+' selon NordVPN. Le moteur VPN n’a pas été arrêté.')
+            self.work(lambda:self.nord.set_tray(r==1),'Réglage de l’indicateur NordVPN…',done)
     def more(self,*_):
         if self.busy or self.state.mode not in ('off','setup'):return
         d,c=self.dialog('Votre passeport VPN',width=570)
-        d.add_button('Fermer',Gtk.ResponseType.CLOSE)
+        d.add_button('Fermer',Gtk.ResponseType.CLOSE);d.add_button('Mes fournisseurs…',43)
         tabs=Gtk.ComboBoxText();tabs.append('free','🌱 Gratuit avec compte');tabs.append('premium','👑 Abonnements premium');tabs.set_active(0);fill(c,tabs)
         chooser=Gtk.ComboBoxText();fill(c,chooser)
         desc=label('','muted');desc.set_line_wrap(True);desc.set_max_width_chars(56);fill(c,desc)
@@ -318,6 +434,7 @@ class PigVPN(Gtk.Application):
         self.setup_open=True;d.show_all()
         if not (SMOKE or DEMO):threading.Thread(target=lambda:GLib.idle_add(loaded,get_catalogue(refresh=True)),daemon=True).start()
         r=d.run();row=selected();d.hide();d.destroy();self.setup_open=False
+        if r==43:self.custom_vendor_dialog();return
         if r==42 and row and row['method']!='guide':
             if row['method']=='nm':
                 self.profilevendor=row['name'];self.profile_account_url=row['account'];self.switch('nm')
@@ -500,10 +617,29 @@ class PigVPN(Gtk.Application):
         self.state=state
         if self.source=='nord' and state.login=='logged in':self.nord_auth_url=''
         self.update()
+    def direct_status(self):
+        st=self.riseup.status()
+        if st.mode in ('off','setup') and not self.riseup.process:
+            try:
+                from backend import external_tunnels
+                if external_tunnels():
+                    if self.nord.available():
+                        nord=self.nord.status()
+                        if nord.mode in ('active','caution'):return ('nord',nord)
+                    if self.wind.available() and config_ok():
+                        wind=self.wind.status()
+                        if wind.mode in ('active','caution') and wind.location:return ('wind',wind)
+            except VPNError:pass
+        return ('direct',st)
+    def direct_status_done(self,value):
+        source,state=value
+        if source!='direct':
+            self.source=source;self.deststack.set_visible_child_name(source)
+        self.set_state(state)
     def poll(self):
         if self.busy or self.setup_open or SMOKE or DEMO:return True
         if self.source=='direct':
-            self.work(self.riseup.status,'',quiet=True)
+            self.work(self.direct_status,'',self.direct_status_done,quiet=True)
         elif self.source=='nord':
             self.work(self.nord.status,'',quiet=True)
         elif self.source=='wind':
@@ -541,7 +677,7 @@ class PigVPN(Gtk.Application):
             if self.state.login!='logged in':self.login();return
             def nord_connect():
                 self.nord.prepare()
-                return self.nord.connect(self.nord_country)
+                return self.nord.connect(self.nord_country,self.nord_city,self.nord_server)
             self.work(nord_connect,'Connexion NordVPN…')
         elif self.source=='wind':
             if not self.wind.available() or not config_ok():self.setup();return
@@ -551,7 +687,10 @@ class PigVPN(Gtk.Application):
         elif self.uuid:
             uuid=self.uuid
             if not self.message('Connecter ce profil ?', 'Le trafic sera acheminé par les routes du profil. pigVPN vérifiera plusieurs routes IPv4/IPv6 après ouverture, mais ce mode ne dispose pas de kill switch intégré. En cas de coupure, Internet peut repasser en direct. Continuer ?',True):return
-            if self.profilevendor:self.profilelabels[uuid]=self.profilevendor
+            if self.profilevendor and uuid not in self.profilelabels:
+                try:
+                    save_profile_provider(self.profilevendor,uuid);self.saved_vendors,self.profilelabels=load_profile_providers()
+                except (OSError,VPNError) as e:self.message('Association non enregistrée',str(e));return
             self.managed_uuid=uuid;self.set_state(State('pending',detail='Ouverture du profil…'));self.work(lambda:self.nm.connect(uuid),'Connexion…')
         else:self.message('Aucun profil','Importez d’abord un profil WireGuard autorisé par votre fournisseur.')
     def connected(self,state):
@@ -625,12 +764,14 @@ class PigVPN(Gtk.Application):
     def update(self):
         if not self.win or not hasattr(self,'go'):return
         s=self.state;mode=s.mode;active=mode in ('active','caution');locked=self.busy or mode not in ('off','setup')
-        self.directtab.set_sensitive(not locked);self.windtab.set_sensitive(not locked);self.nmtab.set_sensitive(not locked);self.profiles.set_sensitive(not locked);self.nordcountries.set_sensitive(not locked)
+        self.directtab.set_sensitive(not locked);self.windtab.set_sensitive(not locked);self.nmtab.set_sensitive(not locked);self.profiles.set_sensitive(not locked);self.norddestbtn.set_sensitive(not self.busy and mode in ('off','active','caution'))
         for code,b in self.countrybuttons.items():
             b.set_sensitive(not locked);ctx=b.get_style_context();ctx.add_class('selected') if self.selected==code else ctx.remove_class('selected')
         self.setupbtn.set_sensitive(not self.busy and (not locked or mode=='unknown'));self.loginbtn.set_sensitive(not self.busy and (not locked or mode=='unknown'))
         self.setupbtn.set_label('⚙  Mode session' if self.source=='nord' and self.nord.available() else '⚙  Installation');self.setupbtn.set_visible(self.source in ('direct','wind','nord'));self.loginbtn.set_visible(self.source in ('wind','nord','nm'));self.loginbtn.set_label('S’identifier' if self.source=='nord' and s.login=='logged out' else 'Compte / profil' if self.source=='nm' else 'Compte')
         nord_status={'logged in':'Compte identifié','logged out':'Attente du navigateur' if self.nord_auth_url else 'Identification nécessaire','subscription':'Abonnement à vérifier','unknown':'Compte à vérifier'}
+        self.norddestbtn.set_label(nord_destination_label(self.nord_country,self.nord_city,self.nord_server))
+        self.nord_server_label.set_text('Serveur actif : '+(s.server if self.source=='nord' and s.mode in ('active','caution') and s.server else '—'))
         self.nord_account_label.set_text('NordVPN · '+nord_status.get(s.login,'Compte à vérifier') if self.source=='nord' else 'État du compte : à vérifier')
         status_text={'active':'●  Tunnel actif','caution':'●  À vérifier','pending':'◉  En cours','unknown':'●  État inconnu','setup':'○  À préparer','off':'○  Hors pigVPN'}[mode]
         if (SMOKE or DEMO):status_text='DÉMO · '+status_text
@@ -639,6 +780,7 @@ class PigVPN(Gtk.Application):
         ctx=self.title.get_style_context()
         for x in ('status-active','status-caution','status-off','status-error'):ctx.remove_class(x)
         ctx.add_class('status-active' if mode=='active' else 'status-caution' if mode in ('caution','pending') else 'status-error' if mode=='unknown' else 'status-off')
+        self.profile_vendor_label.set_text('Fournisseur déclaré : '+self.profilevendor if self.profilevendor else 'Tous les profils WireGuard')
         names={'direct':'RiseupVPN · Sans compte','wind':'Windscribe · Compte','nord':'NordVPN · Abonnement','nm':'Profil WireGuard'}
         provider=names[self.source]
         if self.source=='nm':
@@ -652,7 +794,7 @@ class PigVPN(Gtk.Application):
             dest=f'{prefix} · {s.location}' if prefix and s.location else s.location or prefix or 'Pays non confirmé';self.destination.set_text(dest)
         elif self.source=='wind':self.destination.set_text('⚡  Automatique' if self.selected=='best' else '  '.join(COUNTRIES[self.selected][:2]))
         elif self.source=='direct':self.destination.set_text('🌐  Serveur automatique')
-        elif self.source=='nord':self.destination.set_text(self.nordcountries.get_active_text() or 'Automatique')
+        elif self.source=='nord':self.destination.set_text(nord_destination_label(self.nord_country,self.nord_city,self.nord_server))
         else:self.destination.set_text(self.profiles.get_active_text() or 'Sélectionnez un profil')
         self.destination.set_tooltip_text(self.destination.get_text());detail=self.work_caption or s.detail;self.detail.set_text(detail);self.detail.set_tooltip_text(detail)
         self.protocol.set_text(s.protocol or ('OpenVPN' if self.source=='direct' else 'NordLynx / OpenVPN' if self.source=='nord' else 'WireGuard'));self.quota.set_text(('Quota '+s.usage) if s.usage else ('Sans compte' if self.source=='direct' else 'Abonnement personnel' if self.source=='nord' else 'Quota du fournisseur' if self.source=='wind' else 'Profil personnel'));self.quota.set_tooltip_text(self.quota.get_text())
@@ -671,7 +813,7 @@ class PigVPN(Gtk.Application):
     def smoke(self):
         # No subprocess/network or real VPN in smoke mode.
         try:
-            assert self.state.mode=='setup';assert self.source=='direct';self.switch('wind');self.pick('CH');assert 'Suisse' in self.destination.get_text();self.action();assert self.state.mode=='active' and 'Royaume-Uni' in self.destination.get_text();self.action();assert self.state.mode=='off';self.switch('nm');assert self.deststack.get_visible_child_name()=='nm';self.switch('wind');self.switch('direct');assert self.deststack.get_visible_child_name()=='direct';self.switch('nord');assert 'NordVPN' in self.active_provider.get_text();self.toggle_theme();self.win.resize(875,570)
+            assert self.state.mode=='setup';assert self.source=='direct';self.switch('wind');self.pick('CH');assert 'Suisse' in self.destination.get_text();self.action();assert self.state.mode=='active' and 'Royaume-Uni' in self.destination.get_text();self.action();assert self.state.mode=='off';self.switch('nm');assert self.deststack.get_visible_child_name()=='nm';self.switch('wind');self.switch('direct');assert self.deststack.get_visible_child_name()=='direct';self.switch('nord');assert 'NordVPN' in self.active_provider.get_text();self.nord_country='FR';self.nord_city='Paris';self.update();assert 'Paris' in self.norddestbtn.get_label();self.set_state(State('caution',location='France · Paris',server='France #123'));assert 'France #123' in self.nord_server_label.get_text() and self.norddestbtn.get_sensitive();self.set_state(State('off'));self.toggle_theme();self.win.resize(875,570)
             w,h=self.win.get_size();assert w<=950 and h<=730,(w,h);self.win.resize(1440,820)
             # This calls the same terminal method as real installation, with inert commands.
             assert self.terminal(['/bin/sh','-c','echo installation-test; exit 0'],'Test installation','Simulation sans réseau.',auto_close=True)==0
