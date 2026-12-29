@@ -8,4 +8,4 @@ Terminal=false
 Categories=Network;
 StartupNotify=true
 StartupWMClass=org.pigosx.pigspeed
-X-PigOSx-Version=2.0.0
+X-PigOSx-Version=2.1.0

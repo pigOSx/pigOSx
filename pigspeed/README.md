@@ -1,20 +1,22 @@
-# pigSpeed 2.0.0 — Fusion
+# pigSpeed 2.1.0 — Turbo
 
-<img src="assets/128x128/pigspeed.png" width="100" alt="Logo pigSpeed" />
+<img src="assets/128x128/pigspeed.png" width="100" alt="Logo pigSpeed Turbo" />
 
-Tableau de bord réseau natif pour Linux Mint Cinnamon/pigOSx. Deux compteurs animés, latence, gigue, trafic réseau et historique local avec export CSV. Les tests sont exécutés avec LibreSpeed CLI (LGPL-3.0), installé par le gestionnaire de paquets. Le téléchargement et l’envoi mesurés sont en Mbit/s. Pendant le test, les cadrans présentent **le trafic instantané de l’interface réseau**, toutes les applications confondues ; le résultat final est fourni par LibreSpeed et ne doit pas être confondu avec ce trafic. Lorsqu’aucun compteur local n’est disponible, le mouvement des cadrans indique simplement l’activité du test.
+Tableau de bord réseau natif pour Linux Mint Cinnamon / pigOSx. Cadrans animés, latence, gigue, volume transféré et historique local. **Aucun test, aucune mesure de trafic et aucun appel distant au lancement.** Le clic GO déclenche un test LibreSpeed CLI (LGPL-3.0). Les arcs animés pendant la mesure indiquent une activité, pas des valeurs fictives : les débits numériques ne sont affichés qu’après réception et vérification du résultat du moteur.
 
-Interface compacte, thème sombre par défaut, bascule clair/sombre et historique dans un onglet. Aucun défilement de la page Mesure. L’application n’effectue aucune mesure sans action explicite et ne demande pas le partage de résultats ; les serveurs de test voient nécessairement l’IP de la connexion. Un test consomme potentiellement beaucoup de données. Le mode complet est plus long. Le ping est une latence HTTP, pas ICMP.
+Le profil **Fibre** utilise 8 flux HTTP parallèles et 15 secondes pour chaque sens (réception/envoi) ; le profil Rapide utilise 4 flux et 8 secondes. Les valeurs sont exprimées en Mbit/s. Une vérification croise les résultats JSON et textuels lorsqu’ils sont disponibles et détecte certaines incohérences entre débit, volume et temps écoulé ; elle ne gonfle jamais une mesure. Le résultat varie selon le serveur, le réseau local et le trafic en cours ; choisir explicitement un autre serveur si le résultat est anormal. La latence est HTTP, pas ICMP.
+
+La détection de l’opérateur utilise les informations de réseau publiées par le serveur de test, sans recherche indépendante. Un VPN peut modifier l’opérateur détecté. Aucun résultat n’est partagé par pigSpeed ; le serveur de test voit nécessairement l’IP de la connexion. Le profil Fibre peut consommer plusieurs gigaoctets.
 
 ## Installation pilote (compte utilisateur)
 
-Télécharger l’installateur `install/pigSpeed-2.0.0.py` puis :
+Télécharger `install/pigSpeed-2.1.0.py` puis :
 
-    /usr/bin/python3 "$(xdg-user-dir DOWNLOAD)/pigSpeed-2.0.0.py"
+    /usr/bin/python3 "$(xdg-user-dir DOWNLOAD)/pigSpeed-2.1.0.py"
 
-L’installateur sauvegarde les anciens fichiers du programme, sans écraser `~/.local/share/pigspeed/historique.json`. Il installe des icônes de 32, 48, 64, 128 et 256 px, un lanceur Cinnamon, et le moteur via les dépôts de la distribution si nécessaire. Il demande le mot de passe système uniquement pour les dépendances. Il est compatible avec le mode utilisateur de pigSpeed 1.0.0.
+L’installateur sauvegarde les anciens fichiers du programme, sans écraser `~/.local/share/pigspeed/historique.json`. Les thèmes et l’historique sont préservés. L’icône est installée à cinq résolutions, et le lanceur Cinnamon déclare la version. Le moteur provient des dépôts de la distribution. Fermer pigSpeed avant la mise à jour.
 
-À terme, utiliser le paquet de la chaîne de construction pilote. Le paquet système ne remplace pas un ancien lanceur utilisateur : désinstaller le programme utilisateur avec l’option `--uninstall` de son installateur (l’historique est conservé) avant de passer au .deb.
+Pour migrer vers le futur paquet système APT, désinstaller le programme utilisateur au moyen de l’option `--uninstall` (les résultats restent locaux), car un lanceur utilisateur aurait autrement priorité.
 
 ## Construction
 
@@ -22,4 +24,4 @@ L’installateur sauvegarde les anciens fichiers du programme, sans écraser `~/
     sh build-deb.sh
     xvfb-run -a /usr/bin/python3 src/main.py --smoke-test
 
-Ce pilote n’est pas un dépôt APT de production. Les tests n’effectuent pas de trafic Internet réel. Les fonctions de navigation et de streaming spécialisés nPerf ne sont pas incluses. Le code de pigSpeed est distinct de nPerf.
+Le test graphique utilise un faux exécutable de mesure dans un dossier isolé, sans Internet. Il vérifie qu'aucune mesure ne commence avant GO et que les chiffres et l'opérateur du résultat contrôlé sont présentés sans transformation erronée. La construction est pilote, pas un dépôt APT de production. Les services de navigation et streaming spécialisés nPerf ne sont pas inclus ; le programme est indépendant.

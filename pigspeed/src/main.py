@@ -13,8 +13,15 @@ import subprocess
 import sys
 import threading
 import time
+import tempfile
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
+# Graphical integration tests are isolated from the real user's data and never use the Internet.
+SMOKE = "--smoke-test" in sys.argv
+SMOKE_DIR = tempfile.TemporaryDirectory(prefix="pigspeed-test-") if SMOKE else None
+if SMOKE_DIR:
+    os.environ["XDG_DATA_HOME"] = SMOKE_DIR.name + "/data"
+    os.environ["XDG_CONFIG_HOME"] = SMOKE_DIR.name + "/config"
 DATA = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local/share"))) / "pigspeed"
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))) / "pigspeed"
 HISTORY = DATA / "historique.json"
@@ -29,8 +36,35 @@ def number(value):
     return result
 
 
-def parse_result(raw):
-    # Versions of LibreSpeed return either one object or an array of objects.
+def isp_name(value):
+    """Use only the operator returned by the test. Never infer it from a Wi-Fi name."""
+    raw = re.sub(r"^AS\d+\s+", "", str(value or "").strip(), flags=re.I)
+    raw = " ".join(raw.split())[:100]
+    if not raw or re.fullmatch(r"AS\d+",raw,re.I):
+        return "Non identifié"
+    for pattern,name in ((r"\borange\b","Orange"),(r"\bsfr\b|societe francaise du radiotelephone","SFR"),
+            (r"\bbouygues\b","Bouygues Telecom"),(r"\bfree(?: sas| mobile)?\b|\bproxad\b","Free")):
+        if re.search(pattern,raw,re.I):
+            return name
+    return raw
+
+def test_command(server="auto", profile="fibre"):
+    # All flags are supported by LibreSpeed CLI 1.0.12; keep the engine in Mbps.
+    duration, streams, payload = (15, 8, 4096) if profile == "fibre" else (8, 4, 1024)
+    cmd = ["librespeed-cli", "--json", "--simple", "--secure", "--no-icmp",
+           "--duration", str(duration), "--concurrent", str(streams), "--upload-size", str(payload)]
+    if server != "auto":
+        if not re.fullmatch(r"[0-9]+", str(server)):
+            raise ValueError("Identifiant de serveur invalide")
+        cmd += ["--server", str(server)]
+    return cmd
+
+
+def parse_result(raw, elapsed=None):
+    """JSON values are Mbps (despite misleading help in older versions).
+    If --simple output is present, validate the explicitly labelled Mbps values.
+    Do not guess missing rates or silently rescale units.
+    """
     candidates = []
     try:
         candidates.append(json.loads(raw.strip()))
@@ -61,6 +95,21 @@ def parse_result(raw):
                 "bytes_sent": int(max(0, number(record.get("bytes_sent") or 0))),
                 "bytes_received": int(max(0, number(record.get("bytes_received") or 0))),
             })
+            # Compare the same run's two representations, not a second speed test.
+            for field, english, byte_field in (("download","Download","bytes_received"),("upload","Upload","bytes_sent")):
+                matches = re.findall(r"(?i)"+english+r"\s+rate:\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:Mbps|Mbit/s)\b", raw)
+                if matches:
+                    explicit = float(matches[-1].replace(",","."))
+                    if abs(explicit-result[field]) > max(.08,.02*explicit):
+                        raise ValueError("Le moteur a fourni deux débits incohérents dans le même test. Essayez un autre serveur.")
+                # Total process time makes this only a conservative lower-bound check.
+                # A reported throughput much lower than bytes actually moved over the whole run is inconsistent.
+                if elapsed and result[byte_field] > 0:
+                    minimum = result[byte_field]*8/elapsed/1e6
+                    if minimum > max(result[field]*1.8,result[field]+2):
+                        raise ValueError("Débit incohérent avec le volume réellement transféré. Essayez un autre serveur.")
+            if elapsed:
+                result["seconds"] = round(elapsed,1)
             return result
     raise ValueError("Le serveur n’a retourné aucune mesure complète et exploitable.")
 
@@ -89,6 +138,10 @@ def load_history():
                 clean = {k: number(r[k]) for k in ("download","upload","ping","jitter")}
                 clean.update(date=str(r["date"]),server=str(r["server"]),isp=str(r.get("isp","")),
                     bytes_sent=int(number(r.get("bytes_sent",0))), bytes_received=int(number(r.get("bytes_received",0))))
+                if r.get("seconds"):
+                    clean["seconds"]=number(r["seconds"])
+                if r.get("profile"):
+                    clean["profile"]=str(r["profile"])
                 validated.append(clean)
             except (TypeError, ValueError, OverflowError):
                 continue
@@ -174,6 +227,24 @@ def self_test():
         pass
     assert fr_number(1234.5) == "1 234,5"
     assert gauge_scale(1) == 100 and gauge_scale(1001) == 2500
+    assert isp_name("AS3215 Orange S.A.")=="Orange"
+    assert isp_name("SFR SA")=="SFR"
+    assert isp_name("AS12345")=="Non identifié"
+    assert "--concurrent" in test_command() and test_command()[test_command().index("--concurrent")+1] == "8"
+    assert test_command("42","quick")[-2:] == ["--server","42"]
+    coherent = json.dumps(record) + "\nDownload rate: 946.21 Mbps\nUpload rate: 618.30 Mbps"
+    assert parse_result(coherent)["upload"] == 618.3
+    try:
+        parse_result(json.dumps(record) + "\nDownload rate: 0.05 Mbps")
+        raise AssertionError("Inconsistent Mbps value accepted")
+    except ValueError:
+        pass
+    try:
+        bad=dict(record,download=.05,bytes_received=1000000000)
+        parse_result(json.dumps(bad),30)
+        raise AssertionError("Inconsistent bytes/s accepted")
+    except ValueError:
+        pass
     print("Autotests pigSpeed : OK")
 
 
@@ -205,11 +276,20 @@ window.pigspeed.light {background-color:#f0f3f9;color:#182234;}
 .light .pig-download {color:#007b9a;}
 .light .pig-upload {color:#ac326c;}
 .pig-live {font-size:13px;font-weight:700;}
-.pig-start {background-image:linear-gradient(135deg,#ed5da4,#ad4be1);color:white;border:1px solid #f080c1;border-radius:13px;font-weight:800;font-size:19px;padding:9px 22px;box-shadow:none;}
-.pig-start:hover {background-image:linear-gradient(135deg,#fc78b6,#bd69ed);}
-.pig-start:disabled {background-image:none;background-color:alpha(@theme_fg_color,.10);color:alpha(@theme_fg_color,.52);border-color:transparent;}
+.pig-start {background-image:linear-gradient(145deg,#f83c92,#a537e0 58%,#5636c5);color:white;border:3px solid #ffc0e4;border-radius:86px;padding:8px;box-shadow:0 0 16px rgba(238,76,176,.38);}
+.pig-start:hover {background-image:linear-gradient(145deg,#ff82b7,#bf52ff 58%,#6947dc);border-color:#ffffff;box-shadow:0 0 24px rgba(238,76,176,.55);}
+.pig-start:active {background-image:linear-gradient(145deg,#db338b,#8735d1);border-color:#eeacff;}
+.pig-start:disabled {background-image:none;background-color:alpha(@theme_fg_color,.10);color:alpha(@theme_fg_color,.52);border-color:transparent;box-shadow:none;}
+.pig-start.running {background-image:linear-gradient(145deg,#ff5c77,#bc2855);border-color:#ffb6c8;}
+.pig-go-word {font-size:38px;font-weight:900;letter-spacing:1px;color:#ffffff;}
+.pig-go-hint {font-size:11px;font-weight:800;letter-spacing:1px;color:#ffe9f7;}
+.pig-go-spark {font-size:27px;font-weight:800;color:#fff4ab;}
+.pig-summary {font-size:12px;font-weight:700;}
 .pig-status {font-size:13px;font-weight:700;}
 .pig-section {font-size:16px;font-weight:800;}
+ .pig-operator {border-radius:11px;padding:6px 10px;font-size:12px;font-weight:700;}
+.dark .pig-operator {background-color:#26334a;color:#c5eafb;border:1px solid #40536d;}
+.light .pig-operator {background-color:#dbe9f4;color:#214a71;border:1px solid #c5d6e5;}
 button.pig-control {border-radius:9px;padding:7px 12px;}
 .pig-tabs button {padding:7px 12px;font-weight:700;}
 """
@@ -266,16 +346,14 @@ class PigSpeed(Gtk.ApplicationWindow):
             self.dark = (CONFIG/"theme.txt").read_text().strip() != "light"
         except OSError:
             self.dark = True
-        self.iface = None
-        self.last_sample = 0
-        self.last_counters = None
-        self.live_history = []
-        self.live_available = False
+        self.finished_session = False
         self.connect("delete-event", self.on_close)
         self.create_ui()
         self.apply_theme()
         self.refresh_history()
-        GLib.timeout_add(70, self.tick)
+        self.show_result(None)
+        self.status.set_text("PRÊT · aucun test lancé")
+        GLib.timeout_add(80, self.tick)
         threading.Thread(target=self.refresh_link, daemon=True).start()
 
     def create_ui(self):
@@ -307,6 +385,9 @@ class PigSpeed(Gtk.ApplicationWindow):
         switch.set_stack(self.stack)
         switch.get_style_context().add_class("pig-tabs")
         nav.pack_end(switch, False, False, 0)
+        self.operator_label = clipped(label("Opérateur : —","pig-operator",.5), 27)
+        self.operator_label.set_tooltip_text("Opérateur Internet retourné pendant la mesure (peut être la sortie d’un VPN)")
+        nav.pack_end(self.operator_label,False,False,0)
         root.pack_start(nav, False, False, 0)
         root.pack_start(self.stack, True, True, 0)
 
@@ -318,32 +399,33 @@ class PigSpeed(Gtk.ApplicationWindow):
         self.servers.set_active_id("auto")
         self.servers.set_hexpand(True)
         line.pack_start(self.servers, True, True, 0)
-        self.refresh_button = button("↻", self.list_servers)
+        self.refresh_button = button("↻ Serveurs", self.list_servers)
         self.refresh_button.set_tooltip_text("Actualiser la liste des serveurs")
         line.pack_start(self.refresh_button, False, False, 0)
         self.mode = Gtk.ComboBoxText()
-        self.mode.append("8", "Rapide")
-        self.mode.append("15", "Complet")
-        self.mode.set_active_id("8")
-        self.mode.set_tooltip_text("Rapide : 8 s par débit. Complet : 15 s par débit.")
+        self.mode.append("fibre", "Fibre · Turbo")
+        self.mode.append("quick", "Rapide")
+        self.mode.set_active_id("fibre")
+        self.mode.set_tooltip_text("Fibre : 15 s par débit, 8 flux parallèles. Rapide : 8 s, 4 flux.")
         line.pack_end(self.mode, False, False, 0)
         dashboard.pack_start(line, False, False, 0)
 
-        meters = Gtk.Grid(column_spacing=12, row_spacing=0, column_homogeneous=True)
+        meters = Gtk.Grid(column_spacing=11, row_spacing=0, column_homogeneous=False)
         self.metrics = {}
         self.gauges = {}
         self.visual = {"download":0.0, "upload":0.0}
         self.targets = {"download":0.0, "upload":0.0}
         self.scale = {"download":1000.0, "upload":1000.0}
         for col, key, title, unit, css in ((0,"download","↓   RÉCEPTION","Mbit/s","pig-download"),
-                (1,"upload","↑   ENVOI","Mbit/s","pig-upload")):
+                (2,"upload","↑   ENVOI","Mbit/s","pig-upload")):
             metric = card()
+            metric.set_hexpand(True)
             caption = label(title,"pig-meter-title",0.5)
             caption.get_style_context().add_class(css)
             metric.pack_start(caption,False,False,0)
             overlay = Gtk.Overlay()
             drawing = Gtk.DrawingArea()
-            drawing.set_size_request(200, 176)
+            drawing.set_size_request(192, 176)
             drawing.connect("draw", self.draw_meter, key)
             overlay.add(drawing)
             center = box(True,0)
@@ -356,6 +438,27 @@ class PigSpeed(Gtk.ApplicationWindow):
             self.metrics[key] = value
             self.gauges[key] = drawing
             meters.attach(metric,col,0,1,1)
+        # A central physical-looking start control, keyboard accessible.
+        launch = box(True,5)
+        launch.set_valign(Gtk.Align.CENTER)
+        launch.set_halign(Gtk.Align.CENTER)
+        self.start = Gtk.Button()
+        self.start.get_style_context().add_class("pig-start")
+        self.start.set_size_request(142,142)
+        self.start.connect("clicked",self.start_or_stop)
+        self.start.set_tooltip_text("Lancer une vraie mesure de débit")
+        content = box(True,0)
+        content.set_halign(Gtk.Align.CENTER);content.set_valign(Gtk.Align.CENTER)
+        self.go_spark = label("⚡","pig-go-spark",.5)
+        self.go_word = label("GO","pig-go-word",.5)
+        self.go_hint = label("TURBO","pig-go-hint",.5)
+        for w in (self.go_spark,self.go_word,self.go_hint):
+            content.pack_start(w,False,False,0)
+        self.start.add(content)
+        launch.pack_start(self.start,False,False,0)
+        self.go_below=label("Démarrer le test","pig-sub",.5)
+        launch.pack_start(self.go_below,False,False,0)
+        meters.attach(launch,1,0,1,1)
         dashboard.pack_start(meters,True,True,0)
 
         stats = Gtk.Grid(column_spacing=10, row_spacing=0, column_homogeneous=True)
@@ -368,23 +471,14 @@ class PigSpeed(Gtk.ApplicationWindow):
             c.pack_start(label("ms","pig-unit",0.5),False,False,0)
             stats.attach(c,col,0,1,1)
         c = card()
-        c.pack_start(label("TRAFIC INSTANTANÉ","pig-sub",0.5),False,False,0)
-        self.live_label = label("—", "pig-live", 0.5)
-        c.pack_start(self.live_label,False,False,0)
-        self.live_graph = Gtk.DrawingArea()
-        self.live_graph.set_size_request(90,22)
-        self.live_graph.connect("draw",self.draw_live)
-        c.pack_start(self.live_graph,False,False,0)
+        c.pack_start(label("DONNÉES TRANSFÉRÉES","pig-sub",0.5),False,False,0)
+        self.traffic_label = label("—","pig-value-sm",.5)
+        c.pack_start(self.traffic_label,False,False,0)
+        c.pack_start(label("Mo","pig-unit",.5),False,False,0)
         stats.attach(c,2,0,1,1)
         dashboard.pack_start(stats,False,False,0)
 
         footer = box(False,10)
-        self.start = button("GO  ⚡", self.start_test, "pig-start")
-        self.start.set_tooltip_text("Lancer une mesure ; peut consommer beaucoup de données")
-        self.cancel_button = button("■  Arrêter", self.cancel_test)
-        self.cancel_button.set_sensitive(False)
-        footer.pack_start(self.start,False,False,0)
-        footer.pack_start(self.cancel_button,False,False,0)
         info = box(True,1)
         self.status = clipped(label("Prêt pour la mesure","pig-status"),65)
         self.server_label = clipped(label("Serveur : automatique","pig-sub"),65)
@@ -394,6 +488,9 @@ class PigSpeed(Gtk.ApplicationWindow):
         for widget in (self.status,self.server_label,self.result_label,self.progress):
             info.pack_start(widget,False,False,0)
         footer.pack_start(info,True,True,0)
+        self.copy_button=button("Copier",self.copy_result)
+        self.copy_button.set_sensitive(False)
+        footer.pack_end(self.copy_button,False,False,0)
         dashboard.pack_start(footer,False,False,0)
 
         history = box(True,10)
@@ -468,11 +565,11 @@ class PigSpeed(Gtk.ApplicationWindow):
             cr.line_to(cx+math.cos(a)*(radius-20),cy+math.sin(a)*(radius-20));cr.stroke()
         v=max(0,self.visual[key])
         f=min(1,v/max(1,self.scale[key]))
-        if self.busy and not self.live_available:
-            # Indeterminate arc if no interface counters are available.
-            p=(time.monotonic()*0.8)%1
-            arc_start=start+p*span*.8
-            arc_end=min(start+span,arc_start+span*.2)
+        if self.busy:
+            # A scanning arc denotes activity; it is not a fabricated Mbps value.
+            p=(math.sin(time.monotonic()*3.2+(0 if key=="download" else math.pi))+1)/2
+            arc_start=start+p*span*.77
+            arc_end=min(start+span,arc_start+span*.23)
         else:
             arc_start=start
             arc_end=start+span*f
@@ -483,59 +580,9 @@ class PigSpeed(Gtk.ApplicationWindow):
         # Small scale label is truthful and adapts to fast links.
         fg=(.58,.65,.75) if self.dark else (.29,.36,.45)
         cr.set_source_rgb(*fg);cr.set_font_size(10)
-        txt=f"0   /   {self.scale[key]:.0f}"
+        txt="TEST EN COURS" if self.busy else (f"0   /   {self.scale[key]:.0f}" if self.active_result else "PRÊT")
         ext=cr.text_extents(txt); cr.move_to(cx-ext.width/2,min(h-3,cy+radius*.80));cr.show_text(txt)
         return False
-
-    def draw_live(self, widget, cr):
-        w,h=widget.get_allocated_width(),widget.get_allocated_height()
-        rows=self.live_history[-50:]
-        if len(rows)<2 or w<2:return False
-        maximum=max(1,max(max(v) for v in rows))
-        for index,color in ((0,(.18,.78,.88)),(1,(.94,.37,.65))):
-            cr.set_source_rgba(*color,.95); cr.set_line_width(1.6)
-            for i,v in enumerate(rows):
-                x=i*w/max(49,len(rows)-1); y=h-2-(h-4)*v[index]/maximum
-                (cr.move_to if i==0 else cr.line_to)(x,y)
-            cr.stroke()
-        return False
-
-    def read_counters(self):
-        if not self.iface:
-            return None
-        try:
-            base=Path("/sys/class/net")/self.iface/"statistics"
-            return (int((base/"rx_bytes").read_text()),int((base/"tx_bytes").read_text()))
-        except (ValueError,OSError):
-            return None
-
-    def sample_live(self):
-        now=time.monotonic()
-        if now-self.last_sample<.42:return
-        counters=self.read_counters()
-        if counters is None:
-            self.live_available=False
-            self.live_label.set_text("Indisponible")
-            if self.busy:
-                for key in ("download","upload"):
-                    self.metrics[key].set_text("—")
-                    self.targets[key]=0.0
-            self.last_counters=None;self.last_sample=now
-            return
-        if self.last_counters is not None and self.last_sample:
-            elapsed=now-self.last_sample
-            rates=tuple(max(0,(c-p)*8/elapsed/1e6) for c,p in zip(counters,self.last_counters))
-            self.live_available=True
-            self.live_label.set_text(f"↓ {fr_number(rates[0],0)}  ↑ {fr_number(rates[1],0)} Mb/s")
-            self.live_history.append(rates)
-            self.live_history=self.live_history[-50:]
-            self.live_graph.queue_draw()
-            if self.busy:
-                for key,val in zip(("download","upload"),rates):
-                    self.targets[key]=val
-                    self.scale[key]=max(self.scale[key],gauge_scale(val))
-                    self.metrics[key].set_text(fr_number(val,1))
-        self.last_counters=counters; self.last_sample=now
 
     def message(self, title, body, error=False):
         dialog = Gtk.MessageDialog(transient_for=self, modal=True,
@@ -545,26 +592,36 @@ class PigSpeed(Gtk.ApplicationWindow):
         dialog.run(); dialog.destroy()
 
     def refresh_link(self):
-        iface = network_interface()
+        # This is local routing metadata, not a speed test or network transfer.
         txt = link_description()
-        def apply():
-            if self.iface != iface:
-                self.last_counters = None
-                self.last_sample = 0
-                self.live_available = False
-                self.live_history.clear()
-            self.iface = iface
-            self.link.set_text(txt)
-            return False
-        GLib.idle_add(apply)
+        GLib.idle_add(self.link.set_text,txt)
 
     def set_busy(self, state):
         self.busy = state
-        self.start.set_sensitive(not state and not self.listing)
-        self.cancel_button.set_sensitive(state)
+        self.start.set_sensitive(not self.listing)
         self.servers.set_sensitive(not state and not self.listing)
         self.mode.set_sensitive(not state)
         self.refresh_button.set_sensitive(not state and not self.listing)
+        self.copy_button.set_sensitive(not state and self.active_result is not None)
+        ctx=self.start.get_style_context()
+        if state:
+            ctx.add_class("running")
+            self.go_word.set_text("STOP")
+            self.go_hint.set_text("ARRÊTER")
+            self.go_spark.set_text("◼")
+            self.go_below.set_text("Mesure active")
+        else:
+            ctx.remove_class("running")
+            self.go_word.set_text("GO")
+            self.go_hint.set_text("TURBO")
+            self.go_spark.set_text("⚡")
+            self.go_below.set_text("Relancer le test" if self.finished_session else "Démarrer le test")
+
+    def start_or_stop(self, button):
+        if self.busy:
+            self.cancel_test()
+        else:
+            self.start_test(button)
 
     def list_servers(self, _):
         if self.busy or self.listing:
@@ -612,15 +669,15 @@ class PigSpeed(Gtk.ApplicationWindow):
             self.message("Moteur de test manquant", "Réinstallez pigSpeed pour installer LibreSpeed.", True)
             return
         server = self.servers.get_active_id() or "auto"
-        duration = self.mode.get_active_id() or "8"
-        cmd = ["librespeed-cli", "--json", "--secure", "--no-icmp", "--duration", duration]
-        if server != "auto":
-            cmd += ["--server", server]
+        profile = self.mode.get_active_id() or "fibre"
+        cmd = test_command(server,profile)
         self.cancel.clear()
         self.started_at = time.monotonic()
+        self.active_result = None
+        self.operator_label.set_text("Opérateur : recherche…")
         self.set_busy(True)
-        self.status.set_text("Mesure en cours · trafic réseau instantané")
-        self.live_history.clear()
+        self.status.set_text("Mesure Fibre en cours…" if profile=="fibre" else "Mesure rapide en cours…")
+        self.traffic_label.set_text("—")
         for key in ("download","upload"):
             self.targets[key]=0.0
             self.visual[key]=0.0
@@ -629,8 +686,8 @@ class PigSpeed(Gtk.ApplicationWindow):
         self.progress.set_fraction(0)
         for v in self.metrics.values():
             v.set_text("—")
-        self.server_label.set_text("Serveur : recherche ou mesure en cours")
-        self.result_label.set_text("Résultat : en attente")
+        self.server_label.set_text("Serveur : sélection ou mesure en cours")
+        self.result_label.set_text("Résultat : en attente du moteur")
         def worker():
             proc = None
             try:
@@ -651,7 +708,8 @@ class PigSpeed(Gtk.ApplicationWindow):
                     raise InterruptedError()
                 if proc.returncode != 0:
                     raise RuntimeError("LibreSpeed n’a pas pu terminer le test. Vérifiez la connexion ou sélectionnez un autre serveur.")
-                result = parse_result(out + "\n" + err)
+                result = parse_result(out + "\n" + err, max(.001,time.monotonic()-self.started_at))
+                result["profile"] = profile
                 GLib.idle_add(self.finish_test, result, None, False)
             except InterruptedError:
                 GLib.idle_add(self.finish_test, None, None, True)
@@ -673,7 +731,7 @@ class PigSpeed(Gtk.ApplicationWindow):
 
     def cancel_test(self, _=None):
         self.cancel.set()
-        self.cancel_button.set_sensitive(False)
+        self.start.set_sensitive(False)
         self.status.set_text("Arrêt du test…")
         with self.lock:
             proc = self.process
@@ -683,17 +741,17 @@ class PigSpeed(Gtk.ApplicationWindow):
     def tick(self):
         if self.closed:
             return False
-        self.sample_live()
         if self.busy and not self.cancel.is_set():
             elapsed = int(time.monotonic() - self.started_at)
-            self.status.set_text(f"Mesure · trafic interface · {elapsed} s")
+            self.status.set_text(f"Test en cours · {elapsed} s")
         for key in ("download","upload"):
             delta=self.targets[key]-self.visual[key]
             if abs(delta)>.04:
                 self.visual[key]+=delta*.22
             else:
                 self.visual[key]=self.targets[key]
-            self.gauges[key].queue_draw()
+            if self.busy or abs(delta)>.04:
+                self.gauges[key].queue_draw()
         return True
 
     def finish_test(self, result, error, cancelled):
@@ -707,7 +765,13 @@ class PigSpeed(Gtk.ApplicationWindow):
             self.status.set_text("Échec du test")
             self.message("Mesure indisponible", error, True)
         else:
-            self.status.set_text("✓  Mesure LibreSpeed terminée")
+            self.finished_session=True
+            self.show_result(result)
+            self.go_below.set_text("Relancer le test")
+            if min(result["download"],result["upload"]) < 10:
+                self.status.set_text("Débit mesuré faible · essayez un autre serveur")
+            else:
+                self.status.set_text("✓  Mesure LibreSpeed terminée")
             self.history.insert(0, result)
             self.history = self.history[:500]
             self.refresh_history()
@@ -716,33 +780,34 @@ class PigSpeed(Gtk.ApplicationWindow):
             except OSError:
                 self.message("Historique non enregistré", "Le résultat reste visible, mais l’écriture locale a échoué.", True)
             return False
-        self.show_result(self.history[0] if self.history else None)
+        self.show_result(None)
         return False
 
     def show_result(self, r):
         self.active_result = r
+        self.operator_label.set_text("Opérateur : "+isp_name(r.get("isp")) if r else "Opérateur : —")
+        self.copy_button.set_sensitive(r is not None and not self.busy)
+        self.traffic_label.set_text(fr_number((r.get("bytes_sent",0)+r.get("bytes_received",0))/1e6,0) if r else "—")
         for key in ("download","upload"):
             self.targets[key]=number(r[key]) if r else 0.0
             self.scale[key]=gauge_scale(self.targets[key]) if r else 1000.0
+            self.gauges[key].queue_draw()
         for key, widget in self.metrics.items():
             widget.set_text(fr_number(r.get(key), 2 if key in ("ping","jitter") else 1) if r else "—")
         if not r:
             self.server_label.set_text("Serveur : —")
-            self.result_label.set_text("Dernier résultat : —")
+            self.result_label.set_text("Aucune mesure dans cette session")
             return
         srv = str(r.get("server","—"))
-        if r.get("isp"):
-            srv += " · " + str(r["isp"])
         self.server_label.set_text("Serveur : " + srv)
-        traffic = max(0, r.get("bytes_sent",0) + r.get("bytes_received",0)) / 1e6
-        self.result_label.set_text(f"Mesure : {readable_date(r['date'])} · {fr_number(traffic)} Mo transférés")
+        elapsed = f" · {fr_number(r['seconds'],0)} s" if r.get("seconds") else ""
+        self.result_label.set_text(f"Mesure : {readable_date(r['date'])}{elapsed}")
 
     def refresh_history(self):
         self.model.clear()
         for r in self.history:
             self.model.append([readable_date(r["date"]), fr_number(r["download"]), fr_number(r["upload"]),
                 fr_number(r["ping"],2), fr_number(r["jitter"],2), str(r["server"])])
-        self.show_result(self.history[0] if self.history else None)
         self.graph.queue_draw()
 
     def draw_graph(self, widget, cr):
@@ -793,6 +858,7 @@ class PigSpeed(Gtk.ApplicationWindow):
                 save_history([])
                 self.history = []
                 self.refresh_history()
+                self.show_result(None)
                 self.status.set_text("Historique effacé")
             except OSError as exc:
                 self.message("Impossible d’effacer l’historique", str(exc), True)
@@ -822,11 +888,11 @@ class PigSpeed(Gtk.ApplicationWindow):
                 self.message("Échec de l’export", str(exc), True)
 
     def copy_result(self, _):
-        r = self.active_result
+        r = self.active_result or (self.history[0] if self.history else None)
         if self.busy or not r:
             self.message("Aucun résultat disponible", "Attendez la fin d’une mesure.")
             return
-        text = f"pigSpeed — {readable_date(r['date'])}\nRéception : {fr_number(r['download'])} Mbit/s\nEnvoi : {fr_number(r['upload'])} Mbit/s\nLatence : {fr_number(r['ping'],2)} ms · Gigue : {fr_number(r['jitter'],2)} ms\nServeur : {r['server']}"
+        text = f"pigSpeed — {readable_date(r['date'])}\nRéception : {fr_number(r['download'])} Mbit/s\nEnvoi : {fr_number(r['upload'])} Mbit/s\nLatence : {fr_number(r['ping'],2)} ms · Gigue : {fr_number(r['jitter'],2)} ms\nServeur : {r['server']}\nVolume transféré : {fr_number((r.get('bytes_sent',0)+r.get('bytes_received',0))/1e6)} Mo\nProfil : {r.get('profile','—')}\nOpérateur détecté : {isp_name(r.get('isp'))}"
         Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text(text,-1)
         self.status.set_text("Résultat copié")
 
@@ -835,11 +901,12 @@ class PigSpeed(Gtk.ApplicationWindow):
             "Moteur : LibreSpeed CLI (LGPL-3.0), sur serveurs publics. Le test communique avec le serveur sélectionné "
             "qui voit nécessairement votre adresse IP. Aucun partage public n’est demandé par pigSpeed.\n\n"
             "Les résultats dépendent du serveur, de votre réseau local et du trafic en cours. "
-            "La latence est une mesure HTTP, pas un ping ICMP. L’historique reste local. Durant le test, les cadrans montrent le trafic instantané de l’interface (toutes applications confondues), puis le débit mesuré par LibreSpeed.")
+            "L’opérateur est celui retourné par le serveur de test (éventuellement celui du VPN). La latence est une mesure HTTP, pas un ping ICMP. L’historique reste local. Les cadrans restent au repos avant GO. Pendant la mesure, les arcs animés indiquent seulement que le moteur travaille ; seuls les résultats LibreSpeed validés sont affichés. Profil Fibre : huit flux, quinze secondes par débit.")
 
     def on_close(self, *_):
         self.closed = True
-        self.cancel_test()
+        if self.busy:
+            self.cancel_test()
         return False
 
 
@@ -858,21 +925,60 @@ class App(Gtk.Application):
 
 if __name__ == "__main__":
     app=App()
-    if "--smoke-test" in sys.argv:
-        def finish():
+    if SMOKE:
+        testdir=Path(SMOKE_DIR.name)
+        fake=testdir/"librespeed-cli"
+        marker=testdir/"called"
+        record={"download":940.5,"upload":880.2,"ping":15.0,"jitter":1.3,
+                "server":{"name":"Fixture hors-ligne"},"client":{"org":"AS3215 Orange S.A."},"bytes_received":1000,"bytes_sent":200}
+        fake.write_text("#!/usr/bin/env python3\nimport sys,time,pathlib\n"
+            +"pathlib.Path("+repr(str(marker))+").write_text(' '.join(sys.argv[1:]))\n"
+            +"time.sleep(.4)\nprint("+repr(json.dumps([record]))+")\n"
+            +"print('Download rate: 940.50 Mbps\\nUpload rate: 880.20 Mbps',file=sys.stderr)\n")
+        fake.chmod(0o755)
+        os.environ["PATH"]=str(testdir)+os.pathsep+os.environ.get("PATH","")
+        # A saved *old* result must remain in History, not appear as a fresh launch-time test.
+        save_history([dict(record,date=dt.datetime.now().astimezone().isoformat(),server="Ancien test")])
+        failures=[]
+        def stop(error=None):
+            if error: failures.append(str(error))
             window=app.get_active_window()
-            assert window is not None
-            window.show_result({"date":dt.datetime.now().astimezone().isoformat(),"download":920.5,"upload":412.7,"ping":8.4,"jitter":1.3,"server":"Test fictif","bytes_received":1000,"bytes_sent":200})
-            width,height=window.get_size()
-            assert width <= 1050 and height <= 660, f"Cadrage inattendu: {width}x{height}"
-            window.stack.set_visible_child_name("history")
-            window.stack.set_visible_child_name("dashboard")
-            window.toggle_theme();window.toggle_theme()
-            window.close()
+            if window:window.close()
             app.quit()
-            print("Smoke test graphique pigSpeed : OK")
             return False
-        app.connect("activate",lambda *_:GLib.timeout_add(350,finish))
+        def verify_result():
+            try:
+                window=app.get_active_window()
+                assert marker.exists(),"Engine was not launched after GO"
+                assert not window.busy and window.active_result["download"] == 940.5
+                assert window.active_result["upload"] == 880.2
+                assert window.metrics["download"].get_text()=="940,5"
+                assert window.operator_label.get_text()=="Opérateur : Orange"
+                assert "--concurrent 8" in marker.read_text()
+                width,height=window.get_size()
+                assert width<=1050 and height<=660, f"Cadrage inattendu: {width}x{height}"
+                window.stack.set_visible_child_name("history")
+                window.stack.set_visible_child_name("dashboard")
+                window.toggle_theme();window.toggle_theme()
+                print("Smoke test : repos, clic GO, moteur simulé, débit exact, cadrage et thèmes OK")
+                return stop()
+            except Exception as exc:
+                return stop(exc)
+        def click():
+            try:
+                window=app.get_active_window()
+                assert window is not None
+                assert not marker.exists() and not window.busy, "Engine started before GO"
+                assert window.active_result is None and window.metrics["download"].get_text()=="—","Old result shown at startup"
+                assert window.operator_label.get_text()=="Opérateur : —"
+                window.start.clicked()
+                assert window.busy and window.metrics["download"].get_text()=="—"
+                GLib.timeout_add(1800,verify_result)
+                return False
+            except Exception as exc:
+                return stop(exc)
+        app.connect("activate",lambda *_:GLib.timeout_add(750,click))
         app.run([sys.argv[0]])
+        if failures: raise AssertionError("; ".join(failures))
     else:
         app.run(sys.argv)
