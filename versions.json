@@ -233,6 +233,24 @@
           "changelog": "Version pilote 0.1.1 : intégration directe à pigMail et API GTK3 commune ; grille, liste, détails, miniatures, aperçu, recherche, favoris, préférences persistantes et portail XDG réversible pour les logiciels compatibles."
         }
       ]
+    },
+    {
+      "id": "pigspeed",
+      "name": "pigSpeed",
+      "description": "Mesure animée du débit et de la qualité de connexion",
+      "status": "not_published",
+      "stable": null,
+      "builds": [
+        {
+          "package": "pigspeed",
+          "component": "pigSpeed",
+          "version": "2.0.0",
+          "channel": "pilot",
+          "date": "2026-12-29",
+          "publisher": "pigOSx",
+          "changelog": "Version 2.0.0 Fusion : cadrans animés de trafic réel, mesures LibreSpeed, interface compacte sans défilement principal, historique séparé, thèmes clair et sombre, logo Signature Speed multi-résolutions et conservation des données locales."
+        }
+      ]
     }
   ]
 }
