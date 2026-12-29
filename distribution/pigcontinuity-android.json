@@ -1,0 +1,9 @@
+{
+  "package": "org.pigosx.pigcontinuity",
+  "published": true,
+  "source": "GitHub",
+  "version": "0.1.0",
+  "url": "https://raw.githubusercontent.com/pigOSx/pigOSx/main/distribution/pigcontinuity/pigContinuity-Android-0.1.0.apk",
+  "sha256": "3dc2b02c8cfbe5592f777da1d251a87ad83294ba22f30d8388891c70ed7f32e7",
+  "signer_sha256": "6907ea7d64efa609fba076c44cef5a8d47b54051d512c0797c99bea8a079d4ca"
+}
