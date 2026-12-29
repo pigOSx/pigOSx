@@ -160,7 +160,10 @@ class PigVPN(Gtk.Application):
         tabs=box(False,6);fill(left,tabs)
         self.directtab=button('⚡  Direct',lambda *_:self.switch('direct'));self.windtab=button('🌍  Fournisseurs',self.more);self.nmtab=button('🔗  Profils',lambda *_:self.switch('nm'))
         fill(tabs,self.directtab,True);fill(tabs,self.windtab,True);fill(tabs,self.nmtab,True)
-        self.deststack=Gtk.Stack();self.deststack.set_transition_type(Gtk.StackTransitionType.CROSSFADE);fill(left,self.deststack,True)
+        self.deststack=Gtk.Stack();self.deststack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        # Keep every provider action reachable on compact displays without forcing
+        # the entire window to grow to the tallest provider panel.
+        provider_scroll=Gtk.ScrolledWindow();provider_scroll.set_policy(Gtk.PolicyType.NEVER,Gtk.PolicyType.AUTOMATIC);provider_scroll.set_min_content_height(260);provider_scroll.set_propagate_natural_height(False);provider_scroll.add(self.deststack);fill(left,provider_scroll,True)
         direct=box(True,12);self.deststack.add_named(direct,'direct')
         fill(direct,label('✨  Embarquement immédiat','section'))
         fill(direct,label('RiseupVPN  ·  0 €  ·  sans compte','pill'))
