@@ -5,7 +5,7 @@ import base64
 import hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='0.2.0'
+VERSION=next(line.split(':',1)[1].strip() for line in (ROOT/'packaging/control').read_text().splitlines() if line.startswith('Version:'))
 DEB=(ROOT/'build'/f'pigvpn_{VERSION}_all.deb').read_bytes()
 HEADER='''#!/usr/bin/env python3
 """pigVPN Globe Trotter — installateur pilote de pigOSx, sans connexion VPN automatique."""
@@ -19,7 +19,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "0.2.0"
+VERSION = "__VERSION__"
 '''
 BODY='''
 
@@ -56,5 +56,5 @@ def main():
 if __name__=="__main__":main()
 '''
 path=Path(__file__).with_name(f'pigVPN-{VERSION}.py')
-path.write_text(HEADER+'SHA256 = '+repr(hashlib.sha256(DEB).hexdigest())+'\nPACKAGE = '+repr(base64.b64encode(DEB).decode('ascii'))+'\n'+BODY,encoding='utf-8')
+path.write_text(HEADER.replace('__VERSION__',VERSION)+'SHA256 = '+repr(hashlib.sha256(DEB).hexdigest())+'\nPACKAGE = '+repr(base64.b64encode(DEB).decode('ascii'))+'\n'+BODY,encoding='utf-8')
 print(path)

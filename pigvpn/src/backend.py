@@ -1,5 +1,5 @@
 """Provider adapters. No credential capture, no root execution, no shell interpolation."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 import getpass
 import json
@@ -10,9 +10,10 @@ import subprocess
 import tempfile
 import time
 import urllib.request
+from urllib.parse import urlsplit
 import ipaddress
 
-VERSION = '0.2.0'
+VERSION = '0.2.2'
 COUNTRIES = {
     'GB': ('🇬🇧', 'Royaume-Uni', 'United Kingdom', 'UK'),
     'CH': ('🇨🇭', 'Suisse', 'Switzerland'), 'US': ('🇺🇸', 'États-Unis', 'United States', 'US East', 'US West', 'US Central'),
@@ -183,6 +184,25 @@ class Windscribe:
         run(['windscribe-cli','preferences','reload'])
         if not config_ok():raise VPNError('Le moteur a modifié les préférences : auto-connexion désactivée non confirmée.')
         return self.status()
+    def login(self,username,password,code=''):
+        # The official CLI accepts credentials through stdin. Never put secrets in argv, logs or files.
+        if not self.available() or not config_ok():raise VPNError('Préparez le moteur Windscribe avant de vous identifier.')
+        if any('\n' in x or '\r' in x for x in (username,password,code)) or not username or not password:
+            raise VPNError('Nom d’utilisateur et mot de passe requis.')
+        try:
+            p=subprocess.run(['windscribe-cli','login'],input='\n'.join((username,password,code))+'\n',
+                capture_output=True,text=True,errors='replace',timeout=50,
+                env=dict(os.environ,LC_ALL='C',LANG='C',LANGUAGE='en'))
+        except (OSError,subprocess.TimeoutExpired):
+            raise VPNError('Identification Windscribe interrompue. Réessayez.') from None
+        raw=(p.stdout+'\n'+p.stderr).lower()
+        state=self.status()
+        if state.login.lower()=='logged in':return state
+        if 'captcha' in raw:raise VPNError('Windscribe demande un CAPTCHA. Terminez l’identification via le client officiel compatible, puis revenez ici.')
+        if '2fa' in raw or 'two-factor' in raw:raise VPNError('Saisissez aussi le code de double authentification (2FA).')
+        if 'incorrect' in raw or 'invalid' in raw:raise VPNError('Identifiants ou code refusés par Windscribe.')
+        raise VPNError('Compte Windscribe non confirmé. Vérifiez le compte et réessayez.')
+
     def locations(self): return run(['windscribe-cli','locations'],timeout=20)[0]
     def connect(self, target):
         if target not in FREE and target!='best': raise VPNError('Destination non proposée par ce profil gratuit.')
@@ -312,31 +332,114 @@ def parse_nord(raw):
     if status in ('connecting','disconnecting','reconnecting'):return State('pending',detail='NordVPN travaille…')
     return State('unknown',detail='NordVPN ne confirme pas son état. Vérifiez identification et installation.')
 
+def nord_command(*args,timeout=20, consent=None):
+    """Only the official CLI; capture stderr as well as stdout, never log responses."""
+    options={'input':consent+'\n'} if consent is not None else {'stdin':subprocess.DEVNULL}
+    try:
+        p=subprocess.run(['nordvpn',*args],capture_output=True,text=True,errors='replace',
+                         timeout=timeout,env=dict(os.environ,LC_ALL='C',LANG='C',LANGUAGE='en'),**options)
+    except (OSError,subprocess.TimeoutExpired):
+        raise VPNError('Le moteur NordVPN est indisponible ou ne répond pas.') from None
+    return re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]','',p.stdout+'\n'+p.stderr),p.returncode
+
+def nord_auth_status(raw,rc):
+    if re.search(r"not logged in|not authenticated|log in first|not been logged in",raw,re.I):
+        return 'logged out'
+    if rc==0 and re.search(r'^Email Address\s*:',raw,re.M|re.I):
+        service=re.search(r'^VPN Service\s*:\s*(.+)$',raw,re.M|re.I)
+        if service and re.match(r'(inactive|expired)',service.group(1),re.I):return 'subscription'
+        return 'logged in'
+    return 'unknown'
+
+def nord_login_url(raw):
+    for match in re.finditer(r'https://[^\s<>"]+',raw):
+        url=match.group(0).rstrip('.,;)]')
+        try:
+            parts=urlsplit(url)
+            if (parts.scheme=='https' and parts.netloc=='api.nordvpn.com' and
+                parts.path=='/v1/users/oauth/login-redirect' and parts.query and not parts.fragment):
+                return url
+        except ValueError:pass
+    return ''
+
+def nord_failure(raw,default):
+    if nord_auth_status(raw,1)=='logged out':return 'Compte NordVPN non identifié. Cliquez sur S’identifier.'
+    if re.search(r'permission denied|access denied|nordvpn group',raw,re.I):
+        return 'Accès au moteur refusé. Vérifiez l’installation officielle et ouvrez une nouvelle session Linux.'
+    if re.search(r'daemon|nordvpnd|service is not running',raw,re.I):
+        return 'Le service NordVPN ne répond pas. Vérifiez le moteur ou redémarrez votre PC.'
+    if re.search(r'subscription|expired',raw,re.I):
+        return 'Abonnement NordVPN à vérifier dans votre espace officiel.'
+    return default
+
 class Nord:
     @staticmethod
     def available():return shutil.which('nordvpn') is not None
+    def account(self):
+        raw,rc=nord_command('account')
+        return nord_auth_status(raw,rc)
     def status(self):
         if not self.available():return State('setup',detail='Installez le client NordVPN officiel.')
-        raw,rc=run(['nordvpn','status'],check=False)
-        if rc:return State('setup',detail='Identification NordVPN ou accès au moteur à vérifier.')
-        return parse_nord(raw)
+        raw,rc=nord_command('status')
+        if rc and nord_auth_status(raw,rc)=='logged out':
+            return State('off',login='logged out',detail='Identifiez votre compte NordVPN.')
+        if rc:return State('unknown',detail=nord_failure(raw,'NordVPN ne confirme pas son état.'))
+        st=parse_nord(raw)
+        if st.mode=='off':
+            try:auth=self.account()
+            except VPNError:auth='unknown'
+            detail={'logged out':'Identifiez votre compte NordVPN pour préparer le voyage.',
+                    'logged in':'Compte NordVPN identifié · tunnel déconnecté.',
+                    'subscription':'Abonnement NordVPN à vérifier dans votre espace.',
+                    'unknown':'Tunnel déconnecté · identification à vérifier.'}[auth]
+            return replace(st,login=auth,detail=detail)
+        if st.mode=='caution':return replace(st,login='logged in')
+        return st
+    def set_analytics(self,allow):
+        raw,rc=nord_command('set','analytics','on' if allow else 'off')
+        if rc and not re.search(r'already (?:set|enabled|disabled)',raw,re.I):
+            raise VPNError(nord_failure(raw,'Le choix de confidentialité NordVPN n’a pas été confirmé.'))
+    def begin_login(self,allow):
+        if not self.available():raise VPNError('Installez d’abord NordVPN.')
+        # Explicit consent for modern versions; answer only the documented consent prompt if needed.
+        self.set_analytics(allow)
+        raw,rc=nord_command('login',timeout=45,consent='y' if allow else 'n')
+        url=nord_login_url(raw)
+        if url and rc==0:return url
+        if self.account()=='logged in':return ''
+        raise VPNError(nord_failure(raw,'NordVPN n’a pas fourni de lien d’identification officiel. Réessayez.'))
     def prepare(self):
         st=self.status()
         if st.mode!='off' or external_tunnels():raise VPNError('Déconnectez les autres tunnels avant de préparer NordVPN.')
-        run(['nordvpn','set','autoconnect','off'])
-        settings,_=run(['nordvpn','settings'])
-        if not re.search(r'^Auto[- ]?connect:\s*(disabled|off)\s*$',settings,re.M|re.I):raise VPNError('Désactivation de la connexion automatique non confirmée. Ouvrez les paramètres NordVPN.')
-        return self.status()
+        if st.login!='logged in':raise VPNError(st.detail)
+        raw,rc=nord_command('set','autoconnect','off')
+        if rc:raise VPNError(nord_failure(raw,'Mode session NordVPN non confirmé.'))
+        settings,_=nord_command('settings')
+        if not re.search(r'^Auto[- ]?connect:\s*(disabled|off)\s*$',settings,re.M|re.I):raise VPNError('Désactivation de la connexion automatique non confirmée.')
+        return st
     def connect(self,target):
         if target not in COUNTRIES and target!='best':raise VPNError('Destination non proposée.')
-        if self.status().mode!='off' or external_tunnels():raise VPNError('Déconnectez d’abord le tunnel existant.')
-        settings,_=run(['nordvpn','settings'])
-        if not re.search(r'^Auto[- ]?connect:\s*(disabled|off)\s*$',settings,re.M|re.I):raise VPNError('Préparez le mode session NordVPN (connexion automatique désactivée).')
-        # NordVPN uses uk, not gb (official Linux CLI guide).
-        run(['nordvpn','connect']+([] if target=='best' else ['uk' if target=='GB' else target.lower()]),timeout=80)
+        st=self.status()
+        if st.mode!='off' or external_tunnels():raise VPNError('Déconnectez d’abord le tunnel existant.')
+        if st.login!='logged in':raise VPNError(st.detail)
+        settings,_=nord_command('settings')
+        if not re.search(r'^Auto[- ]?connect:\s*(disabled|off)\s*$',settings,re.M|re.I):raise VPNError('Préparez le mode session NordVPN.')
+        raw,rc=nord_command('connect',*(() if target=='best' else ('uk' if target=='GB' else target.lower(),)),timeout=80)
+        if rc:raise VPNError(nord_failure(raw,'NordVPN n’a pas confirmé la connexion. Réessayez.'))
         return self.status()
     def disconnect(self):
-        run(['nordvpn','disconnect'],timeout=35)
+        st=self.status()
+        if st.mode=='off':return st
+        if st.mode not in ('caution','active','pending'):
+            raise VPNError('État du moteur inconnu : vérifiez son état avant de le déconnecter.')
+        raw,rc=nord_command('disconnect',timeout=35)
+        if rc:raise VPNError(nord_failure(raw,'NordVPN n’a pas confirmé la déconnexion.'))
+        return self.status()
+    def logout(self):
+        st=self.status()
+        if st.mode!='off':raise VPNError('Déconnectez le tunnel avant de retirer le compte.')
+        raw,rc=nord_command('logout')
+        if rc:raise VPNError(nord_failure(raw,'Retrait du compte non confirmé.'))
         return self.status()
 
 # A small data catalogue, not a remote command or plugin mechanism.
@@ -384,3 +487,40 @@ def get_catalogue(refresh=False):
         atomic(CATALOG_CACHE,json.dumps(obj,ensure_ascii=False))
     except (OSError,ValueError,TypeError,KeyError):pass
     return obj
+
+
+# Central pigOSx version catalogue: informational only; never execute remote data.
+VERSIONS_URL='https://raw.githubusercontent.com/pigOSx/pigOSx/main/versions.json'
+def version_tuple(text):
+    if not isinstance(text,str) or not re.fullmatch(r'(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){2}',text):
+        raise ValueError('version')
+    return tuple(int(part) for part in text.split('.'))
+
+def find_update(obj,installed=VERSION):
+    """Return the newest announced build or None. No remote URL or command accepted."""
+    if not isinstance(obj,dict) or obj.get('schema_version')!=1 or not isinstance(obj.get('applications'),list):
+        raise ValueError('catalogue')
+    rows=[row for row in obj['applications'] if isinstance(row,dict) and row.get('id')=='pigvpn']
+    if len(rows)!=1:raise ValueError('pigvpn absent or duplicated')
+    builds=rows[0].get('builds',[])
+    if not isinstance(builds,list):raise ValueError('builds')
+    best=None
+    for row in builds:
+        if not isinstance(row,dict) or row.get('package')!='pigvpn' or row.get('channel') not in ('pilot','stable'):continue
+        try:v=version_tuple(row.get('version'))
+        except ValueError:continue
+        if v>version_tuple(installed) and (best is None or v>version_tuple(best[0])):
+            best=(row['version'],row['channel'])
+    return best
+
+def check_updates():
+    """Only fetch the public catalogue; no account, token, IP verification or package installation."""
+    try:
+        opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(VERSIONS_URL,timeout=8) as response:
+            if response.geturl()!=VERSIONS_URL:raise ValueError('redirect')
+            data=response.read(524289)
+            if len(data)>524288:raise ValueError('size')
+        return find_update(json.loads(data))
+    except (OSError,ValueError,TypeError):
+        raise VPNError('Catalogue pigOSx indisponible. Réessayez plus tard.') from None

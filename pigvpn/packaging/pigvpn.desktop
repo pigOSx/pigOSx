@@ -8,4 +8,4 @@ Terminal=false
 Categories=Network;Security;
 StartupNotify=true
 StartupWMClass=org.pigosx.pigvpn
-X-PigOSx-Version=0.1.1
+X-PigOSx-Version=0.2.2

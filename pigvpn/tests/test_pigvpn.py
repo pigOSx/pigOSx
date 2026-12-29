@@ -111,17 +111,18 @@ class MultiProviderTests(unittest.TestCase):
         self.assertEqual((state.mode,state.country),('caution','GB'))
         self.assertEqual(b.parse_nord('Status: Disconnected').mode,'off')
         self.assertEqual(b.parse_nord('Connecting request accepted').mode,'unknown')
-    @patch.object(b.Nord,'status',return_value=b.State('off'))
+    @patch.object(b.Nord,'status',return_value=b.State('off',login='logged in'))
     @patch.object(b,'external_tunnels',return_value=[])
-    @patch.object(b,'run',return_value=('Auto-connect: disabled\n',0))
+    @patch.object(b,'nord_command',return_value=('Auto-connect: disabled\n',0))
     def test_nord_uk(self,run,*_):
         b.Nord().connect('GB')
-        self.assertEqual(run.call_args.args[0],['nordvpn','connect','uk'])
-    @patch.object(b.Nord,'status',return_value=b.State('off'))
+        self.assertEqual(run.call_args.args,('connect','uk'))
+    @patch.object(b.Nord,'status',return_value=b.State('off',login='logged in'))
     @patch.object(b,'external_tunnels',return_value=[])
-    @patch.object(b,'run',return_value=('Auto-connect: enabled\n',0))
+    @patch.object(b,'nord_command',return_value=('Auto-connect: enabled\n',0))
     def test_nord_prevents_autoconnect(self,run,*_):
         with self.assertRaises(b.VPNError):b.Nord().connect('US')
         self.assertEqual(run.call_count,1)
 
 if __name__=='__main__':unittest.main()
+
