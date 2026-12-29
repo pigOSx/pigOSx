@@ -48,6 +48,8 @@ jobs:
           fingerprint="$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1=="fpr"{print $10;exit}')"
           python3 tools/build_apt_repo.py --packages "${{ runner.temp }}/pig-packages/pilot" --out "${{ runner.temp }}/apt-test" --channel pilot --fingerprint "$fingerprint"
           gpg --verify "${{ runner.temp }}/apt-test/dists/pilot/InRelease"
+      - name: Vérifier la publication de tous les pilotes sans pousser
+        run: python3 tools/publish_pilot.py --packages "${{ runner.temp }}/pig-packages" --all
       - name: Archiver les paquets de construction
         uses: actions/upload-artifact@v4
         with:
