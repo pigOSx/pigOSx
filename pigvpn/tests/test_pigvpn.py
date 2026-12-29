@@ -72,4 +72,56 @@ class BackendTests(unittest.TestCase):
     def test_nm_partial_not_claimed(self,*_):
         state=b.NMProfiles().status('123');self.assertEqual('caution',state.mode);self.assertIn('NON confirmé',state.detail)
 
+class MultiProviderTests(unittest.TestCase):
+    def test_catalogue_and_tamper(self):
+        import json
+        obj=json.loads(Path(b.__file__).with_name('providers.json').read_text())
+        self.assertEqual(len(b.validate_catalogue(obj)['providers']),7)
+        obj['providers'][0]['method']='nord'
+        with self.assertRaises(ValueError):b.validate_catalogue(obj)
+        obj['providers'][0]['method']='wind';obj['providers'][0]['account']='https://windscribe.com.evil.example'
+        with self.assertRaises(ValueError):b.validate_catalogue(obj)
+    @patch.object(b.Riseup,'available',return_value=True)
+    @patch.object(b,'external_tunnels',return_value=[])
+    @patch.object(b,'run',return_value=('',1))
+    @patch.object(b.subprocess,'Popen')
+    def test_riseup_explicit_launch_and_graceful_stop(self,popen,run,tunnels,avail):
+        client=b.Riseup()
+        self.assertEqual(client.status().mode,'off');popen.assert_not_called()
+        p=popen.return_value;p.poll.return_value=None
+        self.assertEqual(client.connect().mode,'pending')
+        self.assertEqual(popen.call_args.args[0],['riseup-vpn','--start-vpn','on'])
+        self.assertNotIn('--web-api',popen.call_args.args[0])
+        self.assertEqual(client.disconnect().mode,'off');p.terminate.assert_called_once();p.kill.assert_not_called()
+    @patch.object(b.Riseup,'available',return_value=True)
+    @patch.object(b,'external_tunnels',return_value=['nordlynx'])
+    @patch.object(b.subprocess,'Popen')
+    def test_riseup_conflict_blocks(self,popen,*_):
+        with self.assertRaises(b.VPNError):b.Riseup().connect()
+        popen.assert_not_called()
+    @patch.object(b,'external_tunnels',return_value=['tun0'])
+    @patch.object(b,'route_device',side_effect=['tun0','tun0'])
+    @patch.object(b.Riseup,'available',return_value=True)
+    def test_riseup_route_not_proof(self,*_):
+        from unittest.mock import Mock
+        client=b.Riseup();client.process=Mock();client.process.poll.return_value=None
+        self.assertEqual(client.status().mode,'caution')
+    def test_nord_status(self):
+        state=b.parse_nord('Status: Connected\nCountry: United Kingdom\nCity: London\nCurrent technology: NORDLYNX\n')
+        self.assertEqual((state.mode,state.country),('caution','GB'))
+        self.assertEqual(b.parse_nord('Status: Disconnected').mode,'off')
+        self.assertEqual(b.parse_nord('Connecting request accepted').mode,'unknown')
+    @patch.object(b.Nord,'status',return_value=b.State('off'))
+    @patch.object(b,'external_tunnels',return_value=[])
+    @patch.object(b,'run',return_value=('Auto-connect: disabled\n',0))
+    def test_nord_uk(self,run,*_):
+        b.Nord().connect('GB')
+        self.assertEqual(run.call_args.args[0],['nordvpn','connect','uk'])
+    @patch.object(b.Nord,'status',return_value=b.State('off'))
+    @patch.object(b,'external_tunnels',return_value=[])
+    @patch.object(b,'run',return_value=('Auto-connect: enabled\n',0))
+    def test_nord_prevents_autoconnect(self,run,*_):
+        with self.assertRaises(b.VPNError):b.Nord().connect('US')
+        self.assertEqual(run.call_count,1)
+
 if __name__=='__main__':unittest.main()

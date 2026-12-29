@@ -12,7 +12,7 @@ import time
 import urllib.request
 import ipaddress
 
-VERSION = '0.1.1'
+VERSION = '0.2.0'
 COUNTRIES = {
     'GB': ('🇬🇧', 'Royaume-Uni', 'United Kingdom', 'UK'),
     'CH': ('🇨🇭', 'Suisse', 'Switzerland'), 'US': ('🇺🇸', 'États-Unis', 'United States', 'US East', 'US West', 'US Central'),
@@ -252,3 +252,135 @@ class NMProfiles:
     def disconnect(self,uuid):
         if any(row[0]==uuid for row in nm_active()):run(['nmcli','--wait','20','connection','down','uuid',uuid],timeout=25)
         return self.status(uuid)
+
+
+# Riseup: drive an owned official process, never enable its externally bound web API.
+# The upstream Qt SIGTERM handler calls Quit(), which stops VPN and closes helpers.
+# Source: leapcode/bitmask-vpn 0.25.8 gui/main.cpp and pkg/vpn/bitmask.go.
+class Riseup:
+    def __init__(self):
+        self.process=None
+        self.started=0
+        self.unclean=False
+    @staticmethod
+    def available(): return shutil.which('riseup-vpn') is not None
+    def status(self):
+        if not self.available():return State('setup',detail='Installer RiseupVPN depuis APT.')
+        if not self.process:
+            if self.unclean:return State('unknown',detail='Arrêt non confirmé. Consultez RiseupVPN.')
+            return State('off',detail='Sans compte · connexion automatique au serveur proposé par Riseup.')
+        code=self.process.poll()
+        if code is not None:
+            self.process=None
+            self.unclean=bool(code or external_tunnels())
+            return State('unknown' if self.unclean else 'off',detail='Moteur terminé (code %s).'%code if self.unclean else 'RiseupVPN arrêté.')
+        tunnels=external_tunnels()
+        routes=[route_device('-4',a) for a in ('1.1.1.1','208.67.222.222')]
+        if len(tunnels)==1 and all(r==tunnels[0] for r in routes):
+            return State('caution',location='RiseupVPN',protocol='OpenVPN',detail='Routes IPv4 via le tunnel · confirmation DNS/IPv6 et pays non disponibles sans contrôle IP.')
+        if time.monotonic()-self.started<45:
+            return State('pending',detail='RiseupVPN prépare le tunnel…')
+        return State('unknown',detail='Client Riseup ouvert, tunnel non confirmé. Vérifiez sa fenêtre ou déconnectez.')
+    def connect(self):
+        if not self.available():raise VPNError('Installez le paquet RiseupVPN de votre distribution.')
+        if self.process or self.unclean or external_tunnels():raise VPNError('Tunnel ou moteur déjà actif : déconnectez-le avant de continuer.')
+        # Do not take over a client not started by pigVPN.
+        _,rc=run(['pgrep','-u',str(os.getuid()),'-x','riseup-vpn'],check=False)
+        if rc!=1:raise VPNError('RiseupVPN est déjà ouvert ou son état est inconnu. Quittez le client existant.')
+        self.started=time.monotonic()
+        self.process=subprocess.Popen(['riseup-vpn','--start-vpn','on'],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+        return State('pending',detail='Connexion demandée à RiseupVPN, sans inscription.')
+    def disconnect(self):
+        if not self.process:
+            return self.status()
+        if self.process.poll() is None:
+            self.process.terminate()  # exact owned process; Qt handles SIGTERM as graceful Quit
+            try:self.process.wait(timeout=30)
+            except subprocess.TimeoutExpired:return State('unknown',detail='Arrêt non confirmé : utilisez la fenêtre RiseupVPN. Aucun arrêt forcé.')
+        self.process=None
+        self.unclean=bool(external_tunnels())
+        return State('unknown',detail='Une interface VPN reste active. Vérifiez le moteur.') if self.unclean else State('off',detail='Client Riseup arrêté, aucune interface VPN détectée.')
+
+
+def parse_nord(raw):
+    fields={m.group(1).strip().lower():m.group(2).strip() for m in re.finditer(r'^([^:\n]+):\s*(.*?)\s*$',raw,re.M)}
+    status=fields.get('status','').lower()
+    if status=='connected':
+        country=fields.get('country','');code=next((k for k,(_,_,*names) in COUNTRIES.items() if country.casefold() in [n.casefold() for n in names]),'')
+        return State('caution',location=country+' · '+fields.get('city',''), protocol=fields.get('current technology',fields.get('technology','NordVPN')),country=code,detail='NordVPN confirme la connexion · routage et kill switch à vérifier.')
+    if status=='disconnected':return State('off',detail='NordVPN déconnecté.')
+    if status in ('connecting','disconnecting','reconnecting'):return State('pending',detail='NordVPN travaille…')
+    return State('unknown',detail='NordVPN ne confirme pas son état. Vérifiez identification et installation.')
+
+class Nord:
+    @staticmethod
+    def available():return shutil.which('nordvpn') is not None
+    def status(self):
+        if not self.available():return State('setup',detail='Installez le client NordVPN officiel.')
+        raw,rc=run(['nordvpn','status'],check=False)
+        if rc:return State('setup',detail='Identification NordVPN ou accès au moteur à vérifier.')
+        return parse_nord(raw)
+    def prepare(self):
+        st=self.status()
+        if st.mode!='off' or external_tunnels():raise VPNError('Déconnectez les autres tunnels avant de préparer NordVPN.')
+        run(['nordvpn','set','autoconnect','off'])
+        settings,_=run(['nordvpn','settings'])
+        if not re.search(r'^Auto[- ]?connect:\s*(disabled|off)\s*$',settings,re.M|re.I):raise VPNError('Désactivation de la connexion automatique non confirmée. Ouvrez les paramètres NordVPN.')
+        return self.status()
+    def connect(self,target):
+        if target not in COUNTRIES and target!='best':raise VPNError('Destination non proposée.')
+        if self.status().mode!='off' or external_tunnels():raise VPNError('Déconnectez d’abord le tunnel existant.')
+        settings,_=run(['nordvpn','settings'])
+        if not re.search(r'^Auto[- ]?connect:\s*(disabled|off)\s*$',settings,re.M|re.I):raise VPNError('Préparez le mode session NordVPN (connexion automatique désactivée).')
+        # NordVPN uses uk, not gb (official Linux CLI guide).
+        run(['nordvpn','connect']+([] if target=='best' else ['uk' if target=='GB' else target.lower()]),timeout=80)
+        return self.status()
+    def disconnect(self):
+        run(['nordvpn','disconnect'],timeout=35)
+        return self.status()
+
+# A small data catalogue, not a remote command or plugin mechanism.
+# A refresh is performed on opening the provider chooser, at most weekly.
+CATALOG_URL='https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigvpn/src/providers.json'
+CATALOG_CACHE=Path.home()/'.cache/pigvpn/providers.json'
+CATALOG_METHODS={'windscribe':'wind','proton':'nm','nord':'nord','mullvad':'nm','surfshark':'nm','express':'guide','hideme':'guide'}
+CATALOG_HOSTS={'windscribe.com','protonvpn.com','nordvpn.com','nordaccount.com','mullvad.net','surfshark.com','expressvpn.com','hide.me'}
+def validate_catalogue(obj):
+    from urllib.parse import urlsplit
+    if not isinstance(obj,dict) or obj.get('schema')!=1 or not re.fullmatch(r'20[0-9]{2}-[0-9]{2}-[0-9]{2}',str(obj.get('reviewed',''))):raise ValueError('catalogue')
+    rows=obj.get('providers')
+    if not isinstance(rows,list) or not 1<=len(rows)<=30:raise ValueError('providers')
+    seen=set()
+    for row in rows:
+        key=row['id']
+        if key in seen or not re.fullmatch(r'[a-z0-9-]{1,24}',key):raise ValueError('id')
+        seen.add(key)
+        if row.get('method')!=CATALOG_METHODS.get(key,'guide'):raise ValueError('method')
+        if not isinstance(row.get('tiers'),list) or not row['tiers'] or not all(t in ('free','premium') for t in row['tiers']):raise ValueError('tier')
+        for k,limit in [('name',40),('note',350)]:
+            if not isinstance(row.get(k),str) or not 1<=len(row[k])<=limit or any(ord(c)<32 for c in row[k]):raise ValueError(k)
+        for k in ('signup','account','linux','source'):
+            u=urlsplit(row[k]);h=u.hostname or ''
+            if u.scheme!='https' or u.username or u.password or u.port is not None or not any(h==x or h.endswith('.'+x) for x in CATALOG_HOSTS):raise ValueError('URL')
+    return obj
+
+def get_catalogue(refresh=False):
+    base=Path(__file__).with_name('providers.json')
+    obj=validate_catalogue(json.loads(base.read_text()))
+    try:
+        cached=validate_catalogue(json.loads(CATALOG_CACHE.read_text()))
+        if cached['reviewed']>=obj['reviewed']:obj=cached
+        if not refresh or time.time()-CATALOG_CACHE.stat().st_mtime<7*86400:return obj
+    except (OSError,ValueError,TypeError,KeyError):pass
+    if not refresh:return obj
+    try:
+        opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(CATALOG_URL,timeout=6) as response:
+            if response.geturl()!=CATALOG_URL:raise ValueError('redirect')
+            data=response.read(32769)
+            if len(data)>32768:raise ValueError('too large')
+        latest=validate_catalogue(json.loads(data))
+        if latest['reviewed']>=obj['reviewed']:obj=latest
+        atomic(CATALOG_CACHE,json.dumps(obj,ensure_ascii=False))
+    except (OSError,ValueError,TypeError,KeyError):pass
+    return obj

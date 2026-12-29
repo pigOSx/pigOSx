@@ -5,7 +5,7 @@ import base64
 import hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='0.1.1'
+VERSION='0.2.0'
 DEB=(ROOT/'build'/f'pigvpn_{VERSION}_all.deb').read_bytes()
 HEADER='''#!/usr/bin/env python3
 """pigVPN Globe Trotter — installateur pilote de pigOSx, sans connexion VPN automatique."""
@@ -19,7 +19,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 '''
 BODY='''
 
@@ -48,7 +48,7 @@ def main():
             subprocess.run(["sudo","apt","install",str(package)],check=True)
         except subprocess.CalledProcessError:
             sys.exit("Installation interrompue par APT. Conservez le message d’erreur pour le diagnostic.")
-    print("pigVPN installé. Première ouverture : Préparer, puis Compte gratuit Windscribe.",flush=True)
+    print("pigVPN installé. Première ouverture : Sans compte, puis C’est parti !",flush=True)
     if not a.no_launch:
         try:subprocess.Popen(["/usr/bin/pigvpn"],start_new_session=True)
         except OSError:print("Ouvrez pigVPN depuis le menu Cinnamon.")
