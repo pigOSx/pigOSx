@@ -20,11 +20,11 @@
         {
           "package": "pighub-central",
           "component": "pigHub Central",
-          "version": "0.1.1",
+          "version": "0.1.2",
           "channel": "pilot",
-          "date": "2026-12-27",
+          "date": "2026-12-29",
           "publisher": "pigOSx",
-          "changelog": "Correction des logos des paquets système (pigProfil, pigZone32 et futures applications), intégration réversible au hub existant."
+          "changelog": "Version 0.1.2 : catalogue initial figé dans le paquet pour garantir son immutabilité ; catalogue GitHub commun toujours actualisé en ligne, avec les applications présentes et futures. Publication intégrée au circuit partagé."
         }
       ]
     },
@@ -200,11 +200,11 @@
         {
           "package": "pigzone32",
           "component": "pigZone32",
-          "version": "0.3.0",
+          "version": "0.3.1",
           "channel": "pilot",
-          "date": "2026-12-27",
+          "date": "2026-12-29",
           "publisher": "pigOSx",
-          "changelog": "Version 0.3.0 : 50 incidents, dialogues ruraux et orduriers entièrement renforcés, poste de contrôle lunaire bleu nuit, texte agrandi et contrasté, décisions et suites plus lisibles ; renouvellement GitHub et archives conservés."
+          "changelog": "Version 0.3.1 : révision de distribution pour le circuit commun de construction et publication automatique des pilotes. Contenu, interface et archives inchangés."
         }
       ]
     },
