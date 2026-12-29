@@ -251,6 +251,24 @@
           "changelog": "Version 2.1.0 Turbo : aucune mesure et aucun trafic affichés au lancement, profil fibre à huit flux, lecture et contrôle de cohérence des résultats LibreSpeed, identification de l’opérateur après le test, bouton GO/STOP central et nouvelle icône aérodynamique. Test graphique automatisé du repos, du clic et du résultat."
         }
       ]
+    },
+    {
+      "id": "pigvpn",
+      "name": "pigVPN",
+      "description": "Connexion VPN à la demande et choix de pays",
+      "status": "not_published",
+      "stable": null,
+      "builds": [
+        {
+          "package": "pigvpn",
+          "component": "pigVPN",
+          "version": "0.1.0",
+          "channel": "pilot",
+          "date": "2026-12-29",
+          "publisher": "pigOSx",
+          "changelog": "Pilote 0.1.0 Globe Trotter : Windscribe CLI (10 pays gratuits), profils WireGuard NetworkManager, globe animé, palette claire/sombre, indicateur Cinnamon, vérification volontaire de l’IP et intégration à pigSpeed. Aucun tunnel automatique. Le mode gratuit hide.me natif reste à valider."
+        }
+      ]
     }
   ]
 }
