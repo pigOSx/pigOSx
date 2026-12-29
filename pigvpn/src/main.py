@@ -16,7 +16,7 @@ gi.require_foreign('cairo')
 from gi.repository import Gtk, Gdk, Gio, GLib, Pango, Vte
 import cairo
 from backend import (VERSION, COUNTRIES, FREE, PROTON, State, Windscribe, Riseup, Nord, NMProfiles, VPNError, get_catalogue,
-                     config_ok, country_from_locations, nm_profiles, check_ip)
+                     config_ok, country_from_locations, nm_profiles, check_ip, check_updates)
 
 HERE=Path(__file__).resolve().parent
 ASSETS=HERE/'assets' if (HERE/'assets').exists() else HERE.parent/'assets'
@@ -132,7 +132,7 @@ class PigVPN(Gtk.Application):
     def __init__(self):
         super().__init__(application_id='org.pigosx.pigvpn'+('.Test' if SMOKE or DEMO else ''),flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
         self.add_main_option('tray',0,GLib.OptionFlags.NONE,GLib.OptionArg.NONE,'Afficher seulement l’indicateur',None)
-        self.win=None;self.busy=False;self.setup_open=False;self.work_caption='';self.state=State('setup',detail='Accès direct sans compte.');self.selected='GB';self.source='direct';self.uuid=None;self.managed_uuid=None;self.ip_country='';self.ip='';self.locations_cache='';self.last_key=None;self.generation=0;self.light=False;self.held=False;self.quitting=False;self.wind=Windscribe();self.riseup=Riseup();self.nord=Nord();self.nm=NMProfiles();self.nord_country='best';self.profilevendor='';self.profilelabels={};self.auto_country=False;self.auto_checked=False;self.engine_ready=SMOKE or DEMO or config_ok();self.connection_owned=False
+        self.win=None;self.busy=False;self.setup_open=False;self.work_caption='';self.state=State('setup',detail='Accès direct sans compte.');self.selected='GB';self.source='direct';self.uuid=None;self.managed_uuid=None;self.ip_country='';self.ip='';self.locations_cache='';self.last_key=None;self.generation=0;self.light=False;self.held=False;self.quitting=False;self.wind=Windscribe();self.riseup=Riseup();self.nord=Nord();self.nm=NMProfiles();self.nord_country='best';self.profilevendor='';self.profilelabels={};self.auto_country=False;self.auto_checked=False;self.engine_ready=SMOKE or DEMO or config_ok();self.connection_owned=False;self.nord_auth_url='';self.profile_account_url='https://account.protonvpn.com/';self.update_available=None;self.update_checking=False;self.update_checked=False;self.update_error=''
     def do_command_line(self,cmd):
         tray_only=cmd.get_options_dict().contains('tray');self.activate()
         if not tray_only or SMOKE or DEMO:self.win.show_all();self.update();self.win.present()
@@ -142,7 +142,10 @@ class PigVPN(Gtk.Application):
         self.hold();self.held=True;self.build();self.create_tray();self.update()
         if SMOKE:GLib.timeout_add(450,self.smoke)
         elif DEMO:self.state=State('off',detail='Mode démonstration — aucun tunnel réseau.');self.update()
-        else:GLib.timeout_add_seconds(5,self.poll);self.poll()
+        else:
+            GLib.timeout_add_seconds(5,self.poll);self.poll()
+            GLib.timeout_add_seconds(35,lambda:(self.refresh_updates(),False)[1])
+            GLib.timeout_add_seconds(6*3600,self.schedule_update_check)
     def build(self):
         self.win=Gtk.ApplicationWindow(application=self,title=f'pigVPN · Globe Trotter {VERSION}');self.win.set_wmclass('org.pigosx.pigvpn','org.pigosx.pigvpn');self.win.set_default_size(880,635);self.win.set_position(Gtk.WindowPosition.CENTER);self.win.connect('delete-event',self.hide)
         self.win.set_icon_from_file(str(ASSETS/'pigvpn.svg'));self.provider=Gtk.CssProvider();Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),self.provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);self.theme()
@@ -150,7 +153,7 @@ class PigVPN(Gtk.Application):
         head=box(False,10);fill(root,head);fill(head,Gtk.Image.new_from_pixbuf(self.icon_pix(50)))
         brand=box(True,0);fill(brand,label('pigVPN','brand'));fill(brand,label('Globe Trotter  /  pigOSx','tagline'));fill(head,brand,True)
         self.headstatus=label('●  Hors VPN','pill');fill(head,self.headstatus)
-        fill(head,button('☀',self.toggle_theme));fill(head,button('⋯',self.about))
+        fill(head,button('État du moteur',self.diagnostics));fill(head,button('☀',self.toggle_theme));fill(head,button('⋯',self.about))
         body=box(False,10);fill(root,body,True)
         left=box(True,8,'panel');left.set_size_request(365,-1);left.set_hexpand(False);left.set_halign(Gtk.Align.FILL);body.pack_start(left,False,True,0);self.left=left
         fill(left,label('Où allons-nous ?', 'section'))
@@ -172,6 +175,7 @@ class PigVPN(Gtk.Application):
         self.nordcountries.append('best','⚡  Serveur recommandé')
         for code,(flag,name,*_) in COUNTRIES.items():self.nordcountries.append(code,flag+'  '+name)
         self.nordcountries.set_active(0);self.nordcountries.connect('changed',self.nord_pick);fill(nordbox,self.nordcountries)
+        self.nord_account_label=label('État du compte : à vérifier','pill');fill(nordbox,self.nord_account_label)
         fill(nordbox,button('Ouvrir mon espace NordVPN',lambda *_:webbrowser.open('https://my.nordaccount.com/')))
         l=label('Utilisez votre abonnement existant. Identifiez-vous une fois auprès du fournisseur, puis pilotez le tunnel ici.','muted');l.set_line_wrap(True);l.set_max_width_chars(38);fill(nordbox,l)
         countrybox=box(True,7);self.deststack.add_named(countrybox,'wind')
@@ -185,7 +189,7 @@ class PigVPN(Gtk.Application):
         profiles=box(True,9);self.deststack.add_named(profiles,'nm');fill(profiles,label('Profils WireGuard de NetworkManager','muted'))
         self.profiles=Gtk.ComboBoxText();self.profiles.connect('changed',self.profile_changed);fill(profiles,self.profiles)
         fill(profiles,button('↻  Actualiser mes profils',self.refresh_profiles));fill(profiles,button('＋  Importer via les paramètres réseau',self.editor))
-        fill(profiles,button('Compte et fichiers Proton VPN',lambda *_:webbrowser.open('https://account.protonvpn.com/')))
+        self.profile_account_btn=button('Associer un compte / profil officiel',self.profile_account);fill(profiles,self.profile_account_btn)
         fill(profiles,button('Autres fournisseurs…',self.more))
         warning=label('Profil fourni par votre VPN : désactivez la connexion automatique. Ce mode ne dispose pas du firewall Windscribe.','muted');warning.set_line_wrap(True);warning.set_max_width_chars(40);fill(profiles,warning)
         self.provider_actions=box(False,6);fill(left,self.provider_actions)
@@ -200,7 +204,7 @@ class PigVPN(Gtk.Application):
         metrics=box(False,6);fill(right,metrics)
         self.protocol=ell(label('WireGuard','pill'),20);self.quota=ell(label('Quota —','pill'),28);fill(metrics,self.protocol,True);fill(metrics,self.quota,True)
         footer=box(False,8);fill(root,footer);self.iplab=ell(label('IP non vérifiée','muted'),48);fill(footer,self.iplab,True)
-        self.ipbtn=button('⌖  Vérifier IP',self.verify_ip,'flat-alt');fill(footer,self.ipbtn);fill(footer,button('⚡  pigSpeed',self.speed,'flat-alt'))
+        self.ipbtn=button('⌖  Vérifier IP',self.verify_ip,'flat-alt');fill(footer,self.ipbtn);self.updatebtn=button('↻  Mises à jour',self.show_updates,'flat-alt');fill(footer,self.updatebtn);fill(footer,button('⚡  pigSpeed',self.speed,'flat-alt'))
         self.win.show_all();self.win.hide();self.deststack.set_visible_child_name('direct')
     def icon_pix(self,size):
         from gi.repository import GdkPixbuf
@@ -260,6 +264,15 @@ class PigVPN(Gtk.Application):
         self.message('Ajouter un profil officiel','Téléchargez un fichier WireGuard auprès de votre fournisseur (Proton VPN, par exemple). Importez-le dans les paramètres réseau et désactivez la connexion automatique. Revenez ensuite dans pigVPN et actualisez les profils. Un profil importé peut être immédiatement activé : déconnectez-le avant de le sélectionner ici.')
         try:subprocess.Popen(['nm-connection-editor'])
         except OSError:self.message('Paramètres réseau','Ouvrez les paramètres réseau de Cinnamon pour importer le fichier.')
+    def profile_account(self,*_):
+        if SMOKE or DEMO or self.busy:return
+        vendor=self.profilevendor or 'votre fournisseur VPN'
+        d,c=self.dialog('Associer '+vendor,'Identifiez-vous dans l’espace officiel, téléchargez un profil WireGuard autorisé par votre offre, puis importez-le dans le gestionnaire de connexions. Les clés restent gérées par NetworkManager.')
+        d.add_button('Fermer',0);d.add_button('Espace officiel',1);d.add_button('Importer / gérer mes profils',2);d.add_button('Actualiser',3)
+        self.setup_open=True;d.show_all();r=d.run();d.destroy();self.setup_open=False
+        if r==1:webbrowser.open(self.profile_account_url)
+        if r==2:self.editor()
+        if r==3:self.refresh_profiles()
     def country_toggle(self,w):
         if w.get_active() and not (SMOKE or DEMO):
             if not self.message('Détecter automatiquement le pays ?', 'Une requête HTTPS vers ipwho.is sera envoyée après la connexion. Le service verra votre IP de sortie ; pigVPN ne la conservera pas sur disque.',True):
@@ -307,7 +320,7 @@ class PigVPN(Gtk.Application):
         r=d.run();row=selected();d.hide();d.destroy();self.setup_open=False
         if r==42 and row and row['method']!='guide':
             if row['method']=='nm':
-                self.profilevendor=row['name'];self.switch('nm')
+                self.profilevendor=row['name'];self.profile_account_url=row['account'];self.switch('nm')
                 if self.message('Relier '+row['name'], '1. Ouvrez votre espace et téléchargez un fichier WireGuard officiel.\n2. Importez-le dans les paramètres réseau, désactivez la connexion automatique.\n3. Choisissez ce profil dans pigVPN.\nVoulez-vous ouvrir votre espace maintenant ?',True):webbrowser.open(row['account'])
             else:self.switch(row['method'])
     def terminal(self,args,title,description,auto_close=False):
@@ -367,8 +380,7 @@ class PigVPN(Gtk.Application):
         if self.source=='nord':
             if not self.nord.available():
                 webbrowser.open('https://nordvpn.com/fr/download/linux/');self.message('Installer NordVPN','Installez le client officiel, puis revenez ici et cliquez sur Compte.');return
-            state=self.nord.status()
-            if state.mode=='setup':self.login();return
+            if self.state.login!='logged in':self.login();return
             if self.message('Mode session NordVPN','Désactiver la connexion automatique de NordVPN pour que le PC redémarre sans tunnel. Les autres paramètres sont conservés.',True):self.work(self.nord.prepare,'Préparation du mode session…')
             return
         if not self.wind.available():
@@ -377,7 +389,7 @@ class PigVPN(Gtk.Application):
             if rc==0 and self.wind.available():self.prepare_now()
             else:
                 self.set_state(State('setup',detail='Installation du moteur non confirmée. Réessayez ou consultez les messages affichés.'))
-                self.message('Moteur non installé','L’installation n’a pas abouti. Pour la relancer directement dans votre terminal :\n/bin/sh /usr/lib/pigvpn/setup-windscribe.sh')
+                self.message('Moteur non installé','L’installation n’a pas abouti. Réessayez via Installation ou utilisez le paquet officiel de Windscribe.')
             return
         if self.message('Mode session pigOSx','pigVPN sauvegarde les préférences Windscribe et désactive la connexion automatique, le split tunneling et le partage proxy. Le DNS du fournisseur et le firewall automatique sont utilisés. Un VPN déjà actif ou un firewall permanent ne seront pas modifiés.',True):self.prepare_now()
     def prepared(self,state):
@@ -386,28 +398,79 @@ class PigVPN(Gtk.Application):
             self.login()
         elif state.mode=='unknown':
             self.message('Windscribe prêt, état non confirmé','La configuration de session est écrite, mais le moteur n’a pas encore répondu avec un état exploitable. Cliquez sur État du moteur ou sur Compte pour poursuivre.')
+    def nord_privacy(self):
+        d,c=self.dialog('Confidentialité NordVPN','NordVPN propose de partager des données limitées sur les performances de son application. Ce choix est indépendant du trafic VPN. Aucun identifiant ne transite par pigVPN.')
+        d.add_button('Annuler',0)
+        d.add_button('Données essentielles uniquement',1)
+        d.add_button('Partager les diagnostics',2)
+        self.setup_open=True;d.show_all();r=d.run();d.destroy();self.setup_open=False
+        return None if r not in (1,2) else r==2
+    def nord_login_done(self,url):
+        if not url:self.nord_auth_url='';self.poll();return
+        self.nord_auth_url=url
+        try:Gio.AppInfo.launch_default_for_uri(url,None)
+        except GLib.Error:
+            self.message('Navigateur indisponible','Cliquez sur Compte pour rouvrir le lien auprès de NordVPN.')
+        self.set_state(State('off',login='logged out',detail='Identification en cours dans le navigateur. Retournez ici ensuite.'))
+        self.message('Identification NordVPN','Identifiez-vous sur le site officiel dans votre navigateur, puis autorisez le retour à l’application NordVPN. pigVPN détectera le compte sans saisir ni conserver votre mot de passe.')
+        self.poll()
+    def nord_login(self):
+        if not self.nord.available():self.setup();return
+        if self.state.mode not in ('off','setup','unknown'):return
+        if self.state.login=='subscription':
+            self.message('Abonnement NordVPN','Vérifiez votre abonnement dans votre espace officiel.');webbrowser.open('https://my.nordaccount.com/');return
+        if self.state.login=='logged in':
+            d,c=self.dialog('Compte NordVPN','Votre compte est identifié. Vous pouvez gérer le consentement, ouvrir votre compte ou le retirer de ce PC. Aucun identifiant affiché ni conservé par pigVPN.')
+            d.add_button('Fermer',0);d.add_button('Confidentialité',1);d.add_button('Espace officiel',2);d.add_button('Retirer le compte',3)
+            self.setup_open=True;d.show_all();r=d.run();d.destroy();self.setup_open=False
+            if r==1:
+                allow=self.nord_privacy()
+                if allow is not None:self.work(lambda:(self.nord.set_analytics(allow),self.nord.status())[1],'Confidentialité NordVPN…')
+            if r==2:webbrowser.open('https://my.nordaccount.com/')
+            if r==3 and self.message('Retirer le compte ?', 'Votre abonnement ne sera pas annulé. Vous devrez vous identifier à nouveau sur ce PC.',True):
+                self.nord_auth_url='';self.work(self.nord.logout,'Retrait du compte…')
+            return
+        if self.nord_auth_url:
+            d,c=self.dialog('Identification NordVPN','Si vous avez terminé dans le navigateur, vérifiez le compte. Sinon, rouvrez le lien ou recommencez si le lien a expiré.')
+            d.add_button('Fermer',0);d.add_button('Vérifier mon compte',1);d.add_button('Rouvrir le lien',2);d.add_button('Recommencer',3)
+            self.setup_open=True;d.show_all();r=d.run();d.destroy();self.setup_open=False
+            if r==1:self.work(self.nord.status,'Vérification du compte…');return
+            if r==2:
+                try:Gio.AppInfo.launch_default_for_uri(self.nord_auth_url,None)
+                except GLib.Error:self.message('Navigateur indisponible','Vérifiez que votre navigateur par défaut fonctionne.')
+                return
+            if r!=3:return
+            self.nord_auth_url=''
+        allow=self.nord_privacy()
+        if allow is not None:self.work(lambda:self.nord.begin_login(allow),'Préparation de l’identification…',self.nord_login_done)
     def login(self,*_):
         if SMOKE or DEMO or self.setup_open or self.busy:return
-        if self.source=='nord':
-            if not self.nord.available():self.setup();return
-            self.terminal(['nordvpn','login'],'Compte NordVPN','Suivez le lien officiel affiché pour vous identifier. Aucun identifiant ne transite par pigVPN.')
-            self.poll();return
+        if self.source=='nord':self.nord_login();return
+        if self.source=='nm':self.profile_account();return
+        if self.source!='wind':return
         if not self.wind.available() or not config_ok():self.setup();return
-        d,c=self.dialog('Compte Windscribe','Créez un compte gratuit si nécessaire. L’identification se fait dans le programme officiel : pigVPN ne lit ni ne conserve le mot de passe ou le code de double authentification. Aucun abonnement.')
-        d.add_button('Fermer',0);d.add_button('Créer un compte',1);b=d.add_button('Me connecter',2);b.get_style_context().add_class('suggested-action');self.setup_open=True;d.show_all();r=d.run();d.destroy();self.setup_open=False
+        d,c=self.dialog('Compte Windscribe','Comptes gratuits et payants : saisissez vos identifiants. Ils sont transmis uniquement au client Windscribe local, sans fichier ni journal pigVPN.')
+        user=Gtk.Entry();user.set_placeholder_text('Nom d’utilisateur Windscribe');fill(c,user)
+        password=Gtk.Entry();password.set_visibility(False);password.set_input_purpose(Gtk.InputPurpose.PASSWORD);password.set_placeholder_text('Mot de passe');fill(c,password)
+        code=Gtk.Entry();code.set_visibility(False);code.set_placeholder_text('Code 2FA (si activé)');fill(c,code)
+        d.add_button('Fermer',0);d.add_button('Créer un compte',1);d.add_button('Me connecter',2)
+        self.setup_open=True;d.show_all();r=d.run()
+        credentials=(user.get_text(),password.get_text(),code.get_text()) if r==2 else None
+        password.set_text('');code.set_text('');user.set_text('');d.destroy();self.setup_open=False
         if r==1:webbrowser.open('https://windscribe.com/signup')
-        if r==2:
-            rc=self.terminal(['windscribe-cli','login'],'Connexion à votre compte','Saisissez le nom d’utilisateur Windscribe et le mot de passe lorsque le programme officiel le demande. Pour un code de sécurité, suivez ses instructions.')
-            if rc!=0:self.message('Identification non confirmée','La connexion au compte n’a pas abouti. Réessayez via Compte. Ne communiquez jamais vos identifiants dans le chat.')
-            self.poll()
+        if credentials:self.work(lambda:self.wind.login(*credentials),'Identification Windscribe…')
     def diagnostics(self,*_):
-        if SMOKE or DEMO:return
-        if self.busy or self.setup_open:return
-        if not self.wind.available():self.setup();return
-        # Status may start the provider's helper. Only query after session mode has been prepared.
-        if not config_ok():self.setup();return
-        self.terminal(['windscribe-cli','status'],'État du moteur','Sortie réelle du client officiel Windscribe. Aucune connexion VPN n’est demandée ici.')
-        self.poll()
+        if SMOKE or DEMO or self.busy or self.setup_open:return
+        def display(st):
+            self.set_state(st)
+            self.message('État du moteur',st.detail+'\n\nÉtat du tunnel : '+{'off':'Déconnecté','caution':'À vérifier','active':'Actif','pending':'En cours','setup':'À préparer','unknown':'Inconnu'}.get(st.mode,st.mode))
+        if self.source=='nord':self.work(self.nord.status,'Diagnostic NordVPN…',display)
+        elif self.source=='wind':
+            if not self.wind.available() or not config_ok():self.setup();return
+            self.work(self.wind.status,'Diagnostic Windscribe…',display)
+        elif self.source=='direct':self.work(self.riseup.status,'Diagnostic RiseupVPN…',display)
+        elif self.managed_uuid:self.work(lambda:self.nm.status(self.managed_uuid),'Diagnostic WireGuard…',display)
+        else:self.message('État du moteur','Aucun profil WireGuard sélectionné.')
     def work(self,fn,caption,done=None,quiet=False):
         if self.busy or self.setup_open:return
         self.busy=True;self.generation+=1;self.work_caption=caption if not quiet else ''
@@ -421,7 +484,8 @@ class PigVPN(Gtk.Application):
         self.busy=False;self.work_caption=''
         if error:
             if done!=self.auto_ip:self.set_state(State('unknown',detail=error));self.ip='';self.ip_country=''
-            if not quiet:self.message('Connexion non confirmée',error)
+            if not quiet:self.message('Opération non confirmée',error)
+            if self.source=='nord' and not quiet:GLib.timeout_add(100,lambda:(self.poll(),False)[1])
         elif done:done(value)
         elif isinstance(value,State):self.set_state(value)
         self.update()
@@ -434,6 +498,7 @@ class PigVPN(Gtk.Application):
         key=(state.mode,state.location,state.protocol,self.source)
         if key!=self.last_key:self.ip='';self.ip_country='';self.last_key=key
         self.state=state
+        if self.source=='nord' and state.login=='logged in':self.nord_auth_url=''
         self.update()
     def poll(self):
         if self.busy or self.setup_open or SMOKE or DEMO:return True
@@ -465,7 +530,7 @@ class PigVPN(Gtk.Application):
         if self.state.mode in ('active','caution','pending'):
             self.disconnect();return
         if self.state.mode=='unknown':
-            if self.source=='wind':self.diagnostics()
+            if self.source in ('wind','nord'):self.diagnostics()
             else:self.disconnect()
             return
         if self.source=='direct':
@@ -473,7 +538,7 @@ class PigVPN(Gtk.Application):
             self.auto_checked=False;self.work(self.riseup.connect,'Ouverture de RiseupVPN…')
         elif self.source=='nord':
             if not self.nord.available():self.setup();return
-            if self.state.mode=='setup':self.login();return
+            if self.state.login!='logged in':self.login();return
             def nord_connect():
                 self.nord.prepare()
                 return self.nord.connect(self.nord_country)
@@ -510,6 +575,41 @@ class PigVPN(Gtk.Application):
         def done(value):
             self.ip,self.ip_country,name=value;self.update()
         self.work(check_ip,'Vérification de la sortie…',done)
+    def schedule_update_check(self):
+        self.refresh_updates()
+        return True
+    def refresh_updates(self):
+        if SMOKE or DEMO or self.update_checking:return
+        self.update_checking=True
+        def worker():
+            try:result=check_updates();error=''
+            except VPNError as e:result=None;error=str(e)
+            GLib.idle_add(self.finish_updates,result,error)
+        threading.Thread(target=worker,daemon=True).start()
+    def finish_updates(self,result,error):
+        self.update_checking=False;self.update_checked=True;self.update_error=error
+        if not error:self.update_available=result
+        self.updatebtn.set_label('↻  '+self.update_available[0]+' disponible' if self.update_available else '↻  Mises à jour')
+        self.updatebtn.set_tooltip_text(error or 'Catalogue commun pigOSx : vérification automatique toutes les 6 heures.')
+        return False
+    def show_updates(self,*_):
+        if SMOKE or DEMO:return
+        text='Version installée : '+VERSION+'\n'
+        if self.update_available:
+            version,channel=self.update_available
+            text+='Nouvelle version '+('pilote' if channel=='pilot' else 'stable')+' : '+version+'\n'
+        elif self.update_error:text+=self.update_error+'\n'
+        elif self.update_checked:text+='Aucune version plus récente annoncée dans le catalogue.\n'
+        else:text+='Recherche des versions en cours ou non terminée.\n'
+        text+='Le catalogue est consulté automatiquement. Les mises à jour stables passent par le gestionnaire de mises à jour de Linux Mint et un dépôt APT pigOSx signé. Les pilotes doivent être installés volontairement, VPN déconnecté.'
+        d,c=self.dialog('Versions et mises à jour',text)
+        d.add_button('Fermer',0);d.add_button('Actualiser',1);d.add_button('Paquets pilotes',2);d.add_button('Gestionnaire Mint',3)
+        d.show_all();r=d.run();d.destroy()
+        if r==1:self.refresh_updates()
+        if r==2:webbrowser.open('https://github.com/pigOSx/pigOSx/tree/main/pigvpn/pilot')
+        if r==3:
+            try:subprocess.Popen(['mintupdate'],start_new_session=True)
+            except OSError:self.message('Gestionnaire de mises à jour','Ouvrez le gestionnaire de mises à jour depuis Cinnamon.')
     def speed(self,*_):
         if SMOKE or DEMO:return
         p=shutil.which('pigspeed') or str(Path.home()/'.local/bin/pigspeed')
@@ -529,7 +629,9 @@ class PigVPN(Gtk.Application):
         for code,b in self.countrybuttons.items():
             b.set_sensitive(not locked);ctx=b.get_style_context();ctx.add_class('selected') if self.selected==code else ctx.remove_class('selected')
         self.setupbtn.set_sensitive(not self.busy and (not locked or mode=='unknown'));self.loginbtn.set_sensitive(not self.busy and (not locked or mode=='unknown'))
-        self.setupbtn.set_label('⚙  Mode session' if self.source=='nord' and self.nord.available() else '⚙  Installation');self.setupbtn.set_visible(self.source in ('direct','wind','nord'));self.loginbtn.set_visible(self.source in ('wind','nord'))
+        self.setupbtn.set_label('⚙  Mode session' if self.source=='nord' and self.nord.available() else '⚙  Installation');self.setupbtn.set_visible(self.source in ('direct','wind','nord'));self.loginbtn.set_visible(self.source in ('wind','nord','nm'));self.loginbtn.set_label('S’identifier' if self.source=='nord' and s.login=='logged out' else 'Compte / profil' if self.source=='nm' else 'Compte')
+        nord_status={'logged in':'Compte identifié','logged out':'Attente du navigateur' if self.nord_auth_url else 'Identification nécessaire','subscription':'Abonnement à vérifier','unknown':'Compte à vérifier'}
+        self.nord_account_label.set_text('NordVPN · '+nord_status.get(s.login,'Compte à vérifier') if self.source=='nord' else 'État du compte : à vérifier')
         status_text={'active':'●  Tunnel actif','caution':'●  À vérifier','pending':'◉  En cours','unknown':'●  État inconnu','setup':'○  À préparer','off':'○  Hors pigVPN'}[mode]
         if (SMOKE or DEMO):status_text='DÉMO · '+status_text
         self.headstatus.set_text(status_text)
@@ -555,9 +657,10 @@ class PigVPN(Gtk.Application):
         self.destination.set_tooltip_text(self.destination.get_text());detail=self.work_caption or s.detail;self.detail.set_text(detail);self.detail.set_tooltip_text(detail)
         self.protocol.set_text(s.protocol or ('OpenVPN' if self.source=='direct' else 'NordLynx / OpenVPN' if self.source=='nord' else 'WireGuard'));self.quota.set_text(('Quota '+s.usage) if s.usage else ('Sans compte' if self.source=='direct' else 'Abonnement personnel' if self.source=='nord' else 'Quota du fournisseur' if self.source=='wind' else 'Profil personnel'));self.quota.set_tooltip_text(self.quota.get_text())
         self.go.set_sensitive(not self.busy and (self.source!='nm' or bool(self.uuid) or active or bool(self.managed_uuid)))
-        if mode in ('active','caution','pending') or (mode=='unknown' and self.source in ('direct','nm','nord')):go='⏻  Déconnecter'
+        if mode in ('active','caution','pending') or (mode=='unknown' and self.source in ('direct','nm')):go='⏻  Déconnecter'
         elif mode=='unknown':go='⚠  État du moteur'
         elif mode=='setup' and not (SMOKE or DEMO):go='✨  Installer / préparer le VPN' if self.source!='nord' or not self.nord.available() else '👤  Connecter mon compte'
+        elif self.source=='nord' and s.login!='logged in' and not (SMOKE or DEMO):go='👤  Vérifier mon compte' if self.nord_auth_url else '👤  S’identifier' if s.login!='subscription' else '👤  Vérifier mon abonnement'
         elif self.source=='wind' and s.login.lower()!='logged in' and not (SMOKE or DEMO):go='👤  Connecter mon compte'
         else:go='🚀  C’est parti !'
         self.go.set_label(go)
@@ -580,3 +683,4 @@ class PigVPN(Gtk.Application):
 if __name__=='__main__':
     if os.geteuid()==0 and not SMOKE:sys.exit('Exécutez pigVPN comme utilisateur normal, sans sudo.')
     app=PigVPN();sys.exit(app.run(sys.argv if len(sys.argv)==1 else [sys.argv[0]] if (SMOKE or DEMO) else sys.argv))
+
