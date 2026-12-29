@@ -262,11 +262,11 @@
         {
           "package": "pigvpn",
           "component": "pigVPN",
-          "version": "0.2.0",
+          "version": "0.2.2",
           "channel": "pilot",
           "date": "2026-12-29",
           "publisher": "pigOSx",
-          "changelog": "0.2.0 : accès direct sans inscription via RiseupVPN, démarrage et arrêt du moteur officiel par pigVPN sans API réseau, sélecteur gratuit/premium avec liens officiels et catalogue actualisable, pilote NordVPN CLI, profils WireGuard et fournisseur affiché en permanence. Contrôles prudents des états et du mode session."
+          "changelog": "0.2.2 : identification graphique NordVPN (consentement, navigateur et état compte distinct), Windscribe (formulaire et 2FA), association des profils WireGuard, diagnostics adaptés et détection automatique des nouvelles versions dans le catalogue commun pigOSx. Version du lanceur corrigée ; pilotes non auto-installés."
         }
       ]
     }
