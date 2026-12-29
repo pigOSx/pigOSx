@@ -262,11 +262,11 @@
         {
           "package": "pigvpn",
           "component": "pigVPN",
-          "version": "0.1.1",
+          "version": "0.2.0",
           "channel": "pilot",
           "date": "2026-12-29",
           "publisher": "pigOSx",
-          "changelog": "0.1.1 : assistant VTE intégré pour installer et identifier Windscribe, affichage des erreurs et codes de sortie, dialogues contrastés sur tous les thèmes, espacement corrigé en plein écran, préparation de session après installation et tests de succès/échec du terminal intégré. Connexion réelle sur demande uniquement."
+          "changelog": "0.2.0 : accès direct sans inscription via RiseupVPN, démarrage et arrêt du moteur officiel par pigVPN sans API réseau, sélecteur gratuit/premium avec liens officiels et catalogue actualisable, pilote NordVPN CLI, profils WireGuard et fournisseur affiché en permanence. Contrôles prudents des états et du mode session."
         }
       ]
     }
