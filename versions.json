@@ -244,11 +244,11 @@
         {
           "package": "pigspeed",
           "component": "pigSpeed",
-          "version": "2.0.0",
+          "version": "2.1.0",
           "channel": "pilot",
           "date": "2026-12-29",
           "publisher": "pigOSx",
-          "changelog": "Version 2.0.0 Fusion : cadrans animés de trafic réel, mesures LibreSpeed, interface compacte sans défilement principal, historique séparé, thèmes clair et sombre, logo Signature Speed multi-résolutions et conservation des données locales."
+          "changelog": "Version 2.1.0 Turbo : aucune mesure et aucun trafic affichés au lancement, profil fibre à huit flux, lecture et contrôle de cohérence des résultats LibreSpeed, identification de l’opérateur après le test, bouton GO/STOP central et nouvelle icône aérodynamique. Test graphique automatisé du repos, du clic et du résultat."
         }
       ]
     }
