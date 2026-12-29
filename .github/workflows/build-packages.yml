@@ -83,7 +83,7 @@ jobs:
         with:
           name: pigOSx-packages-${{ github.sha }}
           path: validated-packages
-      - name: Publier le catalogue validé et les pilotes pigFileDialog, pigProfil, pigSpeed et pigVPN
+      - name: Publier le catalogue et tous les pilotes enregistrés
         run: |
           set -eu
           git fetch origin main
@@ -92,11 +92,8 @@ jobs:
             exit 0
           fi
           cp validated/versions.json versions.json
-          python3 tools/publish_pilot.py --packages validated-packages --id pigfiledialog
-          python3 tools/publish_pilot.py --packages validated-packages --id pigprofil
-          python3 tools/publish_pilot.py --packages validated-packages --id pigspeed
-          python3 tools/publish_pilot.py --packages validated-packages --id pigvpn
-          git add versions.json pigfiledialog/pilot pigprofil/pilot pigspeed/pilot pigvpn/pilot
+          python3 tools/publish_pilot.py --packages validated-packages --all
+          git add -- versions.json ':(glob)**/pilot/*.deb' ':(glob)**/pilot/SHA256SUMS'
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

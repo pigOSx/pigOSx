@@ -12,7 +12,7 @@ La vérification sera régulière ; elle ne peut pas garantir une installation �
 - `tools/build_packages.py` teste et construit deux fois chaque paquet pour vérifier sa reproductibilité. Les paquets de test et stables sont séparés.
 - Le workflow `Construction et tests pigOSx` déclenche la construction sur chaque modification et conserve les paquets produits comme artefacts temporaires.
 - `tools/build_apt_repo.py` produit un dépôt signé, ses index et une clé publique à partir d'une clé de publication préexistante choisie par son empreinte complète. Sans clé privée et sans paquet dans le canal sélectionné, aucune publication n'est possible.
-- Le registre contient pour le moment uniquement pigProfil, canal pilote. Aucun paquet stable n'est encore admissible.
+- La liste des applications à construire et à publier en pilote provient uniquement de `packages.json` : aucune modification du workflow n'est nécessaire pour y ajouter une recette validée. Les paquets pilotes publiés sont immuables. Aucun paquet stable n'est encore admissible au 29 décembre 2026.
 
 ## Mise en service restante
 
@@ -30,3 +30,13 @@ Conserver Timeshift pour les instantanés système. Les données utilisateur doi
 Les mises à jour ordinaires des canaux stables peuvent être automatiques. Ne pas engager automatiquement une migration majeure de Linux Mint, remplacer un pilote critique par une série expérimentale, contourner une mise en attente ou imposer un redémarrage sans une politique décidée par l'utilisateur.
 
 Les logiciels autonomes non rattachés à un gestionnaire de paquets devront être migrés ou disposer d'un mécanisme de mise à jour fiable ; ils ne sont pas automatiquement couverts par ce chantier.
+
+## Étendre à toutes les personnalisations
+
+Le catalogue doit inclure aussi les paquets de thèmes, icônes, logos, fonds d'écran, menu, dialogues, notifications, écran de démarrage et intégrations de bureau. Un composant partagé peut livrer plusieurs éléments cohérents (par exemple pigStyle). Il n'est pas nécessaire de transformer chaque image en application.
+
+Le suivi de migration est dans [le chantier de centralisation](https://github.com/pigOSx/pigOSx/issues/3). Chaque migration doit partir d'une source autorisée à jour, pas d'un ancien fichier supposé être la dernière version, et respecter les paramètres personnels. Les pilotes nécessitent encore une installation volontaire ; seul le futur canal stable authentifié pourra recevoir des installations automatiques.
+
+## Budget
+
+Garder le dépôt public pour les sources et paquets publiables, les runners Linux standard et les artefacts temporaires. Pas de service payant ni d'augmentation volontaire de quota ; vérifier l'espace avant de publier des ressources volumineuses. Les clés et données personnelles ne sont jamais publiques ; les composants dont le code est privé restent séparés.

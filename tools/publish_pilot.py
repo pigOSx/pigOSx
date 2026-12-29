@@ -1,4 +1,4 @@
-"""Publish a CI-built pilot package immutably, only for an explicitly selected recipe."""
+"""Publish a CI-built pilot package immutably, for registered pilot recipes."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -23,9 +23,22 @@ def publish(root,artifact,app_id):
     print("Validated pilot published:",target.relative_to(root))
     return target
 
+def publish_all(root, artifact):
+    """Publish every registered pilot, not stable packages or unknown artifacts."""
+    results=[]
+    for recipe in recipes(root):
+        if recipe["channel"]=="pilot":
+            results.append(publish(root,artifact,recipe["id"]))
+    return results
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--packages",type=Path,required=True)
-    p.add_argument("--id",required=True)
+    mode=p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--id")
+    mode.add_argument("--all",action="store_true")
     args=p.parse_args()
-    publish(ROOT,args.packages.resolve(),args.id)
+    if args.all:
+        publish_all(ROOT,args.packages.resolve())
+    else:
+        publish(ROOT,args.packages.resolve(),args.id)
