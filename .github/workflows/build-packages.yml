@@ -31,11 +31,12 @@ jobs:
       - name: Installer et vérifier pigFileDialog en environnement graphique isolé
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb xauth dbus-x11
+          sudo apt-get install -y -qq xvfb xauth dbus-x11 python3-gi-cairo python3-cairo
           sudo apt-get install -y -qq "${{ runner.temp }}"/pig-packages/pilot/pigfiledialog_*.deb
           xvfb-run -a /usr/bin/pigfiledialog --smoke-test
           xvfb-run -a /usr/bin/python3 /usr/lib/pigfiledialog/api_smoke.py
           xvfb-run -a dbus-run-session -- /usr/bin/python3 /usr/lib/pigfiledialog/portal_smoke.py
+          xvfb-run -a /usr/bin/python3 pigspeed/src/main.py --smoke-test
       - name: Tester la signature APT avec une clé jetable
         run: |
           set -eu
@@ -81,7 +82,7 @@ jobs:
         with:
           name: pigOSx-packages-${{ github.sha }}
           path: validated-packages
-      - name: Publier le catalogue validé et les paquets pilotes pigFileDialog et pigProfil
+      - name: Publier le catalogue validé et les pilotes pigFileDialog, pigProfil et pigSpeed
         run: |
           set -eu
           git fetch origin main
@@ -92,9 +93,10 @@ jobs:
           cp validated/versions.json versions.json
           python3 tools/publish_pilot.py --packages validated-packages --id pigfiledialog
           python3 tools/publish_pilot.py --packages validated-packages --id pigprofil
-          git add versions.json pigfiledialog/pilot pigprofil/pilot
+          python3 tools/publish_pilot.py --packages validated-packages --id pigspeed
+          git add versions.json pigfiledialog/pilot pigprofil/pilot pigspeed/pilot
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Actualiser les versions construites et le pilote pigFileDialog"
+          git commit -m "Actualiser les versions construites et les pilotes"
           git push origin HEAD:main

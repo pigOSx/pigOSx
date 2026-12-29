@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=pigSpeed
+Comment=Débit Internet en direct
+Exec=/usr/bin/pigspeed
+Icon=pigspeed
+Terminal=false
+Categories=Network;
+StartupNotify=true
+StartupWMClass=org.pigosx.pigspeed
+X-PigOSx-Version=2.0.0

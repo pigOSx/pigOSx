@@ -1,0 +1,8 @@
+{
+  "name": "pigSpeed",
+  "component": "pigSpeed",
+  "description": "Mesure du débit et de la qualité de connexion",
+  "publisher": "pigOSx",
+  "date": "2026-12-29",
+  "changelog": "Version 2.0.0 Fusion : cadrans animés de trafic réel, mesures LibreSpeed, interface compacte sans défilement principal, historique séparé, thèmes clair et sombre, logo Signature Speed multi-résolutions et conservation des données locales."
+}
