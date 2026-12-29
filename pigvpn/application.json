@@ -4,5 +4,5 @@
   "description": "Client VPN de bureau multifournisseur, connexion à la demande",
   "publisher": "pigOSx",
   "date": "2026-12-29",
-  "changelog": "0.2.2 : identification graphique NordVPN (consentement, navigateur et état compte distinct), Windscribe (formulaire et 2FA), association des profils WireGuard, diagnostics adaptés et détection automatique des nouvelles versions dans le catalogue commun pigOSx. Version du lanceur corrigée ; pilotes non auto-installés."
+  "changelog": "0.2.3 : choix NordVPN des pays, villes et identifiants de serveur, changement confirmé d’un tunnel actif, affichage serveur réel et abonnement expiré explicite ; réglage de l’icône NordVPN sans arrêt du moteur, détection d’un VPN déjà actif, fournisseurs WireGuard personnalisés et associations locales persistantes."
 }

@@ -13,7 +13,7 @@ import urllib.request
 from urllib.parse import urlsplit
 import ipaddress
 
-VERSION = '0.2.2'
+VERSION = '0.2.3'
 COUNTRIES = {
     'GB': ('🇬🇧', 'Royaume-Uni', 'United Kingdom', 'UK'),
     'CH': ('🇨🇭', 'Suisse', 'Switzerland'), 'US': ('🇺🇸', 'États-Unis', 'United States', 'US East', 'US West', 'US Central'),
@@ -40,6 +40,7 @@ class State:
     login: str = ''
     detail: str = ''
     country: str = ''
+    server: str = ''
 
 
 def run(args, timeout=15, check=True):
@@ -242,6 +243,37 @@ def route_device(family,addr):
     except (ValueError,IndexError,TypeError): return ''
 
 
+PROFILE_STORE=Path.home()/'.config/pigvpn/profile-providers.json'
+def provider_name(value):
+    name=value.strip() if isinstance(value,str) else ''
+    if not 1<=len(name)<=60 or any(ord(c)<32 or ord(c)==127 for c in name):
+        raise VPNError('Indiquez un nom de fournisseur (60 caractères maximum).')
+    return name
+
+def load_profile_providers(path=PROFILE_STORE):
+    try:
+        if path.is_symlink() or path.stat().st_size>131072:raise ValueError('storage')
+        raw=json.loads(path.read_text())
+        if raw.get('schema')!=1:raise ValueError('schema')
+        names={provider_name(n) for n in raw.get('providers',[])}
+        labels={}
+        for uuid,name in raw.get('profiles',{}).items():
+            if re.fullmatch(r'[0-9a-fA-F-]{36}',uuid) and name in names:labels[uuid]=name
+        return sorted(names,key=str.casefold),labels
+    except (OSError,ValueError,TypeError,AttributeError,VPNError):return [],{}
+
+def save_profile_provider(name,uuid=None,path=PROFILE_STORE):
+    name=provider_name(name)
+    if uuid is not None and not re.fullmatch(r'[0-9a-fA-F-]{36}',uuid):raise VPNError('Profil réseau non valide.')
+    if path.is_symlink():raise VPNError('Stockage local lié : écriture refusée.')
+    names,labels=load_profile_providers(path)
+    existing=next((x for x in names if x.casefold()==name.casefold()),None)
+    if existing:name=existing
+    else:names.append(name)
+    if uuid is not None:labels[uuid]=name
+    atomic(path,json.dumps({'schema':1,'providers':sorted(names,key=str.casefold),'profiles':labels},ensure_ascii=False))
+    return name
+
 class NMProfiles:
     """Existing NetworkManager WireGuard profiles only. Never imports or changes credentials.
     Existing profiles must have autoconnect disabled and full v4/v6 routes; route checks
@@ -327,7 +359,7 @@ def parse_nord(raw):
     status=fields.get('status','').lower()
     if status=='connected':
         country=fields.get('country','');code=next((k for k,(_,_,*names) in COUNTRIES.items() if country.casefold() in [n.casefold() for n in names]),'')
-        return State('caution',location=country+' · '+fields.get('city',''), protocol=fields.get('current technology',fields.get('technology','NordVPN')),country=code,detail='NordVPN confirme la connexion · routage et kill switch à vérifier.')
+        return State('caution',location=country+' · '+fields.get('city',''), protocol=fields.get('current technology',fields.get('technology','NordVPN')),country=code,server=fields.get('server',fields.get('hostname',''))[:100],detail='NordVPN confirme la connexion · routage et kill switch à vérifier.')
     if status=='disconnected':return State('off',detail='NordVPN déconnecté.')
     if status in ('connecting','disconnecting','reconnecting'):return State('pending',detail='NordVPN travaille…')
     return State('unknown',detail='NordVPN ne confirme pas son état. Vérifiez identification et installation.')
@@ -343,6 +375,7 @@ def nord_command(*args,timeout=20, consent=None):
     return re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]','',p.stdout+'\n'+p.stderr),p.returncode
 
 def nord_auth_status(raw,rc):
+    if re.search(r'(?:your account|your subscription) has expired|subscription (?:is )?expired',raw,re.I):return 'subscription'
     if re.search(r"not logged in|not authenticated|log in first|not been logged in",raw,re.I):
         return 'logged out'
     if rc==0 and re.search(r'^Email Address\s*:',raw,re.M|re.I):
@@ -368,9 +401,55 @@ def nord_failure(raw,default):
         return 'Accès au moteur refusé. Vérifiez l’installation officielle et ouvrez une nouvelle session Linux.'
     if re.search(r'daemon|nordvpnd|service is not running',raw,re.I):
         return 'Le service NordVPN ne répond pas. Vérifiez le moteur ou redémarrez votre PC.'
-    if re.search(r'subscription|expired',raw,re.I):
+    if nord_auth_status(raw,1)=='subscription':return 'Abonnement NordVPN expiré. Renouvelez-le dans votre espace officiel ou passez en mode Direct gratuit.'
+    if re.search(r'subscription',raw,re.I):
         return 'Abonnement NordVPN à vérifier dans votre espace officiel.'
     return default
+
+# The official CLI prints countries and cities in columns, with underscores in multi-word names.
+def nord_location_token(value):
+    if not isinstance(value,str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,80}",value):
+        raise VPNError('Destination NordVPN non valide.')
+    return value
+
+def parse_nord_locations(raw):
+    # Reject unexpected prose/URLs instead of treating error lines as destinations.
+    result=set()
+    for line in raw.splitlines():
+        line=line.strip()
+        if not line:continue
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*(?:[ \t]+[A-Za-z][A-Za-z0-9_-]*)*",line):
+            continue
+        tokens=line.split()
+        if any(t.lower() in ('error','warning','please','could','cannot','failed','update','available','loading','not','there','no','servers','country','cities') for t in tokens):continue
+        for token in tokens:
+            if len(token)<=81:result.add(token)
+    return sorted(result,key=str.casefold)
+
+def nord_server_id(value):
+    value=value.strip().lower()
+    value=value.removesuffix('.nordvpn.com')
+    if not re.fullmatch(r'[a-z]{2}[0-9]{1,6}',value):raise VPNError('Identifiant serveur attendu, par exemple fr123 ou uk715.')
+    return value
+
+def nord_connect_args(target='best',city='',server=''):
+    if server:return (nord_server_id(server),)
+    if target=='best':
+        if city:raise VPNError('Sélectionnez un pays avant la ville.')
+        return ()
+    code=('uk' if target=='GB' else target.lower()) if target in COUNTRIES else nord_location_token(target)
+    return (code,nord_location_token(city)) if city else (code,)
+
+def nord_country_label(name):
+    for code,(flag,fr,*aliases) in COUNTRIES.items():
+        if name==code or any(name.replace('_',' ').casefold()==a.casefold() for a in aliases):
+            return flag+'  '+fr
+    return name.replace('_',' ')
+
+def nord_destination_label(target='best',city='',server=''):
+    if server:return 'Serveur '+server
+    if target=='best':return '⚡  Serveur recommandé'
+    return nord_country_label(target)+(' · '+city.replace('_',' ') if city else '')
 
 class Nord:
     @staticmethod
@@ -395,6 +474,26 @@ class Nord:
             return replace(st,login=auth,detail=detail)
         if st.mode=='caution':return replace(st,login='logged in')
         return st
+    def countries(self):
+        raw,rc=nord_command('countries')
+        if rc:raise VPNError(nord_failure(raw,'La liste des pays NordVPN est indisponible.'))
+        rows=parse_nord_locations(raw)
+        if not rows:raise VPNError('NordVPN n’a pas fourni de liste de pays exploitable.')
+        return rows
+    def cities(self,country):
+        target=nord_connect_args(country)
+        if not target:return []
+        lookup=COUNTRIES[country][2].replace(' ','_') if country in COUNTRIES else target[0]
+        raw,rc=nord_command('cities',lookup)
+        if rc:
+            if re.search(r'cities|city',raw,re.I):return []
+            raise VPNError(nord_failure(raw,'La liste des villes NordVPN est indisponible.'))
+        return parse_nord_locations(raw)
+    def set_tray(self,visible):
+        raw,rc=nord_command('set','tray','on' if visible else 'off')
+        if rc and not re.search(r'already (?:set|enabled|disabled)',raw,re.I):
+            raise VPNError('Cette version de NordVPN ne confirme pas le réglage de son icône. Le tunnel n’a pas été modifié.')
+        return visible
     def set_analytics(self,allow):
         raw,rc=nord_command('set','analytics','on' if allow else 'off')
         if rc and not re.search(r'already (?:set|enabled|disabled)',raw,re.I):
@@ -417,16 +516,23 @@ class Nord:
         settings,_=nord_command('settings')
         if not re.search(r'^Auto[- ]?connect:\s*(disabled|off)\s*$',settings,re.M|re.I):raise VPNError('Désactivation de la connexion automatique non confirmée.')
         return st
-    def connect(self,target):
-        if target not in COUNTRIES and target!='best':raise VPNError('Destination non proposée.')
+    def connect(self,target,city='',server=''):
+        args=nord_connect_args(target,city,server)
         st=self.status()
         if st.mode!='off' or external_tunnels():raise VPNError('Déconnectez d’abord le tunnel existant.')
         if st.login!='logged in':raise VPNError(st.detail)
         settings,_=nord_command('settings')
         if not re.search(r'^Auto[- ]?connect:\s*(disabled|off)\s*$',settings,re.M|re.I):raise VPNError('Préparez le mode session NordVPN.')
-        raw,rc=nord_command('connect',*(() if target=='best' else ('uk' if target=='GB' else target.lower(),)),timeout=80)
+        raw,rc=nord_command('connect',*args,timeout=80)
         if rc:raise VPNError(nord_failure(raw,'NordVPN n’a pas confirmé la connexion. Réessayez.'))
         return self.status()
+    def change_server(self,target,city='',server=''):
+        nord_connect_args(target,city,server)  # validate before touching an active tunnel
+        st=self.status()
+        if st.mode not in ('active','caution'):raise VPNError('Aucun tunnel NordVPN actif à changer.')
+        if self.disconnect().mode!='off':raise VPNError('Déconnexion non confirmée. Aucun autre serveur n’a été demandé.')
+        self.prepare()
+        return self.connect(target,city,server)
     def disconnect(self):
         st=self.status()
         if st.mode=='off':return st

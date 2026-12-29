@@ -1,4 +1,4 @@
-# pigVPN · Globe Trotter 0.2.2 (pilote)
+# pigVPN · Globe Trotter 0.2.3 (pilote)
 
 ## Accès direct : aucun compte
 
@@ -17,6 +17,13 @@ Le fichier `src/providers.json` contient des données uniquement, séparées des
 - Proton VPN, Mullvad et Surfshark : assistant vers l'espace officiel du fournisseur sélectionné, import graphique NetworkManager et sélection du profil. La disponibilité des profils dépend de l'offre ; pigVPN ne simule pas de connexion ou d'identification.
 - ExpressVPN, hide.me : guide officiel seulement, aucun pilotage prétendu.
 
+## Choix de serveur et fournisseurs personnalisés (0.2.3)
+
+- NordVPN : le sélecteur consulte les pays et les villes du moteur officiel à la demande. Le meilleur serveur du pays ou de la ville reste choisi par NordVPN. Un identifiant de serveur précis (format tel que fr123) peut également être saisi ; la liste individuelle de tous les numéros n'est pas exposée par le CLI documenté. La sélection est disponible même si un tunnel est connecté ; changer maintenant demande une confirmation, déconnecte le tunnel NordVPN existant, vérifie son arrêt et reconnecte. Un passage temporaire hors VPN est possible si le kill switch officiel est désactivé.
+- Le serveur actif affiché provient du statut NordVPN, et n'est pas déduit de la destination choisie. Un abonnement expiré est distingué d’un compte non identifié ; aucune URL d'erreur contenant un jeton n'est affichée ni enregistrée.
+- Icônes de notification : le menu pigVPN permet de masquer ou réafficher l'icône NordVPN via le réglage officiel du moteur, sans arrêter le VPN. Windscribe CLI et les profils WireGuard n'ont pas d'icône dédiée de fournisseur. RiseupVPN conserve son indicateur officiel tant qu'une méthode sûre de masquage n'est pas confirmée ; ne pas tuer le moteur pour masquer son icône. Au démarrage, pigVPN reconnaît également un tunnel NordVPN ou Windscribe déjà actif lorsque son état est confirmé.
+- Mes fournisseurs : nom personnalisé, association aux profils WireGuard officiels de NetworkManager, sélection locale des profils associés et conservation des noms sur ce PC. Aucun secret de profil ou mot de passe n'est stocké par pigVPN. Un fournisseur inconnu n'est pilotable que s'il propose un profil compatible ; le logiciel n'invente pas les serveurs, comptes ou APIs d'un fournisseur arbitraire.
+
 ## Mises à jour communes pigOSx (0.2.2)
 
 pigVPN est enregistré dans `packages.json`. Le workflow commun teste et construit deux fois le paquet, exécute les tests graphiques puis actualise le catalogue central `versions.json` et les pilotes publiés. Le numéro de version du paquet, de l'application et du lanceur Cinnamon est aligné.
@@ -27,9 +34,9 @@ Les paquets pilotes demeurent installables manuellement via le gestionnaire grap
 
 ## Installer le pilote
 
-Télécharger le paquet `pilot/pigvpn_0.2.2_all.deb` après validation GitHub Actions et l’ouvrir dans le gestionnaire graphique de paquets de Linux Mint. L’ancienne instance doit être fermée avant la mise à jour. Pour l’installation historique à une commande (facultative), télécharger `install/pigVPN-0.2.2.py` puis :
+Télécharger le paquet `pilot/pigvpn_0.2.3_all.deb` après validation GitHub Actions et l’ouvrir dans le gestionnaire graphique de paquets de Linux Mint. L’ancienne instance doit être fermée avant la mise à jour. Pour l’installation historique à une commande (facultative), télécharger `install/pigVPN-0.2.3.py` puis :
 ```bash
-/usr/bin/python3 "$(xdg-user-dir DOWNLOAD)/pigVPN-0.2.2.py"
+/usr/bin/python3 "$(xdg-user-dir DOWNLOAD)/pigVPN-0.2.3.py"
 ```
 
 Fermer l'ancienne instance de pigVPN au préalable (déconnecter son éventuel tunnel). Aucun tunnel n'est démarré par l'installateur ou au boot. Le test automatisé vérifie les adaptateurs avec des commandes simulées, **pas** un VPN réel sur le PC de l'utilisateur.
