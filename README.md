@@ -22,6 +22,7 @@ Le socle initial cible les PC Intel et AMD 64 bits. La compatibilité de chaque 
 - **[pigProfil](pigprofil/README.md)** : assistant de profil modifiable à tout moment (pilote disponible pour test, non stable).
 - **[pigSpeed](pigspeed/README.md)** : mesures animées du débit Internet et historique local (pilote 2.1.0 Turbo).
 - **[pigVPN](pigvpn/README.md)** : client VPN multifournisseur, mode gratuit sans compte par défaut et suivi des versions communes (pilote Globe Trotter 0.2.3).
+- **[pigAlexa](pigalexa/README.md)** : pilotage des groupes audio et domotiques Alexa (pilote local 0.4.0, distribution en préparation).
 - **pigZone32** : projet d'application satirique et fictive du centre de recherche caussensois.
 - **pigHub** : catalogue et accès aux applications.
 - **pigUpdate** : gestion des mises à jour propres à pigOSx.

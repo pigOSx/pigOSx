@@ -184,6 +184,13 @@
       "description": "Connexion VPN à la demande et choix de pays",
       "status": "not_published",
       "stable": null
+    },
+    {
+      "id": "pigalexa",
+      "name": "pigAlexa",
+      "description": "Contrôle des enceintes, groupes audio, prises connectées et alarmes Amazon Alexa",
+      "status": "not_published",
+      "stable": null
     }
   ]
 }
