@@ -335,6 +335,48 @@ class ClamAVStageTest(unittest.TestCase):
             self.assertIn("pigAntivirus",self.full.STAGES)
 
 
+class KeyboardCapsTest(unittest.TestCase):
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("couenne_full", ROOT / "piginstall/full/__main__.py")
+        self.full = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.full)
+
+    def test_exact_fix_preserves_options(self):
+        with patch.dict(self.full.os.environ, {"XDG_SESSION_TYPE":"x11","DISPLAY":":0"}), \
+                patch.object(self.full.shutil, "which", return_value="/usr/bin/setxkbmap"), \
+                patch.object(self.full, "output", side_effect=["['caps:shiftlock','terminate:ctrl_alt_bksp']", "layout: fr\nvariant: latin9\noptions: caps:shiftlock,terminate:ctrl_alt_bksp"]), \
+                patch.object(self.full, "call") as call:
+            self.full.keyboard_caps()
+        self.assertEqual(call.call_args_list[0].args[0], ["gsettings","set","org.cinnamon.desktop.input-sources","xkb-options","['caps:capslock', 'terminate:ctrl_alt_bksp']"])
+        self.assertEqual(call.call_args_list[1].args[0], ["setxkbmap","-option","","-option","caps:capslock","-option","terminate:ctrl_alt_bksp"])
+
+    def test_no_touch_normal(self):
+        with patch.dict(self.full.os.environ, {"XDG_SESSION_TYPE":"wayland"}), \
+                patch.object(self.full, "output", return_value="['caps:escape']"), \
+                patch.object(self.full, "call") as call:
+            self.full.keyboard_caps()
+        call.assert_not_called()
+
+    def test_no_touch_absent_schema(self):
+        with patch.object(self.full, "output", return_value=""), patch.object(self.full, "call") as call:
+            self.full.keyboard_caps()
+        call.assert_not_called()
+
+    def test_conflicting_option_not_overridden(self):
+        with patch.dict(self.full.os.environ, {"XDG_SESSION_TYPE":"x11","DISPLAY":":0"}), \
+                patch.object(self.full.shutil, "which", return_value="/usr/bin/setxkbmap"), \
+                patch.object(self.full, "output", side_effect=["['caps:escape']", "options: caps:shiftlock"]), \
+                patch.object(self.full, "call") as call:
+            self.full.keyboard_caps()
+        call.assert_not_called()
+
+    def test_stage_before_firefox(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.full.R = Path(tmp)
+            self.full.stages()
+            keys = list(self.full.STAGES)
+            self.assertLess(keys.index("Verrouillage Maj"), keys.index("pigFirefox"))
+
 class BundleTest(unittest.TestCase):
     def payload(self):
         data = b"fixture"
