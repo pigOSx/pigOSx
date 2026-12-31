@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<rect x="4" y="4" width="120" height="120" rx="27" fill="#162948"/>
-<path d="M32 32H96V96H32Z" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="14" y="14" width="36" height="36" rx="10" fill="#04d6ca"/><rect x="78" y="14" width="36" height="36" rx="10" fill="#438afe"/><rect x="14" y="78" width="36" height="36" rx="10" fill="#ffbd36"/><rect x="78" y="78" width="36" height="36" rx="10" fill="#b38aff"/>
-<g transform="translate(33 34) scale(.48)">
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<g id="cochon">
-<path fill="#ed598c" d="M16 45 Q12 43 4 15 Q2 9 9 9 Q30 8 45 18 Q64 10 83 18 Q98 8 119 9 Q126 9 124 15 Q116 43 112 45 C139 88 108 115 64 115 S-11 88 16 45"/>
-<g fill="#55062e"><circle cx="43" cy="51" r="6.6"/><circle cx="85" cy="51" r="6.6"/></g>
-<rect x="39" y="67" width="50" height="35" rx="18" fill="#ffc9d3"/>
-<g fill="#55062e"><rect x="52" y="76" width="6.6" height="17" rx="3.3"/><rect x="69.4" y="76" width="6.6" height="17" rx="3.3"/></g>
-</g>
+  <title>pigHub - Signature quatre points</title>
+  <g id="cochon">
+    <path fill="#ed598c" d="M16 45 Q12 43 4 15 Q2 9 9 9 Q30 8 45 18 Q64 10 83 18 Q98 8 119 9 Q126 9 124 15 Q116 43 112 45 C139 88 108 115 64 115 S-11 88 16 45"/>
+    <g fill="#55062e"><circle cx="43" cy="51" r="6.6"/><circle cx="85" cy="51" r="6.6"/></g>
+    <rect x="39" y="67" width="50" height="35" rx="18" fill="#ffc9d3"/>
+    <g id="applications" fill="#55062e">
+      <rect x="53" y="74" width="9" height="9" rx="2.6"/>
+      <rect x="66" y="74" width="9" height="9" rx="2.6"/>
+      <rect x="53" y="87" width="9" height="9" rx="2.6"/>
+      <rect x="66" y="87" width="9" height="9" rx="2.6"/>
+    </g>
+  </g>
 </svg>
-</g></svg>

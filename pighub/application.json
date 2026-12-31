@@ -3,6 +3,6 @@
   "component": "pigHub Central",
   "description": "Inventaire local et versions des applications",
   "publisher": "pigOSx",
-  "date": "2026-12-29",
-  "changelog": "Version 0.1.2 : catalogue initial figé dans le paquet pour garantir son immutabilité ; catalogue GitHub commun toujours actualisé en ligne, avec les applications présentes et futures. Publication intégrée au circuit partagé."
+  "date": "2026-12-31",
+  "changelog": "Version 0.1.3 : nouvelle identité officielle pigHub Signature, cochon rose au groin à quatre points, sans cube. Le nom d’icône, le lanceur et les préférences sont conservés."
 }
