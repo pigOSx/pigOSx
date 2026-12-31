@@ -2,7 +2,7 @@
 """pigInstall Couenne - reconstruction de la suite pour Mint Cinnamon, sans réinstallation de Mint."""
 import argparse, ast, datetime, hashlib, json, os, platform, re, shlex, shutil, stat, subprocess, sys, tempfile, zipfile
 from pathlib import Path
-VERSION='0.2.4-reconstruction'
+VERSION='0.2.5-reconstruction'
 H=Path.home().resolve(); D=H/'.local/share'; C=H/'.config'; BIN=H/'.local/bin'; STATE=H/'.local/state/pigosx/piginstall'
 PY='/usr/bin/python3'; SCRIPT=Path(sys.argv[0]).resolve(); R=None; SAVE=None; STATUS={}; STAGES={}
 
@@ -139,7 +139,7 @@ def mail_dependencies():
  say('pigMail : authentification OAuth, trousseau, rendu HTML, images et PDF prêts. Les comptes restent à autoriser par leur propriétaire.')
 
 def clamav_protection():
- # Protection réelle à la demande, séparée du jeu satirique pigAntivirus.
+ # Protection réelle à la demande, séparée du jeu satirique pigAnticons.
  packages=('clamav','clamav-freshclam')
  missing=[p for p in packages if not installed(p)]
  if missing:apt_install(missing)
@@ -160,6 +160,10 @@ def dpkg(p):
  if cur and subprocess.run(['dpkg','--compare-versions',cur,'ge',v]).returncode==0:say(f'{name} {cur} conservé.');return
  apt_install([p]);
  if not installed(name):raise RuntimeError('Paquet non installé : '+name)
+
+def install_anticons(p):
+ dpkg(p)
+ call(['/usr/bin/piganticons','--migrate'])
 
 def source_theme(component,dark=False):
  root=Path('/usr/share/themes'); first=['Mint-Y-Dark','Mint-Y','Mint-X'] if dark else ['Mint-Y','Mint-X','Mint-Y-Dark']
@@ -321,8 +325,11 @@ def backup():
 
 def stages():
  astage('Dépendances',dependencies);astage('Comptes en ligne',online_accounts);astage('pigStyle',style);astage('pigHub',lambda:runfile('pigHub-1.4.4.zip'));astage('Dépendances pigMail',mail_dependencies);astage('pigMail',mail);astage('Antivirus réel ClamAV',clamav_protection);astage('pigRepair',repair)
- for p in sorted((R/'deb').glob('*.deb')):astage(p.name.split('_')[0],lambda p=p:dpkg(p))
- for n,f in [('pigChronos','pigChronos-2.0-Pro.zip'),('pigOffice','pigOffice-1.0.zip'),('pigCoucou','pigCoucou-1.2.zip'),('pigAntivirus','pigAntivirus-1.1.1.zip'),('pigCadeaux','pigCadeaux-2.3.1.zip'),('pigPDF','pigPDF-1.2-Luxe.zip'),('pigEasyInstall','pigEasyInstall-1.2.zip'),('pigMusic','pigMusic01.py')]:astage(n,lambda f=f:runfile(f))
+ for p in sorted((R/'deb').glob('*.deb')):
+  name=p.name.split('_')[0]
+  if name=='piganticons':astage('pigAnticons',lambda p=p:install_anticons(p))
+  else:astage(name,lambda p=p:dpkg(p))
+ for n,f in [('pigChronos','pigChronos-2.0-Pro.zip'),('pigOffice','pigOffice-1.0.zip'),('pigCoucou','pigCoucou-1.2.zip'),('pigCadeaux','pigCadeaux-2.3.1.zip'),('pigPDF','pigPDF-1.2-Luxe.zip'),('pigEasyInstall','pigEasyInstall-1.2.zip'),('pigMusic','pigMusic01.py')]:astage(n,lambda f=f:runfile(f))
  astage('pigArchive',archive);astage('Outils système reconstruits',misc);astage('Catalogue',lambda:runfile('pigCatalogue-1.1.zip'));astage('pigHub Central',hubcentral);astage('Logo pigHub',lambda:runfile('pigHub-Logo-1.0.py'));astage('Vivaldi secondaire',lambda:runfile('pigVivaldi-secondaire.py'));astage('Verrouillage Maj',keyboard_caps);astage('pigFirefox',firefox);astage('pigAlexa',lambda:runfile('pigAlexa-0.4.0.py'));astage('pigWord',word);astage('pigSpotify',spotify);astage('pigCast',lambda:runfile('pigCast02-Pilote.py'))
  astage('Icônes pigHub',lambda:runfile('pigHub-Icones-1.0.py'))
 
