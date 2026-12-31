@@ -2,7 +2,7 @@
 """pigInstall Couenne - reconstruction de la suite pour Mint Cinnamon, sans réinstallation de Mint."""
 import argparse, ast, datetime, hashlib, json, os, platform, re, shlex, shutil, stat, subprocess, sys, tempfile, zipfile
 from pathlib import Path
-VERSION='0.2.3-reconstruction'
+VERSION='0.2.4-reconstruction'
 H=Path.home().resolve(); D=H/'.local/share'; C=H/'.config'; BIN=H/'.local/bin'; STATE=H/'.local/state/pigosx/piginstall'
 PY='/usr/bin/python3'; SCRIPT=Path(sys.argv[0]).resolve(); R=None; SAVE=None; STATUS={}; STAGES={}
 
@@ -247,6 +247,36 @@ def repair():
  # No automatic balancing/watch on first multi-monitor boot. Launch inside pigRepair when the user requests it.
 
 def archive():runfile('pigArchive-1.1.zip');runfile('pigArchive-1.2-Glass.zip')
+def keyboard_caps():
+ # Correct uniquement la configuration Shift Lock qui détourne les clics Firefox.
+ schema='org.cinnamon.desktop.input-sources';key='xkb-options'
+ raw=output(['gsettings','get',schema,key])
+ if not raw:
+  say('Options clavier Cinnamon indisponibles ; aucun changement.');return
+ try:stored=ast.literal_eval(raw.removeprefix('@as ').strip())
+ except (ValueError,SyntaxError):raise RuntimeError('Options clavier non reconnues ; aucun changement.')
+ if not isinstance(stored,list) or any(not isinstance(x,str) for x in stored):
+  raise RuntimeError('Options clavier non reconnues ; aucun changement.')
+ x11=os.environ.get('XDG_SESSION_TYPE')=='x11' and bool(os.environ.get('DISPLAY')) and bool(shutil.which('setxkbmap'))
+ live=[]
+ if x11:
+  query=output(['setxkbmap','-query'])
+  match=re.search(r'^options:\s*(.*)$',query,re.M)
+  if match:live=[x.strip() for x in match.group(1).split(',') if x.strip()]
+ if 'caps:shiftlock' not in stored and 'caps:shiftlock' not in live:
+  say('Verrouillage Maj normal ; aucun réglage clavier modifié.');return
+ if any(x.startswith('caps:') and x!='caps:shiftlock' for x in stored+live):
+  say('Options Caps Lock concurrentes ; configuration personnalisée conservée.');return
+ # Conserver tous les autres réglages, y compris les options actives héritées.
+ new=list(dict.fromkeys('caps:capslock' if x=='caps:shiftlock' else x for x in stored+live))
+ call(['gsettings','set',schema,key,repr(new)])
+ if x11 and 'caps:shiftlock' in live:
+  effective=['caps:capslock' if x=='caps:shiftlock' else x for x in live]
+  args=['setxkbmap','-option','']
+  for option in effective:args.extend(['-option',option])
+  call(args)
+ say('Verrouillage Maj normal restauré. Disposition, modèle et autres options conservés.')
+
 def firefox():
  if not shutil.which('firefox'):raise RuntimeError('Firefox natif à installer ou démarrer une première fois.')
  # Ensure dictionary policy even when Firefox is open; profile styling will safely refuse a running browser if required.
@@ -293,7 +323,7 @@ def stages():
  astage('Dépendances',dependencies);astage('Comptes en ligne',online_accounts);astage('pigStyle',style);astage('pigHub',lambda:runfile('pigHub-1.4.4.zip'));astage('Dépendances pigMail',mail_dependencies);astage('pigMail',mail);astage('Antivirus réel ClamAV',clamav_protection);astage('pigRepair',repair)
  for p in sorted((R/'deb').glob('*.deb')):astage(p.name.split('_')[0],lambda p=p:dpkg(p))
  for n,f in [('pigChronos','pigChronos-2.0-Pro.zip'),('pigOffice','pigOffice-1.0.zip'),('pigCoucou','pigCoucou-1.2.zip'),('pigAntivirus','pigAntivirus-1.1.1.zip'),('pigCadeaux','pigCadeaux-2.3.1.zip'),('pigPDF','pigPDF-1.2-Luxe.zip'),('pigEasyInstall','pigEasyInstall-1.2.zip'),('pigMusic','pigMusic01.py')]:astage(n,lambda f=f:runfile(f))
- astage('pigArchive',archive);astage('Outils système reconstruits',misc);astage('Catalogue',lambda:runfile('pigCatalogue-1.1.zip'));astage('pigHub Central',hubcentral);astage('Logo pigHub',lambda:runfile('pigHub-Logo-1.0.py'));astage('Vivaldi secondaire',lambda:runfile('pigVivaldi-secondaire.py'));astage('pigFirefox',firefox);astage('pigAlexa',lambda:runfile('pigAlexa-0.4.0.py'));astage('pigWord',word);astage('pigSpotify',spotify);astage('pigCast',lambda:runfile('pigCast02-Pilote.py'))
+ astage('pigArchive',archive);astage('Outils système reconstruits',misc);astage('Catalogue',lambda:runfile('pigCatalogue-1.1.zip'));astage('pigHub Central',hubcentral);astage('Logo pigHub',lambda:runfile('pigHub-Logo-1.0.py'));astage('Vivaldi secondaire',lambda:runfile('pigVivaldi-secondaire.py'));astage('Verrouillage Maj',keyboard_caps);astage('pigFirefox',firefox);astage('pigAlexa',lambda:runfile('pigAlexa-0.4.0.py'));astage('pigWord',word);astage('pigSpotify',spotify);astage('pigCast',lambda:runfile('pigCast02-Pilote.py'))
  astage('Icônes pigHub',lambda:runfile('pigHub-Icones-1.0.py'))
 
 def main():
