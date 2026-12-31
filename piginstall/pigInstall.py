@@ -164,7 +164,8 @@ def plan(hw):
         screen_plans.append({"connector": d["connector"], "pixels": [w, h],
                              "approx_ppi": ppi, "scale_suggestion": scale})
     notes = ["Conserver le choix du thème et les réglages Cinnamon existants.",
-             "Tester son, réseau, veille et affichage avant installation sur disque."]
+             "Tester son, réseau, veille et affichage avant installation sur disque.",
+             "Installer gnome-screenshot pour les captures ; préserver les raccourcis personnalisés."]
     if apple:
         notes.append("Apple Intel : vérifier le modèle exact, l'EFI, le Wi-Fi et le pilote graphique en session live.")
     if multi:
@@ -249,6 +250,12 @@ def save_hardware_profile(plan_data, config_root=None):
     return True
 
 
+def screenshot_dependencies():
+    """Installer l'outil de capture sans toucher aux raccourcis existants."""
+    state = output(["dpkg-query", "-W", "-f", "${Status}", "gnome-screenshot"])
+    return [] if state == "install ok installed" else ["gnome-screenshot"]
+
+
 def install_pilot(report):
     if os.geteuid() == 0:
         raise RuntimeError("Lancer sans sudo dans votre session Cinnamon.")
@@ -274,6 +281,7 @@ def install_pilot(report):
                     print(f"{package} {current} conservé (déjà à jour ou plus récent).")
                     continue
             paths.append(str(path))
+        paths.extend(screenshot_dependencies())
         if not paths:
             print("Aucune installation nécessaire.")
             return
