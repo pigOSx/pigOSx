@@ -42,6 +42,12 @@
       "source": "pigprotect",
       "package": "pigprotect",
       "channel": "pilot"
+    },
+    {
+      "id": "piganticons",
+      "source": "piganticons",
+      "package": "piganticons",
+      "channel": "pilot"
     }
   ]
 }
