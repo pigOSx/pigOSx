@@ -36,6 +36,12 @@
       "source": "pigvpn",
       "package": "pigvpn",
       "channel": "pilot"
+    },
+    {
+      "id": "pigprotect",
+      "source": "pigprotect",
+      "package": "pigprotect",
+      "channel": "pilot"
     }
   ]
 }
