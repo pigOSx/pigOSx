@@ -218,6 +218,123 @@ class HubIconsTest(unittest.TestCase):
                 run.assert_called_once_with("pigHub-Icones-1.0.py")
 
 
+class MailDependenciesTest(unittest.TestCase):
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("couenne_full", ROOT / "piginstall/full/__main__.py")
+        self.full = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.full)
+
+    def test_oauth_and_keyring_required(self):
+        for pkg in ("evolution-data-server","gir1.2-edataserver-1.2","gir1.2-edataserverui-1.2",
+                    "libsecret-tools","gnome-keyring","gir1.2-webkit2-4.1","gir1.2-poppler-0.18"):
+            self.assertIn(pkg,self.full.MAIL_REQUIRED)
+        self.assertIn("EDataServerUI",self.full.MAIL_RUNTIME_CHECK)
+        compile(self.full.MAIL_RUNTIME_CHECK,"runtime-check","exec")
+
+    def test_install_missing_and_verify_once(self):
+        absent={"gir1.2-edataserverui-1.2","libsecret-tools"}
+        installed=set(self.full.MAIL_REQUIRED)-absent
+        def apt(packages):
+            installed.update(packages)
+        with patch.object(self.full,"installed",side_effect=lambda p:p in installed), \
+                patch.object(self.full,"apt_install",side_effect=apt) as install, \
+                patch.object(self.full,"call") as check, \
+                patch.object(self.full,"mail_optional") as optional, \
+                patch.object(self.full.shutil,"which",return_value="/usr/bin/test"):
+            self.full.mail_dependencies()
+            self.full.mail_dependencies()
+        install.assert_called_once_with([x for x in self.full.MAIL_REQUIRED if x in absent])
+        check.assert_called_once_with([self.full.PY,"-c",self.full.MAIL_RUNTIME_CHECK])
+        self.assertEqual(optional.call_count,2)
+
+    def test_required_failure_blocks_install(self):
+        with patch.object(self.full,"installed",return_value=False), \
+                patch.object(self.full,"apt_install"), \
+                patch.object(self.full,"call") as check:
+            with self.assertRaises(RuntimeError):
+                self.full.mail_dependencies()
+        check.assert_not_called()
+        self.assertFalse(self.full.MAIL_DEPS_READY)
+
+    def test_missing_tool_blocks_install(self):
+        with patch.object(self.full,"installed",return_value=True), \
+                patch.object(self.full.shutil,"which",side_effect=lambda t:None if t=="secret-tool" else "/usr/bin/test"), \
+                patch.object(self.full,"call") as check:
+            with self.assertRaisesRegex(RuntimeError,"secret-tool"):
+                self.full.mail_dependencies()
+        check.assert_not_called()
+
+    def test_unavailable_optional_does_not_break_core(self):
+        with patch.object(self.full,"installed",return_value=False), \
+                patch.object(self.full,"output",return_value=""), \
+                patch.object(self.full,"apt_install") as apt:
+            self.assertFalse(self.full.mail_optional("Correcteur","python3-grammalecte",lambda:True))
+        apt.assert_not_called()
+
+    def test_apt_optional_failure_does_not_break_core(self):
+        with patch.object(self.full,"installed",return_value=False), \
+                patch.object(self.full,"output",return_value="Package: test"), \
+                patch.object(self.full,"apt_install",side_effect=RuntimeError("Simulation refusée")):
+            self.assertFalse(self.full.mail_optional("Option","test",lambda:True))
+
+    def test_dependency_stage_precedes_mail_and_is_retryable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.full.R=Path(tmp)
+            self.full.stages()
+            keys=list(self.full.STAGES)
+            self.assertLess(keys.index("Dépendances pigMail"),keys.index("pigMail"))
+            self.assertIs(self.full.STAGES["Dépendances pigMail"],self.full.mail_dependencies)
+        with patch.object(self.full,"mail_dependencies",side_effect=RuntimeError("Dépendance manquante")), \
+                patch.object(self.full,"app_install") as app:
+            with self.assertRaisesRegex(RuntimeError,"Dépendance manquante"):
+                self.full.mail()
+        app.assert_not_called()
+
+
+class ClamAVStageTest(unittest.TestCase):
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("couenne_full", ROOT / "piginstall/full/__main__.py")
+        self.full = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.full)
+
+    def test_scanner_and_updater_only(self):
+        installed=set()
+        def apt(packages): installed.update(packages)
+        with patch.object(self.full,"installed",side_effect=lambda p:p in installed), \
+                patch.object(self.full,"apt_install",side_effect=apt) as install, \
+                patch.object(self.full.shutil,"which",return_value="/usr/bin/test"), \
+                patch.object(self.full,"output",side_effect=["disabled","active"]), \
+                patch.object(self.full,"call") as call:
+            self.full.clamav_protection()
+        install.assert_called_once_with(["clamav","clamav-freshclam"])
+        call.assert_called_once_with(["sudo","systemctl","enable","--now","clamav-freshclam.service"])
+
+    def test_preserve_running_updater(self):
+        with patch.object(self.full,"installed",return_value=True), \
+                patch.object(self.full,"apt_install") as apt, \
+                patch.object(self.full.shutil,"which",return_value="/usr/bin/test"), \
+                patch.object(self.full,"output",side_effect=["enabled","active","active"]), \
+                patch.object(self.full,"call") as call:
+            self.full.clamav_protection()
+        apt.assert_not_called()
+        call.assert_not_called()
+
+    def test_updater_failure_reported(self):
+        with patch.object(self.full,"installed",return_value=True), \
+                patch.object(self.full.shutil,"which",return_value="/usr/bin/test"), \
+                patch.object(self.full,"output",return_value=""), \
+                patch.object(self.full,"call"):
+            with self.assertRaises(RuntimeError):
+                self.full.clamav_protection()
+
+    def test_separate_stage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.full.R=Path(tmp)
+            self.full.stages()
+            self.assertIs(self.full.STAGES["Antivirus réel ClamAV"], self.full.clamav_protection)
+            self.assertIn("pigAntivirus",self.full.STAGES)
+
+
 class BundleTest(unittest.TestCase):
     def payload(self):
         data = b"fixture"
