@@ -66,6 +66,12 @@
       "source": "pigtv",
       "package": "pigtv",
       "channel": "pilot"
+    },
+    {
+      "id": "pigfirefox-icon",
+      "source": "pigfirefox-icon",
+      "package": "pigfirefox-icon",
+      "channel": "pilot"
     }
   ]
 }
