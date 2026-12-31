@@ -2,7 +2,7 @@
 """pigInstall Couenne - reconstruction de la suite pour Mint Cinnamon, sans réinstallation de Mint."""
 import argparse, ast, datetime, hashlib, json, os, platform, re, shlex, shutil, stat, subprocess, sys, tempfile, zipfile
 from pathlib import Path
-VERSION='0.2.2-reconstruction'
+VERSION='0.2.3-reconstruction'
 H=Path.home().resolve(); D=H/'.local/share'; C=H/'.config'; BIN=H/'.local/bin'; STATE=H/'.local/state/pigosx/piginstall'
 PY='/usr/bin/python3'; SCRIPT=Path(sys.argv[0]).resolve(); R=None; SAVE=None; STATUS={}; STAGES={}
 
@@ -75,6 +75,83 @@ def online_accounts():
  if not installed(pkg) or not shutil.which(pkg):
   raise RuntimeError('Gestionnaire de comptes en ligne indisponible : '+pkg)
  say('Comptes en ligne disponibles. Dans pigCalendar, ajouter Google puis autoriser Calendrier ; aucune connexion automatique.')
+
+# Dépendances natives de pigMail 0.6.6, installées depuis les dépôts Mint.
+MAIL_REQUIRED=(
+ 'python3-gi','gir1.2-gtk-3.0','python3-gi-cairo','python3-cairo',
+ 'gir1.2-webkit2-4.1','python3-pil','poppler-utils','gir1.2-poppler-0.18',
+ 'evolution-data-server','gir1.2-edataserver-1.2','gir1.2-edataserverui-1.2',
+ 'gnome-keyring','libsecret-tools','gir1.2-secret-1','ca-certificates',
+ 'xdg-utils','xdg-user-dirs','desktop-file-utils',
+)
+MAIL_TOOLS=('secret-tool','pdfinfo','pdftoppm','xdg-mime','xdg-user-dir','update-desktop-database')
+MAIL_OPTIONALS=(
+ ('Correcteur français local','python3-grammalecte','from grammalecte.grammar_checker import GrammarChecker'),
+ ('Vérification cryptographique DKIM','python3-dkim','import dkim'),
+)
+MAIL_RUNTIME_CHECK="""import gi, ssl, cairo
+from PIL import Image
+for name,version in [('Gtk','3.0'),('WebKit2','4.1'),('EDataServer','1.2'),('EDataServerUI','1.2'),('Poppler','0.18'),('GdkPixbuf','2.0'),('PangoCairo','1.0'),('Secret','1')]:
+    gi.require_version(name,version)
+from gi.repository import Gtk, WebKit2, EDataServer, EDataServerUI, Poppler, GdkPixbuf, PangoCairo, Secret
+ssl.create_default_context()
+print('Bibliothèques pigMail : OK')
+"""
+MAIL_DEPS_READY=False
+
+def mail_optional(label,pkg,check):
+ # Aucun nouveau dépôt, aucune suppression de paquet, aucun appairage automatique.
+ try:
+  if not installed(pkg):
+   if not output(['apt-cache','show',pkg]):
+    say(f'Option pigMail — {label} : {pkg} indisponible dans les dépôts actifs.');return False
+   apt_install([pkg])
+  if not installed(pkg) or not check():
+   raise RuntimeError('composant indisponible après installation')
+  say(f'Option pigMail — {label} : OK');return True
+ except Exception as e:
+  say(f'Option pigMail — {label} : à compléter ({e}).');return False
+
+def mail_dependencies():
+ global MAIL_DEPS_READY
+ if MAIL_DEPS_READY:return
+ missing=[p for p in MAIL_REQUIRED if not installed(p)]
+ if missing:apt_install(missing)
+ remaining=[p for p in MAIL_REQUIRED if not installed(p)]
+ if remaining:raise RuntimeError('Dépendances pigMail manquantes : '+', '.join(remaining))
+ absent=[t for t in MAIL_TOOLS if not shutil.which(t)]
+ if absent:raise RuntimeError('Outils pigMail manquants : '+', '.join(absent))
+ # Vérification réelle des imports dans le Python système, sans ouvrir de compte.
+ call([PY,'-c',MAIL_RUNTIME_CHECK])
+ for label,pkg,code in MAIL_OPTIONALS:
+  mail_optional(label,pkg,lambda code=code: subprocess.run([PY,'-c',code],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=30).returncode==0)
+ if not any(shutil.which(x) for x in ('resolvectl','dig','host')):
+  mail_optional('Détection DNS des fournisseurs','bind9-dnsutils',lambda:bool(shutil.which('dig')))
+ if not any(shutil.which(x) for x in ('paplay','pw-play','aplay')):
+  # Ne pas changer le serveur audio : installer un outil client compatible.
+  if not mail_optional('Sons de messagerie (PipeWire)','pipewire-bin',lambda:bool(shutil.which('pw-play'))):
+   mail_optional('Sons de messagerie (PulseAudio)','pulseaudio-utils',lambda:bool(shutil.which('paplay')))
+ if not shutil.which('kdeconnect-cli'):
+  mail_optional('Partage vers le téléphone','kdeconnect',lambda:bool(shutil.which('kdeconnect-cli')))
+ # Le scanner ClamAV est explicitement facultatif dans pigMail (Shield autonome).
+ # Ne pas activer un démon ou un nouveau scanner sans choix de l’utilisateur.
+ MAIL_DEPS_READY=True
+ say('pigMail : authentification OAuth, trousseau, rendu HTML, images et PDF prêts. Les comptes restent à autoriser par leur propriétaire.')
+
+def clamav_protection():
+ # Protection réelle à la demande, séparée du jeu satirique pigAntivirus.
+ packages=('clamav','clamav-freshclam')
+ missing=[p for p in packages if not installed(p)]
+ if missing:apt_install(missing)
+ if any(not installed(p) for p in packages) or not shutil.which('clamscan') or not shutil.which('freshclam'):
+  raise RuntimeError('ClamAV ou le programme de mise à jour est indisponible.')
+ unit='clamav-freshclam.service'
+ if output(['systemctl','is-enabled',unit])!='enabled' or output(['systemctl','is-active',unit])!='active':
+  call(['sudo','systemctl','enable','--now',unit])
+ if output(['systemctl','is-active',unit])!='active':
+  raise RuntimeError('ClamAV installé, mais mise à jour des signatures non active.')
+ say('ClamAV installé ; actualisation automatique des signatures. Attendre la première base avant toute analyse.')
+ say('Analyse à la demande, pas de protection continue. Aucun fichier supprimé automatiquement. pigMail peut utiliser ClamAV via ses préférences.')
 
 def dpkg(p):
  name=output(['dpkg-deb','-f',p,'Package']);v=output(['dpkg-deb','-f',p,'Version']);arch=output(['dpkg-deb','-f',p,'Architecture'])
@@ -155,6 +232,7 @@ def app_install(folder,appdir,name,icon,cmd,category,manifest=None):
  return ln
 
 def mail():
+ mail_dependencies()
  root=D/'pigmail-native/app'; installed_file=root/'engine.py'
  if installed_file.is_file():
   match=re.search(r'^VERSION\s*=\s*[\"\']([0-9.]+)',installed_file.read_text(errors='replace'),re.M)
@@ -212,7 +290,7 @@ def backup():
  say('Trace avant installation : '+str(SAVE))
 
 def stages():
- astage('Dépendances',dependencies);astage('Comptes en ligne',online_accounts);astage('pigStyle',style);astage('pigHub',lambda:runfile('pigHub-1.4.4.zip'));astage('pigMail',mail);astage('pigRepair',repair)
+ astage('Dépendances',dependencies);astage('Comptes en ligne',online_accounts);astage('pigStyle',style);astage('pigHub',lambda:runfile('pigHub-1.4.4.zip'));astage('Dépendances pigMail',mail_dependencies);astage('pigMail',mail);astage('Antivirus réel ClamAV',clamav_protection);astage('pigRepair',repair)
  for p in sorted((R/'deb').glob('*.deb')):astage(p.name.split('_')[0],lambda p=p:dpkg(p))
  for n,f in [('pigChronos','pigChronos-2.0-Pro.zip'),('pigOffice','pigOffice-1.0.zip'),('pigCoucou','pigCoucou-1.2.zip'),('pigAntivirus','pigAntivirus-1.1.1.zip'),('pigCadeaux','pigCadeaux-2.3.1.zip'),('pigPDF','pigPDF-1.2-Luxe.zip'),('pigEasyInstall','pigEasyInstall-1.2.zip'),('pigMusic','pigMusic01.py')]:astage(n,lambda f=f:runfile(f))
  astage('pigArchive',archive);astage('Outils système reconstruits',misc);astage('Catalogue',lambda:runfile('pigCatalogue-1.1.zip'));astage('pigHub Central',hubcentral);astage('Logo pigHub',lambda:runfile('pigHub-Logo-1.0.py'));astage('Vivaldi secondaire',lambda:runfile('pigVivaldi-secondaire.py'));astage('pigFirefox',firefox);astage('pigAlexa',lambda:runfile('pigAlexa-0.4.0.py'));astage('pigWord',word);astage('pigSpotify',spotify);astage('pigCast',lambda:runfile('pigCast02-Pilote.py'))
