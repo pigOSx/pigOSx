@@ -1,0 +1,5 @@
+{
+  "version": "0.1.0",
+  "source_commit": "6439128ab11ec3c45680bb5b963e701cd9d62285",
+  "packages": ["pigfiledialog", "pighub-central", "pigprofil", "pigspeed", "pigvpn", "pigzone32", "pigprotect", "piganticons"]
+}
