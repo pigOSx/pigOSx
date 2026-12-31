@@ -1,0 +1,115 @@
+name: pigOSx — distribution automatique
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [fleet-release.json]
+  schedule:
+    - cron: '37 3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: pigosx-fleet-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.PIGOSX_APT_READY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      source: ${{ steps.manifest.outputs.source }}
+      version: ${{ steps.manifest.outputs.version }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: manifest
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          r=json.loads(Path("fleet-release.json").read_text())
+          assert re.fullmatch("[0-9a-f]{40}",r["source_commit"])
+          assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",r["version"])
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("source="+r["source_commit"],file=out)
+              print("version="+r["version"],file=out)
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.manifest.outputs.source }}
+          path: approved-source
+          persist-credentials: false
+      - name: Test and reproduce approved packages
+        run: |
+          python3 approved-source/tools/build_packages.py --channel pilot --out "$RUNNER_TEMP/packages"
+          python3 tools/fleet-publish.py select fleet-release.json "$RUNNER_TEMP/packages/pilot" "$RUNNER_TEMP/stable"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: approved-debs
+          path: ${{ runner.temp }}/stable/*.deb
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.build.outputs.source }}
+          path: approved-source
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: approved-debs
+          path: ${{ runner.temp }}/stable
+      - name: Sign release
+        env:
+          APT_PRIVATE_KEY: ${{ secrets.PIGOSX_APT_PRIVATE_KEY }}
+          FINGERPRINT: ${{ vars.PIGOSX_APT_FINGERPRINT }}
+          FLEET_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          test -n "$APT_PRIVATE_KEY"
+          [[ "$FINGERPRINT" =~ ^[0-9A-F]{40}$ ]]
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          trap 'gpgconf --kill all; rm -rf "$GNUPGHOME"' EXIT
+          printf '%s' "$APT_PRIVATE_KEY" | gpg --batch --import
+          unset APT_PRIVATE_KEY
+          python3 approved-source/tools/build_apt_repo.py --packages "$RUNNER_TEMP/stable" --out "$RUNNER_TEMP/archive" --fingerprint "$FINGERPRINT" --channel stable --fleet-version "$FLEET_VERSION"
+      - name: Publish retained immutable pool
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/apt-git"
+          git init "$dest"
+          git -C "$dest" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          unset GH_TOKEN
+          if git -C "$dest" ls-remote --exit-code origin refs/heads/apt-fleet >/dev/null; then
+            git -C "$dest" fetch --depth=1 origin refs/heads/apt-fleet
+            git -C "$dest" checkout -b apt-fleet FETCH_HEAD
+          else
+            code=$?
+            test "$code" = 2
+            git -C "$dest" symbolic-ref HEAD refs/heads/apt-fleet
+          fi
+          python3 tools/fleet-publish.py publish fleet-release.json "$RUNNER_TEMP/archive" "$dest"
+          git -C "$dest" add fleet-release.json pigosx-archive-keyring.gpg pool dists
+          git -C "$dest" config user.name "pigOSx release bot"
+          git -C "$dest" config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git -C "$dest" diff --cached --quiet; then
+            git -C "$dest" commit -m "Refresh authenticated pigOSx fleet repository"
+            git -C "$dest" push origin HEAD:refs/heads/apt-fleet
+          fi
