@@ -1,0 +1,56 @@
+# Distribution pigOSx — règle de projet 2027
+
+## Objectif
+GitHub est la source de référence des versions, des recettes, des tests et des
+paquets. Aucun nouveau logiciel ou correctif pigOSx ne doit être considéré comme
+livré tant que sa publication et son canal de mise à jour n'ont pas été préparés.
+
+La distribution des logiciels publics sélectionnés se fait via un dépôt Debian
+APT signé. Le paquet collectif `pigosx-suite` dépend des versions minimales du
+catalogue approuvé : une nouvelle dépendance installe la nouvelle application.
+Les postes inscrits exécutent le timer système toutes les deux heures environ
+et rattrapent un contrôle manqué après redémarrage. L'inscription initiale est
+une opération d'administration nécessaire une seule fois par machine.
+
+## Règles de livraison
+1. Conserver les sources ou l'archive de référence dans le dépôt adapté.
+2. Incrémenter la version du paquet pour toute modification de son contenu.
+3. Vérifier les dépendances, les tests, les installations et les migrations.
+4. Mettre à jour `packages.json` et, après validation, `fleet-release.json`
+   avec le commit immuable et la nouvelle version du paquet collectif.
+5. Le workflow `publish-fleet.yml` construit et signe le dépôt avec la clé dédiée,
+   distincte des comptes utilisateurs. Le client APT vérifie les signatures.
+6. Ne jamais demander au propriétaire de recopier manuellement les mêmes
+   correctifs sur ses deux machines après leur inscription.
+
+Les données, réglages d'écran, résolution, DPI, panneaux, périphériques,
+profils réseau, comptes, favoris, trousseaux et jetons restent locaux.
+Les modifications spécifiques au matériel sont détectées et traitées
+localement ; la synchronisation ne remplace jamais aveuglément ces réglages.
+Le code privé, les clés de signature et les identifiants ne sont pas publiés
+dans le dépôt public.
+
+## État au 1er janvier 2027
+- Catalogue public 0.1.2 préparé : pigProfil, pigHub Central, pigZone32,
+  pigFileDialog, pigSpeed, pigVPN, pigProtect, pigAnticons, pigBoot,
+  pigCalendar et pigTV. Les deux derniers sont des archives existantes
+  vérifiées et conservées sans modification (tests statiques et intégrité,
+  pas de retest matériel complet).
+- pigMail : sources Linux 0.6.6 dans son dépôt GitHub privé.
+- pigContinuity : dépôt GitHub privé pour le projet Android. APK signé public
+  dans le chemin de distribution dédié ; distribution PC à finaliser.
+- Les autres composants historiques issus de l'installateur Couenne
+  (pigStyle, pigRepair, pigFirefox, pigHub complet, thèmes, pigAlexa, pigWord,
+  pigArchive, pigPDF, pigOffice, pigChronos, pigCadeaux, pigCoucou, pigEasyInstall,
+  pigMusic, pigSpotify, pigCast et outils système) restent à intégrer ou valider
+  dans un catalogue de mises à jour adapté. Ne pas les annoncer comme gérés
+  automatiquement tant que leur recette et leur migration ne sont pas testées.
+- Publication signée : workflow et scripts d'activation présents ; la
+  configuration de la clé de publication et l'inscription des deux PC
+  restent à confirmer. Ce document n'atteste pas que le canal est opérationnel.
+
+## Dépôts privés
+Conserver les sources pigMail et pigContinuity dans leurs dépôts privés.
+Un canal de distribution privé doit utiliser une authentification de lecture
+et des artefacts vérifiés ; ne jamais publier les paquets Python contenant
+du code privé dans le catalogue public par commodité.
