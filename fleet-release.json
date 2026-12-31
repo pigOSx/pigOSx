@@ -1,6 +1,6 @@
 {
-  "version": "0.1.1",
-  "source_commit": "7ff9af11498523ff1bdb14ac1b1b4644c0ce6aab",
+  "version": "0.1.2",
+  "source_commit": "e3c0339481d30c6fe0d5c5c65e0ea13c54a1a67d",
   "packages": [
     "pigfiledialog",
     "pighub-central",
@@ -10,6 +10,8 @@
     "pigzone32",
     "pigprotect",
     "piganticons",
-    "pigboot"
+    "pigboot",
+    "pigcalendar",
+    "pigtv"
   ]
 }
