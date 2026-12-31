@@ -1,0 +1,10 @@
+Package: pigboot
+Version: 1.0.0
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: pigOSx <contact@pigosx.invalid>
+Depends: plymouth, plymouth-theme-spinner, initramfs-tools, fonts-cantarell
+Description: pigOSx — thème de démarrage Signature 06
+ Thème Plymouth d'origine, repris du HP de Jean. Enregistre le thème
+ et actualise l'initramfs, sans modifier GRUB ni les partitions.
