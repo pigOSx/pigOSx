@@ -20,19 +20,26 @@ def sha(path):
 def gpg(*args, **kwargs):
     return subprocess.run(["gpg","--batch","--no-tty",*args],check=True,**kwargs)
 
-def build(packages, out, fingerprint, channel):
+def build(packages, out, fingerprint, channel, fleet_version=None):
     if not re.fullmatch(r"[A-Fa-f0-9]{40,64}", fingerprint):
         raise ValueError("Use the full trusted OpenPGP fingerprint")
     if out.exists():
         raise ValueError("Output path already exists")
     if channel not in ("pilot","stable") or packages.name!=channel:
         raise ValueError("Package channel mismatch")
+    if channel == "stable" and not fleet_version:
+        raise ValueError("A stable release requires a new monotonically increasing fleet version")
+    if channel == "pilot" and fleet_version:
+        raise ValueError("Fleet installation is not available for pilots")
     debs=sorted(packages.glob("*.deb"))
     if not debs:
         raise ValueError("No packages to publish")
     gpg("--list-secret-keys",fingerprint,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent,prefix=".apt-build-") as work:
+        if channel == "stable":
+            from build_fleet_bundle import build as build_fleet
+            debs.append(build_fleet(packages, Path(work)/"suite", fleet_version))
         root=Path(work)/"repository"
         root.mkdir()
         entries=[]
@@ -94,7 +101,8 @@ def main():
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--fingerprint",required=True)
     p.add_argument("--channel",required=True,choices=("pilot","stable"))
+    p.add_argument("--fleet-version", help="New increasing X.Y.Z suite version for a stable release")
     a=p.parse_args()
-    build(a.packages.resolve(),a.out.resolve(),a.fingerprint,a.channel)
+    build(a.packages.resolve(),a.out.resolve(),a.fingerprint,a.channel,a.fleet_version)
 if __name__=="__main__":
     main()
