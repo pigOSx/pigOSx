@@ -40,3 +40,11 @@ Le suivi de migration est dans [le chantier de centralisation](https://github.co
 ## Budget
 
 Garder le dépôt public pour les sources et paquets publiables, les runners Linux standard et les artefacts temporaires. Pas de service payant ni d'augmentation volontaire de quota ; vérifier l'espace avant de publier des ressources volumineuses. Les clés et données personnelles ne sont jamais publiques ; les composants dont le code est privé restent séparés.
+
+## Installation commune sur tous les postes
+
+Le paquet collectif `pigosx-suite` est généré par `tools/build_fleet_bundle.py` à partir de la liste des paquets stables effectivement construits. Chaque publication APT stable exige `--fleet-version X.Y.Z`, un numéro strictement supérieur à la dernière version publique. Le paquet collectif dépend de chaque application stable et de sa version minimale ; l'installation d'une nouvelle version entraîne donc l'installation des nouvelles applications comme leur mise à niveau. Aucun pilote ne peut entrer dans cette suite par ce mécanisme.
+
+Après un amorçage unique et vérifié sur chaque poste (source `/etc/apt/sources.list.d/pigosx.sources` avec `Signed-By`, clé publique vérifiée et préférence APT dédiée au canal officiel), installer `pigosx-suite`. Son timer système vérifie environ toutes les deux heures, y compris si pigHub est fermé. Le service utilise APT, refuse les suppressions, conserve les fichiers de configuration modifiés et n'impose aucun redémarrage. L'utilisateur peut désactiver le timer. Le numéro de suite doit augmenter à chaque publication ; les métadonnées APT sont signées et renouvelées. Le dépôt signé de production et l'amorçage ne sont pas encore actifs.
+
+Les périphériques, résolutions, DPI, disposition des écrans, pilotes, raccourcis propres au clavier et paramètres matériels restent locaux. Les données, identifiants, trousseaux et comptes ne transitent jamais dans ce catalogue. Une installation manuelle hors canal stable ne se réplique pas automatiquement. Les nouvelles applications communes sont installées par publication dans le canal stable, sans action supplémentaire sur chacun des PC.
