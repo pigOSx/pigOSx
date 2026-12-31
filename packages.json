@@ -48,6 +48,12 @@
       "source": "piganticons",
       "package": "piganticons",
       "channel": "pilot"
+    },
+    {
+      "id": "pigboot",
+      "source": "pigboot",
+      "package": "pigboot",
+      "channel": "pilot"
     }
   ]
 }
