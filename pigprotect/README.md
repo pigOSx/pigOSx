@@ -1,5 +1,5 @@
 # pigProtect 0.2.0
-Centre de sécurité GTK 3, distinct de pigAntivirus (satire).
+Centre de sécurité GTK 3, distinct de pigAnticons (satire, anciennement pigAntivirus).
 
 - Tableau de bord, analyses, historique, mises à jour.
 - Analyse machine : racine et volumes locaux détectés par findmnt, sans franchir
