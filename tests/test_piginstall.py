@@ -163,6 +163,61 @@ class FullCalendarTest(unittest.TestCase):
             self.assertLess(keys.index("Comptes en ligne"), keys.index("pigStyle"))
 
 
+class HubIconsTest(unittest.TestCase):
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("hub_icons", ROOT / "piginstall/full/pigHub-Icones-1.0.py")
+        self.icons = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.icons)
+
+    def test_signature_bank(self):
+        self.assertEqual(len(self.icons.BANK), 18)
+        for name, encoded in self.icons.BANK.items():
+            raw = base64.b64decode(encoded, validate=True)
+            self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"), name)
+        self.assertIn("pighub.png", self.icons.BANK)
+        self.assertIn("pigarchive.png", self.icons.BANK)
+
+    def test_priority_and_idempotence(self):
+        old = "def icon_candidates(r):\n    app=r.get('app')\n    key=r['key']\n    yield ASSETS/'pigarchive.png'\n\ndef dummy():\n    pass\n"
+        new = self.icons.patch_code(old)
+        self.assertEqual(self.icons.patch_code(new), new)
+        ns = {"ASSETS": Path("/tmp/hub/assets"), "re": __import__("re")}
+        exec(new, ns)
+        imgs = ns["icon_candidates"]({"key": "pigarchive", "app": None})
+        self.assertEqual(next(imgs), Path("/tmp/hub/signature04/pigarchive.png"))
+
+    def test_backup_and_restore(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / ".local/share"
+            app = data / "pigHub/app"
+            assets = app / "assets"
+            assets.mkdir(parents=True)
+            source = b"def icon_candidates(r):\n    app=r.get('app')\n    key=r['key']\n    yield ASSETS/'pigarchive.png'\n\ndef dummy():\n    pass\n"
+            (app / "pighub.py").write_bytes(source)
+            (assets / "pighub.png").write_bytes(b"old header")
+            with patch.multiple(self.icons, HOME=root, DATA=data, APP=app, STATE=root/"state"), \
+                    patch.object(self.icons, "closed"):
+                self.icons.install()
+                self.assertEqual(len(list((app / "signature04").glob("*.png"))), 18)
+                self.assertFalse(self.icons.make_plan())
+                self.icons.rollback()
+                self.assertEqual((app/"pighub.py").read_bytes(), source)
+                self.assertEqual((assets/"pighub.png").read_bytes(), b"old header")
+
+    def test_final_install_stage(self):
+        spec = importlib.util.spec_from_file_location("couenne_full", ROOT / "piginstall/full/__main__.py")
+        full = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(full)
+        with tempfile.TemporaryDirectory() as tmp:
+            full.R = Path(tmp)
+            full.stages()
+            self.assertEqual(list(full.STAGES)[-1], "Icônes pigHub")
+            with patch.object(full,"runfile") as run:
+                full.STAGES["Icônes pigHub"]()
+                run.assert_called_once_with("pigHub-Icones-1.0.py")
+
+
 class BundleTest(unittest.TestCase):
     def payload(self):
         data = b"fixture"
