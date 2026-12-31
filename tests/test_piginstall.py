@@ -176,6 +176,8 @@ class HubIconsTest(unittest.TestCase):
             self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"), name)
         self.assertIn("pighub.png", self.icons.BANK)
         self.assertIn("pigarchive.png", self.icons.BANK)
+        self.assertIn("piganticons.png", self.icons.BANK)
+        self.assertNotIn("pigantivirus.png", self.icons.BANK)
 
     def test_priority_and_idempotence(self):
         old = "def icon_candidates(r):\n    app=r.get('app')\n    key=r['key']\n    yield ASSETS/'pigarchive.png'\n\ndef dummy():\n    pass\n"
@@ -332,7 +334,11 @@ class ClamAVStageTest(unittest.TestCase):
             self.full.R=Path(tmp)
             self.full.stages()
             self.assertIs(self.full.STAGES["Antivirus réel ClamAV"], self.full.clamav_protection)
-            self.assertIn("pigAntivirus",self.full.STAGES)
+            self.assertNotIn("pigAntivirus",self.full.STAGES)
+            (self.full.R/"deb").mkdir()
+            (self.full.R/"deb/piganticons_1.2.0_all.deb").touch()
+            self.full.stages()
+            self.assertIn("pigAnticons",self.full.STAGES)
 
 
 class KeyboardCapsTest(unittest.TestCase):
