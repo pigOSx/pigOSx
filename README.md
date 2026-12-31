@@ -27,6 +27,8 @@ Le socle initial cible les PC Intel et AMD 64 bits. La compatibilité de chaque 
 - **pigUpdate** : gestion des mises à jour propres à pigOSx.
 - **pigRepair** : diagnostic, sauvegarde et restauration avant intervention.
 - **pigStyle** : personnalisation de l'environnement.
+- **pigFirefox** : navigateur Firefox personnalisé pigOSx, prévu par défaut sur les nouvelles installations de Couenne.
+- **Vivaldi** : navigateur secondaire préinstallé et personnalisé pigOSx, pouvant devenir le navigateur par défaut au choix de l'utilisateur.
 - **pigMail**, **pigWord**, **pigChronos** et les autres applications de l'écosystème.
 
 ## Informations techniques

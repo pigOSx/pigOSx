@@ -79,6 +79,16 @@ des fichiers et un instantané système avant les essais.
 - Pas de copie du dossier personnel du HP de référence ; seulement les composants
   publics, les valeurs par défaut et les ressources visuelles autorisées.
 
+## Navigateurs de Couenne
+
+- **pigFirefox est le navigateur par défaut sur une installation neuve** : Firefox avec le thème, le logo et les personnalisations pigOSx, sans compromettre la sécurité ou les mises à jour du moteur.
+- **Vivaldi reste préinstallé, personnalisé aux couleurs pigOSx**, disponible en navigateur secondaire. L'utilisateur peut le choisir comme navigateur par défaut, ou choisir un autre navigateur.
+- Les mises à jour du navigateur et celles de sa personnalisation restent indépendantes. Les profils, favoris, extensions et données personnelles sont préservés.
+- Sur une mise à niveau de pigOSx, respecter le navigateur déjà choisi par l'utilisateur ; ne pas réimposer pigFirefox à chaque démarrage ou mise à jour.
+- Qualifier les liens HTTP/HTTPS et HTML ouverts depuis pigMail et les autres applications, ainsi que l'ajout d'un rendez-vous au calendrier Google depuis Doctolib, sans lancement forcé de Vivaldi ni multiplication de fenêtres par un lanceur mal configuré. Tester le changement de navigateur par défaut et la persistance après redémarrage.
+
+Ces navigateurs et leur intégration ne sont pas encore inclus dans le bundle de six paquets pilotes.
+
 ## Parcours de qualification
 
 | Poste | Cas à vérifier en live, puis installation sur disque de test |
@@ -95,7 +105,7 @@ de densités différentes. **Ces configurations ne sont pas encore validées en 
 ## Étapes restant à livrer
 
 1. Finaliser l'inventaire public de pigOSx et emballer le thème, les fonds,
-   les icônes, Vivaldi et tous les composants système/applications manquants.
+   les icônes, pigFirefox (par défaut), Vivaldi personnalisé (secondaire) et tous les composants système/applications manquants.
 2. Intégrer le profil matériel à pigProfil, fournir un aperçu graphique et une
    application réversible des choix d'écran et de performances.
 3. Construire de manière reproductible une image live à partir d'une version
