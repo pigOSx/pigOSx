@@ -1,10 +1,10 @@
 Package: pigprotect
-Version: 0.1.0
+Version: 0.2.0
 Section: utils
 Priority: optional
 Architecture: all
 Maintainer: pigOSx <contact@pigosx.invalid>
-Depends: python3, python3-gi, gir1.2-gtk-3.0, clamav, clamav-freshclam, systemd, xdg-user-dirs
+Depends: python3, python3-gi, gir1.2-gtk-3.0, clamav, clamav-freshclam, systemd, xdg-user-dirs, util-linux
 Description: pigProtect — antivirus local avec ClamAV
  Interface native de diagnostic et analyse à la demande, sans suppression
  automatique. Le moteur et les signatures sont mis à jour automatiquement.
