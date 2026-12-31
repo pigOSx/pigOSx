@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "piginstall"))
@@ -100,6 +101,16 @@ class HardwareTest(unittest.TestCase):
     def test_os_release(self):
         self.assertEqual(pigInstall.os_release('ID=linuxmint\nPRETTY_NAME="Mint Test"\nSECRET=x'),
                          {"ID":"linuxmint","PRETTY_NAME":"Mint Test"})
+
+
+class ScreenshotTest(unittest.TestCase):
+    def test_missing_tool(self):
+        with patch.object(pigInstall, "output", return_value=""):
+            self.assertEqual(pigInstall.screenshot_dependencies(), ["gnome-screenshot"])
+
+    def test_already_installed(self):
+        with patch.object(pigInstall, "output", return_value="install ok installed"):
+            self.assertEqual(pigInstall.screenshot_dependencies(), [])
 
 
 class BundleTest(unittest.TestCase):
