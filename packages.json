@@ -54,6 +54,18 @@
       "source": "pigboot",
       "package": "pigboot",
       "channel": "pilot"
+    },
+    {
+      "id": "pigcalendar",
+      "source": "pigcalendar",
+      "package": "pigcalendar",
+      "channel": "pilot"
+    },
+    {
+      "id": "pigtv",
+      "source": "pigtv",
+      "package": "pigtv",
+      "channel": "pilot"
     }
   ]
 }
