@@ -15,3 +15,15 @@ Le système conserve les dépôts, pilotes et mécanismes de mises à jour Linux
 La chaîne de construction des composants applicatifs est en préparation. L'image ISO, son installateur graphique intégré et son téléchargement public ne sont pas encore réalisés. La sélection du socle propre, l'intégration de la couche pigOSx, les essais en machine virtuelle et sur matériel réel, puis la vérification des licences et marques sont nécessaires avant diffusion.
 
 Voir [le plan ISO](iso.md) et [l'automatisation de maintenance](automation.md).
+
+## Étape exécutable : navigateur et orthographe
+
+Le parcours d'installation complet doit appeler le point d'entrée [pigfirefox/install.py](../pigfirefox/install.py) sur la session utilisateur Mint, une fois Firefox natif installé et son profil initial créé (premier lancement et fermeture normale). Transmettre la langue choisie dans l'installateur, par exemple :
+
+```bash
+python3 pigfirefox/install.py --langue fr_FR
+```
+
+Cette étape configure pigFirefox comme navigateur par défaut, le thème Smart Glass, l'identité et le dictionnaire français Mozilla lorsque la langue choisie est le français. La phase dictionnaire peut également être exécutée seule avec `--dictionnaire-seul` avant tout lancement Firefox. Les autres langues ne se voient pas imposer le français. Vivaldi reste prévu comme navigateur alternatif. Les mises à jour officielles restent intactes.
+
+Cette étape existe et est testable indépendamment ; l'orchestrateur global et l'ISO complète ne sont pas encore réalisés.
