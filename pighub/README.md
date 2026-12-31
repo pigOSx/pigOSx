@@ -1,4 +1,4 @@
-# pigHub Central 0.1.2 — pilote
+# pigHub Central 0.1.3 — pilote
 
 Tableau de versions complémentaire à pigHub. Il ne remplace ni son catalogue local, ni ses favoris, ni les logiciels installés. Il affiche les versions de paquets installés, les déclarations X-PigOSx-Version des lanceurs, et les constructions annoncées dans versions.json. Les versions legacy non déclarées ne sont pas inventées.
 
@@ -9,3 +9,5 @@ Le pilote ne configure aucun dépôt, ne fait aucune installation automatique, e
 La version 0.1.1 ajoute une recherche des icônes explicites des paquets installés dans /usr/share/icons/hicolor et /usr/local/share/icons/hicolor, après la banque Signature locale mais avant le logo générique. Relancer pighub-central --integrate pour mettre à niveau l'intégration déjà réalisée.
 
 La version 0.1.2 fige le catalogue hors ligne dans `catalogue-bootstrap.json`. Le catalogue distant reste actualisé régulièrement ; les nouvelles applications ne changent plus les octets d'une version de pigHub déjà publiée.
+
+La version 0.1.3 adopte le logo Signature approuvé : cochon rose, groin à quatre carrés arrondis, fond transparent. Le paquet conserve le même identifiant d’icône et le même lanceur : menu, fenêtre et barre des tâches utiliseront la nouvelle identité après actualisation de leur cache. Les préférences ne changent pas. Les anciennes installations pigHub personnalisées peuvent nécessiter une migration de leurs ressources locales.

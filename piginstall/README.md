@@ -79,6 +79,10 @@ des fichiers et un instantané système avant les essais.
 - Pas de copie du dossier personnel du HP de référence ; seulement les composants
   publics, les valeurs par défaut et les ressources visuelles autorisées.
 
+## Identité de pigHub
+
+Le logo officiel retenu pour Couenne est le cochon rose Signature au groin à quatre points, sans cube. Le paquet pigHub Central 0.1.3 porte cette nouvelle identité. Le futur installateur utilisera ce même dessin dans la fenêtre, le menu et la barre des tâches, en gardant les identifiants de lanceurs. Le bundle pilote devra être reconstruit après validation du paquet.
+
 ## Navigateurs de Couenne
 
 - **pigFirefox est le navigateur par défaut sur une installation neuve** : Firefox avec le thème, le logo et les personnalisations pigOSx, sans compromettre la sécurité ou les mises à jour du moteur.

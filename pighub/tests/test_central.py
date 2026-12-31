@@ -18,6 +18,19 @@ class Hub(Gtk.ApplicationWindow):
         self.refresh()
 '''
 class CentralTests(unittest.TestCase):
+    def test_signature_icon_and_version(self):
+        import xml.etree.ElementTree as ET
+        root=Path(__file__).resolve().parents[1]
+        icon=ET.parse(root/"assets/pighub-central.svg").getroot()
+        ns={"s":"http://www.w3.org/2000/svg"}
+        groin=icon.find(".//s:g[@id='applications']",ns)
+        self.assertIsNotNone(groin)
+        self.assertEqual(len(groin.findall("s:rect",ns)),4)
+        self.assertIsNone(icon.find("s:rect",ns))  # pas de fond carré
+        self.assertIn("Version: "+core.VERSION,(root/"packaging/control").read_text())
+        self.assertIn("X-PigOSx-Version="+core.VERSION,(root/"packaging/pighub-central.desktop").read_text())
+        self.assertIn("Icon=pighub-central",(root/"packaging/pighub-central.desktop").read_text())
+
     def test_patch(self):
         patched=patch_source(SAMPLE)
         self.assertIn("Versions et mises à jour",patched)
