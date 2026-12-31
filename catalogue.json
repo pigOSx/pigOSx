@@ -60,9 +60,9 @@
       "stable": null
     },
     {
-      "id": "pigantivirus",
-      "name": "pigAntivirus",
-      "description": "Application satirique — pas un antivirus réel",
+      "id": "piganticons",
+      "name": "pigAnticons",
+      "description": "Détecteur fictif de bêtises de la Présipauté — satire, pas un antivirus réel",
       "status": "not_published",
       "stable": null
     },
