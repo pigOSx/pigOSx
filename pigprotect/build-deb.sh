@@ -20,7 +20,7 @@ Exec=/usr/bin/pigprotect
 Icon=pigprotect
 Terminal=false
 Categories=System;Security;
-X-PigOSx-Version=0.1.0
+X-PigOSx-Version=0.2.0
 EOF
 cat > "$root/usr/lib/pigprotect/update-engine" <<'EOF'
 #!/bin/sh
