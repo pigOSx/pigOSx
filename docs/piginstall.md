@@ -22,9 +22,13 @@ Ces navigateurs et leur intégration ne sont pas encore inclus dans le bundle de
 
 ## Calendrier et comptes en ligne
 
-Le moteur de reconstruction Couenne 0.2.1 installe automatiquement `gnome-online-accounts-gtk` avant les applications. L’étape **Comptes en ligne** est relançable séparément ; elle respecte les comptes déjà configurés et ne demande jamais de jeton ou de mot de passe pendant l’installation. Dans pigCalendar, l’utilisateur ajoute explicitement son compte Google et autorise Calendrier. Les rendez-vous ajoutés depuis Doctolib dans Google Agenda apparaissent ensuite via la synchronisation, sous réserve de l’autorisation et du compte choisi. Cette procédure a été validée sur les deux postes Mint 27 de test. La dépendance est également prévue dans le pilote monofichier.
+Le moteur de reconstruction Couenne (depuis 0.2.1) installe automatiquement `gnome-online-accounts-gtk` avant les applications. L’étape **Comptes en ligne** est relançable séparément ; elle respecte les comptes déjà configurés et ne demande jamais de jeton ou de mot de passe pendant l’installation. Dans pigCalendar, l’utilisateur ajoute explicitement son compte Google et autorise Calendrier. Les rendez-vous ajoutés depuis Doctolib dans Google Agenda apparaissent ensuite via la synchronisation, sous réserve de l’autorisation et du compte choisi. Cette procédure a été validée sur les deux postes Mint 27 de test. La dépendance est également prévue dans le pilote monofichier.
 
 [Source du moteur de reconstruction](../piginstall/full/__main__.py) : le ZIP complet nécessite les ressources applicatives autorisées, dont certaines sont privées (pigMail). Aucun compte, secret, code de pigMail ni ZIP privé n’est publié dans ce dépôt public. L’installateur public complet reste à qualifier avant diffusion.
+
+## Icônes de pigHub
+
+Couenne 0.2.2 applique automatiquement le [correctif Signature validé](../piginstall/full/pigHub-Icones-1.0.py) après l’installation des applications. Les 18 icônes génériques approuvées sont intégrées à la banque de pigHub ; elle est prioritaire pour les applications correspondantes et le logo à quatre points remplace l’ancien dans l’en-tête. Les autres applications gardent leurs propres icônes. Les fichiers modifiés sont sauvegardés, la correction est idempotente et ne modifie ni les comptes ni le thème. Si pigHub est ouvert, fermer le Hub puis relancer uniquement l’étape `--only "Icônes pigHub"`. La banque ne contient aucune donnée personnelle ni configuration du poste de référence.
 
 ## Pilote matériel et installation monofichier
 
