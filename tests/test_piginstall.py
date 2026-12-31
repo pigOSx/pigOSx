@@ -113,6 +113,56 @@ class ScreenshotTest(unittest.TestCase):
             self.assertEqual(pigInstall.screenshot_dependencies(), [])
 
 
+class CalendarDependenciesTest(unittest.TestCase):
+    def test_missing_tool(self):
+        with patch.object(pigInstall, "output", return_value="") as query:
+            self.assertEqual(pigInstall.calendar_dependencies(), ["gnome-online-accounts-gtk"])
+            query.assert_called_once_with(["dpkg-query", "-W", "-f", "${Status}", "gnome-online-accounts-gtk"])
+
+    def test_already_installed(self):
+        with patch.object(pigInstall, "output", return_value="install ok installed"):
+            self.assertEqual(pigInstall.calendar_dependencies(), [])
+
+
+class FullCalendarTest(unittest.TestCase):
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("couenne_full", ROOT / "piginstall/full/__main__.py")
+        self.full = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.full)
+
+    def test_install_missing(self):
+        with patch.object(self.full, "installed", side_effect=[False, True]), \
+                patch.object(self.full, "apt_install") as apt, \
+                patch.object(self.full.shutil, "which", return_value="/usr/bin/gnome-online-accounts-gtk"), \
+                patch.object(self.full, "call") as call:
+            self.full.online_accounts()
+            apt.assert_called_once_with(["gnome-online-accounts-gtk"])
+            call.assert_not_called()
+
+    def test_preserve_existing(self):
+        with patch.object(self.full, "installed", return_value=True), \
+                patch.object(self.full, "apt_install") as apt, \
+                patch.object(self.full.shutil, "which", return_value="/usr/bin/gnome-online-accounts-gtk"), \
+                patch.object(self.full, "call") as call:
+            self.full.online_accounts()
+            apt.assert_not_called()
+            call.assert_not_called()
+
+    def test_failure_is_visible(self):
+        with patch.object(self.full, "installed", return_value=True), \
+                patch.object(self.full.shutil, "which", return_value=None):
+            with self.assertRaises(RuntimeError):
+                self.full.online_accounts()
+
+    def test_stage_registered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.full.R = Path(tmp)
+            self.full.stages()
+            self.assertIs(self.full.STAGES["Comptes en ligne"], self.full.online_accounts)
+            keys = list(self.full.STAGES)
+            self.assertLess(keys.index("Comptes en ligne"), keys.index("pigStyle"))
+
+
 class BundleTest(unittest.TestCase):
     def payload(self):
         data = b"fixture"
