@@ -165,7 +165,8 @@ def plan(hw):
                              "approx_ppi": ppi, "scale_suggestion": scale})
     notes = ["Conserver le choix du thème et les réglages Cinnamon existants.",
              "Tester son, réseau, veille et affichage avant installation sur disque.",
-             "Installer gnome-screenshot pour les captures ; préserver les raccourcis personnalisés."]
+             "Installer gnome-screenshot pour les captures ; préserver les raccourcis personnalisés.",
+             "Installer gnome-online-accounts-gtk pour proposer les comptes Google dans pigCalendar ; connexion volontaire."]
     if apple:
         notes.append("Apple Intel : vérifier le modèle exact, l'EFI, le Wi-Fi et le pilote graphique en session live.")
     if multi:
@@ -256,6 +257,12 @@ def screenshot_dependencies():
     return [] if state == "install ok installed" else ["gnome-screenshot"]
 
 
+def calendar_dependencies():
+    """Préparer les comptes en ligne ; ne jamais connecter ni modifier un compte."""
+    state = output(["dpkg-query", "-W", "-f", "${Status}", "gnome-online-accounts-gtk"])
+    return [] if state == "install ok installed" else ["gnome-online-accounts-gtk"]
+
+
 def install_pilot(report):
     if os.geteuid() == 0:
         raise RuntimeError("Lancer sans sudo dans votre session Cinnamon.")
@@ -282,6 +289,7 @@ def install_pilot(report):
                     continue
             paths.append(str(path))
         paths.extend(screenshot_dependencies())
+        paths.extend(calendar_dependencies())
         if not paths:
             print("Aucune installation nécessaire.")
             return
