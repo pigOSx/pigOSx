@@ -1,0 +1,39 @@
+name: pigInstall - pilote monofichier
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'piginstall/**'
+      - 'tools/build_piginstall.py'
+      - 'tests/test_piginstall.py'
+      - 'validated-packages/pilot/**'
+      - '.github/workflows/piginstall-pilot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Tester le moteur et le bundle
+        run: python3 -m unittest discover -s tests -p test_piginstall.py -v
+      - name: Construire le fichier d'essai
+        run: |
+          python3 tools/build_piginstall.py --output dist/pigInstall-Couenne-0.1.0-pilot.py
+          python3 dist/pigInstall-Couenne-0.1.0-pilot.py --verify-bundle
+          cd dist
+          sha256sum pigInstall-Couenne-0.1.0-pilot.py > SHA256SUMS
+      - name: Archiver le pilote non publié
+        uses: actions/upload-artifact@v4
+        with:
+          name: pigInstall-Couenne-pilot-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

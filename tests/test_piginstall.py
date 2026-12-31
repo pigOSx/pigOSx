@@ -1,0 +1,148 @@
+"""Tests du diagnostic matériel et de la construction monofichier sans installation."""
+import base64
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "piginstall"))
+sys.path.insert(0, str(ROOT / "tools"))
+import pigInstall
+from build_piginstall import build
+
+
+def hardware(**updates):
+    return {"os": {"ID": "linuxmint"}, "arch": "x86_64", "desktop": "X-Cinnamon",
+            "live": False, "vendor": "Generic", "model": "Desktop", "chassis": "3",
+            "ram_mib": 16000, "battery": False, "gpus": [], "disks": [], "displays": [],
+            **updates}
+
+
+class HardwareTest(unittest.TestCase):
+    def test_imac_5k(self):
+        display = pigInstall.parse_xrandr(
+            "DP-1 connected primary 5120x2880+0+0 (normal) 597mm x 336mm")
+        plan = pigInstall.plan(hardware(vendor="Apple Inc.", model="iMac17,1", displays=display))
+        self.assertEqual(plan["machine"], "apple-imac")
+        self.assertEqual(plan["display"], "mono-ecran")
+        self.assertEqual(plan["screens"][0]["approx_ppi"], 218)
+        self.assertEqual(plan["screens"][0]["scale_suggestion"], "tester 2×")
+
+    def test_two_monitors_mixed_density(self):
+        displays = pigInstall.parse_xrandr(
+            "HDMI-1 connected primary 1920x1080+0+0 (normal) 531mm x 299mm\n"
+            "DP-1 connected 3840x2160+1920+0 (normal) 600mm x 340mm\n"
+            "HDMI-2 disconnected (normal)\n"
+            "DP-2 connected (normal) 500mm x 300mm")
+        p = pigInstall.plan(hardware(displays=displays))
+        self.assertEqual(p["display"], "multi-ecrans")
+        self.assertEqual(len(p["screens"]), 2)
+        self.assertEqual(p["screens"][0]["scale_suggestion"], "tester 1×")
+        self.assertEqual(p["screens"][1]["scale_suggestion"], "tester 1,25× à 1,5×")
+        self.assertEqual(displays[1]["x"], 1920)
+        self.assertFalse(displays[3-1]["active"])
+
+    def test_portable(self):
+        p = pigInstall.plan(hardware(battery=True, ram_mib=3800,
+                  gpus=[{"vendor":"NVIDIA"}]))
+        self.assertEqual(p["machine"], "portable")
+        self.assertEqual(p["performance"], "leger")
+        self.assertTrue(any("NVIDIA" in s for s in p["notes"]))
+
+    def test_hdd(self):
+        p = pigInstall.plan(hardware(disks=[{"rotational": True, "removable": False}]))
+        self.assertEqual(p["performance"], "leger")
+
+    def test_external_hdd_does_not_trigger_if_removable(self):
+        p = pigInstall.plan(hardware(disks=[{"rotational": True, "removable": True}]))
+        self.assertEqual(p["performance"], "standard")
+
+    def test_block_ineligible_systems(self):
+        for changes in ({"arch": "aarch64"}, {"live": True}, {"desktop": "GNOME"},
+                        {"os": {"ID": "debian"}}):
+            with self.subTest(changes=changes):
+                self.assertFalse(pigInstall.plan(hardware(**changes))["pilot_install_eligible"])
+        self.assertTrue(pigInstall.plan(hardware())["pilot_install_eligible"])
+
+    def test_unknown_display(self):
+        self.assertEqual(pigInstall.plan(hardware())["display"], "a-detecter")
+
+    def test_drm_fallback_unknown_active(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "card0-DP-1"
+            d.mkdir()
+            (d / "status").write_text("connected\n")
+            (d / "modes").write_text("3840x2160\n1920x1080\n")
+            displays = pigInstall.drm_displays(Path(tmp))
+            self.assertIsNone(displays[0]["active"])
+            self.assertEqual(displays[0]["width"], 3840)
+
+    def test_xrandr_offsets(self):
+        d = pigInstall.parse_xrandr("DP-1 connected 1920x1080-1920+0 500mm x 300mm")[0]
+        self.assertEqual(d["x"], -1920)
+
+    def test_save_profile_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertTrue(pigInstall.save_hardware_profile({"machine": "portable"}, root))
+            self.assertFalse(pigInstall.save_hardware_profile({"machine": "poste-fixe"}, root))
+            path = root / "pigosx" / "hardware-profile.json"
+            data = json.loads(path.read_text())
+            self.assertFalse(data["applied"])
+            self.assertEqual(data["plan"]["machine"], "portable")
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+
+    def test_os_release(self):
+        self.assertEqual(pigInstall.os_release('ID=linuxmint\nPRETTY_NAME="Mint Test"\nSECRET=x'),
+                         {"ID":"linuxmint","PRETTY_NAME":"Mint Test"})
+
+
+class BundleTest(unittest.TestCase):
+    def payload(self):
+        data = b"fixture"
+        return [{"filename": f"{name}_1.0_all.deb", "base64": base64.b64encode(data).decode(),
+                 "sha256": hashlib.sha256(data).hexdigest()} for name in sorted(pigInstall.PACKAGE_NAMES)]
+
+    def test_manifest(self):
+        self.assertEqual(len(pigInstall.manifest_rows(self.payload())), 6)
+
+    def test_tamper(self):
+        rows = self.payload()
+        rows[0]["sha256"] = "0"*64
+        with self.assertRaises(ValueError):
+            pigInstall.manifest_rows(rows)
+
+    def test_traversal(self):
+        rows = self.payload()
+        rows[0]["filename"] = "../" + rows[0]["filename"]
+        with self.assertRaises(ValueError):
+            pigInstall.manifest_rows(rows)
+
+    def test_incomplete(self):
+        with self.assertRaises(ValueError):
+            pigInstall.manifest_rows(self.payload()[:-1])
+
+    def test_duplicate(self):
+        rows = self.payload()
+        with self.assertRaises(ValueError):
+            pigInstall.manifest_rows(rows + [rows[0]])
+
+    def test_build_real_bundle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)/"pigInstall-Test.py"
+            build(ROOT/"validated-packages/pilot", out)
+            result = subprocess.run([sys.executable, str(out), "--verify-bundle"],
+                                    capture_output=True, text=True, check=True)
+            self.assertEqual(result.stdout.count(" : OK"), 6)
+            result = subprocess.run([sys.executable, str(out), "--json"],
+                                    capture_output=True, text=True, check=True)
+            self.assertIn("plan", json.loads(result.stdout))
+
+
+if __name__ == "__main__":
+    unittest.main()

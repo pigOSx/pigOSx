@@ -32,6 +32,7 @@ Le socle initial cible les PC Intel et AMD 64 bits. La compatibilité de chaque 
 ## Informations techniques
 
 - [pigInstall : installer Linux Mint et pigOSx ensemble](docs/piginstall.md)
+- [pigInstall : pilote matériel et construction d’un fichier d’essai unique](piginstall/README.md)
 - [Plan de construction de l'image ISO](docs/iso.md)
 - [Automatisation de la maintenance](docs/automation.md)
 - [Catalogue des applications](catalogue.json) (sans téléchargement actif)
@@ -62,3 +63,4 @@ Le catalogue n'est pas une source de confiance pour exécuter des programmes. Le
 - [pigZone32 — pilote interactif](pigzone32/README.md)
 - [Registre des personnages et faits](pigzone32/content/canon.json)
 - [Édition narrative hebdomadaire](pigzone32/content/live.json)
+
