@@ -1,0 +1,169 @@
+Package: piganticons
+Version: 1.2.0
+Section: games
+Priority: optional
+Architecture: all
+Maintainer: pigOSx <contact@pigosx.invalid>
+Depends: python3, python3-gi, python3-cairo, python3-gi-cairo, gir1.2-gtk-3.0, xdg-user-dirs
+Description: pigAnticons — simulateur humoristique de la Présipauté
+ Anciennement pigAntivirus. Application satirique fictive, sans réel
+ contrôle de sécurité, sans analyse antivirus et sans accès réseau.
+Filename: pool/main/piganticons/piganticons_1.2.0_all.deb
+Size: 468264
+SHA256: 88cfadfb6597656f5f893502b46958f87611e420bba711de5ab9c29ad49f273f
+
+Package: pigboot
+Version: 1.0.0
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: pigOSx <contact@pigosx.invalid>
+Depends: plymouth, plymouth-theme-spinner, initramfs-tools, fonts-cantarell
+Description: pigOSx — thème de démarrage Signature 06
+ Thème Plymouth d'origine, repris du HP de Jean. Enregistre le thème
+ et actualise l'initramfs, sans modifier GRUB ni les partitions.
+Filename: pool/main/pigboot/pigboot_1.0.0_all.deb
+Size: 155454
+SHA256: c95724e80f94f854d0ddcecb2d96bab0037820f12e64147f27d1044b20ff6314
+
+Package: pigcalendar
+Version: 0.2.1
+Section: office
+Priority: optional
+Architecture: all
+Maintainer: pigOSx <pigosx@localhost>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, gir1.2-ecal-2.0, gir1.2-edataserver-1.2, gir1.2-ical-3.0, evolution-data-server, xdg-utils
+Recommends: desktop-file-utils
+Description: Modern native pigOSx calendar
+ A native GTK calendar connected to existing Evolution Data Server calendars.
+ Includes month, week, day and agenda views, event editing, calendar filters,
+ iCalendar import and per-user desktop integration.
+Filename: pool/main/pigcalendar/pigcalendar_0.2.1_all.deb
+Size: 45216
+SHA256: 574317ab6eb40ec966bdc621e044c913206705fe77ca9bcba0e347b864c083b5
+
+Package: pigfiledialog
+Version: 0.1.1
+Architecture: all
+Section: utils
+Priority: optional
+Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0, gir1.2-gdkpixbuf-2.0, xdg-desktop-portal (>= 1.17), xdg-desktop-portal-gtk
+Maintainer: pigOSx
+Description: Sélecteur de fichiers et portail de bureau pigOSx
+ Grille, miniatures, liste, détails et favoris. Intégration XDG
+ réversible et indépendante du gestionnaire de fichiers.
+Filename: pool/main/pigfiledialog/pigfiledialog_0.1.1_all.deb
+Size: 20212
+SHA256: acf9a6acc1f796a69363a2400ce50e496d7b3147c65ab527a8f281329ee21b2c
+
+Package: pighub-central
+Version: 0.1.3
+Architecture: all
+Section: utils
+Priority: optional
+Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0
+Maintainer: pigOSx
+Description: Tableau des versions des applications pigOSx
+ Inventaire local et catalogue GitHub en lecture seule.
+Filename: pool/main/pighub-central/pighub-central_0.1.3_all.deb
+Size: 10432
+SHA256: c7b872f0d99ecb2c840d805569c64f0ef41c0e97c27e760f78d2be9efd9eb5f1
+
+Package: pigprofil
+Version: 0.1.3
+Architecture: all
+Section: utils
+Priority: optional
+Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0
+Maintainer: pigOSx
+Description: Assistant de profil pour pigOSx sur Linux Mint
+ Choisit localement un ensemble de recommandations d'applications.
+ Ne télécharge, n'installe ni ne supprime aucune autre application.
+Filename: pool/main/pigprofil/pigprofil_0.1.3_all.deb
+Size: 55210
+SHA256: 3cd0d884897dccdb74efc8b7aac16666c70aa128956f15aed918bb0cd6dc7e4b
+
+Package: pigprotect
+Version: 0.2.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: pigOSx <contact@pigosx.invalid>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, clamav, clamav-freshclam, systemd, xdg-user-dirs, util-linux
+Description: pigProtect — antivirus local avec ClamAV
+ Interface native de diagnostic et analyse à la demande, sans suppression
+ automatique. Le moteur et les signatures sont mis à jour automatiquement.
+Filename: pool/main/pigprotect/pigprotect_0.2.0_all.deb
+Size: 52700
+SHA256: a63d1e06e668053b09acfddf354341545d5ac1d56a42aa45f29fae14e3c27021
+
+Package: pigspeed
+Version: 2.1.0
+Architecture: all
+Section: net
+Priority: optional
+Depends: python3 (>= 3.9), python3-gi, python3-gi-cairo, python3-cairo, gir1.2-gtk-3.0, librespeed-cli, iproute2
+Maintainer: pigOSx
+Description: Mesures animées de connexion Internet pour pigOSx
+ Débits, latence, gigue, trafic instantané et historique local.
+Filename: pool/main/pigspeed/pigspeed_2.1.0_all.deb
+Size: 83538
+SHA256: 05288e45a30b9a84332ccca0b47c6682a0ed5a68c395e8c81f4ec74e2ae830c5
+
+Package: pigtv
+Version: 0.1.15
+Section: video
+Priority: optional
+Architecture: all
+Maintainer: pigOSx
+Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-gstreamer-1.0, gstreamer1.0-gtk3, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-libav, gir1.2-webkit2-4.1, python3-pychromecast, python3-xlib, xdg-utils
+Recommends: gstreamer1.0-plugins-ugly
+Description: pigTV, télévision web et télécommande pour pigOSx
+ Lecteur de flux publics, catalogue francophone, Chromecast et import M3U.
+Filename: pool/main/pigtv/pigtv_0.1.15_all.deb
+Size: 53024
+SHA256: ba5d3232f7afbf144b4cebba93d04c685d095681f4358315a0c6475d5527e8bd
+
+Package: pigvpn
+Version: 0.2.3
+Architecture: all
+Section: net
+Priority: optional
+Depends: python3 (>= 3.9), python3-gi, python3-gi-cairo, python3-cairo, gir1.2-gtk-3.0, gir1.2-vte-2.91, gir1.2-gdkpixbuf-2.0, librsvg2-common, fonts-noto-color-emoji, network-manager, nm-connection-editor, iproute2, curl, ca-certificates
+Recommends: riseup-vpn
+Maintainer: pigOSx
+Description: VPN Globe Trotter pour pigOSx
+ Moteurs RiseupVPN, Windscribe, NordVPN et profils WireGuard de NetworkManager.
+ Connexion sur demande, indicateur Cinnamon et contrôle du tunnel.
+Filename: pool/main/pigvpn/pigvpn_0.2.3_all.deb
+Size: 32146
+SHA256: 789e28d47187701929f35ee6986e7e7b72de46e52fe06c416370a1f64b54de4c
+
+Package: pigzone32
+Version: 0.3.1
+Architecture: all
+Section: games
+Priority: optional
+Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0
+Maintainer: pigOSx
+Description: Le centre de recherche farfelu de la Présipauté de Caussens
+ Simulation satirique, histoires absurdes et registre de personnages.
+ Éditions de contenu séparées des mises à jour du logiciel.
+Filename: pool/main/pigzone32/pigzone32_0.3.1_all.deb
+Size: 35004
+SHA256: 15ec59311aa4d7e8f0caa0360ac1a1d7c1f87b85aae7f0d3645da23ad37baae1
+
+Package: pigosx-suite
+Version: 0.1.2
+Architecture: all
+Section: metapackages
+Priority: optional
+Maintainer: pigOSx <contact@pigosx.invalid>
+Depends: systemd, piganticons (>= 1.2.0), pigboot (>= 1.0.0), pigcalendar (>= 0.2.1), pigfiledialog (>= 0.1.1), pighub-central (>= 0.1.3), pigprofil (>= 0.1.3), pigprotect (>= 0.2.0), pigspeed (>= 2.1.0), pigtv (>= 0.1.15), pigvpn (>= 0.2.3), pigzone32 (>= 0.3.1)
+Description: Ensemble des applications stables pigOSx
+ Installe et actualise automatiquement les applications du canal stable.
+ La nouvelle version du paquet collectif fait installer les nouvelles dépendances.
+Filename: pool/main/pigosx-suite/pigosx-suite_0.1.2_all.deb
+Size: 1738
+SHA256: 1a8b426a75bdbf8f29683b2b60cdec8b7bb9f0630ed830acf97ef1e3d91115f5
+

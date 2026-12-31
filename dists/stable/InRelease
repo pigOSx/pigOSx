@@ -1,0 +1,22 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: pigOSx
+Label: pigOSx stable
+Suite: stable
+Codename: stable
+Architectures: amd64
+Components: main
+Date: Thu, 31 Dec 2026 23:12:31 GMT
+Valid-Until: Thu, 07 Jan 2027 23:12:31 GMT
+Description: pigOSx signed package repository
+SHA256:
+ 8b2a8c0af230d1266929b271781bcea768a204886f944bdb7597b1552c1e5310 7023 main/binary-amd64/Packages
+ 7689bc261de04e5525ade41701691f91ae693d39d3097e4da91142f56028a646 2728 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYIAB0WIQRx9QBnBl1SUbz8F+Crlenjc2vpfgUCazbhXwAKCRCrlenjc2vp
+fgdnAP9zizmbWdiaZPotp/hGmKYo0Df7KOzSNpaK4o9NpvvPvAEA08jzcKQbZ2eM
+fUF0tw+49Us63GgkaozsAmLCdPcRVAs=
+=r8/p
+-----END PGP SIGNATURE-----
