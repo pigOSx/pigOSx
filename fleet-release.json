@@ -1,5 +1,15 @@
 {
-  "version": "0.1.0",
-  "source_commit": "6439128ab11ec3c45680bb5b963e701cd9d62285",
-  "packages": ["pigfiledialog", "pighub-central", "pigprofil", "pigspeed", "pigvpn", "pigzone32", "pigprotect", "piganticons"]
+  "version": "0.1.1",
+  "source_commit": "7ff9af11498523ff1bdb14ac1b1b4644c0ce6aab",
+  "packages": [
+    "pigfiledialog",
+    "pighub-central",
+    "pigprofil",
+    "pigspeed",
+    "pigvpn",
+    "pigzone32",
+    "pigprotect",
+    "piganticons",
+    "pigboot"
+  ]
 }
