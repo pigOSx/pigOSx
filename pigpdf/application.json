@@ -1,0 +1,8 @@
+{
+  "name": "pigPDF",
+  "component": "pigPDF",
+  "description": "Édition, lecture et impression de documents PDF",
+  "publisher": "pigOSx",
+  "date": "2027-01-01",
+  "changelog": "1.3.0 : ouverture directe d’un document en mode édition, accès à l’impression dans le moteur PdfCraft, atelier conservé au lancement sans fichier. Pilote uniquement, validation graphique et promotion stable séparées."
+}
