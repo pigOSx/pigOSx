@@ -6,6 +6,8 @@ on:
       - fleet-release.json
       - .github/workflows/validate-fleet.yml
       - tools/fleet-publish.py
+      - tools/refresh-fleet.py
+      - .github/workflows/publish-fleet.yml
   workflow_dispatch:
 
 permissions:
@@ -33,7 +35,7 @@ jobs:
         run: |
           set -eu
           python3 - <<'PY'
-          import os, runpy
+          import os, runpy, subprocess
           from pathlib import Path
           helpers = runpy.run_path("tools/fleet-publish.py")
           current = helpers["metadata"](Path("fleet-release.json"))
@@ -68,8 +70,15 @@ jobs:
           trap 'gpgconf --kill all; rm -rf "$GNUPGHOME"' EXIT
           gpg --batch --pinentry-mode loopback --passphrase "" --quick-generate-key "pigOSx TEST ONLY <test@example.invalid>" ed25519 sign 1d
           fingerprint="$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1=="fpr"{print $10;exit}')"
-          python3 candidate-source/tools/build_apt_repo.py --packages "$RUNNER_TEMP/stable" --out "$RUNNER_TEMP/archive" --fingerprint "$fingerprint" --channel stable --fleet-version "$FLEET_VERSION"
+          SOURCE_DATE_EPOCH=1798675200 python3 candidate-source/tools/build_apt_repo.py --packages "$RUNNER_TEMP/stable" --out "$RUNNER_TEMP/archive" --fingerprint "$fingerprint" --channel stable --fleet-version "$FLEET_VERSION"
           gpg --verify "$RUNNER_TEMP/archive/dists/stable/InRelease"
+          cp fleet-release.json "$RUNNER_TEMP/archive/fleet-release.json"
+          python3 tools/refresh-fleet.py fleet-release.json "$RUNNER_TEMP/archive" "$RUNNER_TEMP/refreshed" "$fingerprint"
+          diff -r "$RUNNER_TEMP/archive/pool" "$RUNNER_TEMP/refreshed/pool"
+          cmp "$RUNNER_TEMP/archive/dists/stable/main/binary-amd64/Packages" "$RUNNER_TEMP/refreshed/dists/stable/main/binary-amd64/Packages"
+          cp -a "$RUNNER_TEMP/archive" "$RUNNER_TEMP/corrupted"
+          printf tamper >> "$RUNNER_TEMP/corrupted/dists/stable/main/binary-amd64/Packages"
+          if python3 tools/refresh-fleet.py fleet-release.json "$RUNNER_TEMP/corrupted" "$RUNNER_TEMP/rejected" "$fingerprint"; then exit 1; fi
       - name: Contrôler les versions et l'immuabilité du pool
         run: |
           python3 - <<'PY'
@@ -88,5 +97,13 @@ jobs:
                   if compare(old_version, "gt", version):
                       raise ValueError("Package downgrade refused: "+name)
                   if compare(old_version, "eq", version) and digest(old_deb) != digest(deb):
-                      raise ValueError("Package changed without version bump: "+name)
+                      # The old collective package had non-deterministic ar timestamps.
+                      # On an unchanged fleet the production refresh reuses the original
+                      # signed bytes; compare its complete control and payload here.
+                      if name == "pigosx-suite" and Path("fleet-release.json").read_bytes() == Path("published-fleet/fleet-release.json").read_bytes():
+                          for option in ("--ctrl-tarfile", "--fsys-tarfile"):
+                              if subprocess.check_output(["dpkg-deb", option, str(old_deb)]) != subprocess.check_output(["dpkg-deb", option, str(deb)]):
+                                  raise ValueError("Published suite content changed")
+                      else:
+                          raise ValueError("Package changed without version bump: "+name)
           PY
