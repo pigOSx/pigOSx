@@ -26,7 +26,11 @@ jobs:
         run: |
           python3 tools/validate_catalogue.py
           python3 -m unittest discover -s tests -v
-      - name: Installer le moteur PDF pour les tests\n        run: |\n          sudo apt-get update -qq\n          sudo apt-get install -y --no-install-recommends python3-reportlab fonts-dejavu-core\n      - name: Tester et construire les paquets enregistrés
+      - name: Installer le moteur PDF pour les tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-reportlab fonts-dejavu-core
+      - name: Tester et construire les paquets enregistrés
         run: python3 tools/build_packages.py --out "${{ runner.temp }}/pig-packages"
       - name: Installer et vérifier pigFileDialog en environnement graphique isolé
         run: |

@@ -41,7 +41,11 @@ jobs:
           ref: ${{ steps.manifest.outputs.source }}
           path: approved-source
           persist-credentials: false
-      - name: Installer le moteur PDF pour les tests\n        run: |\n          sudo apt-get update -qq\n          sudo apt-get install -y --no-install-recommends python3-reportlab fonts-dejavu-core\n      - name: Test and reproduce approved packages
+      - name: Installer le moteur PDF pour les tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-reportlab fonts-dejavu-core
+      - name: Test and reproduce approved packages
         run: |
           python3 approved-source/tools/build_packages.py --channel pilot --out "$RUNNER_TEMP/packages"
           python3 tools/fleet-publish.py select fleet-release.json "$RUNNER_TEMP/packages/pilot" "$RUNNER_TEMP/stable"
