@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=pigSlides
+GenericName=Présentations
+Comment=Diapositives et diaporamas — pigOSx
+Exec=/usr/bin/pigslides %F
+Icon=org.caussens.pigslides
+StartupNotify=true
+StartupWMClass=org.caussens.pigslides
+Terminal=false
+Categories=Office;Presentation;
+Keywords=présentation;diaporama;diapositive;pptx;slide;
+MimeType=application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-powerpoint;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.openxmlformats-officedocument.presentationml.slideshow;
