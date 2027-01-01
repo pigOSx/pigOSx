@@ -167,6 +167,15 @@ def valid_exec(k,row):
 def plan(home,data,desktop_dir,bank=BANK,system=SYSTEM,day=None):
     firefox=any(p.exists() for p in (data/"pigFirefox",data/"pigIdentity",data/"icons/pigosx-pigfirefox-minimal.png"))
     official=assets(bank,system,firefox)
+    # pigFirefox's selector is authoritative, also during hub reconciliation.
+    choice=data/"pigFirefox/icon-choice"
+    if firefox and safe(choice,home) and choice.is_file():
+        try:
+            if choice.stat().st_size<128:
+                variant={"original":"pigfirefox.png","royal-blue":"royal-blue.png","royal-pink":"royal-pink.png"}.get(choice.read_text().strip())
+                candidate=system/"pigfirefox-icon"/variant if variant else None
+                if candidate and trusted_asset(candidate,system):official["pigfirefox"]=candidate
+        except (OSError,UnicodeError):pass
     result={}
     def add(p,raw):
         if raw is not None and safe(p,home) and (not p.exists() or p.read_bytes()!=raw):result[p]=raw

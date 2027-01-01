@@ -73,6 +73,17 @@ class ManagedIcons(unittest.TestCase):
         self.assertNotIn(self.local/ff.name,plan)
         (self.data/"pigFirefox").mkdir()
         self.assertIn(self.local/ff.name,self.plan())
+    def test_firefox_validated_choice_is_not_overwritten(self):
+        default=self.put(self.system/"pigfirefox-icon/pigfirefox.png",m.PNG+b"default")
+        selected=self.put(self.system/"pigfirefox-icon/royal-pink.png",m.PNG+b"pink")
+        self.put(self.data/"pigFirefox/icon-choice",b"royal-pink\n")
+        target=self.put(self.local/"pigfirefox.desktop",entry("pigFirefox","old","/usr/bin/firefox"))
+        changes=self.plan()
+        self.assertIn(str(selected).encode(),changes[target])
+        m.apply(self.home,self.state,changes)
+        self.assertEqual(self.plan(),{})
+        self.put(self.data/"pigFirefox/icon-choice",b"../outside")
+        self.assertIn(str(default).encode(),self.plan()[target])
     def test_bank_provenance(self):
         b=json.loads((Path(__file__).resolve().parents[1]/"assets/icon-bank.json").read_text())
         self.assertIn("pigcoucou.png",b);self.assertIn("pigarchive.png",b);self.assertNotIn("piganticons.png",b)
