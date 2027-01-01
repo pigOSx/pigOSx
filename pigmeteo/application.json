@@ -4,5 +4,5 @@
   "description": "Météo locale illustrée et prévisions horaires et à 16 jours",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "0.1.3 : raccourci de bureau automatique par utilisateur, sans écrasement ; éphéméride et mention du Service Présipautaire de Météorologie."
+  "changelog": "0.1.4 pilote : vigilance départementale Météo-France via MeteoAlarm, actualisation toutes les cinq minutes, lien officiel et états explicites en cas d’absence ou d’erreur. Éphéméride et raccourci bureau conservés."
 }

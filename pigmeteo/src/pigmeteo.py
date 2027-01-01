@@ -13,17 +13,27 @@ import threading
 import time
 import urllib.parse
 import urllib.request
+import unicodedata
+import xml.etree.ElementTree as ET
+from functools import lru_cache
+from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))) / "pigmeteo"
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "pigmeteo"
 CAUSSENS = {"name": "Caussens", "region": "Gers, France", "latitude": 43.94303, "longitude": 0.42398}
 DEFAULTS = {"default": CAUSSENS, "places": [CAUSSENS], "theme": "auto", "wind": "kmh", "temperature": "c", "days": 7}
 FORECAST = "https://api.open-meteo.com/v1/forecast"
+ALERT_FEED = "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-france"
+GEO_COMMUNES = "https://geo.api.gouv.fr/communes"
+ALERT_NS = {"a": "http://www.w3.org/2005/Atom", "c": "urn:oasis:names:tc:emergency:cap:1.2"}
+PARIS_TZ = ZoneInfo("Europe/Paris")
+ALERT_LOCK = threading.RLock()
+ALERT_CACHE = None
 NOMINIS = "https://nominis.cef.fr/json/saintdujour.php"
 GEOCODING = "https://geocoding-api.open-meteo.com/v1/search"
 CURRENT = "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
@@ -211,6 +221,123 @@ def ephemeris(date):
         raise RuntimeError("Éphéméride momentanément indisponible.") from None
 
 
+def public_bytes(url, params=None, limit=3_000_000):
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": "pigMeteo/" + VERSION})
+    with urllib.request.urlopen(req, timeout=12) as result:
+        raw = result.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("Réponse trop volumineuse.")
+    return raw
+
+
+@lru_cache(maxsize=32)
+def lookup_department(latitude, longitude):
+    raw = json.loads(public_bytes(GEO_COMMUNES, {"lat": latitude, "lon": longitude,
+                                                 "fields": "nom,code,departement"}, 100_000))
+    if not isinstance(raw, list):
+        raise ValueError("Réponse géographique invalide.")
+    departments = {(str(row["departement"]["code"]), str(row["departement"]["nom"]))
+                   for row in raw if isinstance(row, dict) and isinstance(row.get("departement"), dict)}
+    if not departments:
+        return None
+    if len(departments) != 1:
+        raise ValueError("Département ambigu.")
+    code, name = departments.pop()
+    if not re.fullmatch(r"(?:0[1-9]|1[0-9]|2[1-9]|[3-8][0-9]|9[0-5]|2[AB])", code):
+        return None
+    return {"code": code, "name": name}
+
+
+def alert_key(name):
+    return "".join(c for c in unicodedata.normalize("NFKD", name.casefold()) if c.isascii() and c.isalnum())
+
+
+def alert_time(value):
+    stamp = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if stamp.tzinfo is None:
+        raise ValueError("Horodatage sans fuseau.")
+    return stamp.astimezone(dt.timezone.utc)
+
+
+def parse_alert_feed(raw, department, date, now):
+    if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
+        raise ValueError("Document non pris en charge.")
+    root = ET.fromstring(raw)
+    if root.tag != "{http://www.w3.org/2005/Atom}feed" or root.findtext("a:id", "", ALERT_NS) != "tag:meteoalarm.org,2021-02-19:FR":
+        raise ValueError("Flux inattendu.")
+    updated = alert_time(root.findtext("a:updated", "", ALERT_NS))
+    if not -600 <= (now - updated).total_seconds() <= 2700:
+        raise ValueError("Flux météo trop ancien ou daté dans le futur.")
+    start = dt.datetime.combine(date, dt.time.min, PARIS_TZ)
+    end = dt.datetime.combine(date + dt.timedelta(days=1), dt.time.min, PARIS_TZ)
+    options = {"Yellow": ("jaune", "Moderate", 1), "Orange": ("orange", "Severe", 2),
+               "Red": ("rouge", "Extreme", 3)}
+    hazards = {"wind": "Vent violent", "snow-ice": "Neige et verglas", "thunderstorm": "Orages",
+               "rain-flood": "Pluie-inondation", "flooding": "Crues", "avalanches": "Avalanches",
+               "low-temperature": "Grand froid", "high-temperature": "Canicule",
+               "coastalevent": "Vagues-submersion", "fog": "Brouillard", "forest-fire": "Feux de forêt"}
+    warnings = []
+    seen = set()
+    for entry in root.findall("a:entry", ALERT_NS):
+        def read(name):
+            return entry.findtext(name, "", ALERT_NS).strip()
+        if alert_key(read("c:areaDesc")) != alert_key(department):
+            continue
+        if read("c:status") != "Actual" or read("c:scope") != "Public" or read("c:message_type") not in ("Alert", "Update"):
+            continue
+        onset = alert_time(read("c:onset") or read("c:effective"))
+        expires = alert_time(read("c:expires"))
+        if expires <= max(now, start) or onset >= end or expires <= onset:
+            continue
+        title = read("a:title")
+        color = options.get(title.split(" ", 1)[0])
+        if not color or color[1] != read("c:severity"):
+            raise ValueError("Niveau d’alerte inconnu.")
+        event = read("c:event")
+        hazard = re.sub(r"^(Moderate|Severe|Extreme) | warning$", "", event, flags=re.I)
+        label = hazards.get(hazard, event)
+        identifier = (read("c:identifier"), onset, expires, label)
+        if identifier in seen:
+            continue
+        seen.add(identifier)
+        warnings.append({"level": color[0], "rank": color[2], "event": label,
+                         "onset": onset.isoformat(), "expires": expires.isoformat()})
+    return {"updated": updated.isoformat(), "warnings": sorted(warnings, key=lambda a: (-a["rank"], a["onset"]))}
+
+
+def vigilance(p, date):
+    global ALERT_CACHE
+    p = place(p)
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", date):
+        raise ValueError("Date invalide.")
+    day = dt.date.fromisoformat(date)
+    now = dt.datetime.now(dt.timezone.utc)
+    today = now.astimezone(PARIS_TZ).date()
+    result = {"date": date, "warnings": [], "department": "", "status": "unavailable"}
+    if day not in (today, today + dt.timedelta(days=1)):
+        return {**result, "status": "out_of_range"}
+    try:
+        # Do not send non-French places to the French administrative service.
+        if p["region"] and not any(alert_key(t.strip()) == "france" for t in p["region"].split(",")):
+            return {**result, "status": "outside"}
+        department = lookup_department(p["latitude"], p["longitude"])
+        if not department:
+            return {**result, "status": "outside"}
+        result["department"] = department["name"]
+        with ALERT_LOCK:
+            if ALERT_CACHE is None or time.monotonic() - ALERT_CACHE[0] > 300:
+                raw = public_bytes(ALERT_FEED)
+                parsed = parse_alert_feed(raw, department["name"], day, now)
+                ALERT_CACHE = (time.monotonic(), raw)
+            else:
+                parsed = parse_alert_feed(ALERT_CACHE[1], department["name"], day, now)
+        return {**result, **parsed, "status": "reported" if parsed["warnings"] else "no_report"}
+    except (OSError, ValueError, TypeError, KeyError, ET.ParseError):
+        return result
+
+
 def valid_forecast(data):
     return (isinstance(data, dict) and isinstance(data.get("current"), dict)
             and isinstance(data.get("daily"), dict) and isinstance(data["daily"].get("time"), list)
@@ -307,6 +434,9 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json(200, settings())
             elif route == "api/search":
                 self.send_json(200, search(query.get("q", [""])[0]))
+            elif route == "api/vigilance":
+                p = {k: query.get(k, [""])[0] for k in ("name", "region", "latitude", "longitude")}
+                self.send_json(200, vigilance(p, query.get("date", [""])[0]))
             elif route == "api/ephemeris":
                 self.send_json(200, ephemeris(query.get("date", [""])[0]))
             elif route == "api/forecast":
@@ -508,7 +638,7 @@ def main():
                     if uri.startswith(url.rsplit("/", 1)[0] + "/"):
                         return False
                     decision.ignore()
-                    if uri.startswith(("https://open-meteo.com/", "https://www.geonames.org/", "https://creativecommons.org/", "https://nominis.cef.fr/")):
+                    if uri.startswith(("https://open-meteo.com/", "https://www.geonames.org/", "https://creativecommons.org/", "https://nominis.cef.fr/", "https://vigilance.meteofrance.fr/", "https://meteoalarm.org/")):
                         try:
                             Gio.AppInfo.launch_default_for_uri(uri, None)
                         except GLib.Error:

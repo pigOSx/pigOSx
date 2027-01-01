@@ -120,7 +120,7 @@ function selectPlace(p,makeDefault=false){
 }
 async function loadWeather(force=false,reset=false){
  const serial=++requestSerial;
- if(reset){response=null;clearEphemeris();setLoading();note("");$("heading-date").textContent="MÉTÉO LOCALE";}
+ if(reset){response=null;clearEphemeris();clearVigilance();setLoading();note("");$("heading-date").textContent="MÉTÉO LOCALE";renderVigilance();}
  $("refresh-button").disabled=true;$("refresh-button").classList.add("spinning");status("Actualisation en cours…","loading");
  try{
   const args=new URLSearchParams({...active,force:force?"1":"0"});
@@ -187,10 +187,52 @@ async function renderEphemeris(retry=false){
   $("saint-description").textContent="Réessayez lors de la prochaine actualisation.";
  }
 }
+let vigilanceSerial=0,vigilanceKey="";
+function clearVigilance(){
+ ++vigilanceSerial;vigilanceKey="";$("vigilance").hidden=true;
+}
+const warningTime=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+async function renderVigilance(force=false){
+ const parts=new Intl.DateTimeFormat("en",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const field=k=>parts.find(p=>p.type===k).value;
+ const date=daily("time")||[field("year"),field("month"),field("day")].join("-");
+ const key=[active.latitude,active.longitude,date].join(":");
+ if(!force&&key===vigilanceKey)return;
+ vigilanceKey=key;const serial=++vigilanceSerial;
+ const panel=$("vigilance"),list=$("vigilance-list"),detail=$("vigilance-detail"),title=$("vigilance-title");
+ panel.hidden=false;panel.className="vigilance";
+ title.textContent="Vigilance météo · "+dfr.format(parseDate(date));
+ detail.textContent="Consultation des alertes officielles…";list.replaceChildren();
+ try{
+  const result=await api("vigilance?"+new URLSearchParams({...active,date}));
+  if(serial!==vigilanceSerial)return;
+  if(result.department)title.textContent="Vigilance météo · "+result.department+" · "+dfr.format(parseDate(date));
+  if(result.status==="reported"&&result.warnings.length){
+   const level=result.warnings[0].level;
+   if(["jaune","orange","rouge"].includes(level))panel.classList.add(level);
+   detail.textContent="Vigilance "+level+" · Flux actualisé le "+warningTime.format(new Date(result.updated));
+   for(const a of result.warnings){
+    const row=document.createElement("li");
+    row.textContent=a.event+" — "+a.level+" · du "+warningTime.format(new Date(a.onset))+" au "+warningTime.format(new Date(a.expires));
+    list.append(row);
+   }
+  }else if(result.status==="no_report"){
+   detail.textContent="Aucune alerte trouvée dans le flux pour cette date. Consultez le bulletin officiel.";
+  }else if(result.status==="out_of_range"){
+   detail.textContent="Vigilance disponible uniquement pour aujourd’hui et demain.";
+  }else if(result.status==="outside"){
+   detail.textContent="Vigilance intégrée disponible pour la France métropolitaine uniquement.";
+  }else detail.textContent="Données de vigilance indisponibles. Consultez le bulletin officiel.";
+ }catch(e){
+  if(serial!==vigilanceSerial)return;
+  panel.className="vigilance";list.replaceChildren();
+  detail.textContent="Données de vigilance indisponibles. Consultez le bulletin officiel.";
+ }
+}
 function render(){
  if(!response)return;
  $("heading-date").textContent=cap(dfr.format(parseDate(data().daily.time[0])));
- renderHero();renderDaily();renderHours();renderDayDetails();renderEphemeris(true);
+ renderHero();renderDaily();renderHours();renderDayDetails();renderEphemeris(true);renderVigilance(true);
 }
 function renderHero(){
  const c=current(), w=weather(c.weather_code,c.is_day!==0), h=$("hero");
@@ -224,7 +266,7 @@ function renderDaily(){
   const b=document.createElement("button");b.className="day-row"+(dayIndex===i?" selected":"");b.type="button";b.setAttribute("aria-pressed",String(dayIndex===i));
   b.title=label+" : "+weather(code).label+", "+temp(lo)+" / "+temp(hi)+", pluie "+percent(prob);
   b.innerHTML='<span class="day-label"><strong>'+label+'</strong><small>'+esc(shortfr.format(dt))+'</small></span><span class="day-wx">'+wx(code,true)+'<span class="rain-chance">'+(val(prob)?rounded(prob)+" %":"—")+'</span></span><span class="range-section"><span class="minimum">'+temp(lo)+'</span><span class="range-track"><span class="range-fill" style="left:'+x+'%;width:'+width+'%;'+(!val(lo)||!val(hi)?"display:none":"")+'"></span></span><span class="maximum">'+temp(hi)+'</span></span>';
-  b.addEventListener("click",()=>{dayIndex=i;selectedHour=initialHour();renderDaily();renderHours();renderDayDetails();renderEphemeris()});
+  b.addEventListener("click",()=>{dayIndex=i;selectedHour=initialHour();renderDaily();renderHours();renderDayDetails();renderEphemeris();renderVigilance()});
   list.append(b);
  });
 }
@@ -361,7 +403,7 @@ function bind(){
  document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("pointerdown",e=>{if(e.target===o)closeModal()}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
  $("search-form").addEventListener("submit",e=>{e.preventDefault();doSearch()});
- $("days-select").addEventListener("click",e=>{const b=e.target.closest("[data-days]");if(!b)return;settings.days=Number(b.dataset.days);if(dayIndex>=settings.days){dayIndex=0;selectedHour=initialHour();renderHours();renderDayDetails();renderEphemeris()}renderDaily();saveSettings()});
+ $("days-select").addEventListener("click",e=>{const b=e.target.closest("[data-days]");if(!b)return;settings.days=Number(b.dataset.days);if(dayIndex>=settings.days){dayIndex=0;selectedHour=initialHour();renderHours();renderDayDetails();renderEphemeris();renderVigilance()}renderDaily();saveSettings()});
  $("metric-select").addEventListener("click",e=>{const b=e.target.closest("[data-metric]");if(!b)return;metric=b.dataset.metric;$("metric-select").querySelectorAll("button").forEach(q=>{const select=q===b;q.classList.toggle("selected",select);q.setAttribute("aria-pressed",String(select))});selectHour(selectedHour)});
  $("chart").addEventListener("pointermove",e=>{
   if(!chartPositions.length||!response||e.pointerType==="touch")return;
@@ -378,6 +420,7 @@ function bind(){
  $("wind-select").addEventListener("change",e=>{settings.wind=e.target.value;saveSettings();render()});
  window.addEventListener("resize",()=>requestAnimationFrame(drawChart));
  setInterval(()=>{if(!document.hidden&&!$("refresh-button").disabled)loadWeather(false,false)},30*60*1000);
+ setInterval(()=>{if(!document.hidden)renderVigilance(true)},5*60*1000);
 }
 async function init(){
  bind();applyTheme();

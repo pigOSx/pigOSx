@@ -1,4 +1,4 @@
-# pigMétéo 0.1.3
+# pigMétéo 0.1.4
 
 <img src="assets/pigmeteo.png" width="100" alt="Logo pigMétéo" />
 
@@ -19,9 +19,11 @@ Application météo illustrée pour pigOSx / Linux Mint Cinnamon, avec la partic
 
 Télécharger le paquet, puis dans le terminal :
 
-    sudo apt install "$(xdg-user-dir DOWNLOAD)/pigmeteo_0.1.3_all.deb"
+    sudo apt install "$(xdg-user-dir DOWNLOAD)/pigmeteo_0.1.4_all.deb"
 
 Lancer pigMétéo depuis le menu des applications. APT installe les dépendances officielles GTK et WebKitGTK. Le lanceur déclare l'identifiant et la version pour la détection par pigHub. Aucun compte n'est nécessaire.
+
+- Bandeau expérimental de vigilance départementale (France métropolitaine) pour aujourd’hui et demain. Alertes Météo-France via MeteoAlarm ; département identifié grâce à l’API Géo. Aucun compte. En cas d’erreur ou d’absence d’information, aucun statut vert n’est inventé. Vérifier systématiquement le bulletin officiel.
 
 ## Données et confidentialité
 
