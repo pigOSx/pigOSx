@@ -99,6 +99,39 @@ class WeatherTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
+    def test_desktop_shortcut_once_and_localized(self):
+        desktop=self.base/"Bureau"
+        desktop.mkdir()
+        config=self.base/"config"/"pigmeteo"
+        with patch.object(m.subprocess,"run") as trust:
+            self.assertTrue(m.seed_desktop_shortcut(self.base,desktop,config))
+            target=desktop/"pigmeteo.desktop"
+            self.assertIn("Exec=/usr/bin/pigmeteo",target.read_text())
+            self.assertTrue(target.stat().st_mode & 0o100)
+            trust.assert_called_once()
+            self.assertFalse(m.seed_desktop_shortcut(self.base,desktop,config))
+            target.unlink()
+            self.assertFalse(m.seed_desktop_shortcut(self.base,desktop,config))
+            self.assertFalse(target.exists())
+
+    def test_desktop_shortcut_preserves_existing_and_symlinks(self):
+        desktop=self.base/"Desktop"
+        desktop.mkdir()
+        config=self.base/"config"/"pigmeteo"
+        original=desktop/"Météo.desktop"
+        original.write_text("[Desktop Entry]\nExec=pigmeteo\n")
+        self.assertFalse(m.seed_desktop_shortcut(self.base,desktop,config))
+        self.assertFalse((desktop/"pigmeteo.desktop").exists())
+        self.assertEqual(original.read_text(),"[Desktop Entry]\nExec=pigmeteo\n")
+        link=self.base/"Bureau"
+        link.symlink_to(desktop,target_is_directory=True)
+        self.assertFalse(m.seed_desktop_shortcut(self.base,link,self.base/"new"))
+        self.assertFalse(m.seed_desktop_shortcut(self.base,self.base,self.base/"new"))
+        original.unlink()
+        (desktop/"pigmeteo.desktop").write_text("Ne pas écraser")
+        self.assertFalse(m.seed_desktop_shortcut(self.base,desktop,self.base/"new"))
+        self.assertEqual((desktop/"pigmeteo.desktop").read_text(),"Ne pas écraser")
+
     def test_local_settings_and_assets(self):
         server,url=m.start_server()
         base=url.rsplit("/",1)[0]+"/"

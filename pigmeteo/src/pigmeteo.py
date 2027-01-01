@@ -7,6 +7,7 @@ import math
 import re
 import os
 import secrets
+import subprocess
 import sys
 import threading
 import time
@@ -16,7 +17,7 @@ from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))) / "pigmeteo"
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "pigmeteo"
@@ -347,11 +348,88 @@ def start_server():
     return server, f"http://127.0.0.1:{server.server_port}/{server.token}/index.html"
 
 
+DESKTOP_ENTRY = """[Desktop Entry]
+Type=Application
+Name=pigMétéo
+Comment=Météo locale — Service Présipautaire de Météorologie
+Exec=/usr/bin/pigmeteo
+Icon=pigmeteo
+Terminal=false
+StartupNotify=true
+StartupWMClass=pigmeteo
+Categories=Utility;
+"""
+
+
+def safe_user_path(path, home):
+    """Only use ordinary paths strictly inside the user's home."""
+    if not path.is_absolute() or path == home or not path.is_relative_to(home):
+        return False
+    return all(not p.is_symlink() for p in (path, *path.parents) if p != home and p.is_relative_to(home))
+
+
+def seed_desktop_shortcut(home, desktop, config):
+    marker = config / "desktop-shortcut-initialized"
+    if not safe_user_path(desktop, home) or not desktop.is_dir() or not safe_user_path(marker, home):
+        return False
+    if marker.is_file():
+        return False
+    target = desktop / "pigmeteo.desktop"
+    # Respect existing launchers, including a previous installation or a manual link.
+    for entry in desktop.glob("*.desktop"):
+        if entry.is_symlink() or not entry.is_file():
+            continue
+        try:
+            if entry.stat().st_size > 100_000:
+                continue
+            content = entry.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            continue
+        if re.search(r"(?m)^Exec=(?:/usr/bin/)?pigmeteo(?:[ \t]|$)", content):
+            save_json(marker, {"initialized": True})
+            return False
+    if target.exists() or target.is_symlink():
+        return False
+    try:
+        # Atomic exclusive creation; never replace any existing user file.
+        fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o755)
+        with os.fdopen(fd, "w", encoding="utf-8") as file:
+            file.write(DESKTOP_ENTRY)
+            os.fchmod(file.fileno(), 0o755)
+        try:
+            subprocess.run(["gio", "set", "-t", "string", str(target), "metadata::trusted", "true"],
+                           check=False, capture_output=True, timeout=5)
+        except (OSError, subprocess.SubprocessError):
+            pass
+        save_json(marker, {"initialized": True})
+        return True
+    except OSError:
+        return False
+
+
+def ensure_desktop_shortcut():
+    if os.geteuid() == 0:
+        return False
+    try:
+        home = Path.home().resolve()
+        value = subprocess.check_output(["xdg-user-dir", "DESKTOP"], text=True, timeout=5).strip()
+        if not value:
+            return False
+        return seed_desktop_shortcut(home, Path(value), DATA)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
 def main():
     parser = argparse.ArgumentParser(description="pigMétéo — application météo pigOSx")
     parser.add_argument("--version", action="version", version=VERSION)
     parser.add_argument("--browser", action="store_true", help="Mode de secours dans votre navigateur")
+    parser.add_argument("--desktop-shortcut", action="store_true", help="Initialiser le raccourci de bureau une seule fois")
     args = parser.parse_args()
+    if args.desktop_shortcut:
+        ensure_desktop_shortcut()
+        return 0
+    ensure_desktop_shortcut()
     if args.browser:
         import webbrowser
         server, url = start_server()
