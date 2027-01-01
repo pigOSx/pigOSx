@@ -72,6 +72,12 @@
       "source": "pigfirefox-icon",
       "package": "pigfirefox-icon",
       "channel": "pilot"
+    },
+    {
+      "id": "pigmeteo",
+      "source": "pigmeteo",
+      "package": "pigmeteo",
+      "channel": "pilot"
     }
   ]
 }
