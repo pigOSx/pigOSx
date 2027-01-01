@@ -261,17 +261,14 @@ def interpret(mode,topic,answers,natal=None):
 
 
 def horoscope_general(sign_index,when):
-    if not 0<=sign_index<12:raise ValueError("Signe inconnu.")
-    sky=positions(astro_time(when))
-    reference={SIGNS[sign_index]:sign_index*30+15}
-    angular=aspects(sky,reference)
-    symbol={"Feu":"initiative et créativité","Terre":"stabilité et organisation","Air":"dialogue et idées","Eau":"écoute des émotions et recul"}[ELEMENTS[sign_index]]
-    lines=[f"Horoscope général — {SIGNS[sign_index]}",f"Date : {when.astimezone():%d/%m/%Y}","Lecture traditionnelle autour de "+symbol+". Ce thème est commun au signe, pas une carte natale personnelle."]
-    if angular:
-        lines.append("Configuration indicative vers le milieu du signe : "+", ".join(f"{a} {kind.lower()} {b} ({err:.1f}°)" for err,a,kind,b in angular[:4]))
-    lines.append("Une piste pour cette période : choisissez une action modeste et concrète en accord avec vos priorités.")
-    lines.append("Positions astronomiques calculées ; horoscope symbolique, non prédictif.")
-    return "\n\n".join(lines)
+    import horoscope
+    return horoscope.reading(sign_index,when)
+
+
+def horoscope_personal(natal,when):
+    import horoscope
+    return horoscope.reading(sign(natal["positions"]["Soleil"]),when,natal)
+
 
 QUICK_TOPICS={
  "Relations et amour":("Rencontre amoureuse","Relation existante","Compatibilité amoureuse","Dialogue dans le couple","Rupture et reconstruction","Amitié et confiance"),
@@ -284,4 +281,5 @@ QUICK_TOPICS={
  "Nature et cycles":("Cycle lunaire","Saison et rythme personnel","Éléments naturels","Nouvelle intention","Nature et inspiration"),
  "Mystères de Caussens":("Oracle de la Zone 32","Symboles et rêves","Signal imaginaire","Question à JLV","Mystère personnel"),
 }
+
 
