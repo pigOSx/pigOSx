@@ -10,6 +10,7 @@ import core
 import cerfa
 import news_pdf
 import catalogues
+import pdfread
 from stories import SECTORS
 
 CSS = b"""
@@ -264,8 +265,7 @@ def gui(smoke=False):
                 widget.set_sensitive(True)
                 self.footer.set_text(origin)
                 if path is not None:
-                    try:Gtk.show_uri_on_window(self,path.resolve().as_uri(),Gdk.CURRENT_TIME)
-                    except GLib.Error:self.footer.set_text("Impossible d’ouvrir le lecteur PDF.")
+                    self.open_local_pdf(path)
                 return False
             threading.Thread(target=worker,daemon=True).start()
 
@@ -275,7 +275,7 @@ def gui(smoke=False):
             add(self.content,label(f"Population officielle : 700 habitants · Les {max(0,700-len(c['characters']))} autres n’ont rien foutu qui mérite une fiche.","subtitle"))
             bar=box(8,vertical=False)
             add(bar,label(str(len(c["characters"]))+" habitants répertoriés · "+str(len(c["events"]))+" faits","number"),True)
-            add(bar,button("Ouvrir le registre PDF",self.open_register_pdf,"primary"))
+            add(bar,button("Lire et imprimer le registre PDF",self.open_register_pdf,"primary"))
             add(self.content,bar)
             tabs=box(8,vertical=False)
             query=Gtk.SearchEntry()
@@ -336,8 +336,15 @@ def gui(smoke=False):
             self.open_local_pdf(path)
 
         def open_local_pdf(self,path):
-            try:Gtk.show_uri_on_window(self,path.resolve().as_uri(),Gdk.CURRENT_TIME)
-            except GLib.Error:self.footer.set_text("Lecteur PDF indisponible. Le PDF est enregistré sur cet ordinateur.")
+            try:
+                path=Path(path)
+                if path.is_dir():
+                    Gtk.show_uri_on_window(self,path.resolve().as_uri(),Gdk.CURRENT_TIME)
+                else:
+                    pdfread.open_pdf(path)
+                    self.footer.set_text("Document ouvert en lecture. Impression disponible dans le lecteur (Ctrl+P).")
+            except (OSError,ValueError,GLib.Error) as e:
+                self.footer.set_text("Ouverture impossible : "+str(e)+" Le document reste enregistré.")
 
         def cerfa_choice(self,draft):
             dlg=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.QUESTION,buttons=Gtk.ButtonsType.NONE,text=draft["title"])
@@ -468,7 +475,7 @@ def gui(smoke=False):
                 for row in rows:
                     card=box(5,"panel");add(card,label(row["title"],"story-title"))
                     add(card,label(row["created"].strftime("%d/%m/%Y à %H:%M:%S")+" · "+row["reference"],"subtitle"))
-                    add(card,button("Ouvrir / imprimer le PDF",lambda _w,row=row:self.open_local_pdf(row["path"])))
+                    add(card,button("Lire et imprimer le PDF",lambda _w,row=row:self.open_local_pdf(row["path"])))
                     add(cards,card)
                 cards.show_all()
             def changed(*_):
