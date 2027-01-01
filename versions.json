@@ -200,11 +200,11 @@
         {
           "package": "pigzone32",
           "component": "pigZone32",
-          "version": "0.3.3",
+          "version": "0.3.5",
           "channel": "pilot",
           "date": "2027-01-01",
           "publisher": "pigOSx",
-          "changelog": "Version 0.3.3 : CERFA fictifs interactifs et imprimables, conservation locale sans quota, registre paginé et recherche insensible aux accents."
+          "changelog": "Version 0.3.5 : bulletin officiel PDF de chaque actualité, suites automatiques et registre enrichi avec couverture."
         }
       ]
     },
