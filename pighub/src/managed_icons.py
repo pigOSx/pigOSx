@@ -3,6 +3,7 @@
 import argparse
 import base64
 import configparser
+from datetime import date
 import fcntl
 import hashlib
 import json
@@ -124,14 +125,46 @@ def artwork(source,suffix):
         except Exception:return None
     return None
 
+MONTHS=("JANV.","FÉVR.","MARS","AVR.","MAI","JUIN","JUIL.","AOÛT","SEPT.","OCT.","NOV.","DÉC.")
+def calendar_svg(day):
+    """Date locale, sur le calendrier rose et le cochon de pigCalendar."""
+    month=MONTHS[day.month-1]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">\n'
+        '<defs><linearGradient id="r" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f0a9c5"/><stop offset="1" stop-color="#b44977"/></linearGradient>'
+        '<linearGradient id="w" x2="0" y2="1"><stop stop-color="#fff5f9"/><stop offset="1" stop-color="#f5dbe7"/></linearGradient></defs>\n'
+        '<rect x="11" y="21" width="106" height="99" rx="24" fill="#202c41" opacity=".17"/>'
+        '<rect x="11" y="15" width="106" height="98" rx="24" fill="url(#w)" stroke="#d08ca9" stroke-width="2"/>'
+        '<path d="M11 40V38q0-23 23-23h60q23 0 23 23v10H11Z" fill="#9e325e"/>'
+        '<rect x="33" y="6" width="10" height="24" rx="5" fill="#874460"/><rect x="85" y="6" width="10" height="24" rx="5" fill="#874460"/>'
+        f'<text x="64" y="42" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">{month}</text>'
+        f'<text x="47" y="97" font-family="DejaVu Sans,sans-serif" font-size="49" font-weight="bold" text-anchor="middle" fill="#682848">{day.day}</text>'
+        '<g transform="translate(97 91) scale(.43) translate(-64 -79)">'
+        '<path d="M35 64L28 50Q28 46 33 49l18 11m26 0 18-11q5-3 5 1l-7 14" stroke="#ad527b" fill="#e99cbf" stroke-width="2" stroke-linejoin="round"/>'
+        '<ellipse cx="64" cy="79" rx="35" ry="25" fill="#edb1cd" stroke="#ae527b" stroke-width="2"/>'
+        '<circle cx="49" cy="72" r="3" fill="#783954"/><circle cx="79" cy="72" r="3" fill="#783954"/>'
+        '<ellipse cx="64" cy="88" rx="16" ry="10" fill="#d77ca5"/><ellipse cx="59" cy="88" rx="2.8" ry="4" fill="#884360"/><ellipse cx="69" cy="88" rx="2.8" ry="4" fill="#884360"/>'
+        '</g></svg>\n').encode("utf-8")
+
+def calendar_png(raw):
+    try:
+        import gi
+        gi.require_version("GdkPixbuf","2.0")
+        from gi.repository import GdkPixbuf
+        loader=GdkPixbuf.PixbufLoader.new_with_type("svg")
+        loader.set_size(256,256);loader.write(raw);loader.close()
+        ok,png=loader.get_pixbuf().save_to_bufferv("png",[],[])
+        return bytes(png) if ok else None
+    except Exception:return None
+
 def valid_exec(k,row):
     # Non-pig standard launchers are only handled on existing pigOSx installs.
     cmd=row[3].get("Exec","")
+    if k=="pigcalendar":return bool(re.search(r'(?:^|[/\s"])pigcalendar(?:[\s"]|$)',cmd,re.I))
     if k=="nemo":return bool(re.search(r'(?:^|[/\s"])nemo(?:[\s"]|$)',cmd))
     if k=="pigfirefox":return bool(re.search(r'firefox',cmd,re.I))
     return True
 
-def plan(home,data,desktop_dir,bank=BANK,system=SYSTEM):
+def plan(home,data,desktop_dir,bank=BANK,system=SYSTEM,day=None):
     firefox=any(p.exists() for p in (data/"pigFirefox",data/"pigIdentity",data/"icons/pigosx-pigfirefox-minimal.png"))
     official=assets(bank,system,firefox)
     result={}
@@ -140,6 +173,33 @@ def plan(home,data,desktop_dir,bank=BANK,system=SYSTEM):
     local=data/"applications"
     roots=[local]
     if desktop_dir and desktop_dir!=home and desktop_dir.is_relative_to(home):roots.append(desktop_dir)
+    # The system calendar's SVG is static. Give only an actually installed
+    # pigCalendar a date-specific file, so Cinnamon sees a different icon URI
+    # every day without forced session restart. Named icons are also refreshed.
+    day=day or date.today()
+    calendar_paths=[p for folder in (*roots,system/"applications") if not folder.is_symlink()
+                    for p in folder.glob("*.desktop") if key(p.stem,firefox)=="pigcalendar"]
+    calendar_present=False
+    for p in calendar_paths:
+        if p.is_relative_to(home) and not safe(p,home):continue
+        row=desktop(read_desktop(p) or b"")
+        if row and valid_exec("pigcalendar",row):
+            calendar_present=True;break
+    cal_svg=cal_png=None
+    if calendar_present:
+        cal_svg=calendar_svg(day)
+        cal_png=calendar_png(cal_svg)
+        dated=data/"icons/pigosx-calendar"/f"pigcalendar-{day.isoformat()}.svg"
+        if safe(dated,home):
+            official["pigcalendar"]=dated
+            add(dated,cal_svg)
+            add(data/"icons/hicolor/scalable/apps/pigcalendar.svg",cal_svg)
+            add(data/"icons/hicolor/256x256/apps/pigcalendar.png",cal_png)
+        else:cal_svg=cal_png=None
+    def icon_art(k,src,suffix):
+        if k=="pigcalendar" and cal_svg is not None:
+            return cal_svg if suffix==".svg" else cal_png
+        return artwork(src,suffix)
     installed=set()
     for folder in roots:
         if folder.is_symlink():continue
@@ -150,13 +210,13 @@ def plan(home,data,desktop_dir,bank=BANK,system=SYSTEM):
             if not row or not valid_exec(k,row):continue
             installed.add(k)
             add(p,patch_desktop(raw,official[k]))
-    # Add an override only for Nemo / Firefox whose system launcher uses the
+    # Add an override for Nemo, Firefox and pigCalendar whose system launcher uses the
     # native icon, preserving its original command and Desktop Entry ID.
     for p in sorted((system/"applications").glob("*.desktop")):
         k=key(p.stem,firefox)
         if k not in official:continue
         installed.add(k)
-        if k not in ("nemo","pigfirefox") or (local/p.name).exists() or (local/p.name).is_symlink():continue
+        if k not in ("nemo","pigfirefox","pigcalendar") or (local/p.name).exists() or (local/p.name).is_symlink():continue
         raw=read_desktop(p)
         row=desktop(raw) if raw else None
         if row and valid_exec(k,row):
@@ -166,9 +226,9 @@ def plan(home,data,desktop_dir,bank=BANK,system=SYSTEM):
     if (hub/"pighub.py").is_file() and safe(hub/"pighub.py",home):
         for k,src in official.items():
             if k in ("nemo","pigfirefox") and k not in installed:continue
-            add(hub/"signature04"/(k+".png"),artwork(src,".png"))
+            add(hub/"signature04"/(k+".png"),icon_art(k,src,".png"))
             old=hub/"assets"/(k+".png")
-            if old.exists() or k=="pighub":add(old,artwork(src,".png"))
+            if old.exists() or k=="pighub":add(old,icon_art(k,src,".png"))
     # Update existing icons in pigOSx-managed themes, never change the active
     # theme, panel layout, ordinary system icons or custom third-party themes.
     for root in (data/"icons",home/".icons"):
@@ -180,7 +240,7 @@ def plan(home,data,desktop_dir,bank=BANK,system=SYSTEM):
                 for p in folder.iterdir():
                     k=key(p.stem,firefox)
                     if k not in official or p.suffix.lower() not in (".png",".svg") or not safe(p,home):continue
-                    add(p,artwork(official[k],p.suffix.lower()))
+                    add(p,icon_art(k,official[k],p.suffix.lower()))
     return result
 
 def atomic(p,raw,mode):

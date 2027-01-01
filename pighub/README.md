@@ -32,3 +32,7 @@ Fermer pigHub avant cette commande pour voir la migration immédiatement, puis l
 ### 0.1.8 — banque commune
 
 La banque Signature validée du parcours complet est livrée par APT. Les logos des paquets installés sont prioritaires, les applications historiques disposent d’une banque commune. Le service utilisateur actualise les raccourcis locaux et du bureau pour les identifiants reconnus, les ressources historiques du Hub et les fichiers existants dans les thèmes pigOSx/hicolor. Le thème actif, les favoris et les commandes des lanceurs restent inchangés. Les sauvegardes avant chaque intervention se trouvent dans ~/.local/state/pigosx-icons. Les fenêtres déjà ouvertes peuvent nécessiter une réouverture ; les applications externes ne sont pas modifiées.
+
+### 0.1.9 — date réelle de pigCalendar
+
+Le calendrier rose et son cochon affichent le jour et le mois français de la date locale. Le service utilisateur génère une icône SVG datée et une version PNG, actualise les lanceurs, la banque locale de pigHub et les thèmes gérés sans changer les favoris ni les commandes de lancement. La vérification a lieu à la connexion, à minuit (heure locale) et toutes les 15 minutes ; après une veille ou une extinction, la date est recalculée au prochain passage. Aucun accès réseau n'est nécessaire. Une fenêtre ou une barre des tâches conservant une image en mémoire peut nécessiter un rafraîchissement propre à l'environnement de bureau.

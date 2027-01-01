@@ -42,6 +42,9 @@ Description=pigHub — actualisation de la session
 [Timer]
 OnStartupSec=15s
 OnUnitActiveSec=15min
+OnCalendar=*-*-* 00:00:00
+Persistent=true
+AccuracySec=15s
 [Install]
 WantedBy=timers.target
 UNIT
