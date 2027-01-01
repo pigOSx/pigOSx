@@ -71,7 +71,7 @@ Size: 62814
 SHA256: f13a1a6688263e939377da3c4944374c0c5653f71a3ec417479a62d897101d34
 
 Package: pighub-central
-Version: 0.1.5
+Version: 0.1.7
 Architecture: all
 Section: utils
 Priority: optional
@@ -79,9 +79,9 @@ Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0, libnotify-bin, systemd, u
 Maintainer: pigOSx
 Description: Tableau des versions des applications pigOSx
  Inventaire local et catalogue GitHub en lecture seule.
-Filename: pool/main/pighub-central/pighub-central_0.1.5_all.deb
-Size: 112890
-SHA256: 8a8b328b549e2665f804f85b19af98e1916436de4c642974c93adfdb00a63f96
+Filename: pool/main/pighub-central/pighub-central_0.1.7_all.deb
+Size: 116968
+SHA256: 7a302301a38c369497c5d57edafb771c2589d4428ae2bd7adc6cac01707af692
 
 Package: pigprofil
 Version: 0.1.3
@@ -168,16 +168,16 @@ Size: 903788
 SHA256: 524b4bedbb5b25a16a322d8642dc6c947cee012479b642b1b2f662e2b1ec123d
 
 Package: pigosx-suite
-Version: 0.1.11
+Version: 0.1.12
 Architecture: all
 Section: metapackages
 Priority: optional
 Maintainer: pigOSx <contact@pigosx.invalid>
-Depends: systemd, piganticons (>= 1.2.1), pigboot (>= 1.0.0), pigcalendar (>= 0.2.1), pigfiledialog (>= 0.1.1), pigfirefox-icon (>= 1.0.0), pighub-central (>= 0.1.5), pigprofil (>= 0.1.3), pigprotect (>= 0.2.1), pigspeed (>= 2.1.0), pigtv (>= 0.1.15), pigvpn (>= 0.2.3), pigzone32 (>= 0.3.7)
+Depends: systemd, piganticons (>= 1.2.1), pigboot (>= 1.0.0), pigcalendar (>= 0.2.1), pigfiledialog (>= 0.1.1), pigfirefox-icon (>= 1.0.0), pighub-central (>= 0.1.7), pigprofil (>= 0.1.3), pigprotect (>= 0.2.1), pigspeed (>= 2.1.0), pigtv (>= 0.1.15), pigvpn (>= 0.2.3), pigzone32 (>= 0.3.7)
 Description: Ensemble des applications stables pigOSx
  Installe et actualise automatiquement les applications du canal stable.
  La nouvelle version du paquet collectif fait installer les nouvelles dépendances.
-Filename: pool/main/pigosx-suite/pigosx-suite_0.1.11_all.deb
-Size: 1772
-SHA256: 84304c3112d12c0a148ccb15fd6766aa09208ae2416e84c6cddec73d51e9a6e3
+Filename: pool/main/pigosx-suite/pigosx-suite_0.1.12_all.deb
+Size: 1768
+SHA256: abd4d94eb5f9360fdee186fc8a83405a94a1caf3f2bd25d4dc82bea1b3992d69
 
