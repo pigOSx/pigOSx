@@ -35,7 +35,7 @@ def create_pdf(destination,profile,chart,reading="",transits="",assets=ASSETS,ga
         v=Table([[par(x,small) for x in r] for r in rows],colWidths=widths,repeatRows=1,hAlign="LEFT")
         v.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#e9e5f4")),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#f5f4fa")]),("VALIGN",(0,0),(-1,-1),"TOP"),("BOTTOMPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),6),("LINEBELOW",(0,0),(-1,0),.7,gold)]))
         return v
-    titles={"theme":"Portrait astral","horoscope":"Horoscope personnel","voyance":"Consultation de l’Oracle","jeux":"Grille aléatoire","numerologie":"Numérologie","compatibilite":"Affinités","biorythme":"Biorythmes symboliques","chinois":"Zodiaque chinois","bilan":"Bilan personnel complet"}
+    titles={"ephemeride":"La Porte de l’infini — éphéméride","theme":"Portrait astral","horoscope":"Horoscope personnel","voyance":"Consultation de l’Oracle","jeux":"Grille aléatoire","numerologie":"Numérologie","compatibilite":"Affinités","biorythme":"Biorythmes symboliques","chinois":"Zodiaque chinois","bilan":"Bilan personnel complet"}
     story=[par("PRÉSIPAUTÉ DE CAUSSENS   /   pigOracle · CRAACNPC",small),par(titles.get(kind,"Compte rendu officiel de consultation"),heading),par(membership.CENTRE,sub),par(membership.MOTTO,base),par("Sous le regard de Dieu et des âmes transverses — devise spirituelle de pigOracle.",small),par("Référence : "+ref+"  •  Émis le "+datetime.now().strftime("%d/%m/%Y à %H:%M"),small),Spacer(1,10)]
     items=[]
     for file,title,size in (("craacnpc.png",membership.ACRONYM+" · Caussens",94),("zone32.png","Comité Extra Terrestre de la Zone 32",60),("jlv.png","JLV — Je L’ai V !",60)):

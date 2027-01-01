@@ -41,3 +41,7 @@ Le calendrier rose et son cochon affichent le jour et le mois français de la da
 ### 0.1.10 — choix du logo pigFirefox
 
 La réconciliation des icônes respecte désormais la variante explicitement choisie par chaque utilisateur dans Personnaliser pigFirefox.
+
+
+## Canal stable et ouverture
+Le catalogue des constructions GitHub est informatif. Le Hub affiche séparément les versions trouvées dans l’index APT local de la flotte (URL stable pigOSx exacte), ainsi que le résultat de la dernière exécution locale du service de synchronisation. Pas de remontée de données à un serveur. Le bouton Ouvrir utilise un lanceur .desktop local installé et visible.
