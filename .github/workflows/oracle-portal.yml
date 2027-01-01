@@ -29,4 +29,5 @@ jobs:
         working-directory: pigoracle
         run: |
           sh build-deb.sh
-          dpkg-deb -f build/pigoracle_0.2.0_all.deb Package Version
+          version="$(sed -n 's/^Version: //p' packaging/control)"
+          dpkg-deb -f "build/pigoracle_${version}_all.deb" Package Version

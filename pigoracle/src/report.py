@@ -10,9 +10,15 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 import oracle as o
+import chinese
+import insights
+import membership
+import biorhythm
+from datetime import date
+from reportlab.graphics.shapes import Drawing, Line, PolyLine, String
 ASSETS=Path(__file__).resolve().parents[1]/"assets"
 
-def create_pdf(destination,profile,chart,reading="",transits="",assets=ASSETS,games=""):
+def create_pdf(destination,profile,chart,reading="",transits="",assets=ASSETS,games="",kind=""):
     p=Path(destination);p.parent.mkdir(parents=True,exist_ok=True)
     ref="OR-"+datetime.now().strftime("%Y%m%d")+"-"+uuid.uuid4().hex[:8].upper()
     fonts=Path("/usr/share/fonts/truetype/dejavu")
@@ -29,16 +35,37 @@ def create_pdf(destination,profile,chart,reading="",transits="",assets=ASSETS,ga
         v=Table([[par(x,small) for x in r] for r in rows],colWidths=widths,repeatRows=1,hAlign="LEFT")
         v.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#e9e5f4")),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#f5f4fa")]),("VALIGN",(0,0),(-1,-1),"TOP"),("BOTTOMPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),6),("LINEBELOW",(0,0),(-1,0),.7,gold)]))
         return v
-    story=[par("PRÉSIPAUTÉ DE CAUSSENS   /   pigOracle",small),par("Compte rendu officiel de consultation",heading),par("Le lien entre le vrai et le Caussens.",base),par("Sous le regard de Dieu et des âmes transverses — devise spirituelle de pigOracle.",small),par("Référence : "+ref+"  •  Émis le "+datetime.now().strftime("%d/%m/%Y à %H:%M"),small),Spacer(1,10)]
+    titles={"theme":"Portrait astral","horoscope":"Horoscope personnel","voyance":"Consultation de l’Oracle","jeux":"Grille aléatoire","numerologie":"Numérologie","compatibilite":"Affinités","biorythme":"Biorythmes symboliques","chinois":"Zodiaque chinois","bilan":"Bilan personnel complet"}
+    story=[par("PRÉSIPAUTÉ DE CAUSSENS   /   pigOracle · CRAACNPC",small),par(titles.get(kind,"Compte rendu officiel de consultation"),heading),par(membership.CENTRE,sub),par(membership.MOTTO,base),par("Sous le regard de Dieu et des âmes transverses — devise spirituelle de pigOracle.",small),par("Référence : "+ref+"  •  Émis le "+datetime.now().strftime("%d/%m/%Y à %H:%M"),small),Spacer(1,10)]
     items=[]
-    for file,title in (("centre.png","Centre de Recherche Nucléaire et Porcin"),("zone32.png","Comité Extra Terrestre de la Zone 32"),("jlv.png","JLV — Je L’ai V !")):
-        img=Image(str(assets/file),width=66,height=66) if (assets/file).is_file() else Spacer(1,66)
+    for file,title,size in (("craacnpc.png",membership.ACRONYM+" · Caussens",94),("zone32.png","Comité Extra Terrestre de la Zone 32",60),("jlv.png","JLV — Je L’ai V !",60)):
+        img=Image(str(assets/file),width=size,height=size,kind="proportional") if (assets/file).is_file() else Spacer(1,size)
         items.append([img,par(title,ParagraphStyle("seal",parent=small,alignment=TA_CENTER))])
-    seals=Table([items],colWidths=[165]*3);seals.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("ALIGN",(0,0),(-1,-1),"CENTER"),("BOTTOMPADDING",(0,0),(-1,-1),9)]));story.extend([seals,Spacer(1,7)])
+    seals=Table([items],colWidths=[195,150,150]);seals.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"MIDDLE"),("ALIGN",(0,0),(-1,-1),"CENTER"),("BOTTOMPADDING",(0,0),(-1,-1),9),("LINEBELOW",(0,0),(-1,0),0.7,gold)]));story.extend([seals,Spacer(1,7)])
     if profile:
         story.append(par("Identification de la consultation",sub))
-        for k,title in (("name","Profil"),("first","Prénom"),("last","Nom"),("day","Naissance"),("hour","Heure locale"),("city","Lieu"),("zone","Fuseau"),("lat","Latitude"),("lon","Longitude")):
-            if profile.get(k):story.append(par(title+" : "+profile[k]))
+        for k,title in (("name","Profil"),("first","Prénom"),("last","Nom"),("day","Naissance"),("hour","Heure locale"),("city","Lieu"),("zone","Fuseau"),("lat","Latitude"),("lon","Longitude"),("member","Adhésion"),("member_id","Numéro de membre")):
+            if profile.get(k):story.append(par(title+" : "+str(profile[k])))
+    if profile.get("day") and kind in ("theme","bilan",""):
+        try:story.extend([par("Zodiaque chinois",sub),par(chinese.reading(insights.birth_date(profile["day"])))])
+        except ValueError:pass
+    if kind=="bilan" and profile.get("day"):
+        try:
+            born=insights.birth_date(profile["day"]);target=date.today()
+            samples=biorhythm.series(born,target)
+            d=Drawing(475,132);left,right,bottom,top=39,461,27,118
+            for v in (-100,0,100):
+                y=bottom+(v+100)*(top-bottom)/200
+                d.add(Line(left,y,right,y,strokeColor=colors.HexColor("#ddd9e6"),strokeWidth=0.6))
+                d.add(String(4,y-3,str(v)+" %",fontName="OracleSans",fontSize=7,fillColor=ink))
+            for idx,((name,_),col) in enumerate(zip(biorhythm.CYCLES,("#007d79","#b14883","#987020"))):
+                color=colors.HexColor(col);pts=[]
+                for i,(_,vals) in enumerate(samples):
+                    pts.extend((left+(right-left)*i/max(1,len(samples)-1),bottom+(vals[name]+100)*(top-bottom)/200))
+                if len(pts)>=4:d.add(PolyLine(pts,strokeColor=color,strokeWidth=1.5))
+                d.add(String(left+140*idx,7,name,fontName="OracleSans",fontSize=9,fillColor=color))
+            story.extend([par("Courbes des biorythmes (symboliques)",sub),d,par("Cycles traditionnels de 23, 28 et 33 jours ; ces valeurs ne mesurent pas la santé ni les capacités réelles.",small)])
+        except ValueError:pass
     if chart:
         story.append(par("I. Données astronomiques et thème natal",sub))
         story.append(par("UTC : "+chart["utc"]+(" (midi local indicatif, heure inconnue)" if chart["approx"] else "")))
@@ -58,15 +85,17 @@ def create_pdf(destination,profile,chart,reading="",transits="",assets=ASSETS,ga
     if transits:
         story.extend([par("II. Horoscope et transits",sub),par(transits)])
     if reading:
-        story.append(par("III. Consultation de l’Oracle",sub))
+        story.append(par("III. Lectures et interprétations",sub))
         for segment in reading.split("\n\n"):story.append(par(segment))
     if games:story.extend([par("Grille aléatoire",sub),par(games)])
     story.extend([par("Méthode et limites",sub),par("Calculs géocentriques : Astronomy Engine (licence MIT), fuseaux IANA et intersection géométrique de l’écliptique et de l’horizon. Maisons égales ; nœud lunaire osculateur estimé. La précision dépend des données de naissance. Les sceaux sont des identités institutionnelles présipautaires, et non une certification scientifique indépendante. L’Oracle propose une interprétation symbolique, pas une prédiction certaine.",small)])
     fd,tmp=tempfile.mkstemp(dir=p.parent,prefix=".oracle-",suffix=".pdf");os.close(fd)
     def footer(c,doc):
-        w,h=A4;c.setStrokeColor(gold);c.line(50,42,w-50,42);c.setFont("OracleSans",7);c.setFillColor(ink);c.drawString(50,29,ref+"  •  Document généré localement");c.drawRightString(w-50,29,"Page "+str(doc.page))
+        w,h=A4;c.setStrokeColor(gold);c.line(50,42,w-50,42);c.setFont("OracleSans",7);c.setFillColor(ink)
+        if (assets/"craacnpc.png").is_file():c.drawImage(str(assets/"craacnpc.png"),50,10,26,26,preserveAspectRatio=True,mask="auto")
+        c.drawString(83,29,membership.ACRONYM+" · "+ref+"  •  Document généré localement");c.drawRightString(w-50,29,"Page "+str(doc.page))
     try:
-        doc=SimpleDocTemplate(tmp,pagesize=A4,leftMargin=50,rightMargin=50,topMargin=42,bottomMargin=58,title="pigOracle — Compte rendu de consultation",author="pigOracle • Présipauté de Caussens")
+        doc=SimpleDocTemplate(tmp,pagesize=A4,leftMargin=50,rightMargin=50,topMargin=42,bottomMargin=58,title="pigOracle — Compte rendu de consultation",author=membership.CENTRE)
         doc.build(story,onFirstPage=footer,onLaterPages=footer)
         os.chmod(tmp,0o600);os.replace(tmp,p)
     finally:
