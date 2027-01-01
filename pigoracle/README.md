@@ -1,12 +1,16 @@
 # pigOracle — Le lien entre le vrai et le Caussens
 
-**Portail 0.2.2**, application native GTK3/France, sans abonnement et sans compte
+**Portail 0.2.3**, application native GTK3/France, sans abonnement et sans compte
 obligatoire. Les profils facultatifs et les PDF importés restent sur l'ordinateur.
 Le thème natal, les horoscopes et les tirages fonctionnent hors connexion.
 
 ## Les univers de consultation
 - **Horoscope** : général par signe ou personnalisé sur la carte natale,
-  positions futures calculées, interprétations symboliques.
+  positions futures calculées, interprétations symboliques. Huit rubriques détaillées,
+  conseils renouvelés chaque jour, symboles et affinités, aspects par domaine et
+  PDF structuré. Horizons semaine, mois, trimestre et année : panorama
+  d’aspects échantillonnés et lecture détaillée à la date finale. La lecture
+  quotidienne est stable à midi local.
 - **Thème astral** : Soleil, Lune, les sept autres planètes et Pluton, ascendant, descendant,
   MC, IC, douze maisons égales, aspects majeurs, rétrogradations, phase lunaire,
   éléments, modalités, décan solaire, nœuds osculateurs estimés et Part de Fortune.
@@ -93,3 +97,4 @@ Zodiaque chinois : limites du Nouvel An lunaire 1900–2100, données ChineseZod
 La date du jour, le saint ou la fête et une courte notice apparaissent à l’accueil. Source Nominis (Conférence des évêques de France), lien vers la fiche, requête limitée à la date du jour. Cache local partagé en lecture avec pigMétéo ; notices originales pour quelques fêtes fixes, dont le 1er janvier. Sans Internet ni cache, la date reste visible et l’indisponibilité est signalée. Actualisation au changement de jour sans relancer l’application.
 
 La Porte de l’infini : texte original de réflexion quotidienne, sceau symbolique déterminé uniquement par la date, dévoilement animé et PDF à la demande. Aucun message surnaturel attesté. Fond cosmique original créé pour l’application.
+
