@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 13,
+  "revision": 14,
   "source": "Registre général de la Présipauté de Caussens. Édition du 1er janvier 2027 : 488 habitants répertoriés sur une population de 700. Univers narratif de la Présipauté ; toute ressemblance avec des personnes réelles est fortuite.",
   "group_url": "https://www.facebook.com/groups/182669237891358",
   "characters": [
@@ -8,37 +8,37 @@
       "id": "jean",
       "name": "Jean Beyrie",
       "role": "Président de la Présipauté de Caussens.",
-      "note": "Âge : 57 ans\nRubrique : La Présidence et les institutions\nNotice : Président de la Présipauté de Caussens. Il signe les décrets, arbitre les crises du village et veille à la cohérence générale des institutions.\nAncienne appellation : Président Jean Beyrie\nArchive antérieure : Signe les décrets et arbitre les crises improbables."
+      "note": "Âge : 57 ans\nRubrique : La Présidence et les institutions\nNotice : Président de la Présipauté de Caussens. Il signe les décrets, arbitre les crises du village et veille à la cohérence générale des institutions. Il tient à ce que les décisions les plus saugrenues bénéficient d'une présentation impeccable ; Firmin doit ensuite en expliquer le sérieux aux administrés.\nAncienne appellation : Président Jean Beyrie\nArchive antérieure : Signe les décrets et arbitre les crises improbables."
     },
     {
       "id": "firmin",
       "name": "Firmin Blasquette",
       "role": "Secrétaire de la Présidence, porte-parole et conseiller présidentiel.",
-      "note": "Âge : 54 ans\nRubrique : La Présidence et les institutions\nNotice : Secrétaire de la Présidence, porte-parole et conseiller présidentiel. Il transforme les instructions du Président en communiqués interminables et tient l'agenda des urgences absurdes.\nArchive antérieure : Le Bon Cochon, chargé de rendre les communiqués officiellement incompréhensibles."
+      "note": "Âge : 54 ans\nRubrique : La Présidence et les institutions\nNotice : Secrétaire de la Présidence, porte-parole et conseiller présidentiel. Il transforme les instructions du Président en communiqués interminables et tient l'agenda des urgences absurdes. Il reçoit les plaintes, prépare les conférences de presse et conserve une réserve de formulations diplomatiques pour les catastrophes administratives du Président.\nArchive antérieure : Le Bon Cochon, chargé de rendre les communiqués officiellement incompréhensibles."
     },
     {
       "id": "fulbert",
       "name": "Fulbert Caniveau",
       "role": "Ministre de la Culture.",
-      "note": "Âge : 57 ans\nRubrique : La Présidence et les institutions\nNotice : Ministre de la Culture. Il programme les manifestations culturelles, supervise les artistes et défend l'accordéon comme patrimoine national.\nArchive antérieure : Intervient dans les affaires culturelles de la Présipauté."
+      "note": "Âge : 57 ans\nRubrique : La Présidence et les institutions\nNotice : Ministre de la Culture. Il programme les manifestations culturelles, supervise les artistes et défend l'accordéon comme patrimoine national. Il exige que chaque inauguration comporte une intervention culturelle, même lorsqu'il s'agit simplement de changer une poignée de porte.\nArchive antérieure : Intervient dans les affaires culturelles de la Présipauté."
     },
     {
       "id": "general-bourricot",
       "name": "Général Bourricot",
       "role": "Officier supérieur de l’armée présipautaire.",
-      "note": "Âge : 63 ans\nRubrique : La Présidence et les institutions\nNotice : Officier supérieur de l’armée présipautaire. Il supervise notamment le porte-avions présipautaire, toujours affecté à un territoire dépourvu de mer."
+      "note": "Âge : 63 ans\nRubrique : La Présidence et les institutions\nNotice : Officier supérieur de l’armée présipautaire. Il supervise notamment le porte-avions présipautaire, toujours affecté à un territoire dépourvu de mer. Son bureau possède un grand tableau des marées qu'il actualise scrupuleusement à partir des flaques entourant le bâtiment de l'Amirauté."
     },
     {
       "id": "igor-petrovitch-boulganov",
       "name": "Igor Pétrovitch Boulganov",
       "role": "Ancien du KGB, gardien du portail du Centre de recherche, dit « Le Verrou ».",
-      "note": "Âge : 65 ans\nRubrique : La Présidence et les institutions\nNotice : Ancien du KGB, gardien du portail du Centre de recherche, dit « Le Verrou ». Il consigne scrupuleusement les entrées, y compris les visiteurs qui prétendent être invisibles."
+      "note": "Âge : 65 ans\nRubrique : La Présidence et les institutions\nNotice : Ancien du KGB, gardien du portail du Centre de recherche, dit « Le Verrou ». Il consigne scrupuleusement les entrées, y compris les visiteurs qui prétendent être invisibles. Il considère le silence comme une réponse complète et garde un registre distinct pour les portes dont personne ne reconnaît avoir la clé."
     },
     {
       "id": "samuel-halince",
       "name": "Samuel Halince",
       "role": "Cuisinier de niveau trois étoiles, dont seuls le Président et Firmin connaissent le talent.",
-      "note": "Âge : 46 ans\nRubrique : La Présidence et les institutions\nNotice : Cuisinier de niveau trois étoiles, dont seuls le Président et Firmin connaissent le talent. Le village le croit incapable de réussir une purée ; il prépare discrètement les grands repas du Président."
+      "note": "Âge : 46 ans\nRubrique : La Présidence et les institutions\nNotice : Cuisinier de niveau trois étoiles, dont seuls le Président et Firmin connaissent le talent. Le village le croit incapable de réussir une purée ; il prépare discrètement les grands repas du Président. À huis clos, il soigne les sauces, la cuisson et le dressage avec une précision remarquable. En public, il se contente volontiers de son inexplicable réputation."
     },
     {
       "id": "henri-duvallon",
@@ -62,7 +62,7 @@
       "id": "martine-bousquet",
       "name": "Martine Bousquet",
       "role": "Ministre du Travail, du Repos et des Putains de réunions.",
-      "note": "Âge : 48 ans\nRubrique : Le Gouvernement présipautaire\nNotice : Ministre du Travail, du Repos et des Putains de réunions. Elle a supprimé la réunion du lundi, remplacée par une réunion de préparation le dimanche et une réunion de débriefing le mardi."
+      "note": "Âge : 48 ans\nRubrique : Le Gouvernement présipautaire\nNotice : Ministre du Travail, du Repos et des Putains de réunions. Elle a supprimé la réunion du lundi, remplacée par une réunion de préparation le dimanche et une réunion de débriefing le mardi. Elle calcule chaque mois le temps perdu en réunions pendant une réunion spécialement chargée de calculer le temps perdu."
     },
     {
       "id": "paul-vannier",
@@ -74,13 +74,13 @@
       "id": "odile-vernet",
       "name": "Odile Vernet",
       "role": "Ministre de l'Éducation nationale et du Savoir approximatif.",
-      "note": "Âge : 61 ans\nRubrique : Le Gouvernement présipautaire\nNotice : Ministre de l'Éducation nationale et du Savoir approximatif. Elle a proposé d'attribuer le baccalauréat aux élèves capables de retrouver leur salle d'examen sans l'aide d'un adulte."
+      "note": "Âge : 61 ans\nRubrique : Le Gouvernement présipautaire\nNotice : Ministre de l'Éducation nationale et du Savoir approximatif. Elle a proposé d'attribuer le baccalauréat aux élèves capables de retrouver leur salle d'examen sans l'aide d'un adulte. Elle prévoit un diplôme supplémentaire de lecture des consignes, dont l'épreuve exige d'abord de retrouver le règlement de l'examen."
     },
     {
       "id": "jean-luc-bertin",
       "name": "Jean-Luc Bertin",
       "role": "Ministre du Numérique et des Mots de passe oubliés.",
-      "note": "Âge : 44 ans\nRubrique : Le Gouvernement présipautaire\nNotice : Ministre du Numérique et des Mots de passe oubliés. Il a fait écrire le mot de passe de son ordinateur dans un formulaire qu'il ne peut ouvrir qu'avec le même mot de passe."
+      "note": "Âge : 44 ans\nRubrique : Le Gouvernement présipautaire\nNotice : Ministre du Numérique et des Mots de passe oubliés. Il a fait écrire le mot de passe de son ordinateur dans un formulaire qu'il ne peut ouvrir qu'avec le même mot de passe. Il inaugure personnellement les postes équipés de pigOSx, à condition qu'un collaborateur vienne lui expliquer comment ouvrir sa session."
     },
     {
       "id": "sonia-martineau",
@@ -104,7 +104,7 @@
       "id": "rachid-ben-salem",
       "name": "Rachid Ben Salem",
       "role": "Ministre de la Simplification administrative.",
-      "note": "Âge : 46 ans\nRubrique : Le Gouvernement présipautaire\nNotice : Ministre de la Simplification administrative. Il a personnellement conçu le formulaire permettant de demander la suppression d'un formulaire. Il comporte vingt pages et requiert trois signatures."
+      "note": "Âge : 46 ans\nRubrique : Le Gouvernement présipautaire\nNotice : Ministre de la Simplification administrative. Il a personnellement conçu le formulaire permettant de demander la suppression d'un formulaire. Il comporte vingt pages et requiert trois signatures. Un tableau de bord recense les procédures simplifiées ; au-dessous, un deuxième tableau explique comment consulter le premier."
     },
     {
       "id": "cecile-montbrun",
@@ -116,7 +116,7 @@
       "id": "alain-deschamps",
       "name": "Alain Deschamps",
       "role": "Ministre des Armées et de la Marine sans flotte.",
-      "note": "Âge : 67 ans\nRubrique : Le Gouvernement présipautaire\nNotice : Ministre des Armées et de la Marine sans flotte. Il prépare des manœuvres navales sur le parking du Centre de recherche, son unique boussole étant bloquée sur le nord de la cantine."
+      "note": "Âge : 67 ans\nRubrique : Le Gouvernement présipautaire\nNotice : Ministre des Armées et de la Marine sans flotte. Il prépare des manœuvres navales sur le parking du Centre de recherche, son unique boussole étant bloquée sur le nord de la cantine. Il organise des cérémonies de mise à l'eau symboliques et réclame chaque année davantage de budget pour l'entretien du quai imaginaire."
     },
     {
       "id": "veronique-pichon",
@@ -134,97 +134,97 @@
       "id": "eleonore",
       "name": "Pr Éléonore Brésin",
       "role": "Scientifique et professeure au Centre de recherche.",
-      "note": "Âge : 56 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Scientifique et professeure au Centre de recherche. Elle étudie les phénomènes extraordinaires et dirige les travaux de la Borne Météo Universelle.\nArchive antérieure : Spécialiste des phénomènes extraordinaires et de la météo universelle."
+      "note": "Âge : 56 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Scientifique et professeure au Centre de recherche. Elle étudie les phénomènes extraordinaires et dirige les travaux de la Borne Météo Universelle. Elle exige des essais reproductibles, distingue les mesures des hypothèses et n'accepte les conclusions de Firmin qu'après les avoir sérieusement vérifiées.\nArchive antérieure : Spécialiste des phénomènes extraordinaires et de la météo universelle."
     },
     {
       "id": "pr-gaston-tuyaut",
       "name": "Pr Gaston Tuyaut",
       "role": "Professeur et chercheur au Centre de recherche.",
-      "note": "Âge : 62 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Professeur et chercheur au Centre de recherche. Il conserve les plans des prototypes dans des classeurs qu'il réorganise avant chaque essai."
+      "note": "Âge : 62 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Professeur et chercheur au Centre de recherche. Il conserve les plans des prototypes dans des classeurs qu'il réorganise avant chaque essai. Chaque tuyau possède une fiche technique ; le professeur a toutefois consacré un colloque entier à identifier lequel reliait réellement les deux appareils."
     },
     {
       "id": "kevin",
       "name": "Kévin Dubail",
       "role": "Collégien et stagiaire au Centre de recherche.",
-      "note": "Âge : 14 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Collégien et stagiaire au Centre de recherche. Il encadre Hamza avec l'assurance d'un directeur de laboratoire, entre deux devoirs de collège.\nArchive antérieure : Encadre le stagiaire Hamza."
+      "note": "Âge : 14 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Collégien et stagiaire au Centre de recherche. Il encadre Hamza avec l'assurance d'un directeur de laboratoire, entre deux devoirs de collège. Il alterne rédactions de français et rapports scientifiques. Son cartable contient davantage de carnets d'essais que de cahiers de vacances.\nArchive antérieure : Encadre le stagiaire Hamza."
     },
     {
       "id": "pascal",
       "name": "Pascal Ladouane",
       "role": "Professeur principal de Kévin.",
-      "note": "Âge : 50 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Professeur principal de Kévin. Il tente de maintenir une discipline scolaire malgré les nombreuses missions scientifiques de son élève.\nArchive antérieure : Figure du lycée dans les archives caussensoises."
+      "note": "Âge : 50 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Professeur principal de Kévin. Il tente de maintenir une discipline scolaire malgré les nombreuses missions scientifiques de son élève. Il conserve un formulaire de justification d'absence réservé aux élèves qui auraient quitté la salle de classe pour une urgence interplanétaire.\nArchive antérieure : Figure du lycée dans les archives caussensoises."
     },
     {
       "id": "hamza",
       "name": "Hamza Delaporte, dit « la Douane »",
       "role": "Stagiaire placé sous la responsabilité de Kévin.",
-      "note": "Âge : 15 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Stagiaire placé sous la responsabilité de Kévin. Il est surnommé la Douane tant il demande des justificatifs aux personnes qui passent devant lui.\nAncienne appellation : Hamza la Douane\nArchive antérieure : Affecté auprès de Kévin Dubail, selon les archives de décembre 2026."
+      "note": "Âge : 15 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Stagiaire placé sous la responsabilité de Kévin. Il est surnommé la Douane tant il demande des justificatifs aux personnes qui passent devant lui. Il connaît désormais le plan du Centre mieux que celui de son établissement scolaire et pourrait contrôler un badge les yeux fermés.\nAncienne appellation : Hamza la Douane\nArchive antérieure : Affecté auprès de Kévin Dubail, selon les archives de décembre 2026."
     },
     {
       "id": "jean-michel-zorglub",
       "name": "Jean-Michel Zorglub",
       "role": "Chef de délégation extraterrestre.",
-      "note": "Âge : 48 723 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Chef de délégation extraterrestre. Il négocie les échanges interplanétaires et refuse tout voyage sans ordre de mission signé de Firmin."
+      "note": "Âge : 48 723 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Chef de délégation extraterrestre. Il négocie les échanges interplanétaires et refuse tout voyage sans ordre de mission signé de Firmin. Il s'étonne que les Terriens parlent de procédures simplifiées et trouve les formulaires de Caussens nettement plus mystérieux que les trous noirs."
     },
     {
       "id": "gaetan-soubreterre",
       "name": "Gaëtan Soubreterre",
       "role": "Connaît tous les secrets de la Présipauté et de la Zone 32, mais se tait.",
-      "note": "Âge : 43 ans officiellement\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Connaît tous les secrets de la Présipauté et de la Zone 32, mais se tait. Il écoute plus qu'il ne parle ; même les visiteurs de la Zone 32 ignorent l'étendue de ses connaissances."
+      "note": "Âge : 43 ans officiellement\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Connaît tous les secrets de la Présipauté et de la Zone 32, mais se tait. Il écoute plus qu'il ne parle ; même les visiteurs de la Zone 32 ignorent l'étendue de ses connaissances. Les journalistes repartent de chez lui avec une tasse de café et aucune révélation. Il sait même reconnaître les questions auxquelles il ne faut pas répondre."
     },
     {
       "id": "lucien-trotte-minet",
       "name": "Lucien Trotte-Minet",
       "role": "Éternel écolier, énigme scientifique.",
-      "note": "Âge : 10 ans depuis 1947\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Éternel écolier, énigme scientifique. Âgé de dix ans depuis 1947, il refait chaque rentrée scolaire avec le même cartable."
+      "note": "Âge : 10 ans depuis 1947\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Éternel écolier, énigme scientifique. Âgé de dix ans depuis 1947, il refait chaque rentrée scolaire avec le même cartable. Son dossier scolaire remplit plusieurs classeurs. Certains anciens camarades devenus grands-parents hésitent encore entre l'appeler par son prénom ou l'appeler monsieur."
     },
     {
       "id": "sylvette-branchelune",
       "name": "Sylvette Branchelune",
       "role": "Voyante, dite Madame Zéphyria, prétend communiquer avec les extraterrestres.",
-      "note": "Âge : 58 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Voyante, dite Madame Zéphyria, prétend communiquer avec les extraterrestres. Elle tient ses consultations sous le nom de Madame Zéphyria et attend régulièrement un signe de la Zone 32."
+      "note": "Âge : 58 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Voyante, dite Madame Zéphyria, prétend communiquer avec les extraterrestres. Elle tient ses consultations sous le nom de Madame Zéphyria et attend régulièrement un signe de la Zone 32. Ses consultations se terminent toujours par la promesse d'un prochain message cosmique ; elle conserve un agenda entièrement réservé aux rendez-vous interstellaires."
     },
     {
       "id": "bernard-pabot",
       "name": "Bernard Pabot",
       "role": "Bricoleur et inventeur de machines improbables.",
-      "note": "Âge : 59 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Bricoleur et inventeur de machines improbables. Il transforme son atelier en laboratoire et soumet ses prototypes à Josiane avant de les mettre en service."
+      "note": "Âge : 59 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Bricoleur et inventeur de machines improbables. Il transforme son atelier en laboratoire et soumet ses prototypes à Josiane avant de les mettre en service. Sa spécialité consiste à transformer une opération qui prenait trente secondes en une installation comprenant six manivelles et un mode d'emploi."
     },
     {
       "id": "josiane-pabot",
       "name": "Josiane Pabot",
       "role": "Épouse de Bernard, spécialiste de la coupure préventive du disjoncteur.",
-      "note": "Âge : 57 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Épouse de Bernard, spécialiste de la coupure préventive du disjoncteur. Elle garde la clé du tableau électrique et sait reconnaître les inventions dangereusement ambitieuses de Bernard."
+      "note": "Âge : 57 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Épouse de Bernard, spécialiste de la coupure préventive du disjoncteur. Elle garde la clé du tableau électrique et sait reconnaître les inventions dangereusement ambitieuses de Bernard. Elle a établi une classification personnelle des inventions de son mari, allant de « ça peut servir » à « on range tout et on va boire un café »."
     },
     {
       "id": "norbert",
       "name": "Norbert Tréssangle",
       "role": "Agriculteur.",
-      "note": "Âge : 62 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Agriculteur. Il connaît les terres et les saisons, mais les projets du Centre perturbent parfois son calendrier agricole.\nArchive antérieure : Cité dans les archives narratives."
+      "note": "Âge : 62 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Agriculteur. Il connaît les terres et les saisons, mais les projets du Centre perturbent parfois son calendrier agricole. Il privilégie l'observation du sol et le bon sens paysan lorsqu'une délégation scientifique vient lui proposer une nouvelle façon de mesurer la pluie.\nArchive antérieure : Cité dans les archives narratives."
     },
     {
       "id": "jacquesmin",
       "name": "Jacquesmin de la Ourthe",
       "role": "Champignonniste, inventeur de la morille thérapeutique.",
-      "note": "Âge : 58 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Champignonniste, inventeur de la morille thérapeutique. Il a consacré une partie de son exploitation à ses expériences sur les propriétés extraordinaires des champignons.\nArchive antérieure : Inventeur d'une morille aux usages thérapeutiques imaginaires."
+      "note": "Âge : 58 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Champignonniste, inventeur de la morille thérapeutique. Il a consacré une partie de son exploitation à ses expériences sur les propriétés extraordinaires des champignons. Il tient un carnet de culture très sérieux et refuse de confondre une hypothèse expérimentale avec un résultat établi ; ses champignons restent sa grande fierté.\nArchive antérieure : Inventeur d'une morille aux usages thérapeutiques imaginaires."
     },
     {
       "id": "norbert-fichard",
       "name": "Norbert Fichard",
       "role": "Épicier, copropriétaire d’Au Bon Ravitaillement.",
-      "note": "Âge : 64 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Épicier, copropriétaire d’Au Bon Ravitaillement. Son épicerie familiale conserve des enseignes anciennes ; il parle du passé avec une nostalgie embarrassante."
+      "note": "Âge : 64 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Épicier, copropriétaire d’Au Bon Ravitaillement. Son épicerie familiale conserve des enseignes anciennes ; il parle du passé avec une nostalgie embarrassante. Il sait retrouver un bocal au fond de n'importe quelle étagère mais considère chaque changement d'agencement du magasin comme une révolution commerciale."
     },
     {
       "id": "ginette-fichard",
       "name": "Ginette Fichard",
       "role": "Épicière et épouse de Norbert.",
-      "note": "Âge : 62 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Épicière et épouse de Norbert. Elle tient les comptes de la boutique et protège jalousement le registre des livraisons de ses aïeux."
+      "note": "Âge : 62 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Épicière et épouse de Norbert. Elle tient les comptes de la boutique et protège jalousement le registre des livraisons de ses aïeux. Elle règle les fournisseurs avec précision et a conservé le même emplacement pour la caisse depuis l'ouverture de l'épicerie familiale."
     },
     {
       "id": "simone-lacabanne",
       "name": "Simone Lacabanne",
       "role": "Patronne du Bar d’en Haut depuis 1984.",
-      "note": "Âge : 68 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Patronne du Bar d’en Haut depuis 1984. Confidente du village, elle connaît les disputes, les réconciliations et les habitudes des clients réguliers."
+      "note": "Âge : 68 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Patronne du Bar d’en Haut depuis 1984. Confidente du village, elle connaît les disputes, les réconciliations et les habitudes des clients réguliers. Au comptoir, elle identifie les humeurs avant de servir les consommations. Le banc devant le café tient lieu de bureau d'observation populaire."
     },
     {
       "id": "leonie-picotelle",
@@ -236,391 +236,391 @@
       "id": "louis-touchebrault",
       "name": "Louis Touchebrault",
       "role": "Auto-entrepreneur universel, patron de Louis Services International.",
-      "note": "Âge : 37 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Auto-entrepreneur universel, patron de Louis Services International. À lui seul, il propose mécanique, plomberie, maçonnerie, couture, photographie, traiteur et soutien psychologique."
+      "note": "Âge : 37 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Auto-entrepreneur universel, patron de Louis Services International. À lui seul, il propose mécanique, plomberie, maçonnerie, couture, photographie, traiteur et soutien psychologique. Il transporte dans son utilitaire suffisamment d'outillage pour répondre à presque toutes les demandes et suffisamment de cartes de visite pour ne jamais choisir un métier."
     },
     {
       "id": "gerard-larousse",
       "name": "Gérard Larousse",
       "role": "Ancien chauffeur poids lourd en messagerie chez GEODIS.",
-      "note": "Âge : 62 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Ancien chauffeur poids lourd en messagerie chez GEODIS. Il raconte ses anciennes tournées de messagerie avec une connaissance remarquable des routes et des horaires."
+      "note": "Âge : 62 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Ancien chauffeur poids lourd en messagerie chez GEODIS. Il raconte ses anciennes tournées de messagerie avec une connaissance remarquable des routes et des horaires. Il repère instinctivement les endroits où un camion aurait du mal à manœuvrer. Il juge désormais les itinéraires d'après la qualité des pauses café."
     },
     {
       "id": "georges-toupinel-dit-jojo",
       "name": "Georges Toupinel, dit Jojo",
       "role": "Entretien des courts de tennis de Condom ; généralement ivre dès 9 h 30.",
-      "note": "Âge : 56 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Entretien des courts de tennis de Condom ; généralement ivre dès 9 h 30. Les adhérents le retrouvent souvent à côté de la tondeuse, une conversation déjà bien entamée."
+      "note": "Âge : 56 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Entretien des courts de tennis de Condom ; généralement ivre dès 9 h 30. Les adhérents le retrouvent souvent à côté de la tondeuse, une conversation déjà bien entamée. Il connaît pourtant les particularités de chaque court et s'est improvisé expert en recherche des balles disparues derrière les grillages."
     },
     {
       "id": "roger-pedaluc",
       "name": "Roger Pédaluc",
       "role": "Ancien cyclotouriste.",
-      "note": "Âge : 72 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Ancien cyclotouriste. Il continue de commenter les courses comme s'il venait de terminer une étape du Tour de France."
+      "note": "Âge : 72 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Ancien cyclotouriste. Il continue de commenter les courses comme s'il venait de terminer une étape du Tour de France. Il possède un carnet dans lequel chaque montée du village est classée comme un col mythique ; la sortie du Présimarché y figure en première catégorie."
     },
     {
       "id": "jack-levantreur",
       "name": "Jack Lévantreur",
       "role": "Ancien accordeur de pianos, jardinier amateur et philatéliste.",
-      "note": "Âge : 64 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Ancien accordeur de pianos, jardinier amateur et philatéliste. Las des plaisanteries sur son nom, il se consacre désormais à son jardin et aux timbres de Madagascar."
+      "note": "Âge : 64 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Ancien accordeur de pianos, jardinier amateur et philatéliste. Las des plaisanteries sur son nom, il se consacre désormais à son jardin et aux timbres de Madagascar. Il distingue les mauvaises herbes avec autant de finesse que les fausses notes d'autrefois et rêve d'une exposition consacrée aux seuls timbres malgaches."
     },
     {
       "id": "claude-frimogeaire",
       "name": "Claude Frimogeaire",
       "role": "Chanteur de variété, alias Claude International.",
-      "note": "Âge : 64 ans\nRubrique : Les artistes et le spectacle\nNotice : Chanteur de variété, alias Claude International. Il se produit aux fêtes et réclame des applaudissements avant même l'arrivée de sa bande-son."
+      "note": "Âge : 64 ans\nRubrique : Les artistes et le spectacle\nNotice : Chanteur de variété, alias Claude International. Il se produit aux fêtes et réclame des applaudissements avant même l'arrivée de sa bande-son. Il possède plusieurs vestes de scène à paillettes et termine ses répétitions par un salut devant les chaises vides de la salle des fêtes."
     },
     {
       "id": "yves-ducounau",
       "name": "Yves Ducounau",
       "role": "Animateur de lotos et fêtes de village, alias Jérôme Jonhatan.",
-      "note": "Âge : 54 ans\nRubrique : Les artistes et le spectacle\nNotice : Animateur de lotos et fêtes de village, alias Jérôme Jonhatan. Il se présente sous son nom de scène avec la solennité d'un présentateur de télévision."
+      "note": "Âge : 54 ans\nRubrique : Les artistes et le spectacle\nNotice : Animateur de lotos et fêtes de village, alias Jérôme Jonhatan. Il se présente sous son nom de scène avec la solennité d'un présentateur de télévision. Il prononce chaque numéro de loto comme s'il annonçait le candidat finaliste d'une émission de première partie de soirée ; les paniers garnis deviennent des jackpots."
     },
     {
       "id": "huguette-piquomile",
       "name": "Huguette Piquomile",
       "role": "Tatie Huguette, spécialiste des antiquités informatiques sur Leboncoin.",
-      "note": "Âge : 72 ans\nRubrique : Les habitants incontournables\nNotice : Tatie Huguette, spécialiste des antiquités informatiques sur Leboncoin. Elle a notamment offert au Président une édition de Word sur 149 disquettes achetées d'occasion."
+      "note": "Âge : 72 ans\nRubrique : Les habitants incontournables\nNotice : Tatie Huguette, spécialiste des antiquités informatiques sur Leboncoin. Elle a notamment offert au Président une édition de Word sur 149 disquettes achetées d'occasion. Elle photographie systématiquement les prises et câbles des appareils anciens et reste persuadée qu'une bonne affaire informatique se reconnaît à son poids."
     },
     {
       "id": "georges-salatoire",
       "name": "Georges Salatoire",
       "role": "Ami d’Huguette, veuf depuis 1997 et amateur de technologies anciennes.",
-      "note": "Âge : 68 ans\nRubrique : Les habitants incontournables\nNotice : Ami d’Huguette, veuf depuis 1997 et amateur de technologies anciennes. Il garde les vieilles disquettes en souvenir d'Yvette, mais refuse de les approcher d'un lecteur."
+      "note": "Âge : 68 ans\nRubrique : Les habitants incontournables\nNotice : Ami d’Huguette, veuf depuis 1997 et amateur de technologies anciennes. Il garde les vieilles disquettes en souvenir d'Yvette, mais refuse de les approcher d'un lecteur. Il possède une boîte d'accessoires informatiques dont aucune prise ne correspond à un équipement récent ; il l'expose pourtant fièrement à ses visiteurs."
     },
     {
       "id": "yvette-salatoire",
       "name": "Yvette Salatoire",
       "role": "Épouse décédée de Georges, victime des disquettes radioactives.",
-      "note": "Âge : 38 ans au décès\nRubrique : Les habitants incontournables\nNotice : Épouse décédée de Georges, victime des disquettes radioactives. Son décès en 1997 demeure lié à l'étrange affaire des disquettes dans les archives présipautaires."
+      "note": "Âge : 38 ans au décès\nRubrique : Les habitants incontournables\nNotice : Épouse décédée de Georges, victime des disquettes radioactives. Son décès en 1997 demeure lié à l'étrange affaire des disquettes dans les archives présipautaires. Les objets qui lui appartenaient sont conservés dans le dossier historique de l'affaire, avec une place particulière pour les anciennes fournitures informatiques."
     },
     {
       "id": "benedicte-laffont",
       "name": "Bénédicte Laffont",
       "role": "Prostituée depuis le 6 janvier 1987 à 18 h 24, clientèle mystérieuse.",
-      "note": "Âge : 59 ans\nRubrique : Les habitants incontournables\nNotice : Prostituée depuis le 6 janvier 1987 à 18 h 24, clientèle mystérieuse. Elle cultive le mystère autour de ses clients et refuse de préciser ce que signifie « ceux de là-bas »."
+      "note": "Âge : 59 ans\nRubrique : Les habitants incontournables\nNotice : Prostituée depuis le 6 janvier 1987 à 18 h 24, clientèle mystérieuse. Elle cultive le mystère autour de ses clients et refuse de préciser ce que signifie « ceux de là-bas ». Elle tient à ses horaires, à sa discrétion et à son indépendance ; les habitants lui attribuent volontiers des connaissances qu'elle s'abstient de confirmer."
     },
     {
       "id": "jacques-pomponnet-dit-le-jacquot",
       "name": "Jacques Pomponnet, dit Le Jacquot",
       "role": "Passionné de Barbie, réside dans la maison rose de la rue des Pimprenelles.",
-      "note": "Âge : 49 ans\nRubrique : Les habitants incontournables\nNotice : Passionné de Barbie, réside dans la maison rose de la rue des Pimprenelles. Très poilu, doté d'une voix étonnamment aiguë, il collectionne les Barbie dans sa maison rose."
+      "note": "Âge : 49 ans\nRubrique : Les habitants incontournables\nNotice : Passionné de Barbie, réside dans la maison rose de la rue des Pimprenelles. Très poilu, doté d'une voix étonnamment aiguë, il collectionne les Barbie dans sa maison rose. Il organise ses collections par époque, couleur et tenue de cérémonie ; son salon ressemble à un musée miniature dont il est l'unique conservateur."
     },
     {
       "id": "gwendal-pissenlit",
       "name": "Gwendal Pissenlit",
       "role": "Militant végan, écologiste, pacifiste, décroissant ; vit dans un tipi.",
-      "note": "Âge : 34 ans\nRubrique : Les habitants incontournables\nNotice : Militant végan, écologiste, pacifiste, décroissant ; vit dans un tipi. Il veut réformer la consommation du village depuis son tipi construit avec des matériaux de récupération."
+      "note": "Âge : 34 ans\nRubrique : Les habitants incontournables\nNotice : Militant végan, écologiste, pacifiste, décroissant ; vit dans un tipi. Il veut réformer la consommation du village depuis son tipi construit avec des matériaux de récupération. Il consacre de longues soirées à ses projets de réforme locale et a même proposé une assemblée générale du village sans écran ni réseau électrique."
     },
     {
       "id": "raymond-rapporteau",
       "name": "Raymond Rapporteau",
       "role": "Retraité, délateur bénévole et ignoré de la Présidence.",
-      "note": "Âge : 67 ans\nRubrique : Les habitants incontournables\nNotice : Retraité, délateur bénévole et ignoré de la Présidence. Il transmet des rapports quotidiens au secrétariat de la Présidence, qui les classe sans les lire."
+      "note": "Âge : 67 ans\nRubrique : Les habitants incontournables\nNotice : Retraité, délateur bénévole et ignoré de la Présidence. Il transmet des rapports quotidiens au secrétariat de la Présidence, qui les classe sans les lire. Il a imaginé une grille d'importance des événements allant d'un volet ouvert avant l'heure à la circulation suspecte d'une brouette vide."
     },
     {
       "id": "berthe-point-virgule",
       "name": "Berthe Point-Virgule",
       "role": "Institutrice retraitée, correctrice orthographique de toute la population.",
-      "note": "Âge : 87 ans\nRubrique : Les habitants incontournables\nNotice : Institutrice retraitée, correctrice orthographique de toute la population. Elle corrige les affiches, les menus et même les décrets présidentiels au stylo rouge."
+      "note": "Âge : 87 ans\nRubrique : Les habitants incontournables\nNotice : Institutrice retraitée, correctrice orthographique de toute la population. Elle corrige les affiches, les menus et même les décrets présidentiels au stylo rouge. Elle emporte son dictionnaire aux cérémonies officielles et peut interrompre intérieurement un discours entier pour examiner l'accord d'un participe passé."
     },
     {
       "id": "marie-genevieve-piborteaux",
       "name": "Marie-Geneviève Piborteaux",
       "role": "Mondaine, présidente autoproclamée du Comité des traditions et des bonnes mœurs.",
-      "note": "Âge : 72 ans\nRubrique : Les habitants incontournables\nNotice : Mondaine, présidente autoproclamée du Comité des traditions et des bonnes mœurs. Elle organise des réceptions où le placement des invités compte davantage que leur présence."
+      "note": "Âge : 72 ans\nRubrique : Les habitants incontournables\nNotice : Mondaine, présidente autoproclamée du Comité des traditions et des bonnes mœurs. Elle organise des réceptions où le placement des invités compte davantage que leur présence. Elle tient un répertoire des titres honorifiques et refuse qu'une invitation officielle soit distribuée avant le choix de la bonne formule de politesse."
     },
     {
       "id": "genevieve-sacage",
       "name": "Geneviève Sacagé",
       "role": "Ancienne employée municipale, éternelle mécontente.",
-      "note": "Âge : 66 ans\nRubrique : Les habitants incontournables\nNotice : Ancienne employée municipale, éternelle mécontente. Elle connaît les anciens règlements municipaux et dépose une réclamation dès que l'un d'eux change."
+      "note": "Âge : 66 ans\nRubrique : Les habitants incontournables\nNotice : Ancienne employée municipale, éternelle mécontente. Elle connaît les anciens règlements municipaux et dépose une réclamation dès que l'un d'eux change. Elle conserve un classeur de courriers restés sans réponse et se présente au guichet avec un ordre du jour plus détaillé que celui du conseil."
     },
     {
       "id": "jeannette-courtebise",
       "name": "Jeannette Courtebise",
       "role": "Veuve, lectrice quotidienne de La Dépêche, mémoire silencieuse du village.",
-      "note": "Âge : 84 ans\nRubrique : Les habitants incontournables\nNotice : Veuve, lectrice quotidienne de La Dépêche, mémoire silencieuse du village. Courbée mais en bonne santé, elle va chercher son journal tous les matins et garde ses secrets."
+      "note": "Âge : 84 ans\nRubrique : Les habitants incontournables\nNotice : Veuve, lectrice quotidienne de La Dépêche, mémoire silencieuse du village. Courbée mais en bonne santé, elle va chercher son journal tous les matins et garde ses secrets. Ses observations quotidiennes n'ont rien d'une indiscrétion : elle préfère ranger son journal, observer les saisons et laisser les bavards parler à sa place."
     },
     {
       "id": "ginette",
       "name": "Ginette Pétouillard",
       "role": "Retraitée.",
-      "note": "Âge : 75 ans\nRubrique : Les habitants incontournables\nNotice : Retraitée. Elle participe aux conversations du marché et reconnaît les voisins à leurs habitudes de courses.\nAncienne appellation : Ginette\nArchive antérieure : Citée dans les archives narratives."
+      "note": "Âge : 75 ans\nRubrique : Les habitants incontournables\nNotice : Retraitée. Elle participe aux conversations du marché et reconnaît les voisins à leurs habitudes de courses. Elle connaît les jours d'arrivage des différents commerces et considère le marché comme le lieu idéal pour prendre des nouvelles sans rendez-vous.\nAncienne appellation : Ginette\nArchive antérieure : Citée dans les archives narratives."
     },
     {
       "id": "augustine",
       "name": "Augustine Tambourin",
       "role": "Habitante réfractaire à l’installation de la fibre optique.",
-      "note": "Âge : 81 ans\nRubrique : Les habitants incontournables\nNotice : Habitante réfractaire à l’installation de la fibre optique. Elle défend l'ancien réseau téléphonique et considère l'arrivée de la fibre comme une intrusion.\nAncienne appellation : Augustine\nArchive antérieure : Connue pour son refus de la fibre optique."
+      "note": "Âge : 81 ans\nRubrique : Les habitants incontournables\nNotice : Habitante réfractaire à l’installation de la fibre optique. Elle défend l'ancien réseau téléphonique et considère l'arrivée de la fibre comme une intrusion. Elle stocke soigneusement ses anciens appareils téléphoniques et demande, à chaque intervention, si quelqu'un a réellement lu les conditions du contrat.\nAncienne appellation : Augustine\nArchive antérieure : Connue pour son refus de la fibre optique."
     },
     {
       "id": "jacqueline-mouillepneu",
       "name": "Jacqueline Mouillepneu",
       "role": "Automobiliste.",
-      "note": "Âge : 63 ans\nRubrique : Les habitants incontournables\nNotice : Automobiliste. Elle commente l'état de la chaussée avec la précision d'une conductrice de rallye en reconnaissance."
+      "note": "Âge : 63 ans\nRubrique : Les habitants incontournables\nNotice : Automobiliste. Elle commente l'état de la chaussée avec la précision d'une conductrice de rallye en reconnaissance. Elle transporte une carte pliée du réseau local sur laquelle elle marque les nids-de-poule et attribue une note distincte à chaque trajet."
     },
     {
       "id": "berangere-tripouloux",
       "name": "Bérangère Tripouloux",
       "role": "Experte en mappemonde tournante, membre du comité de jumelage.",
-      "note": "Âge : 52 ans\nRubrique : Les habitants incontournables\nNotice : Experte en mappemonde tournante, membre du comité de jumelage. Elle choisit ses destinations de jumelage en faisant tourner le globe jusqu'à ce qu'il s'arrête."
+      "note": "Âge : 52 ans\nRubrique : Les habitants incontournables\nNotice : Experte en mappemonde tournante, membre du comité de jumelage. Elle choisit ses destinations de jumelage en faisant tourner le globe jusqu'à ce qu'il s'arrête. Ses dossiers de voyage comportent des itinéraires minutieux vers les communes retenues par le hasard, même lorsque celles-ci sont séparées par un océan entier."
     },
     {
       "id": "merou-courtois",
       "name": "Mérou Courtois",
       "role": "Habitant associé à l’affaire Monaco-Harpic.",
-      "note": "Âge : 58 ans\nRubrique : Les habitants incontournables\nNotice : Habitant associé à l’affaire Monaco-Harpic. Il figure dans les dossiers relatifs aux relations tumultueuses entre la Présipauté et Monaco."
+      "note": "Âge : 58 ans\nRubrique : Les habitants incontournables\nNotice : Habitant associé à l’affaire Monaco-Harpic. Il figure dans les dossiers relatifs aux relations tumultueuses entre la Présipauté et Monaco. Il ne se prononce qu'avec prudence sur les documents historiques ; il a néanmoins conservé les communiqués les plus mémorables de cette querelle diplomatique."
     },
     {
       "id": "gontran-de-la-mortaise-de-belle-longue",
       "name": "Gontran de la Mortaise de Belle Longue",
       "role": "Gestionnaire de patrimoine autoproclamé.",
-      "note": "Âge : 56 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Gestionnaire de patrimoine autoproclamé. Il rêve d'agrandir le domaine familial, quitte à classer un abri de jardin comme dépendance historique."
+      "note": "Âge : 56 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Gestionnaire de patrimoine autoproclamé. Il rêve d'agrandir le domaine familial, quitte à classer un abri de jardin comme dépendance historique. Il parle de portefeuilles patrimoniaux au déjeuner et a commandé des armoiries spécifiques pour chacun des bâtiments de jardin."
     },
     {
       "id": "philippine-de-la-mortaise-de-belle-longue",
       "name": "Philippine de la Mortaise de Belle Longue",
       "role": "Née de la Poutrelle d’Argencourt ; mondaine et philanthrope.",
-      "note": "Âge : 53 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Née de la Poutrelle d’Argencourt ; mondaine et philanthrope. Elle se charge des invitations et préfère les œuvres de bienfaisance où figurent des armoiries."
+      "note": "Âge : 53 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Née de la Poutrelle d’Argencourt ; mondaine et philanthrope. Elle se charge des invitations et préfère les œuvres de bienfaisance où figurent des armoiries. Elle établit les plans de table plusieurs semaines avant les réceptions, quitte à solliciter un arbre généalogique pour déterminer qui doit s'asseoir près de qui."
     },
     {
       "id": "constance-de-la-mortaise-de-belle-longue",
       "name": "Constance de la Mortaise de Belle Longue",
       "role": "Influenceuse spécialisée dans l’art de vivre aristocratique.",
-      "note": "Âge : 24 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Influenceuse spécialisée dans l’art de vivre aristocratique. Elle donne des conseils d'étiquette à ses abonnés et présente le goûter familial comme un gala."
+      "note": "Âge : 24 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Influenceuse spécialisée dans l’art de vivre aristocratique. Elle donne des conseils d'étiquette à ses abonnés et présente le goûter familial comme un gala. Ses tutoriels vont du pliage des serviettes à la visite des dépendances familiales ; elle apporte un soin particulier à l'éclairage des portraits d'ancêtres."
     },
     {
       "id": "vincent-de-la-mortaise-de-belle-longue",
       "name": "Vincent de la Mortaise de Belle Longue",
       "role": "Étudiant en relations internationales, aspirant ambassadeur.",
-      "note": "Âge : 19 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Étudiant en relations internationales, aspirant ambassadeur. Il envisage une carrière diplomatique internationale et prépare déjà ses discours d'ambassadeur."
+      "note": "Âge : 19 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Étudiant en relations internationales, aspirant ambassadeur. Il envisage une carrière diplomatique internationale et prépare déjà ses discours d'ambassadeur. Il s'entraîne à prononcer des allocutions en plusieurs langues devant le miroir et considère les repas de famille comme des sommets internationaux."
     },
     {
       "id": "edouard-de-la-mortaise-de-belle-longue",
       "name": "Édouard de la Mortaise de Belle Longue",
       "role": "Adolescent rêvant de devenir chauffeur routier.",
-      "note": "Âge : 15 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Adolescent rêvant de devenir chauffeur routier. Il s'intéresse aux poids lourds davantage qu'aux titres de noblesse défendus par sa famille."
+      "note": "Âge : 15 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Adolescent rêvant de devenir chauffeur routier. Il s'intéresse aux poids lourds davantage qu'aux titres de noblesse défendus par sa famille. Ignorant les cérémonies mondaines, il préfère comparer des cabines, dessiner des remorques et organiser des itinéraires fictifs à travers l'Europe."
     },
     {
       "id": "hubert-de-la-mortaise-de-belle-longue",
       "name": "Hubert de la Mortaise de Belle Longue",
       "role": "Vidangeur officiel, patron de Belle Longue Assainissement.",
-      "note": "Âge : 51 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Vidangeur officiel, patron de Belle Longue Assainissement. Il est le professionnel le plus sollicité lorsque les fosses septiques des propriétés aristocratiques débordent."
+      "note": "Âge : 51 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Vidangeur officiel, patron de Belle Longue Assainissement. Il est le professionnel le plus sollicité lorsque les fosses septiques des propriétés aristocratiques débordent. Il se distingue par une connaissance très concrète des réseaux d'assainissement et considère qu'une belle propriété vaut surtout par la qualité de ses canalisations."
     },
     {
       "id": "alienor-de-la-mortaise-de-belle-longue",
       "name": "Aliénor de la Mortaise de Belle Longue",
       "role": "Douairière, gardienne des traditions familiales.",
-      "note": "Âge : 86 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Douairière, gardienne des traditions familiales. Elle conserve l'arbre généalogique et conteste toute modification du protocole familial."
+      "note": "Âge : 86 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Douairière, gardienne des traditions familiales. Elle conserve l'arbre généalogique et conteste toute modification du protocole familial. Elle vérifie l'argenterie à chaque réception et consigne dans un cahier les écarts de langage qui pourraient compromettre la dignité du nom familial."
     },
     {
       "id": "marcel-duhamel",
       "name": "Marcel Duhamel",
       "role": "Agriculteur retraité, nostalgique.",
-      "note": "Âge : 71 ans\nRubrique : La famille Duhamel\nNotice : Agriculteur retraité, nostalgique. Il compare chaque nouvelle récolte à celles de sa jeunesse et ne se lasse pas des souvenirs."
+      "note": "Âge : 71 ans\nRubrique : La famille Duhamel\nNotice : Agriculteur retraité, nostalgique. Il compare chaque nouvelle récolte à celles de sa jeunesse et ne se lasse pas des souvenirs. Quelques photos anciennes et un calendrier agricole annoté lui suffisent pour comparer les rendements, les hivers et la qualité des repas de battage."
     },
     {
       "id": "rene-duhamel",
       "name": "René Duhamel",
       "role": "Agriculteur retraité, technophile maladroit.",
-      "note": "Âge : 68 ans\nRubrique : La famille Duhamel\nNotice : Agriculteur retraité, technophile maladroit. Il demande à ses petits-enfants de l'aider à régler ses appareils, puis leur explique comment faire."
+      "note": "Âge : 68 ans\nRubrique : La famille Duhamel\nNotice : Agriculteur retraité, technophile maladroit. Il demande à ses petits-enfants de l'aider à régler ses appareils, puis leur explique comment faire. Il a étiqueté toutes les télécommandes avec du papier autocollant ; les seules dont il ignore encore la fonction sont celles qu'il a lui-même étiquetées."
     },
     {
       "id": "patrick-duhamel",
       "name": "Patrick Duhamel",
       "role": "Garagiste, fils de Marcel.",
-      "note": "Âge : 48 ans\nRubrique : La famille Duhamel\nNotice : Garagiste, fils de Marcel. Il répare les véhicules des Duhamel et doit écouter les diagnostics improvisés de la famille."
+      "note": "Âge : 48 ans\nRubrique : La famille Duhamel\nNotice : Garagiste, fils de Marcel. Il répare les véhicules des Duhamel et doit écouter les diagnostics improvisés de la famille. Il tient beaucoup à la qualité de ses diagnostics et réserve une chaise spécifique aux parents qui prétendent expliquer pourquoi le moteur ne démarre plus."
     },
     {
       "id": "corinne-duhamel",
       "name": "Corinne Duhamel",
       "role": "Coiffeuse, fille de Marcel, patronne de Corinne Création.",
-      "note": "Âge : 45 ans\nRubrique : La famille Duhamel\nNotice : Coiffeuse, fille de Marcel, patronne de Corinne Création. Elle reçoit les habitants dans son salon, où circulent les dernières nouvelles du village."
+      "note": "Âge : 45 ans\nRubrique : La famille Duhamel\nNotice : Coiffeuse, fille de Marcel, patronne de Corinne Création. Elle reçoit les habitants dans son salon, où circulent les dernières nouvelles du village. Dans son salon, une coupe peut durer plus longtemps qu'une réunion du gouvernement lorsque deux clientes souhaitent commenter la même actualité."
     },
     {
       "id": "loic-duhamel",
       "name": "Loïc Duhamel",
       "role": "Passionné de mécanique, fils de Patrick.",
-      "note": "Âge : 25 ans\nRubrique : La famille Duhamel\nNotice : Passionné de mécanique, fils de Patrick. Il passe beaucoup de temps à l'atelier de son père et reconnaît les moteurs à leur bruit."
+      "note": "Âge : 25 ans\nRubrique : La famille Duhamel\nNotice : Passionné de mécanique, fils de Patrick. Il passe beaucoup de temps à l'atelier de son père et reconnaît les moteurs à leur bruit. Il démonte les appareils hors d'usage pour apprendre leur fonctionnement et range les petites pièces dans des bocaux que son père identifie d'un regard."
     },
     {
       "id": "melanie-duhamel",
       "name": "Mélanie Duhamel",
       "role": "Étudiante en psychologie, fille de Corinne.",
-      "note": "Âge : 21 ans\nRubrique : La famille Duhamel\nNotice : Étudiante en psychologie, fille de Corinne. Elle étudie ses proches avec une attention inquiète lorsqu'ils se réunissent autour d'un repas."
+      "note": "Âge : 21 ans\nRubrique : La famille Duhamel\nNotice : Étudiante en psychologie, fille de Corinne. Elle étudie ses proches avec une attention inquiète lorsqu'ils se réunissent autour d'un repas. Elle note les expressions typiques de chaque membre de la famille et a envisagé un chapitre de mémoire consacré à la psychologie des repas dominicaux."
     },
     {
       "id": "sebastien-duhamel",
       "name": "Sébastien Duhamel",
       "role": "Commercial en panneaux photovoltaïques, fils de René.",
-      "note": "Âge : 44 ans\nRubrique : La famille Duhamel\nNotice : Commercial en panneaux photovoltaïques, fils de René. Il calcule l'ensoleillement de chaque toiture, y compris lorsqu'il est invité à dîner."
+      "note": "Âge : 44 ans\nRubrique : La famille Duhamel\nNotice : Commercial en panneaux photovoltaïques, fils de René. Il calcule l'ensoleillement de chaque toiture, y compris lorsqu'il est invité à dîner. Il préfère les toits orientés au soleil aux discussions sur la météo et dispose d'un carnet de calcul qu'il sort avec une rapidité remarquable."
     },
     {
       "id": "nathalie-duhamel",
       "name": "Nathalie Duhamel",
       "role": "Employée administrative, fille de René.",
-      "note": "Âge : 41 ans\nRubrique : La famille Duhamel\nNotice : Employée administrative, fille de René. Elle connaît les procédures administratives et aide régulièrement les Duhamel à remplir leurs dossiers."
+      "note": "Âge : 41 ans\nRubrique : La famille Duhamel\nNotice : Employée administrative, fille de René. Elle connaît les procédures administratives et aide régulièrement les Duhamel à remplir leurs dossiers. Elle prépare les dossiers avec des intercalaires de couleur et refuse d'engager une nouvelle démarche tant que les justificatifs précédents n'ont pas été rangés."
     },
     {
       "id": "maxime-duhamel",
       "name": "Maxime Duhamel",
       "role": "Passionné d’informatique et de pigOSx, fils de Sébastien.",
-      "note": "Âge : 19 ans\nRubrique : La famille Duhamel\nNotice : Passionné d’informatique et de pigOSx, fils de Sébastien. Il assure volontiers le dépannage informatique familial et teste les nouvelles applications pigOSx."
+      "note": "Âge : 19 ans\nRubrique : La famille Duhamel\nNotice : Passionné d’informatique et de pigOSx, fils de Sébastien. Il assure volontiers le dépannage informatique familial et teste les nouvelles applications pigOSx. Il conserve des sauvegardes avant chaque expérience informatique et a imprimé une fiche d'assistance familiale expliquant notamment comment redémarrer correctement."
     },
     {
       "id": "chloe-duhamel",
       "name": "Chloé Duhamel",
       "role": "Future documentariste, fille de Nathalie.",
-      "note": "Âge : 16 ans\nRubrique : La famille Duhamel\nNotice : Future documentariste, fille de Nathalie. Elle rassemble des témoignages et prépare un documentaire sur sa famille et le village."
+      "note": "Âge : 16 ans\nRubrique : La famille Duhamel\nNotice : Future documentariste, fille de Nathalie. Elle rassemble des témoignages et prépare un documentaire sur sa famille et le village. Elle enregistre les voix et filme les paysages avec soin ; ses proches se demandent toutefois quand elle leur fera signer le fameux formulaire d'autorisation."
     },
     {
       "id": "enzo-duhamel",
       "name": "Enzo Duhamel",
       "role": "Écolier, petit frère de Chloé.",
-      "note": "Âge : 8 ans\nRubrique : La famille Duhamel\nNotice : Écolier, petit frère de Chloé. Il pose aux adultes des questions embarrassantes lorsqu'ils racontent des histoires contradictoires."
+      "note": "Âge : 8 ans\nRubrique : La famille Duhamel\nNotice : Écolier, petit frère de Chloé. Il pose aux adultes des questions embarrassantes lorsqu'ils racontent des histoires contradictoires. Il collectionne les dessins de véhicules et aime inventer des quiz familiaux dont les adultes découvrent trop tard qu'ils sont les sujets principaux."
     },
     {
       "id": "antonio-botticelli",
       "name": "Antonio Botticelli",
       "role": "Fabricant de pâtes fraîches, glacier et épicier, La Piccola Italia.",
-      "note": "Âge : 61 ans\nRubrique : La famille Botticelli\nNotice : Fabricant de pâtes fraîches, glacier et épicier, La Piccola Italia. Installé à Caussens depuis plus de trente ans, il fait découvrir ses spécialités italiennes aux habitués."
+      "note": "Âge : 61 ans\nRubrique : La famille Botticelli\nNotice : Fabricant de pâtes fraîches, glacier et épicier, La Piccola Italia. Installé à Caussens depuis plus de trente ans, il fait découvrir ses spécialités italiennes aux habitués. Il considère le choix de la farine, des garnitures et du temps de cuisson comme un véritable savoir-faire qu'il transmet avec plaisir à ses enfants."
     },
     {
       "id": "maria-luisa-botticelli",
       "name": "Maria-Luisa Botticelli",
       "role": "Épicière et gestionnaire de l’entreprise familiale.",
-      "note": "Âge : 59 ans\nRubrique : La famille Botticelli\nNotice : Épicière et gestionnaire de l’entreprise familiale. Elle coordonne les commandes, les fournisseurs et la caisse de La Piccola Italia."
+      "note": "Âge : 59 ans\nRubrique : La famille Botticelli\nNotice : Épicière et gestionnaire de l’entreprise familiale. Elle coordonne les commandes, les fournisseurs et la caisse de La Piccola Italia. Elle prépare des commandes de produits italiens avec une organisation exemplaire et repère les articles manquants dès qu'elle observe les étagères."
     },
     {
       "id": "sofia-botticelli",
       "name": "Sofia Botticelli",
       "role": "Responsable de la communication et du développement numérique.",
-      "note": "Âge : 31 ans\nRubrique : La famille Botticelli\nNotice : Responsable de la communication et du développement numérique. Elle modernise la communication du commerce et documente les recettes familiales pour les conserver."
+      "note": "Âge : 31 ans\nRubrique : La famille Botticelli\nNotice : Responsable de la communication et du développement numérique. Elle modernise la communication du commerce et documente les recettes familiales pour les conserver. Elle photographie les produits, actualise les menus numériques et préfère une description honnête d'une recette aux prétentions des publicités trop pompeuses."
     },
     {
       "id": "matteo-botticelli",
       "name": "Matteo Botticelli",
       "role": "Glacier et créateur de parfums originaux.",
-      "note": "Âge : 26 ans\nRubrique : La famille Botticelli\nNotice : Glacier et créateur de parfums originaux. Il invente de nouveaux parfums de glace et sollicite les avis parfois contradictoires de ses parents."
+      "note": "Âge : 26 ans\nRubrique : La famille Botticelli\nNotice : Glacier et créateur de parfums originaux. Il invente de nouveaux parfums de glace et sollicite les avis parfois contradictoires de ses parents. Il tient un carnet des parfums testés avec des notes pour la texture, le goût et la température ; les clients réclament souvent de participer au jury."
     },
     {
       "id": "helmut-grunter",
       "name": "Helmut Grunter",
       "role": "Allemand originaire du nord-est de l’Italie ; profession à définir.",
-      "note": "Âge : 47 ans\nRubrique : La famille Grunter\nNotice : Allemand originaire du nord-est de l’Italie ; profession à définir. Il s'adapte aux coutumes caussensoises et explique régulièrement son étonnant parcours géographique."
+      "note": "Âge : 47 ans\nRubrique : La famille Grunter\nNotice : Allemand originaire du nord-est de l’Italie ; profession à définir. Il s'adapte aux coutumes caussensoises et explique régulièrement son étonnant parcours géographique. Il soigne particulièrement ses présentations lors des fêtes de quartier et conserve des cartes anciennes pour illustrer son histoire lorsque les voisins l'interrogent."
     },
     {
       "id": "gertrud-grunter",
       "name": "Gertrud Grunter",
       "role": "Épouse de Helmut, créatrice des lasagnes à la choucroute.",
-      "note": "Âge : 45 ans\nRubrique : La famille Grunter\nNotice : Épouse de Helmut, créatrice des lasagnes à la choucroute. Elle expérimente des recettes mêlant les traditions familiales et fait goûter ses créations aux voisins."
+      "note": "Âge : 45 ans\nRubrique : La famille Grunter\nNotice : Épouse de Helmut, créatrice des lasagnes à la choucroute. Elle expérimente des recettes mêlant les traditions familiales et fait goûter ses créations aux voisins. Sa table est devenue un petit laboratoire culinaire familial : chaque combinaison nouvelle est notée, commentée puis soumise à un vote des convives."
     },
     {
       "id": "klaus-grunter",
       "name": "Klaus Grunter",
       "role": "Collégien.",
-      "note": "Âge : 14 ans\nRubrique : La famille Grunter\nNotice : Collégien. Il fréquente le collège et explique à ses camarades les traditions culinaires inhabituelles de sa famille."
+      "note": "Âge : 14 ans\nRubrique : La famille Grunter\nNotice : Collégien. Il fréquente le collège et explique à ses camarades les traditions culinaires inhabituelles de sa famille. Il compare volontiers les expressions de ses camarades et celles de sa famille ; il a même commencé un carnet de traductions culinaires improbables."
     },
     {
       "id": "geremiah-vinci-leborgne",
       "name": "Gérémiah Vinci-Leborgne",
       "role": "Industriel.",
-      "note": "Âge : 52 ans\nRubrique : La famille Vinci-Leborgne\nNotice : Industriel. Il suit les dossiers industriels de la Présipauté et s'intéresse aux projets techniques du Centre."
+      "note": "Âge : 52 ans\nRubrique : La famille Vinci-Leborgne\nNotice : Industriel. Il suit les dossiers industriels de la Présipauté et s'intéresse aux projets techniques du Centre. Il étudie les devis, les capacités des ateliers et les délais de fabrication ; la perspective d'un prototype qui ne rentre dans aucun bâtiment l'intrigue."
     },
     {
       "id": "gwenael",
       "name": "Gwenaël Vinci-Leborgne",
       "role": "Adolescent propriétaire d’un ancien char AMX-30.",
-      "note": "Âge : 14 ans\nRubrique : La famille Vinci-Leborgne\nNotice : Adolescent propriétaire d’un ancien char AMX-30. Il présente son ancien char comme un véhicule de collection et s'intéresse à sa remise en état.\nArchive antérieure : Cité dans les archives narratives."
+      "note": "Âge : 14 ans\nRubrique : La famille Vinci-Leborgne\nNotice : Adolescent propriétaire d’un ancien char AMX-30. Il présente son ancien char comme un véhicule de collection et s'intéresse à sa remise en état. Il s'intéresse au patrimoine mécanique, conserve les notices d'époque et aime raconter les étapes de restauration aux visiteurs curieux de son véhicule.\nArchive antérieure : Cité dans les archives narratives."
     },
     {
       "id": "marcelv",
       "name": "Marcel Vopillo",
       "role": "Retraité polyvalent.",
-      "note": "Âge : 69 ans\nRubrique : Les autres habitants historiques\nNotice : Retraité polyvalent. Il propose spontanément son aide aux manifestations communales, même lorsqu'aucune tâche ne lui est confiée.\nArchive antérieure : Citée dans les archives narratives."
+      "note": "Âge : 69 ans\nRubrique : Les autres habitants historiques\nNotice : Retraité polyvalent. Il propose spontanément son aide aux manifestations communales, même lorsqu'aucune tâche ne lui est confiée. Il arrive généralement avant les organisateurs et repart après le rangement ; personne ne lui a jamais trouvé de titre officiel correspondant à toutes ses activités.\nArchive antérieure : Citée dans les archives narratives."
     },
     {
       "id": "bernard",
       "name": "Bernard Dette",
       "role": "Comptable.",
-      "note": "Âge : 55 ans\nRubrique : Les autres habitants historiques\nNotice : Comptable. Il tient les comptes avec une prudence extrême et demande des justificatifs jusque pour un café.\nArchive antérieure : Cité dans les archives narratives."
+      "note": "Âge : 55 ans\nRubrique : Les autres habitants historiques\nNotice : Comptable. Il tient les comptes avec une prudence extrême et demande des justificatifs jusque pour un café. Il présente ses bilans en distinguant dépenses nécessaires, dépenses de prestige et dépenses dont l'objet restera probablement mystérieux.\nArchive antérieure : Cité dans les archives narratives."
     },
     {
       "id": "germain",
       "name": "Germain Bique",
       "role": "Agriculteur et éleveur de chèvres.",
-      "note": "Âge : 61 ans\nRubrique : Les autres habitants historiques\nNotice : Agriculteur et éleveur de chèvres. Il surveille attentivement ses chèvres et participe aux conversations agricoles du village.\nArchive antérieure : Cité dans les archives narratives."
+      "note": "Âge : 61 ans\nRubrique : Les autres habitants historiques\nNotice : Agriculteur et éleveur de chèvres. Il surveille attentivement ses chèvres et participe aux conversations agricoles du village. Il connaît les habitudes de chaque animal et préfère vérifier directement l'état d'une clôture plutôt que faire confiance à un long rapport administratif.\nArchive antérieure : Cité dans les archives narratives."
     },
     {
       "id": "berangere",
       "name": "Bérangère Lamoule",
       "role": "Employée administrative.",
-      "note": "Âge : 48 ans\nRubrique : Les autres habitants historiques\nNotice : Employée administrative. Elle connaît les formulaires de la Présipauté et sait à quel bureau transmettre les demandes.\nArchive antérieure : Citée dans les archives narratives."
+      "note": "Âge : 48 ans\nRubrique : Les autres habitants historiques\nNotice : Employée administrative. Elle connaît les formulaires de la Présipauté et sait à quel bureau transmettre les demandes. Elle dispose d'un répertoire très pratique des bureaux, horaires et signatures nécessaires ; certains citoyens la consultent avant de remplir leur premier formulaire.\nArchive antérieure : Citée dans les archives narratives."
     },
     {
       "id": "raymonde",
       "name": "Raymonde Lefort",
       "role": "Retraitée.",
-      "note": "Âge : 76 ans\nRubrique : Les autres habitants historiques\nNotice : Retraitée. Elle connaît les anciennes familles du village et partage volontiers ses souvenirs avec les nouvelles générations.\nArchive antérieure : Citée dans les archives narratives."
+      "note": "Âge : 76 ans\nRubrique : Les autres habitants historiques\nNotice : Retraitée. Elle connaît les anciennes familles du village et partage volontiers ses souvenirs avec les nouvelles générations. Elle garde des albums de photographies annotés et sait à quelle occasion chaque génération du village a posé devant les bâtiments officiels.\nArchive antérieure : Citée dans les archives narratives."
     },
     {
       "id": "momo",
       "name": "Momo Bercier",
       "role": "Commerçant.",
-      "note": "Âge : 53 ans\nRubrique : Les autres habitants historiques\nNotice : Commerçant. Il accueille ses clients avec familiarité et suit l'actualité de la Présipauté depuis son comptoir.\nArchive antérieure : Cité dans les archives narratives."
+      "note": "Âge : 53 ans\nRubrique : Les autres habitants historiques\nNotice : Commerçant. Il accueille ses clients avec familiarité et suit l'actualité de la Présipauté depuis son comptoir. Il tient à recevoir ses habitués sans précipitation et complète souvent les informations de la presse locale par les observations faites autour de son comptoir.\nArchive antérieure : Cité dans les archives narratives."
     },
     {
       "id": "marcels",
       "name": "Marcel Siracuze",
       "role": "Ancien artisan.",
-      "note": "Âge : 67 ans\nRubrique : Les autres habitants historiques\nNotice : Ancien artisan. Il conserve ses anciens outils et propose encore des réparations aux personnes qui le sollicitent.\nArchive antérieure : Cité dans les archives narratives."
+      "note": "Âge : 67 ans\nRubrique : Les autres habitants historiques\nNotice : Ancien artisan. Il conserve ses anciens outils et propose encore des réparations aux personnes qui le sollicitent. Il classe ses outils par usage plutôt que par âge et prend toujours soin d'expliquer aux jeunes visiteurs à quoi servaient les instruments les moins connus.\nArchive antérieure : Cité dans les archives narratives."
     },
     {
       "id": "jeanfifi",
       "name": "Jean-Fifi Delatruie",
       "role": "Éleveur porcin.",
-      "note": "Âge : 42 ans\nRubrique : Les autres habitants historiques\nNotice : Éleveur porcin. Il observe les habitudes de son élevage et échange régulièrement avec les spécialistes porcins du Centre.\nArchive antérieure : Cité dans les archives narratives."
+      "note": "Âge : 42 ans\nRubrique : Les autres habitants historiques\nNotice : Éleveur porcin. Il observe les habitudes de son élevage et échange régulièrement avec les spécialistes porcins du Centre. Il tient des notes détaillées sur le comportement de ses animaux et examine avec curiosité les propositions scientifiques lorsqu'elles concernent leur bien-être.\nArchive antérieure : Cité dans les archives narratives."
     },
     {
       "id": "achille-tirebouchard",
       "name": "Achille Tirebouchard",
       "role": "Collectionneur de tickets du Présimarché ; a créé une banque de bonbons dont Léonie refuse les chèques.",
-      "note": "Âge : 5 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Collectionneur de tickets du Présimarché ; a créé une banque de bonbons dont Léonie refuse les chèques. Il classe ses recettes en bonbons par date et demande un relevé de compte à chaque récréation."
+      "note": "Âge : 5 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Collectionneur de tickets du Présimarché ; a créé une banque de bonbons dont Léonie refuse les chèques. Il classe ses recettes en bonbons par date et demande un relevé de compte à chaque récréation. Sa caisse en carton porte un panneau « banque nationale ». Le taux d'intérêt est calculé en réglisse, selon l'état de sa réserve personnelle."
     },
     {
       "id": "petronille-greluchon",
       "name": "Pétronille Greluchon",
       "role": "Présidente autoproclamée de sa classe ; a nommé son doudou ministre du Sommeil.",
-      "note": "Âge : 7 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Présidente autoproclamée de sa classe ; a nommé son doudou ministre du Sommeil. Elle tient son conseil des ministres dans un coin de la salle pendant le temps calme."
+      "note": "Âge : 7 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Présidente autoproclamée de sa classe ; a nommé son doudou ministre du Sommeil. Elle tient son conseil des ministres dans un coin de la salle pendant le temps calme. Elle a prévu un discours d'investiture pour toutes les poupées, mais elle devient inflexible dès qu'un camarade veut changer la couleur du conseil des ministres."
     },
     {
       "id": "nino-bouchicourt",
       "name": "Nino Bouchicourt",
       "role": "Interprète officiel des pigeons de Caussens. Toutes ses traductions commencent par « Roucoule ».",
-      "note": "Âge : 9 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Interprète officiel des pigeons de Caussens. Toutes ses traductions commencent par « Roucoule ». Il écoute sérieusement les pigeons du square avant de présenter ses traductions à ses camarades."
+      "note": "Âge : 9 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Interprète officiel des pigeons de Caussens. Toutes ses traductions commencent par « Roucoule ». Il écoute sérieusement les pigeons du square avant de présenter ses traductions à ses camarades. Il dessine les mouvements des pigeons et prépare un dictionnaire illustré où les traductions des roucoulements occupent plusieurs catégories très sérieuses."
     },
     {
       "id": "agathe-petrinelle",
       "name": "Agathe Pétrinelle",
       "role": "Rédactrice de La Dépêche de la récréation ; annonce les chutes de gomme comme des catastrophes nationales.",
-      "note": "Âge : 12 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Rédactrice de La Dépêche de la récréation ; annonce les chutes de gomme comme des catastrophes nationales. Elle tient un carnet de nouvelles dont les grands titres sont décidés au moment du goûter."
+      "note": "Âge : 12 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Rédactrice de La Dépêche de la récréation ; annonce les chutes de gomme comme des catastrophes nationales. Elle tient un carnet de nouvelles dont les grands titres sont décidés au moment du goûter. Son journal est plié à la main et distribué à la récréation. La rubrique sportive repose surtout sur les performances de ses camarades à la marelle."
     },
     {
       "id": "timothe-branquefeuille",
       "name": "Timothé Branquefeuille",
       "role": "Cartographe des flaques d’eau ; demande à la Zone 32 de reconnaître officiellement le lac du parking.",
-      "note": "Âge : 13 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Cartographe des flaques d’eau ; demande à la Zone 32 de reconnaître officiellement le lac du parking. Il mesure ses flaques après chaque pluie et leur attribue des noms de grandes mers."
+      "note": "Âge : 13 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Cartographe des flaques d’eau ; demande à la Zone 32 de reconnaître officiellement le lac du parking. Il mesure ses flaques après chaque pluie et leur attribue des noms de grandes mers. Il apporte des relevés minutieux à la moindre averse et utilise des petits drapeaux pour signaler les territoires nouvellement immergés."
     },
     {
       "id": "ophelie-clapisson",
       "name": "Ophélie Clapisson",
       "role": "Vidéaste scolaire qui sous-titre les conversations des adultes par « propos incompréhensibles ».",
-      "note": "Âge : 16 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Vidéaste scolaire qui sous-titre les conversations des adultes par « propos incompréhensibles ». Elle prépare ses reportages avec un petit carnet et interroge volontiers les habitués du marché."
+      "note": "Âge : 16 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Vidéaste scolaire qui sous-titre les conversations des adultes par « propos incompréhensibles ». Elle prépare ses reportages avec un petit carnet et interroge volontiers les habitués du marché. Elle confectionne ses propres cartons de générique et choisit les musiques de ses reportages selon la gravité apparente des événements qu'elle filme."
     },
     {
       "id": "malo-pousse-caddie",
       "name": "Malo Pousse-Caddie",
       "role": "Stagiaire au Présimarché ; a constitué une équipe nationale de rangement des chariots.",
-      "note": "Âge : 17 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Stagiaire au Présimarché ; a constitué une équipe nationale de rangement des chariots. Il considère le rangement des chariots comme une discipline sportive qui mérite son propre championnat."
+      "note": "Âge : 17 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Stagiaire au Présimarché ; a constitué une équipe nationale de rangement des chariots. Il considère le rangement des chariots comme une discipline sportive qui mérite son propre championnat. Il a imaginé un classement des alignements les plus rectilignes et un trophée de la roue la plus silencieuse remis en fin de semaine."
     },
     {
       "id": "celestin-rapiecot",
@@ -632,7 +632,7 @@
       "id": "ambre-friselune",
       "name": "Ambre Friselune",
       "role": "Influenceuse du vide : filme les événements qui n’ont pas lieu et publie des comptes rendus enthousiastes.",
-      "note": "Âge : 20 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Influenceuse du vide : filme les événements qui n’ont pas lieu et publie des comptes rendus enthousiastes. Elle annonce ses directs avec beaucoup de sérieux, même quand aucun événement n'est prévu."
+      "note": "Âge : 20 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Influenceuse du vide : filme les événements qui n’ont pas lieu et publie des comptes rendus enthousiastes. Elle annonce ses directs avec beaucoup de sérieux, même quand aucun événement n'est prévu. Ses abonnés attendent souvent pendant plusieurs minutes l'événement annoncé ; elle considère les commentaires sur cette attente comme un formidable succès éditorial."
     },
     {
       "id": "lison-farfouillette",
@@ -644,13 +644,13 @@
       "id": "marcelin-roudoudou",
       "name": "Marcelin Roudoudou",
       "role": "Boulanger opposé aux trous dans le pain ; vend des baguettes pleines et facture la mie au mètre.",
-      "note": "Âge : 33 ans\nRubrique : Commerces et métiers improbables\nNotice : Boulanger opposé aux trous dans le pain ; vend des baguettes pleines et facture la mie au mètre. Il propose des démonstrations de mie à ses clients et refuse les débats sur les alvéoles."
+      "note": "Âge : 33 ans\nRubrique : Commerces et métiers improbables\nNotice : Boulanger opposé aux trous dans le pain ; vend des baguettes pleines et facture la mie au mètre. Il propose des démonstrations de mie à ses clients et refuse les débats sur les alvéoles. Il a fabriqué une règle spéciale de mesure de la mie et refuse d'admettre qu'un croûton particulièrement aéré puisse constituer une unité vendable."
     },
     {
       "id": "edwige-biscornu",
       "name": "Edwige Biscornu",
       "role": "Couturière de la Présipauté ; fabrique des uniformes réversibles pour les changements de gouvernement.",
-      "note": "Âge : 44 ans\nRubrique : Commerces et métiers improbables\nNotice : Couturière de la Présipauté ; fabrique des uniformes réversibles pour les changements de gouvernement. Elle garde des uniformes de réserve pour les ministres qui changent brusquement de fonction."
+      "note": "Âge : 44 ans\nRubrique : Commerces et métiers improbables\nNotice : Couturière de la Présipauté ; fabrique des uniformes réversibles pour les changements de gouvernement. Elle garde des uniformes de réserve pour les ministres qui changent brusquement de fonction. Elle a adopté une méthode de rangement qui distingue les décorations officielles par fonction et non par ministre, au grand soulagement du magasinier."
     },
     {
       "id": "fabrice-carbolet",
@@ -668,13 +668,13 @@
       "id": "bruno-trebuchet",
       "name": "Bruno Trébuchet",
       "role": "Déménageur méticuleux ; visite les maisons vides pour vérifier qu’il ne reste rien à déménager.",
-      "note": "Âge : 42 ans\nRubrique : Commerces et métiers improbables\nNotice : Déménageur méticuleux ; visite les maisons vides pour vérifier qu’il ne reste rien à déménager. Il établit pour les futurs déménagements des listes de pièces à vérifier encore vides."
+      "note": "Âge : 42 ans\nRubrique : Commerces et métiers improbables\nNotice : Déménageur méticuleux ; visite les maisons vides pour vérifier qu’il ne reste rien à déménager. Il établit pour les futurs déménagements des listes de pièces à vérifier encore vides. Il utilise un formulaire attestant qu'une pièce vide ne contient plus aucun meuble ; la dernière question porte sur la présence éventuelle d'une autre pièce vide."
     },
     {
       "id": "nathanael-tirelire",
       "name": "Nathanaël Tirelire",
       "role": "Comptable d’Energipoue ; prépare un bilan séparé pour chaque multiprise.",
-      "note": "Âge : 31 ans\nRubrique : Commerces et métiers improbables\nNotice : Comptable d’Energipoue ; prépare un bilan séparé pour chaque multiprise. Il réclame aux utilisateurs d'Energipoue un relevé des appareils branchés sur leurs multiprises."
+      "note": "Âge : 31 ans\nRubrique : Commerces et métiers improbables\nNotice : Comptable d’Energipoue ; prépare un bilan séparé pour chaque multiprise. Il réclame aux utilisateurs d'Energipoue un relevé des appareils branchés sur leurs multiprises. Ses tableaux de bord comportent une colonne consacrée aux prises inutilisées : il tient absolument à ce que leur inactivité apparaisse dans les comptes."
     },
     {
       "id": "fatou-bricabrac",
@@ -686,37 +686,37 @@
       "id": "auguste-degringolo",
       "name": "Auguste Dégringolo",
       "role": "Réparateur d’échelles ; dispose exclusivement d’escabeaux d’exposition et refuse de monter dessus.",
-      "note": "Âge : 60 ans\nRubrique : Commerces et métiers improbables\nNotice : Réparateur d’échelles ; dispose exclusivement d’escabeaux d’exposition et refuse de monter dessus. Il conseille ses clients depuis le sol et confie les démonstrations en hauteur à ses collègues."
+      "note": "Âge : 60 ans\nRubrique : Commerces et métiers improbables\nNotice : Réparateur d’échelles ; dispose exclusivement d’escabeaux d’exposition et refuse de monter dessus. Il conseille ses clients depuis le sol et confie les démonstrations en hauteur à ses collègues. Il juge la qualité d'un échelon à sa finition et refuse catégoriquement les démonstrations commerciales qu'un client lui propose au deuxième étage."
     },
     {
       "id": "mireille-floconnet",
       "name": "Mireille Floconnet",
       "role": "Commerciale chez Pigloo ; propose une gamme de glaçons tièdes destinée aux personnes frileuses.",
-      "note": "Âge : 45 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Commerciale chez Pigloo ; propose une gamme de glaçons tièdes destinée aux personnes frileuses. Elle organise des dégustations destinées à déterminer la température idéale du glaçon sans frisson."
+      "note": "Âge : 45 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Commerciale chez Pigloo ; propose une gamme de glaçons tièdes destinée aux personnes frileuses. Elle organise des dégustations destinées à déterminer la température idéale du glaçon sans frisson. Elle présente ses glaçons dans des verres parfaitement identiques et prépare des questionnaires de satisfaction sur la sensation de froid ressentie par les clients."
     },
     {
       "id": "lucette-tourniboule",
       "name": "Lucette Tourniboule",
       "role": "Fleuriste et décoratrice ; prépare des bouquets de condoléances aux candidats malheureux du loto.",
-      "note": "Âge : 56 ans\nRubrique : Commerces et métiers improbables\nNotice : Fleuriste et décoratrice ; prépare des bouquets de condoléances aux candidats malheureux du loto. Elle prépare ses bouquets à l'avance en fonction du nombre de perdants attendus aux tirages."
+      "note": "Âge : 56 ans\nRubrique : Commerces et métiers improbables\nNotice : Fleuriste et décoratrice ; prépare des bouquets de condoléances aux candidats malheureux du loto. Elle prépare ses bouquets à l'avance en fonction du nombre de perdants attendus aux tirages. Son catalogue distingue les bouquets pour un numéro manqué, une grille mal cochée et la déception particulière d'un panier garni resté sur l'estrade."
     },
     {
       "id": "anatole-doubletampon",
       "name": "Anatole Doubletampon",
       "role": "Chef du bureau des Cachets ; exige un tampon préalable avant de pouvoir tamponner un document.",
-      "note": "Âge : 59 ans\nRubrique : Administration et grandes institutions\nNotice : Chef du bureau des Cachets ; exige un tampon préalable avant de pouvoir tamponner un document. Il conserve un registre des empreintes de cachet qui font l'objet d'un contrôle supplémentaire."
+      "note": "Âge : 59 ans\nRubrique : Administration et grandes institutions\nNotice : Chef du bureau des Cachets ; exige un tampon préalable avant de pouvoir tamponner un document. Il conserve un registre des empreintes de cachet qui font l'objet d'un contrôle supplémentaire. Son bureau dispose d'un placard réservé aux tampons homologués. Les demandes de création d'un nouveau cachet sont elles-mêmes soumises à un cachet."
     },
     {
       "id": "beatrice-cacheplan",
       "name": "Béatrice Cacheplan",
       "role": "Responsable des archives présidentielles ; conserve les plans dans un classeur intitulé « Où est le plan ? ».",
-      "note": "Âge : 48 ans\nRubrique : Administration et grandes institutions\nNotice : Responsable des archives présidentielles ; conserve les plans dans un classeur intitulé « Où est le plan ? ». Elle demande à ses collègues de déclarer les documents retrouvés avant de les reclasser."
+      "note": "Âge : 48 ans\nRubrique : Administration et grandes institutions\nNotice : Responsable des archives présidentielles ; conserve les plans dans un classeur intitulé « Où est le plan ? ». Elle demande à ses collègues de déclarer les documents retrouvés avant de les reclasser. Elle classe les dossiers perdus à part, avec des fiches de recherche si détaillées que retrouver une archive peut nécessiter la recherche d'une autre archive."
     },
     {
       "id": "jeremie-pouctardin",
       "name": "Jérémie Pouctardin",
       "role": "Agent de gestion des files d’attente ; distribue des tickets pour demander un ticket.",
-      "note": "Âge : 29 ans\nRubrique : Administration et grandes institutions\nNotice : Agent de gestion des files d’attente ; distribue des tickets pour demander un ticket. Il examine les tickets avec attention et remet des numéros provisoires aux personnes sans numéro."
+      "note": "Âge : 29 ans\nRubrique : Administration et grandes institutions\nNotice : Agent de gestion des files d’attente ; distribue des tickets pour demander un ticket. Il examine les tickets avec attention et remet des numéros provisoires aux personnes sans numéro. Il propose une file d'attente aux personnes qui demandent pourquoi elles attendent ; les tickets portant le numéro zéro sont réservés aux cas exceptionnels."
     },
     {
       "id": "clotilde-quatrefiche",
@@ -728,19 +728,19 @@
       "id": "aicha-gardepluie",
       "name": "Aïcha Gardepluie",
       "role": "Médiatrice administrative ; arbitre les réclamations contradictoires de Geneviève Sacagé.",
-      "note": "Âge : 36 ans\nRubrique : Administration et grandes institutions\nNotice : Médiatrice administrative ; arbitre les réclamations contradictoires de Geneviève Sacagé. Elle arbitre les disputes au guichet et conserve une liste des réclamations mutuellement incompatibles."
+      "note": "Âge : 36 ans\nRubrique : Administration et grandes institutions\nNotice : Médiatrice administrative ; arbitre les réclamations contradictoires de Geneviève Sacagé. Elle arbitre les disputes au guichet et conserve une liste des réclamations mutuellement incompatibles. Elle prépare une synthèse impartiale des conflits et refuse qu'une réclamation soit déclarée prioritaire simplement parce qu'elle est rédigée en gros caractères."
     },
     {
       "id": "sebastien-plissardo",
       "name": "Sébastien Plissardo",
       "role": "Officier responsable de la sécurité nautique du porte-avions présipautaire sans mer.",
-      "note": "Âge : 46 ans\nRubrique : Administration et grandes institutions\nNotice : Officier responsable de la sécurité nautique du porte-avions présipautaire sans mer. Il vérifie chaque matin les équipements nautiques sur un parking et tient son journal de bord."
+      "note": "Âge : 46 ans\nRubrique : Administration et grandes institutions\nNotice : Officier responsable de la sécurité nautique du porte-avions présipautaire sans mer. Il vérifie chaque matin les équipements nautiques sur un parking et tient son journal de bord. Il a prévu des exercices de prise de quai sur des emplacements de stationnement et signale officiellement toute flaque susceptible de modifier son périmètre."
     },
     {
       "id": "odette-plumeau",
       "name": "Odette Plumeau",
       "role": "Maîtresse du protocole ; entraîne les délégations à se taire exactement au bon moment.",
-      "note": "Âge : 73 ans\nRubrique : Administration et grandes institutions\nNotice : Maîtresse du protocole ; entraîne les délégations à se taire exactement au bon moment. Elle répète les saluts et les silences réglementaires avec les délégations étrangères."
+      "note": "Âge : 73 ans\nRubrique : Administration et grandes institutions\nNotice : Maîtresse du protocole ; entraîne les délégations à se taire exactement au bon moment. Elle répète les saluts et les silences réglementaires avec les délégations étrangères. Elle possède un chronomètre cérémoniel pour les moments de silence et un petit classeur précisant dans quelle direction chaque délégation doit regarder."
     },
     {
       "id": "marius-girouline",
@@ -752,13 +752,13 @@
       "id": "romain-virepoche",
       "name": "Romain Virepoche",
       "role": "Douanier bénévole ; soumet les pigeons migrateurs à une déclaration de passage en transit.",
-      "note": "Âge : 35 ans\nRubrique : Administration et grandes institutions\nNotice : Douanier bénévole ; soumet les pigeons migrateurs à une déclaration de passage en transit. Il observe les oiseaux migrateurs du village et note leurs passages dans un carnet douanier."
+      "note": "Âge : 35 ans\nRubrique : Administration et grandes institutions\nNotice : Douanier bénévole ; soumet les pigeons migrateurs à une déclaration de passage en transit. Il observe les oiseaux migrateurs du village et note leurs passages dans un carnet douanier. Il prépare un dossier de passage pour les oiseaux observés plusieurs fois dans la saison ; le tampon de retour représente un pigeon tourné dans l'autre sens."
     },
     {
       "id": "micheline-clapet",
       "name": "Micheline Clapet",
       "role": "Présidente de la commission des réunions ; rédige des procès-verbaux de séances annulées.",
-      "note": "Âge : 61 ans\nRubrique : Administration et grandes institutions\nNotice : Présidente de la commission des réunions ; rédige des procès-verbaux de séances annulées. Elle rédige des procès-verbaux si précis que les réunions annulées prennent une demi-journée de travail."
+      "note": "Âge : 61 ans\nRubrique : Administration et grandes institutions\nNotice : Présidente de la commission des réunions ; rédige des procès-verbaux de séances annulées. Elle rédige des procès-verbaux si précis que les réunions annulées prennent une demi-journée de travail. Elle établit même la liste des personnes qui auraient été absentes si la séance avait effectivement eu lieu, puis sollicite leur validation par courrier."
     },
     {
       "id": "dr-solange-fulgurette",
@@ -776,25 +776,25 @@
       "id": "pr-basile-motelet",
       "name": "Pr Basile Motelet",
       "role": "Inventeur d’un détecteur de fatigue des appareils ; son prototype exige trois pauses par jour.",
-      "note": "Âge : 66 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Inventeur d’un détecteur de fatigue des appareils ; son prototype exige trois pauses par jour. Il inscrit lui-même les heures de repos de ses appareils dans son calendrier expérimental."
+      "note": "Âge : 66 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Inventeur d’un détecteur de fatigue des appareils ; son prototype exige trois pauses par jour. Il inscrit lui-même les heures de repos de ses appareils dans son calendrier expérimental. Il a imaginé une fiche de reprise d'activité pour les machines qui se réveillent d'une sieste et refuse de déclarer un prototype fonctionnel sans bilan de repos."
     },
     {
       "id": "yanis-tictaquard",
       "name": "Yanis Tictaquard",
       "role": "Stagiaire CRPN ; tente de dater les secondes manquantes dans le dossier du petit Lucien.",
-      "note": "Âge : 24 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Stagiaire CRPN ; tente de dater les secondes manquantes dans le dossier du petit Lucien. Il conserve des horloges de différentes époques afin de poursuivre ses recherches sur Lucien."
+      "note": "Âge : 24 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Stagiaire CRPN ; tente de dater les secondes manquantes dans le dossier du petit Lucien. Il conserve des horloges de différentes époques afin de poursuivre ses recherches sur Lucien. Il dispose des anciennes photographies scolaires à côté de ses relevés et refuse de conclure avant d'avoir expliqué la moindre anomalie de calendrier."
     },
     {
       "id": "noemie-parapluquet",
       "name": "Noémie Parapluquet",
       "role": "Astrophotographe ; photographie les nuages suspects et leur demande de ne plus bouger.",
-      "note": "Âge : 38 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Astrophotographe ; photographie les nuages suspects et leur demande de ne plus bouger. Elle rapporte ses clichés au Centre et compare la forme des nuages aux relevés précédents."
+      "note": "Âge : 38 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Astrophotographe ; photographie les nuages suspects et leur demande de ne plus bouger. Elle rapporte ses clichés au Centre et compare la forme des nuages aux relevés précédents. Elle compare ses photographies avec les cartes météorologiques et tient à distinguer nettement les formes réellement observées des interprétations des témoins."
     },
     {
       "id": "nestor-grondeloup",
       "name": "Nestor Grondeloup",
       "role": "Ancien concierge de la Zone 32 ; son vieux badge ouvre trois portes qui n’existent sur aucun plan.",
-      "note": "Âge : 81 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Ancien concierge de la Zone 32 ; son vieux badge ouvre trois portes qui n’existent sur aucun plan. Il garde en permanence ses trousseaux et explique que certains couloirs refusent les visiteurs."
+      "note": "Âge : 81 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Ancien concierge de la Zone 32 ; son vieux badge ouvre trois portes qui n’existent sur aucun plan. Il garde en permanence ses trousseaux et explique que certains couloirs refusent les visiteurs. Il dessine ses anciens itinéraires d'entretien sur des feuilles quadrillées ; il assure reconnaître les couloirs à l'écho produit par ses pas."
     },
     {
       "id": "svetlana-cordonou",
@@ -806,19 +806,19 @@
       "id": "nadege-patrouillette",
       "name": "Nadège Patrouillette",
       "role": "Archiviste des transmissions étranges ; reçoit une sonnerie chaque nuit sans téléphone ni expéditeur.",
-      "note": "Âge : 34 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Archiviste des transmissions étranges ; reçoit une sonnerie chaque nuit sans téléphone ni expéditeur. Elle note chaque sonnerie nocturne dans un registre qu'elle apporte au Centre le matin."
+      "note": "Âge : 34 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Archiviste des transmissions étranges ; reçoit une sonnerie chaque nuit sans téléphone ni expéditeur. Elle note chaque sonnerie nocturne dans un registre qu'elle apporte au Centre le matin. Elle consigne l'heure et la durée de chaque anomalie dans un carnet coté. Ses collègues n'arrivent pas à déterminer si la sonnerie appartient à un système connu."
     },
     {
       "id": "emile-ploucquet",
       "name": "Émile Ploucquet",
       "role": "Ancien technicien radar ; affirme que les OVNI refusent le canal 3 pour des raisons personnelles.",
-      "note": "Âge : 75 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Ancien technicien radar ; affirme que les OVNI refusent le canal 3 pour des raisons personnelles. Il consigne les anomalies de réception et conserve les vieilles cartes du ciel."
+      "note": "Âge : 75 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Ancien technicien radar ; affirme que les OVNI refusent le canal 3 pour des raisons personnelles. Il consigne les anomalies de réception et conserve les vieilles cartes du ciel. Il conserve un jeu d'anciens relevés annotés et refuse d'écarter une réception étrange avant d'avoir vérifié toutes les causes ordinaires possibles."
     },
     {
       "id": "chimene-houppelande",
       "name": "Chimène Houppelande",
       "role": "Biologiste spécialiste du chant choral porcin ; recrute des ténors pour l’hymne présipautaire.",
-      "note": "Âge : 53 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Biologiste spécialiste du chant choral porcin ; recrute des ténors pour l’hymne présipautaire. Elle auditionne les cochons séparément avant de constituer les pupitres de son chœur."
+      "note": "Âge : 53 ans\nRubrique : Zone 32 et Centre de recherche : nouveaux agents\nNotice : Biologiste spécialiste du chant choral porcin ; recrute des ténors pour l’hymne présipautaire. Elle auditionne les cochons séparément avant de constituer les pupitres de son chœur. Les répétitions du chœur comportent une séance de repos et un relevé des vocalises. Elle ne juge jamais un chanteur porcin d'après son seul grognement."
     },
     {
       "id": "eulalie-bouteficelle",
@@ -830,7 +830,7 @@
       "id": "armand-clapotisse",
       "name": "Armand Clapotisse",
       "role": "Ancien maître-nageur ; surveille les baignades imaginaires autour du porte-avions sans mer.",
-      "note": "Âge : 88 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Ancien maître-nageur ; surveille les baignades imaginaires autour du porte-avions sans mer. Il entretient un tableau des baignades du porte-avions malgré l'absence permanente de littoral."
+      "note": "Âge : 88 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Ancien maître-nageur ; surveille les baignades imaginaires autour du porte-avions sans mer. Il entretient un tableau des baignades du porte-avions malgré l'absence permanente de littoral. Sa cabane de surveillance contient un drapeau qui n'a servi qu'à indiquer la direction du vent ; il le consulte pourtant avec un professionnalisme intact."
     },
     {
       "id": "zelie-mirabelle",
@@ -842,25 +842,25 @@
       "id": "felicien-fricandeau",
       "name": "Félicien Fricandeau",
       "role": "Retraité collectionneur ; compose des avis de décès pour les appareils électroménagers irréparables.",
-      "note": "Âge : 79 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Retraité collectionneur ; compose des avis de décès pour les appareils électroménagers irréparables. Il classe les avis de décès de ses appareils par date d'achat plutôt que par marque."
+      "note": "Âge : 79 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Retraité collectionneur ; compose des avis de décès pour les appareils électroménagers irréparables. Il classe les avis de décès de ses appareils par date d'achat plutôt que par marque. Il a commencé un petit musée des objets ménagers réformés, avec des étiquettes rappelant leur date de service et la dernière panne avant leur retraite."
     },
     {
       "id": "therese-glinglin",
       "name": "Thérèse Glinglin",
       "role": "Passionnée de fêtes ; réclame une nouvelle date de Saint-Thérèse chaque semaine pour inviter ses amis.",
-      "note": "Âge : 69 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Passionnée de fêtes ; réclame une nouvelle date de Saint-Thérèse chaque semaine pour inviter ses amis. Elle entretient son carnet d'invitations et prépare des menus pour chaque nouvelle date de fête."
+      "note": "Âge : 69 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Passionnée de fêtes ; réclame une nouvelle date de Saint-Thérèse chaque semaine pour inviter ses amis. Elle entretient son carnet d'invitations et prépare des menus pour chaque nouvelle date de fête. Elle conserve un stock de cartes d'invitation sans date afin de pouvoir les adapter aux différentes fêtes que son calendrier personnel lui inspire."
     },
     {
       "id": "mounir-tartinou",
       "name": "Mounir Tartinou",
       "role": "Collectionneur de tartines remarquables ; croit avoir identifié le Président dans une tranche de pain grillée.",
-      "note": "Âge : 32 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Collectionneur de tartines remarquables ; croit avoir identifié le Président dans une tranche de pain grillée. Il photographie les tartines jugées remarquables avant de les ranger dans ses albums."
+      "note": "Âge : 32 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Collectionneur de tartines remarquables ; croit avoir identifié le Président dans une tranche de pain grillée. Il photographie les tartines jugées remarquables avant de les ranger dans ses albums. Il présente ses photographies dans des cadres et prépare une exposition consacrée aux motifs que les aliments grillés semblent avoir dessinés par hasard."
     },
     {
       "id": "yolande-petitpas",
       "name": "Yolande Petitpas",
       "role": "Professeure de danse ; enseigne le tango aux partenaires imaginaires et facture uniquement les présences.",
-      "note": "Âge : 64 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Professeure de danse ; enseigne le tango aux partenaires imaginaires et facture uniquement les présences. Elle prépare ses cours avec le même soin, que les partenaires soient présents ou non."
+      "note": "Âge : 64 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Professeure de danse ; enseigne le tango aux partenaires imaginaires et facture uniquement les présences. Elle prépare ses cours avec le même soin, que les partenaires soient présents ou non. Elle fait ses démonstrations face à un porte-manteau soigneusement disposé sur le parquet et estime qu'un partenaire silencieux peut être un excellent élève."
     },
     {
       "id": "gaspard-monoclu",
@@ -878,19 +878,19 @@
       "id": "octavie-poudrelot",
       "name": "Octavie Poudrelot",
       "role": "Doyenne déclarée ; a survécu à six comités des fêtes et refuse de reconnaître le titre de retraitée.",
-      "note": "Âge : 101 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Doyenne déclarée ; a survécu à six comités des fêtes et refuse de reconnaître le titre de retraitée. Elle se présente volontiers aux fêtes et refuse de céder sa place au premier rang."
+      "note": "Âge : 101 ans\nRubrique : Vie du village : du bar d’en haut aux centenaires\nNotice : Doyenne déclarée ; a survécu à six comités des fêtes et refuse de reconnaître le titre de retraitée. Elle se présente volontiers aux fêtes et refuse de céder sa place au premier rang. Elle connaît par cœur les horaires des anciennes fêtes du village et dispose d'un siège réservé aux délibérations sur les changements de programme."
     },
     {
       "id": "lapluche",
       "name": "La mère Lapluche",
       "role": "Figure de Caussens liée aux rencontres extraterrestres et aux produits improbables.",
-      "note": "Âge : 94 ans\nRubrique : Les habitants historiques retrouvés dans pigZone32\nNotice : Figure de Caussens liée aux rencontres extraterrestres et aux produits improbables. Elle est citée dans de nombreuses histoires concernant les visiteurs inattendus et les produits mystérieux.\nArchive antérieure : Liée aux histoires de rencontres extraterrestres et de produits improbables."
+      "note": "Âge : 94 ans\nRubrique : Les habitants historiques retrouvés dans pigZone32\nNotice : Figure de Caussens liée aux rencontres extraterrestres et aux produits improbables. Elle est citée dans de nombreuses histoires concernant les visiteurs inattendus et les produits mystérieux. On la sollicite dès qu'un objet étrange arrive dans les archives ; elle préfère recueillir les témoignages avant de laisser les spécialistes élaborer leur théorie.\nArchive antérieure : Liée aux histoires de rencontres extraterrestres et de produits improbables."
     },
     {
       "id": "blanche",
       "name": "Blanche Démoreange",
       "role": "Figure historique ; son couvre-œuf est entré dans la légende de la Zone 32.",
-      "note": "Âge : 87 ans\nRubrique : Les habitants historiques retrouvés dans pigZone32\nNotice : Figure historique ; son couvre-œuf est entré dans la légende de la Zone 32. Son couvre-œuf, notamment associé à l'affaire de l'objet invisible, est devenu une pièce des archives du Centre.\nArchive antérieure : Son couvre-œuf est entré dans la légende de la Zone 32."
+      "note": "Âge : 87 ans\nRubrique : Les habitants historiques retrouvés dans pigZone32\nNotice : Figure historique ; son couvre-œuf est entré dans la légende de la Zone 32. Son couvre-œuf, notamment associé à l'affaire de l'objet invisible, est devenu une pièce des archives du Centre. Les anciens se réfèrent à cet objet pour raconter les débuts de la grande collection de curiosités de Caussens ; sa fiche reste associée à ces archives.\nArchive antérieure : Son couvre-œuf est entré dans la légende de la Zone 32."
     },
     {
       "id": "leon-patinard",
@@ -908,7 +908,7 @@
       "id": "frederic-pied-de-porte",
       "name": "Frédéric Pied-de-Porte",
       "role": "Responsable national de l’ouverture des portes ; en délègue systématiquement la fermeture à Igor.",
-      "note": "Âge : 43 ans\nRubrique : Les services publics de l’absurde\nNotice : Responsable national de l’ouverture des portes ; en délègue systématiquement la fermeture à Igor. Il travaille en liaison étroite avec Igor pour l'ouverture réglementaire des locaux officiels."
+      "note": "Âge : 43 ans\nRubrique : Les services publics de l’absurde\nNotice : Responsable national de l’ouverture des portes ; en délègue systématiquement la fermeture à Igor. Il travaille en liaison étroite avec Igor pour l'ouverture réglementaire des locaux officiels. Il organise une inspection annuelle des poignées réglementaires et demande au secrétariat d'élucider la question des portes qui s'ouvrent dans les deux sens."
     },
     {
       "id": "mauricette-raclure",
@@ -920,7 +920,7 @@
       "id": "didier-surcot",
       "name": "Didier Surcot",
       "role": "Inspecteur du budget des pots de départ ; organise une réception pour annoncer qu’il n’y aura pas de réception.",
-      "note": "Âge : 51 ans\nRubrique : Les services publics de l’absurde\nNotice : Inspecteur du budget des pots de départ ; organise une réception pour annoncer qu’il n’y aura pas de réception. Il présente les boissons et les petits fours dans une annexe du budget prévisionnel."
+      "note": "Âge : 51 ans\nRubrique : Les services publics de l’absurde\nNotice : Inspecteur du budget des pots de départ ; organise une réception pour annoncer qu’il n’y aura pas de réception. Il présente les boissons et les petits fours dans une annexe du budget prévisionnel. Il calcule le prix des discours et celui des petits fours dans deux tableaux différents afin de justifier la rentabilité d'un buffet qui ne sera jamais servi."
     },
     {
       "id": "gaelle-toutenplis",
@@ -938,7 +938,7 @@
       "id": "mirette-chouquette",
       "name": "Mirette Chouquette",
       "role": "Ministre déléguée à la convivialité forcée ; dispense une amende aux réunions où personne ne propose de gâteau.",
-      "note": "Âge : 45 ans\nRubrique : Les services publics de l’absurde\nNotice : Ministre déléguée à la convivialité forcée ; dispense une amende aux réunions où personne ne propose de gâteau. Elle tient le registre des goûters officiels et inspecte l'accueil réservé aux invités."
+      "note": "Âge : 45 ans\nRubrique : Les services publics de l’absurde\nNotice : Ministre déléguée à la convivialité forcée ; dispense une amende aux réunions où personne ne propose de gâteau. Elle tient le registre des goûters officiels et inspecte l'accueil réservé aux invités. Elle contrôle le nombre d'assiettes avant chaque inauguration et rédige un certificat de convivialité pour les services ayant distribué une quantité suffisante de gâteaux."
     },
     {
       "id": "fernand-sursis",
@@ -962,13 +962,13 @@
       "id": "andre-petassou",
       "name": "André Pétassou",
       "role": "Spécialiste en redressage de poignées de caddie ; facture les diagnostics par roue qui grince.",
-      "note": "Âge : 55 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Spécialiste en redressage de poignées de caddie ; facture les diagnostics par roue qui grince. Il effectue ses contrôles devant le Présimarché et discute longuement avec les agents de rangement."
+      "note": "Âge : 55 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Spécialiste en redressage de poignées de caddie ; facture les diagnostics par roue qui grince. Il effectue ses contrôles devant le Présimarché et discute longuement avec les agents de rangement. Il dispose d'un nuancier des grincements de caddie et classe les poignées tordues selon leur capacité à accueillir les mains des clients un peu pressés."
     },
     {
       "id": "amelie-croque-fourchette",
       "name": "Amélie Croque-Fourchette",
       "role": "Sommelière en cornichons ; recommande une eau de saumure millésimée avec les sandwichs de la cantine.",
-      "note": "Âge : 32 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Sommelière en cornichons ; recommande une eau de saumure millésimée avec les sandwichs de la cantine. Elle consigne ses dégustations dans un carnet et distingue les provenances du vinaigre."
+      "note": "Âge : 32 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Sommelière en cornichons ; recommande une eau de saumure millésimée avec les sandwichs de la cantine. Elle consigne ses dégustations dans un carnet et distingue les provenances du vinaigre. Elle présente ses dégustations à l'aide de petits verres numérotés et juge le cornichon d'après l'équilibre entre acidité, croquant et accompagnement."
     },
     {
       "id": "clovis-bechardin",
@@ -992,13 +992,13 @@
       "id": "fadila-tire-miette",
       "name": "Fadila Tire-Miette",
       "role": "Technicienne de haute précision chargée du nettoyage des miettes dans les claviers de pigOSx.",
-      "note": "Âge : 34 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Technicienne de haute précision chargée du nettoyage des miettes dans les claviers de pigOSx. Elle intervient auprès des utilisateurs de pigOSx et tient un registre des claviers les plus encrassés."
+      "note": "Âge : 34 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Technicienne de haute précision chargée du nettoyage des miettes dans les claviers de pigOSx. Elle intervient auprès des utilisateurs de pigOSx et tient un registre des claviers les plus encrassés. Elle procède avec une petite brosse et un plateau de récupération afin de distinguer les éléments du clavier des restes de biscuits."
     },
     {
       "id": "herve-pincepied",
       "name": "Hervé Pincepied",
       "role": "Podiatre autoproclamé de chaises : soigne les pieds branlants des meubles de Simone.",
-      "note": "Âge : 49 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Podiatre autoproclamé de chaises : soigne les pieds branlants des meubles de Simone. Il visite régulièrement le bar pour inspecter les pieds des meubles et leurs éventuelles boiteries."
+      "note": "Âge : 49 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Podiatre autoproclamé de chaises : soigne les pieds branlants des meubles de Simone. Il visite régulièrement le bar pour inspecter les pieds des meubles et leurs éventuelles boiteries. Il possède un petit carnet des meubles réparés et se déclare satisfait lorsque toutes les chaises restent debout pendant une soirée particulièrement animée."
     },
     {
       "id": "blandine-rapignole",
@@ -1010,25 +1010,25 @@
       "id": "raoul-trouvillon",
       "name": "Raoul Trouvillon",
       "role": "Détective privé des chaussettes orphelines ; accuse systématiquement le lave-linge.",
-      "note": "Âge : 57 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Détective privé des chaussettes orphelines ; accuse systématiquement le lave-linge. Il interroge les occupants du panier à linge et conserve un dossier pour chaque chaussette disparue."
+      "note": "Âge : 57 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Détective privé des chaussettes orphelines ; accuse systématiquement le lave-linge. Il interroge les occupants du panier à linge et conserve un dossier pour chaque chaussette disparue. Il a établi un tableau des textiles disparus et recherche systématiquement leur dernière présence connue, généralement au moment du tri du panier."
     },
     {
       "id": "nadine-passemur",
       "name": "Nadine Passemur",
       "role": "Décoratrice d’interfaces de portes condamnées ; peint des poignées en trompe-l’œil.",
-      "note": "Âge : 63 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Décoratrice d’interfaces de portes condamnées ; peint des poignées en trompe-l’œil. Elle propose ses décors aux propriétaires qui souhaitent conserver l'apparence d'une porte sans accès."
+      "note": "Âge : 63 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Décoratrice d’interfaces de portes condamnées ; peint des poignées en trompe-l’œil. Elle propose ses décors aux propriétaires qui souhaitent conserver l'apparence d'une porte sans accès. Elle réalise des maquettes de ses portes factices et exige que chaque fausse poignée ressemble de très près à une poignée réellement fonctionnelle."
     },
     {
       "id": "alphonse-fretillard",
       "name": "Alphonse Frétillard",
       "role": "Éleveur de lombrics de compétition ; un de ses champions aurait remporté le Tour de Caussens en quatre mois.",
-      "note": "Âge : 69 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Éleveur de lombrics de compétition ; un de ses champions aurait remporté le Tour de Caussens en quatre mois. Il organise des entraînements minutés et tient la généalogie de ses champions de course."
+      "note": "Âge : 69 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Éleveur de lombrics de compétition ; un de ses champions aurait remporté le Tour de Caussens en quatre mois. Il organise des entraînements minutés et tient la généalogie de ses champions de course. Il vérifie avec soin l'humidité du terrain et attribue des numéros à ses champions ; les départs de course ne sont jamais précipités."
     },
     {
       "id": "oscar-fritouche",
       "name": "Oscar Fritouche",
       "role": "Syndicaliste de la maternelle ; exige trois siestes et une prime de compote pour chaque coloriage.",
-      "note": "Âge : 4 ans\nRubrique : Jeunesse, école et sport\nNotice : Syndicaliste de la maternelle ; exige trois siestes et une prime de compote pour chaque coloriage. Il présente ses revendications avec ses camarades avant l'heure réglementaire de la sieste."
+      "note": "Âge : 4 ans\nRubrique : Jeunesse, école et sport\nNotice : Syndicaliste de la maternelle ; exige trois siestes et une prime de compote pour chaque coloriage. Il présente ses revendications avec ses camarades avant l'heure réglementaire de la sieste. Il a constitué un petit syndicat de camarades et dessine lui-même les affiches de revendications, à condition d'avoir déjà terminé son goûter."
     },
     {
       "id": "mina-tragoulot",
@@ -1040,19 +1040,19 @@
       "id": "barnabe-boutifou",
       "name": "Barnabé Boutifou",
       "role": "Champion présipautaire de lancer de boulettes de papier dans des corbeilles de recyclage.",
-      "note": "Âge : 11 ans\nRubrique : Jeunesse, école et sport\nNotice : Champion présipautaire de lancer de boulettes de papier dans des corbeilles de recyclage. Il mesure chaque lancer avec une règle et exige que les corbeilles soient placées à distance réglementaire."
+      "note": "Âge : 11 ans\nRubrique : Jeunesse, école et sport\nNotice : Champion présipautaire de lancer de boulettes de papier dans des corbeilles de recyclage. Il mesure chaque lancer avec une règle et exige que les corbeilles soient placées à distance réglementaire. Il cherche à obtenir un classement officiel par taux de réussite et demande régulièrement que les corbeilles de sa classe soient placées à la même distance."
     },
     {
       "id": "eglantine-carabistouille",
       "name": "Églantine Carabistouille",
       "role": "Déléguée parlementaire de la cantine ; plaide pour que les frites aient des représentants élus.",
-      "note": "Âge : 14 ans\nRubrique : Jeunesse, école et sport\nNotice : Déléguée parlementaire de la cantine ; plaide pour que les frites aient des représentants élus. Elle présente ses propositions au conseil de la cantine avant de choisir son dessert."
+      "note": "Âge : 14 ans\nRubrique : Jeunesse, école et sport\nNotice : Déléguée parlementaire de la cantine ; plaide pour que les frites aient des représentants élus. Elle présente ses propositions au conseil de la cantine avant de choisir son dessert. Elle tient un registre des desserts et prépare ses propositions comme de véritables motions parlementaires, à présenter avant la sonnerie de la reprise des cours."
     },
     {
       "id": "theo-pataboum",
       "name": "Théo Pataboum",
       "role": "Président du club d’athlétisme immobile ; spécialité : le saut sans élan et sans décollage.",
-      "note": "Âge : 15 ans\nRubrique : Jeunesse, école et sport\nNotice : Président du club d’athlétisme immobile ; spécialité : le saut sans élan et sans décollage. Il insiste sur la précision du geste et ne comprend pas l'intérêt de courir pour prendre son élan."
+      "note": "Âge : 15 ans\nRubrique : Jeunesse, école et sport\nNotice : Président du club d’athlétisme immobile ; spécialité : le saut sans élan et sans décollage. Il insiste sur la précision du geste et ne comprend pas l'intérêt de courir pour prendre son élan. Il a choisi le calme comme principe de discipline sportive et a imaginé des médailles dont la remise s'effectue sans que personne monte sur un podium."
     },
     {
       "id": "dounia-tournicelle",
@@ -1064,13 +1064,13 @@
       "id": "paulin-brisque",
       "name": "Paulin Brisque",
       "role": "Étudiant en management des pauses ; soutient un mémoire sur l’art d’attendre la fin de la journée.",
-      "note": "Âge : 19 ans\nRubrique : Jeunesse, école et sport\nNotice : Étudiant en management des pauses ; soutient un mémoire sur l’art d’attendre la fin de la journée. Il organise son temps de travail autour de l'étude des différentes formes de repos."
+      "note": "Âge : 19 ans\nRubrique : Jeunesse, école et sport\nNotice : Étudiant en management des pauses ; soutient un mémoire sur l’art d’attendre la fin de la journée. Il organise son temps de travail autour de l'étude des différentes formes de repos. Il a élaboré un planning détaillé des intervalles entre deux pauses ; son directeur de mémoire lui demande toujours quand commence la partie consacrée au travail."
     },
     {
       "id": "melusine-coutignac",
       "name": "Mélusine Coutignac",
       "role": "Reporter bénévole de La Dépêche de Caussens ; couvre exclusivement les réunions qui sont reportées.",
-      "note": "Âge : 22 ans\nRubrique : Jeunesse, école et sport\nNotice : Reporter bénévole de La Dépêche de Caussens ; couvre exclusivement les réunions qui sont reportées. Elle conserve les convocations des réunions annulées pour préparer son édition suivante."
+      "note": "Âge : 22 ans\nRubrique : Jeunesse, école et sport\nNotice : Reporter bénévole de La Dépêche de Caussens ; couvre exclusivement les réunions qui sont reportées. Elle conserve les convocations des réunions annulées pour préparer son édition suivante. Elle tient des dossiers de presse parfaitement préparés pour des séances qui n'ont pas encore eu lieu, et publie parfois des prévisions de compte rendu."
     },
     {
       "id": "gabin-trouloulou",
@@ -1082,31 +1082,31 @@
       "id": "hanae-gribouly",
       "name": "Hanaé Gribouly",
       "role": "Conceptrice de jeux de société administratifs ; le jeu « Permis de patienter » ne se termine jamais.",
-      "note": "Âge : 25 ans\nRubrique : Jeunesse, école et sport\nNotice : Conceptrice de jeux de société administratifs ; le jeu « Permis de patienter » ne se termine jamais. Elle teste ses jeux auprès des familles et rédige les formulaires de plainte des participants."
+      "note": "Âge : 25 ans\nRubrique : Jeunesse, école et sport\nNotice : Conceptrice de jeux de société administratifs ; le jeu « Permis de patienter » ne se termine jamais. Elle teste ses jeux auprès des familles et rédige les formulaires de plainte des participants. Ses prototypes comprennent des cartes « pièce manquante » et des fiches de recours ; elle mesure la patience des joueurs avant de mesurer leur score."
     },
     {
       "id": "gustave-cavalot",
       "name": "Gustave Cavalot",
       "role": "Commentateur sportif des courses d’escargots ; réclame deux caméras pour les ralentis.",
-      "note": "Âge : 30 ans\nRubrique : Jeunesse, école et sport\nNotice : Commentateur sportif des courses d’escargots ; réclame deux caméras pour les ralentis. Il prépare son commentaire la veille et tient une fiche de vitesse pour chaque escargot."
+      "note": "Âge : 30 ans\nRubrique : Jeunesse, école et sport\nNotice : Commentateur sportif des courses d’escargots ; réclame deux caméras pour les ralentis. Il prépare son commentaire la veille et tient une fiche de vitesse pour chaque escargot. Il prépare des fiches de chronométrage minute par minute et exige des ralentis supplémentaires lorsqu'un concurrent disparaît derrière une feuille de salade."
     },
     {
       "id": "dr-ursule-pataques",
       "name": "Dr Ursule Pataquès",
       "role": "Spécialiste du sommeil des réverbères ; observe les lampadaires éteints avec un stéthoscope factice.",
-      "note": "Âge : 54 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Spécialiste du sommeil des réverbères ; observe les lampadaires éteints avec un stéthoscope factice. Elle organise ses observations nocturnes selon les heures d'allumage des lampadaires."
+      "note": "Âge : 54 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Spécialiste du sommeil des réverbères ; observe les lampadaires éteints avec un stéthoscope factice. Elle organise ses observations nocturnes selon les heures d'allumage des lampadaires. Ses conclusions sont toujours accompagnées d'un plan d'éclairage public ; elle refuse toutefois de réveiller un réverbère par politesse envers ses collègues."
     },
     {
       "id": "pr-samson-flamby",
       "name": "Pr Samson Flamby",
       "role": "Chercheur en géométrie du flan ; essaie de déterminer où se trouve son angle le plus crémeux.",
-      "note": "Âge : 60 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Chercheur en géométrie du flan ; essaie de déterminer où se trouve son angle le plus crémeux. Il présente ses résultats au Centre à l'aide de flans découpés selon des angles réglementaires."
+      "note": "Âge : 60 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Chercheur en géométrie du flan ; essaie de déterminer où se trouve son angle le plus crémeux. Il présente ses résultats au Centre à l'aide de flans découpés selon des angles réglementaires. Il conserve des échantillons photographiques de chaque résultat et a présenté plusieurs courbes dont le principal intérêt était de ressembler à des parts de dessert."
     },
     {
       "id": "ludivine-casse-boussole",
       "name": "Ludivine Casse-Boussole",
       "role": "Topographe de la Zone 32 ; cartographie des couloirs qui n’apparaissent que lorsqu’elle est en congé.",
-      "note": "Âge : 42 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Topographe de la Zone 32 ; cartographie des couloirs qui n’apparaissent que lorsqu’elle est en congé. Elle conserve le plan des anciens couloirs et demande aux agents de signaler ceux qui changent."
+      "note": "Âge : 42 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Topographe de la Zone 32 ; cartographie des couloirs qui n’apparaissent que lorsqu’elle est en congé. Elle conserve le plan des anciens couloirs et demande aux agents de signaler ceux qui changent. Elle compare plusieurs versions du plan et consigne précisément les portes réellement observées, afin d'éviter de dessiner celles que les témoins ont simplement imaginées."
     },
     {
       "id": "edouard-pifometre",
@@ -1124,7 +1124,7 @@
       "id": "balthazar-zoubignac",
       "name": "Balthazar Zoubignac",
       "role": "Ancien radioamateur ; reçoit uniquement des bulletins de météo extraterrestre quarante ans en retard.",
-      "note": "Âge : 77 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Ancien radioamateur ; reçoit uniquement des bulletins de météo extraterrestre quarante ans en retard. Il archive les bulletins anciens et annonce chaque matin les prévisions reçues durant la nuit."
+      "note": "Âge : 77 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Ancien radioamateur ; reçoit uniquement des bulletins de météo extraterrestre quarante ans en retard. Il archive les bulletins anciens et annonce chaque matin les prévisions reçues durant la nuit. Il classifie soigneusement ses bulletins selon leur provenance et passe parfois une soirée entière à déterminer si les perturbations sont simplement terrestres."
     },
     {
       "id": "dr-manon-petillante",
@@ -1148,7 +1148,7 @@
       "id": "mirela-zingot",
       "name": "Mirela Zingot",
       "role": "Technicienne d’antennes ; capte en permanence le jingle d’un supermarket qui n’existe pas.",
-      "note": "Âge : 31 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Technicienne d’antennes ; capte en permanence le jingle d’un supermarket qui n’existe pas. Elle tente de localiser l'émetteur du jingle en comparant les relevés des différentes antennes."
+      "note": "Âge : 31 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Technicienne d’antennes ; capte en permanence le jingle d’un supermarket qui n’existe pas. Elle tente de localiser l'émetteur du jingle en comparant les relevés des différentes antennes. Elle vérifie les équipements et recoupe les heures d'émission ; son carnet d'essais contient même la transcription de quelques notes du jingle mystérieux."
     },
     {
       "id": "zazou-trente-deux",
@@ -1160,13 +1160,13 @@
       "id": "germaine-pouic-pouic",
       "name": "Germaine Pouic-Pouic",
       "role": "Ancienne vendeuse de réveils ; refuse de lire les horloges numériques et annonce l’heure à vue de nez.",
-      "note": "Âge : 92 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Ancienne vendeuse de réveils ; refuse de lire les horloges numériques et annonce l’heure à vue de nez. Elle écoute les cloches du village et préfère les réveils mécaniques de son ancienne boutique."
+      "note": "Âge : 92 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Ancienne vendeuse de réveils ; refuse de lire les horloges numériques et annonce l’heure à vue de nez. Elle écoute les cloches du village et préfère les réveils mécaniques de son ancienne boutique. Elle remonte encore les horloges de sa collection et juge la ponctualité des voisins à partir du moment où elle entend résonner les cloches."
     },
     {
       "id": "achille-de-la-savate-moulee",
       "name": "Achille de la Savate Moulée",
       "role": "Duc autoproclamé du fossé communal ; loue ses armoiries aux voitures sans blason.",
-      "note": "Âge : 83 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Duc autoproclamé du fossé communal ; loue ses armoiries aux voitures sans blason. Il présente ses titres aux automobilistes et demande le respect du protocole lorsqu'ils visitent son fossé."
+      "note": "Âge : 83 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Duc autoproclamé du fossé communal ; loue ses armoiries aux voitures sans blason. Il présente ses titres aux automobilistes et demande le respect du protocole lorsqu'ils visitent son fossé. Il a dessiné un plan détaillé de son territoire nobiliaire et commande des cartes de visite dont le titre occupe davantage de place que l'adresse."
     },
     {
       "id": "bernadette-pisse-lanterne",
@@ -1184,13 +1184,13 @@
       "id": "jean-marc-fessebrune",
       "name": "Jean-Marc Fessebrune",
       "role": "Agent immobilier spécialisé dans les cabanons ; présente les abris de jardin comme des résidences secondaires.",
-      "note": "Âge : 52 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Agent immobilier spécialisé dans les cabanons ; présente les abris de jardin comme des résidences secondaires. Il rédige des annonces immobilières détaillées pour les plus modestes abris de jardin."
+      "note": "Âge : 52 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Agent immobilier spécialisé dans les cabanons ; présente les abris de jardin comme des résidences secondaires. Il rédige des annonces immobilières détaillées pour les plus modestes abris de jardin. Chaque visite prévoit une présentation de la vue depuis le cabanon, de l'exposition au soleil et du remarquable potentiel d'aménagement de son unique fenêtre."
     },
     {
       "id": "arlette-rincette",
       "name": "Arlette Rincette",
       "role": "Ancienne blanchisseuse ; juge les personnalités politiques à la blancheur de leur linge de table.",
-      "note": "Âge : 73 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Ancienne blanchisseuse ; juge les personnalités politiques à la blancheur de leur linge de table. Elle poursuit ses observations sur le repassage des nappes lors des cérémonies officielles."
+      "note": "Âge : 73 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Ancienne blanchisseuse ; juge les personnalités politiques à la blancheur de leur linge de table. Elle poursuit ses observations sur le repassage des nappes lors des cérémonies officielles. Elle distingue les taches de café des marques d'une machine mal entretenue et conserve des photographies de nappes particulièrement bien repassées."
     },
     {
       "id": "lucien-pompignole",
@@ -1202,7 +1202,7 @@
       "id": "raymond-croquebille",
       "name": "Raymond Croquebille",
       "role": "Ancien arbitre de pétanque ; demande une commission d’enquête chaque fois qu’une boule change de place.",
-      "note": "Âge : 70 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Ancien arbitre de pétanque ; demande une commission d’enquête chaque fois qu’une boule change de place. Il dessine la position initiale des boules dans son carnet avant les compétitions."
+      "note": "Âge : 70 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Ancien arbitre de pétanque ; demande une commission d’enquête chaque fois qu’une boule change de place. Il dessine la position initiale des boules dans son carnet avant les compétitions. Son mètre réglementaire est conservé dans un étui de velours. Il refuse d'annoncer le vainqueur avant d'avoir rapproché ses observations du pointage officiel."
     },
     {
       "id": "monique-boudinette",
@@ -1838,37 +1838,37 @@
       "id": "lea-darnis",
       "name": "Léa Darnis",
       "role": "Écolière.",
-      "note": "Âge : 5 ans\nRubrique : Enfance et jeunesse\nNotice : Écolière. Elle distribue des contraventions en papier aux adultes qui ne rangent pas leurs jouets. Elle a installé un guichet sous l'escalier et exige un ticket même de son père."
+      "note": "Âge : 5 ans\nRubrique : Enfance et jeunesse\nNotice : Écolière. Elle distribue des contraventions en papier aux adultes qui ne rangent pas leurs jouets. Elle a installé un guichet sous l'escalier et exige un ticket même de son père. Elle dessine elle-même ses tickets et prépare une boîte de collecte pour les amendes en bonbons ; les adultes sont invités à contester au guichet seulement."
     },
     {
       "id": "marius-vasseur",
       "name": "Marius Vasseur",
       "role": "Écolier.",
-      "note": "Âge : 6 ans\nRubrique : Enfance et jeunesse\nNotice : Écolier. Il sait compter jusqu'à cent, mais refuse le nombre 37 parce qu'il le trouve malpoli. Il a inventé un chiffre de remplacement qu'il réserve aux jours où l'école fait des opérations."
+      "note": "Âge : 6 ans\nRubrique : Enfance et jeunesse\nNotice : Écolier. Il sait compter jusqu'à cent, mais refuse le nombre 37 parce qu'il le trouve malpoli. Il a inventé un chiffre de remplacement qu'il réserve aux jours où l'école fait des opérations. Il adore inventer des problèmes de calcul autour des courses du Présimarché et demande parfois à son instituteur de vérifier ses nouvelles règles numériques."
     },
     {
       "id": "nina-kowalska",
       "name": "Nina Kowalska",
       "role": "Écolière.",
-      "note": "Âge : 7 ans\nRubrique : Enfance et jeunesse\nNotice : Écolière. Elle préside le club des enfants qui veulent adopter tous les chiens du village et un tracteur. Elle dessine des plans de refuge avec un garage réservé aux chiens les plus imposants."
+      "note": "Âge : 7 ans\nRubrique : Enfance et jeunesse\nNotice : Écolière. Elle préside le club des enfants qui veulent adopter tous les chiens du village et un tracteur. Elle dessine des plans de refuge avec un garage réservé aux chiens les plus imposants. Elle connaît les noms de presque tous les chiens du quartier et dessine sur son cahier la future carte de leur grand refuge imaginaire."
     },
     {
       "id": "sami-haddad",
       "name": "Sami Haddad",
       "role": "Écolier.",
-      "note": "Âge : 8 ans\nRubrique : Enfance et jeunesse\nNotice : Écolier. Il construit de très beaux châteaux en Lego pour les escargots du jardin. Il a installé un escargot en briques dans son cartable, officiellement comme surveillant des devoirs."
+      "note": "Âge : 8 ans\nRubrique : Enfance et jeunesse\nNotice : Écolier. Il construit de très beaux châteaux en Lego pour les escargots du jardin. Il a installé un escargot en briques dans son cartable, officiellement comme surveillant des devoirs. Ses constructions comportent des escaliers et des jardins miniatures ; il préfère expliquer leur architecture plutôt que les démonter après le temps de jeu."
     },
     {
       "id": "emma-cordier",
       "name": "Emma Cordier",
       "role": "Écolière.",
-      "note": "Âge : 9 ans\nRubrique : Enfance et jeunesse\nNotice : Écolière. Elle envoie chaque semaine un dessin au Président et lui rappelle poliment ses devoirs. Elle offre au Président des dessins dont la taille dépend du nombre de compliments reçus."
+      "note": "Âge : 9 ans\nRubrique : Enfance et jeunesse\nNotice : Écolière. Elle envoie chaque semaine un dessin au Président et lui rappelle poliment ses devoirs. Elle offre au Président des dessins dont la taille dépend du nombre de compliments reçus. Elle conserve les doubles de ses dessins dans un dossier marqué « Président » et prépare soigneusement le petit message qui accompagne chaque envoi."
     },
     {
       "id": "tiago-ferreira",
       "name": "Tiago Ferreira",
       "role": "Écolier.",
-      "note": "Âge : 10 ans\nRubrique : Enfance et jeunesse\nNotice : Écolier. Il prétend avoir inventé le cartable à roulettes sans cartable et demande une médaille. Il a demandé à la directrice si le matériel scolaire pouvait être livré directement sur son bureau."
+      "note": "Âge : 10 ans\nRubrique : Enfance et jeunesse\nNotice : Écolier. Il prétend avoir inventé le cartable à roulettes sans cartable et demande une médaille. Il a demandé à la directrice si le matériel scolaire pouvait être livré directement sur son bureau. Il aime comparer les inventions de ses camarades et dessine des prototypes dans les marges de son cahier, même lorsque la maîtresse demande des additions."
     },
     {
       "id": "zoe-delaire",
@@ -1916,7 +1916,7 @@
       "id": "abel-nogueira",
       "name": "Abel Nogueira",
       "role": "Père de famille.",
-      "note": "Âge : 37 ans\nRubrique : Familles et vie quotidienne\nNotice : Père de famille. Il oublie systématiquement où il a garé sa voiture, y compris devant son propre garage. Il a étiqueté ses clés avec les noms des lieux où il ne faudrait surtout pas les oublier."
+      "note": "Âge : 37 ans\nRubrique : Familles et vie quotidienne\nNotice : Père de famille. Il oublie systématiquement où il a garé sa voiture, y compris devant son propre garage. Il a étiqueté ses clés avec les noms des lieux où il ne faudrait surtout pas les oublier. Il a inventé une carte personnelle des places de stationnement, mais se retrouve parfois à chercher la carte elle-même avant de partir récupérer sa voiture."
     },
     {
       "id": "elise-marot",
@@ -1928,7 +1928,7 @@
       "id": "benoit-charrier",
       "name": "Benoît Charrier",
       "role": "Jardinier amateur.",
-      "note": "Âge : 48 ans\nRubrique : Familles et vie quotidienne\nNotice : Jardinier amateur. Il parle à ses courgettes et refuse obstinément de parler à son frère depuis quinze ans. Il a nommé ses deux plus grosses courgettes et leur consacre un journal de croissance."
+      "note": "Âge : 48 ans\nRubrique : Familles et vie quotidienne\nNotice : Jardinier amateur. Il parle à ses courgettes et refuse obstinément de parler à son frère depuis quinze ans. Il a nommé ses deux plus grosses courgettes et leur consacre un journal de croissance. Il mesure ses légumes tous les matins et note les variétés les plus vigoureuses ; la rubrique familiale de son carnet demeure heureusement consacrée au jardin."
     },
     {
       "id": "marta-ionescu",
@@ -1970,13 +1970,13 @@
       "id": "remi-belloc",
       "name": "Rémi Belloc",
       "role": "Brocanteur.",
-      "note": "Âge : 51 ans\nRubrique : Commerces et services\nNotice : Brocanteur. Il a mis en vente une chaise sur laquelle personne ne s'est jamais assis, certifiée par lui-même. Il joint parfois aux objets vendus un récit bien plus ancien que l'objet lui-même."
+      "note": "Âge : 51 ans\nRubrique : Commerces et services\nNotice : Brocanteur. Il a mis en vente une chaise sur laquelle personne ne s'est jamais assis, certifiée par lui-même. Il joint parfois aux objets vendus un récit bien plus ancien que l'objet lui-même. Il étiquette les objets avec soin, conserve leurs photos anciennes lorsqu'il en dispose et sait qu'une histoire amusante peut attirer autant de visiteurs qu'un meuble."
     },
     {
       "id": "diego-alvarez",
       "name": "Diego Alvarez",
       "role": "Restaurateur.",
-      "note": "Âge : 41 ans\nRubrique : Commerces et services\nNotice : Restaurateur. Il cuisine avec talent et refuse de servir les frites tièdes, même au Ministre de la Culture. Il organise un concours annuel de la frite la plus régulière, dont il est l'unique arbitre."
+      "note": "Âge : 41 ans\nRubrique : Commerces et services\nNotice : Restaurateur. Il cuisine avec talent et refuse de servir les frites tièdes, même au Ministre de la Culture. Il organise un concours annuel de la frite la plus régulière, dont il est l'unique arbitre. Il surveille minutieusement le service de ses plats et préfère une garniture préparée à la commande à une carte sur laquelle figurent trop de spécialités."
     },
     {
       "id": "patricia-malbert",
@@ -2048,7 +2048,7 @@
       "id": "anatoli-morozov",
       "name": "Anatoli Morozov",
       "role": "Électricien.",
-      "note": "Âge : 62 ans\nRubrique : Artisanat et métiers techniques\nNotice : Électricien. Il laisse aux ampoules un délai de préavis réglementaire avant de les remplacer. Il rédige des instructions d'utilisation aux ampoules dont les propriétaires n'ont rien demandé."
+      "note": "Âge : 62 ans\nRubrique : Artisanat et métiers techniques\nNotice : Électricien. Il laisse aux ampoules un délai de préavis réglementaire avant de les remplacer. Il rédige des instructions d'utilisation aux ampoules dont les propriétaires n'ont rien demandé. Il vérifie les installations méthodiquement et range les ampoules selon leur usage ; ses avis de remplacement sont surtout destinés à faire sourire ses clients."
     },
     {
       "id": "denis-pelissier",
@@ -2330,7 +2330,7 @@
       "id": "pere-matteo-bellini",
       "name": "Père Matteo Bellini",
       "role": "Prêtre.",
-      "note": "Âge : 48 ans\nRubrique : Communautés religieuses\nNotice : Prêtre. Il prêche volontiers sur le silence, mais a besoin de vingt minutes pour dire bonjour. Il prépare plusieurs conclusions à chacun de ses sermons et finit souvent par les prononcer toutes."
+      "note": "Âge : 48 ans\nRubrique : Communautés religieuses\nNotice : Prêtre. Il prêche volontiers sur le silence, mais a besoin de vingt minutes pour dire bonjour. Il prépare plusieurs conclusions à chacun de ses sermons et finit souvent par les prononcer toutes. Il annote chaque semaine ses projets de discours et apprécie les rencontres de quartier, même lorsqu'elles s'achèvent en une nouvelle longue conversation."
     },
     {
       "id": "frere-anselme-duret",
@@ -2420,7 +2420,7 @@
       "id": "antoine-lebasque",
       "name": "Antoine Lebasque",
       "role": "Ancien chef de gare.",
-      "note": "Âge : 133 ans\nRubrique : Retraités et anciens\nNotice : Ancien chef de gare. Il prétend attendre un train de 1936 et se présente chaque année au guichet avec le même billet. Il garde son billet de train dans un portefeuille qu'il ne confie à personne."
+      "note": "Âge : 133 ans\nRubrique : Retraités et anciens\nNotice : Ancien chef de gare. Il prétend attendre un train de 1936 et se présente chaque année au guichet avec le même billet. Il garde son billet de train dans un portefeuille qu'il ne confie à personne. Il conserve d'anciens horaires et des photographies de locomotives ; certains voisins aiment passer le voir pour entendre des souvenirs du chemin de fer."
     },
     {
       "id": "miriam-cohen",
@@ -3014,43 +3014,43 @@
       "id": "jean-louis-lavigne",
       "name": "Jean-Louis Lavigne",
       "role": "Capitaine, chef du centre de secours.",
-      "note": "Âge : 55 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Capitaine et chef du centre de secours. Coordonne les urgences avec calme. Enquête toujours sur le remplacement du klaxon de cérémonie par un grognement de cochon."
+      "note": "Âge : 55 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Capitaine et chef du centre de secours. Coordonne les urgences avec calme. Enquête toujours sur le remplacement du klaxon de cérémonie par un grognement de cochon. Il contrôle la disponibilité des équipes avant les cérémonies. Au mess, on ne parle jamais d'interruption de service sans qu'il demande un compte rendu."
     },
     {
       "id": "isabelle-rouanet",
       "name": "Isabelle Rouanet",
       "role": "Lieutenante, responsable des secours à personne et de la formation.",
-      "note": "Âge : 42 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Lieutenante des secours à personne et de la formation. Rappelle au gouvernement que tomber de sa chaise en lisant le budget ne constitue pas forcément une urgence médicale."
+      "note": "Âge : 42 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Lieutenante des secours à personne et de la formation. Rappelle au gouvernement que tomber de sa chaise en lisant le budget ne constitue pas forcément une urgence médicale. Elle prépare les exercices avec une attention particulière aux gestes essentiels et refuse que les démonstrations de fête prennent le pas sur la formation."
     },
     {
       "id": "luc-martel",
       "name": "Luc Martel",
       "role": "Adjudant, chef d'agrès incendie.",
-      "note": "Âge : 48 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Adjudant et chef d'agrès incendie. Dirige l'équipe sur intervention. À la caserne, il inventorie jusqu'aux petites cuillères et soupçonne un trafic de tasses."
+      "note": "Âge : 48 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Adjudant et chef d'agrès incendie. Dirige l'équipe sur intervention. À la caserne, il inventorie jusqu'aux petites cuillères et soupçonne un trafic de tasses. Il coordonne les vérifications de début de service et aime les tableaux d'inventaire parfaitement à jour, jusqu'à la dernière boîte de fournitures."
     },
     {
       "id": "nicolas-gay",
       "name": "Nicolas Gay",
       "role": "Sergent, conducteur des engins de secours.",
-      "note": "Âge : 37 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Sergent, conducteur des engins. Connaît la largeur de chaque rue. Réclame un hangar supplémentaire pour le cochon gonflable de la fête nationale."
+      "note": "Âge : 37 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Sergent, conducteur des engins. Connaît la largeur de chaque rue. Réclame un hangar supplémentaire pour le cochon gonflable de la fête nationale. Au retour des interventions, il relève les anomalies du matériel et inspecte l'état des véhicules ; les dimensions du cochon gonflable restent son seul grand casse-tête."
     },
     {
       "id": "amelie-broussard",
       "name": "Amélie Broussard",
       "role": "Caporale, secours à personne et interventions diverses.",
-      "note": "Âge : 30 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Caporale spécialisée dans le secours à personne. Garde son calme face aux témoins bavards. Tient un carnet des animaux sauvés, dont une rubrique cochons."
+      "note": "Âge : 30 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Caporale spécialisée dans le secours à personne. Garde son calme face aux témoins bavards. Tient un carnet des animaux sauvés, dont une rubrique cochons. Elle explique volontiers les actions de secours aux familles et conserve une liste des animaux dont les propriétaires sont venus remercier l'équipe."
     },
     {
       "id": "frederic-pouget",
       "name": "Frédéric Pouget",
       "role": "Sapeur-pompier volontaire, logistique et maintenance.",
-      "note": "Âge : 39 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Pompier volontaire, logistique et maintenance. Suit méticuleusement le matériel et propose de numéroter les croissants de la relève après trois disparitions."
+      "note": "Âge : 39 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Pompier volontaire, logistique et maintenance. Suit méticuleusement le matériel et propose de numéroter les croissants de la relève après trois disparitions. Il veille également au rangement de la caserne et à la disponibilité des fournitures. Son carnet de suivi distingue clairement les croissants des équipements."
     },
     {
       "id": "camille-cabrol",
       "name": "Camille Cabrol",
       "role": "Sapeuse-pompière volontaire, prévention et sensibilisation.",
-      "note": "Âge : 23 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Pompière volontaire chargée de la prévention. Ses stands attirent les élus venus vérifier si un diplôme est remis pour avoir regardé une démonstration."
+      "note": "Âge : 23 ans\nRubrique : Sapeurs-pompiers de Caussens\nNotice : Pompière volontaire chargée de la prévention. Ses stands attirent les élus venus vérifier si un diplôme est remis pour avoir regardé une démonstration. Elle prépare des explications pédagogiques et des ateliers simples, afin que les visiteurs repartent avec des connaissances utiles plutôt qu'un simple souvenir."
     }
   ],
   "events": [
