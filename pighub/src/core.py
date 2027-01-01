@@ -10,7 +10,7 @@ import urllib.request
 from urllib.parse import urlsplit
 from pig_catalogue import discover, is_installed
 
-VERSION = "0.1.8"
+VERSION = "0.1.9"
 URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/versions.json"
 MAX_BYTES = 2_000_000
 ID = re.compile(r"pig[a-z0-9]{1,80}\Z")
@@ -162,3 +162,4 @@ def system_icon(name, roots=None):
                 p=Path(root)/size/"apps"/(name+ext)
                 if p.is_file():return p
     return None
+

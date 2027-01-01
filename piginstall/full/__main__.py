@@ -324,10 +324,11 @@ def weather_desktop():
 def sync_hub_icons():
  # Le paquet installé fournit la correction versionnée ; ne pas réappliquer le script 1.0 archivé.
  script=Path("/usr/lib/pighub-central/dynamic_icons.py")
- if not script.is_file():raise RuntimeError("pigHub Central 0.1.8 ou supérieur requis.")
+ if not script.is_file():raise RuntimeError("pigHub Central 0.1.9 ou supérieur requis.")
  call([PY,script])
  call(["systemctl","--user","daemon-reload"])
- call(["systemctl","--user","start","pighub-icon.timer","pighub-icon.service"])
+ call(["systemctl","--user","restart","pighub-icon.timer"])
+ call(["systemctl","--user","start","pighub-icon.service"])
  say("Synchronisation des icônes activée pour cette session.")
 
 def spotify():runfile('pigSpotify01.py')
@@ -401,3 +402,4 @@ def main():
 if __name__=='__main__':
  try:sys.exit(main())
  except (Exception,KeyboardInterrupt) as e:say('Arrêt : '+str(e));sys.exit(1)
+
