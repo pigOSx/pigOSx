@@ -20,11 +20,11 @@
         {
           "package": "pighub-central",
           "component": "pigHub Central",
-          "version": "0.1.2",
+          "version": "0.1.4",
           "channel": "pilot",
-          "date": "2026-12-29",
+          "date": "2027-01-01",
           "publisher": "pigOSx",
-          "changelog": "Version 0.1.2 : catalogue initial figé dans le paquet pour garantir son immutabilité ; catalogue GitHub commun toujours actualisé en ligne, avec les applications présentes et futures. Publication intégrée au circuit partagé."
+          "changelog": "Version 0.1.4 : nouvelle icône multicolore, migration automatique des icônes locales sauvegardées, rappel de redémarrage si le système le requiert."
         }
       ]
     },
@@ -200,11 +200,11 @@
         {
           "package": "pigzone32",
           "component": "pigZone32",
-          "version": "0.3.1",
+          "version": "0.3.3",
           "channel": "pilot",
-          "date": "2026-12-29",
+          "date": "2027-01-01",
           "publisher": "pigOSx",
-          "changelog": "Version 0.3.1 : révision de distribution pour le circuit commun de construction et publication automatique des pilotes. Contenu, interface et archives inchangés."
+          "changelog": "Version 0.3.3 : CERFA fictifs interactifs et imprimables, conservation locale sans quota, registre paginé et recherche insensible aux accents."
         }
       ]
     },
