@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from build_fleet_bundle import build, dependencies
+from build_fleet_bundle import build, dependencies, TIMER, POSTINST
 
 def fake_deb(stable, name, version="1.0.0"):
     with tempfile.TemporaryDirectory() as work:
@@ -32,6 +32,10 @@ class Fleet(unittest.TestCase):
         self.assertNotIn("pignew",dep(one))
         self.assertIn("pignew (>= 2.0.0)",dep(two))
         self.assertIn("pigold (>= 1.2.3)",dep(two))
+    def test_startup_and_regular_updates(self):
+        self.assertIn("OnBootSec=2min",TIMER)
+        self.assertIn("OnCalendar=*-*-* *:00/30:00",TIMER)
+        self.assertIn("try-restart pigosx-suite-sync.timer",POSTINST)
     def test_no_pilot(self):
         pilot=self.root/"pilot";pilot.mkdir()
         fake_deb(pilot,"pigdemo")

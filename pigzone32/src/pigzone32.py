@@ -7,6 +7,7 @@ import threading
 from pathlib import Path
 import sys
 import core
+import cerfa
 from stories import SECTORS
 
 CSS = b"""
@@ -91,7 +92,8 @@ def gui(smoke=False):
             self.feed,self.origin=core.latest_local()
             self.view="jour";self.story,self.story_origin=core.daily(self.feed)
             self.chosen=None;self.busy=False;self.closed=False;self.last_day=dt.date.today()
-            self.nav={}
+            self.nav={};self.canon_kind="characters";self.canon_query="";self.canon_page=0
+            self.cerfa_query="";self.cerfa_page=0
             self.provider=Gtk.CssProvider();self.provider.load_from_data(CSS)
             Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),self.provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
             root=box(10, "zone-root");root.set_border_width(14);self.add(root)
@@ -107,7 +109,7 @@ def gui(smoke=False):
             side_scroll.set_size_request(226,-1);add(main,side_scroll)
             sidebar=box(8,"zone-sidebar");side_scroll.add(sidebar)
             add(sidebar,label("POSTE DE CONTRÔLE","section"))
-            menu=[("jour","Le bordel du jour"),("laboratoire","Labo des culs savants"),("antenne","S.O.S. Martiens"),("terrain","Purin & campagne"),("bureau","Bureau des conneries"),("cantine","Cantoche de l’enfer"),("canon","Registre officiel"),("archives","Archives locales")]
+            menu=[("jour","Le bordel du jour"),("laboratoire","Labo des culs savants"),("antenne","S.O.S. Martiens"),("terrain","Purin & campagne"),("bureau","Bureau des conneries"),("cantine","Cantoche de l’enfer"),("canon","Registre officiel"),("cerfa","CERFA officiels"),("archives","Archives locales")]
             for key, name in menu:
                 w=button(name,lambda _w,k=key:self.navigate(k))
                 w.set_halign(Gtk.Align.FILL);self.nav[key]=w;add(sidebar,w)
@@ -180,6 +182,7 @@ def gui(smoke=False):
             for child in self.content.get_children():self.content.remove(child)
             if self.view=="canon":self.canon_view()
             elif self.view=="archives":self.archive_view()
+            elif self.view=="cerfa":self.cerfa_view()
             else:self.story_view()
             self.content.show_all()
             self.scroll.get_vadjustment().set_value(0)
@@ -222,6 +225,7 @@ def gui(smoke=False):
                 add(result,label("ET MAINTENANT, LE BORDEL EST COMPLET…","warning"))
                 add(result,label(s["choices"][self.chosen]["result"],"narrative"));add(self.content,result)
                 add(self.content,button("Pousser le bordel plus loin",self.follow_story,"primary"))
+            add(self.content,button("Générer le CERFA de ce dossier",lambda *_:self.cerfa_choice(cerfa.draft(story=s))))
             add(self.content,button("Déclencher une autre connerie",self.new_story))
 
         def follow_story(self,*_):
@@ -268,33 +272,156 @@ def gui(smoke=False):
         def canon_view(self):
             c=self.feed["canon"]
             self.heading("Registre officiel","Révision "+str(c["revision"])+"  •  "+self.origin)
-            add(self.content,label("La Présipauté compte 700 habitants : ce registre recense les personnages de son actualité, pas la population entière. Les incidents générés par le jeu ne deviennent jamais des faits officiels automatiquement.","subtitle"))
+            add(self.content,label("700 habitants · personnages et faits de l’actualité caussensoise","subtitle"))
             bar=box(8,vertical=False)
-            add(bar,label(str(len(c["characters"]))+" personnages répertoriés · "+str(len(c["events"]))+" faits","number"),True)
-            add(bar,button("Ouvrir le registre PDF",self.open_register_pdf))
-            add(bar,button("Groupe Facebook",lambda *_:Gtk.show_uri_on_window(self,core.GROUP,Gdk.CURRENT_TIME)))
+            add(bar,label(str(len(c["characters"]))+" personnages · "+str(len(c["events"]))+" faits","number"),True)
+            add(bar,button("Ouvrir le registre PDF",self.open_register_pdf,"primary"))
             add(self.content,bar)
-            query=Gtk.SearchEntry();query.set_placeholder_text("Chercher un personnage ou un fait…");add(self.content,query)
-            notebook=Gtk.Notebook();add(self.content,notebook)
-            charlist=box(9);facts=box(9)
-            notebook.append_page(charlist,Gtk.Label(label="Personnages"))
-            notebook.append_page(facts,Gtk.Label(label="Faits établis"))
+            tabs=box(8,vertical=False)
+            query=Gtk.SearchEntry()
+            query.set_placeholder_text("Chercher un nom, un métier, un âge, un fait…")
+            query.set_text(self.canon_query)
+            controls=box(8,vertical=False)
+            count=label("","subtitle")
+            add(controls,count,True)
+            cards=box(9)
+            # Render only a small page: GTK/X11 cannot safely lay out hundreds of
+            # tall cards in one viewport, especially on older graphics drivers.
+            def paginate(delta):
+                self.canon_page=max(0,self.canon_page+delta);populate()
+            prev=button("◀ Précédent",lambda *_:paginate(-1));nxt=button("Suivant ▶",lambda *_:paginate(1))
+            add(controls,prev);add(controls,nxt)
+            people=button("Personnages",lambda *_:switch("characters"))
+            facts=button("Faits établis",lambda *_:switch("events"))
+            add(tabs,people,True);add(tabs,facts,True)
+            add(self.content,tabs);add(self.content,query);add(self.content,controls);add(self.content,cards)
+            def switch(kind):
+                self.canon_kind=kind;self.canon_page=0;populate()
             def populate(*_):
-                q=query.get_text().casefold().strip()
-                for target,items,fields in [(charlist,c["characters"],("name","role","note")),(facts,c["events"],("title","date","summary","source"))]:
-                    for old in target.get_children():target.remove(old)
-                    for item in items:
-                        value=" ".join(item[f] for f in fields)
-                        if q not in value.casefold():continue
-                        card=box(5,"panel");add(card,label(item[fields[0]],"story-title"))
-                        for i,f in enumerate(fields[1:]):
-                            if item[f]:add(card,label(item[f],"subtitle" if i==0 or f=="source" else None))
-                        if "characters" in item:
-                            names={x["id"]:x["name"] for x in c["characters"]}
-                            if item["characters"]:add(card,label("Personnages : "+", ".join(names[k] for k in item["characters"]),"subtitle"))
-                        add(target,card)
-                    target.show_all()
-            query.connect("search-changed",populate);populate()
+                items,total,page,last=core.register_page(c,self.canon_kind,self.canon_query,self.canon_page)
+                self.canon_page=page
+                for w,kind in ((people,"characters"),(facts,"events")):
+                    ctx=w.get_style_context()
+                    if kind==self.canon_kind:ctx.add_class("active")
+                    else:ctx.remove_class("active")
+                count.set_text(f"{total} résultat(s) · Page {page+1}/{last+1}")
+                prev.set_sensitive(page>0);nxt.set_sensitive(page<last)
+                for child in cards.get_children():cards.remove(child)
+                if not items:add(cards,label("Aucun résultat pour cette recherche.","subtitle"))
+                for item in items:
+                    card=box(5,"panel")
+                    if self.canon_kind=="characters":
+                        add(card,label(item["name"],"story-title"))
+                        # Structured age and role are already in the canonical note.
+                        body=label(item["note"] if "Notice : " in item["note"] else item["role"]+"\n"+item["note"])
+                        body.set_selectable(True);add(card,body)
+                    else:
+                        add(card,label(item["title"],"story-title"));add(card,label(item["date"] or "Date inconnue","subtitle"))
+                        add(card,label(item["summary"]));add(card,label(item["source"],"subtitle"))
+                        names={x["id"]:x["name"] for x in c["characters"]}
+                        if item["characters"]:add(card,label("Personnages : "+", ".join(names[k] for k in item["characters"]),"subtitle"))
+                    add(cards,card)
+                cards.show_all()
+            def changed(*_):
+                self.canon_query=query.get_text();self.canon_page=0;populate()
+            query.connect("search-changed",changed)
+            populate()
+
+        def open_local_pdf(self,path):
+            try:Gtk.show_uri_on_window(self,path.resolve().as_uri(),Gdk.CURRENT_TIME)
+            except GLib.Error:self.footer.set_text("Lecteur PDF indisponible. Le formulaire est enregistré dans le dossier CERFA.")
+
+        def cerfa_choice(self,draft):
+            dlg=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.QUESTION,buttons=Gtk.ButtonsType.NONE,text=draft["title"])
+            dlg.format_secondary_text("Formulaire fictif. Choisis comment le remplir. Chaque PDF créé sera gardé sur ce PC.")
+            dlg.add_button("Annuler",Gtk.ResponseType.CANCEL);dlg.add_button("PDF vierge / imprimer",1);dlg.add_button("Remplir à l’écran",2)
+            result=dlg.run();dlg.destroy()
+            if result==1:self.save_cerfa(draft)
+            elif result==2:self.fill_cerfa(draft)
+
+        def fill_cerfa(self,draft):
+            dlg=Gtk.Dialog(title="Remplir le CERFA · pigZone32",transient_for=self,modal=True)
+            dlg.set_default_size(580,510)
+            dlg.add_button("Annuler",Gtk.ResponseType.CANCEL)
+            dlg.add_button("Enregistrer le PDF",Gtk.ResponseType.OK)
+            content=dlg.get_content_area();content.set_border_width(14);content.set_spacing(8)
+            add(content,label(draft["title"],"story-title"))
+            add(content,label("Les informations restent sur cet ordinateur. Aucun champ n’est obligatoire.","subtitle"))
+            widgets={}
+            for key,caption,maximum in cerfa.FIELDS:
+                add(content,label(caption))
+                if key in ("motif","observations"):
+                    view=Gtk.TextView();view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR);view.set_accepts_tab(False)
+                    scroll=Gtk.ScrolledWindow();scroll.set_size_request(-1,74);scroll.add(view);add(content,scroll)
+                    widgets[key]=(view,True)
+                else:
+                    entry=Gtk.Entry();entry.set_max_length(maximum);add(content,entry);widgets[key]=(entry,False)
+            warning=label("","warning");add(content,warning);dlg.show_all()
+            while dlg.run()==Gtk.ResponseType.OK:
+                values={}
+                for key,(w,multi) in widgets.items():
+                    if multi:
+                        buf=w.get_buffer();values[key]=buf.get_text(buf.get_start_iter(),buf.get_end_iter(),True)
+                    else:values[key]=w.get_text()
+                try:cerfa.values_checked(values)
+                except ValueError as e:warning.set_text(str(e));continue
+                dlg.destroy();self.save_cerfa(draft,values);return
+            dlg.destroy()
+
+        def save_cerfa(self,draft,values=None):
+            try:path,form=cerfa.create(draft,values)
+            except (OSError,ValueError,TypeError,ImportError,cerfa.sqlite3.Error) as e:
+                self.footer.set_text("Création du CERFA impossible : "+str(e));return
+            self.footer.set_text(form["reference"]+" enregistré. Imprime-le ou conserve-le.")
+            if self.view=="cerfa":
+                self.cerfa_page=0;self.render()
+            self.open_local_pdf(path)
+
+        def cerfa_view(self):
+            self.heading("Bureau des CERFA","Formulaires fictifs à remplir à l’écran ou à imprimer. Conservation locale sans quota logiciel.")
+            form=box(9,"panel")
+            add(form,label("Créer un formulaire","story-title"))
+            selector=Gtk.ComboBoxText()
+            for sector,titles in cerfa.TEMPLATES.items():
+                for j,title in enumerate(titles):selector.append(sector+":"+str(j),title)
+            selector.set_active(0);add(form,selector)
+            def selected():
+                sector,j=selector.get_active_id().split(":");return cerfa.draft(sector,title=cerfa.TEMPLATES[sector][int(j)])
+            actions=box(8,vertical=False)
+            add(actions,button("Remplir à l’écran",lambda *_:self.fill_cerfa(selected()),"primary"),True)
+            add(actions,button("PDF vierge / imprimer",lambda *_:self.save_cerfa(selected())),True)
+            add(form,actions);add(self.content,form)
+            add(self.content,label("Tous les formulaires enregistrés","story-title"))
+            search=Gtk.SearchEntry();search.set_placeholder_text("Chercher par référence, titre ou dossier…");search.set_text(self.cerfa_query);add(self.content,search)
+            bar=box(8,vertical=False);status=label("","subtitle");add(bar,status,True)
+            def move(delta):self.cerfa_page=max(0,self.cerfa_page+delta);populate()
+            prev=button("◀ Précédent",lambda *_:move(-1));nxt=button("Suivant ▶",lambda *_:move(1))
+            add(bar,prev);add(bar,nxt);add(self.content,bar)
+            add(self.content,button("Ouvrir le dossier des PDF",lambda *_:self.open_local_pdf(cerfa.directory())))
+            cards=box(9);add(self.content,cards)
+            def open_saved(row):
+                try:self.open_local_pdf(cerfa.pdf_path(row["id"]))
+                except (OSError,ValueError) as e:self.footer.set_text(str(e))
+            def copy_fill(row):
+                d={"title":row["title"],"sector":row["sector"],"subject":row["subject"],"dossier":"Archives locales"};self.fill_cerfa(d)
+            def populate(*_):
+                for child in cards.get_children():cards.remove(child)
+                try:rows,n,page,last=cerfa.list_forms(self.cerfa_query,self.cerfa_page)
+                except (OSError,ValueError,cerfa.sqlite3.Error) as e:
+                    status.set_text("Catalogue indisponible : "+str(e));return
+                self.cerfa_page=page;status.set_text(f"{n} formulaire(s) · Page {page+1}/{last+1}")
+                prev.set_sensitive(page>0);nxt.set_sensitive(page<last)
+                if not rows:add(cards,label("Aucun formulaire enregistré pour cette recherche.","subtitle"))
+                for row in rows:
+                    card=box(5,"panel");add(card,label(row["title"],"story-title"))
+                    add(card,label(row["reference"]+" · "+row["created"][:10]+" · "+row["state"]+" à la création","subtitle"))
+                    add(card,label(row["subject"]));buttons=box(8,vertical=False)
+                    add(buttons,button("Ouvrir / imprimer",lambda _w,row=row:open_saved(row)),True)
+                    add(buttons,button("Remplir une copie",lambda _w,row=row:copy_fill(row)),True)
+                    add(card,buttons);add(cards,card)
+                cards.show_all()
+            def changed(*_):self.cerfa_query=search.get_text();self.cerfa_page=0;populate()
+            search.connect("search-changed",changed);populate()
 
         def archive_view(self):
             self.heading("Archives de la Zone","Décisions enregistrées sur cet ordinateur, jamais envoyées à GitHub.")
@@ -304,7 +431,7 @@ def gui(smoke=False):
             for item in rows:
                 s=item["story"];choice=s["choices"][item["choice"]]
                 card=box(5,"panel");add(card,label(s["title"],"story-title"));add(card,label(item["saved"][:10]+" · "+SECTORS[s["sector"]],"subtitle"))
-                add(card,label("Décision : "+choice["label"]));add(card,label(choice["result"]));add(self.content,card)
+                add(card,label("Décision : "+choice["label"]));add(card,label(choice["result"]));add(card,button("CERFA de ce dossier",lambda _w,s=s:self.cerfa_choice(cerfa.draft(story=s))));add(self.content,card)
 
         def about(self,*_):
             dlg=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.INFO,buttons=Gtk.ButtonsType.CLOSE,text="pigZone32 "+core.VERSION)
@@ -330,6 +457,7 @@ def gui(smoke=False):
                 win.navigate("archives")
                 assert len(core.read_archive())==len(SECTORS)
                 win.navigate("canon")
+                win.navigate("cerfa")
                 win.navigate("jour")
                 win.new_story()
                 win.decide(1)

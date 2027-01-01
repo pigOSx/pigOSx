@@ -11,3 +11,5 @@ La version 0.1.1 ajoute une recherche des icônes explicites des paquets install
 La version 0.1.2 fige le catalogue hors ligne dans `catalogue-bootstrap.json`. Le catalogue distant reste actualisé régulièrement ; les nouvelles applications ne changent plus les octets d'une version de pigHub déjà publiée.
 
 La version 0.1.3 adopte le logo Signature approuvé : cochon rose, groin à quatre carrés arrondis, fond transparent. Le paquet conserve le même identifiant d’icône et le même lanceur : menu, fenêtre et barre des tâches utiliseront la nouvelle identité après actualisation de leur cache. Les préférences ne changent pas. Les anciennes installations pigHub personnalisées peuvent nécessiter une migration de leurs ressources locales.
+
+La version 0.1.4 actualise les ressources graphiques locales du Hub, sauvegarde les anciennes et notifie une seule fois par démarrage si /run/reboot-required existe. La migration fonctionne avec le compte de l’utilisateur, sans sudo.

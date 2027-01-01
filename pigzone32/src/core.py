@@ -9,7 +9,7 @@ import urllib.request
 from urllib.parse import urlsplit
 from stories import SECTORS, generate, followup as next_episode
 
-VERSION = "0.3.2"
+VERSION = "0.3.3"
 VERSION_DATE = "2027-01-01"
 URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/live.json"
 REGISTER_URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/registre.pdf"
@@ -134,6 +134,22 @@ def fetch(current):
     try: write_json(cache_path(),new)
     except OSError: pass
     return new
+
+def register_page(canon,kind="characters",query="",page=0,page_size=12):
+    """Filter without creating a GTK widget per character."""
+    import unicodedata
+    def clean(s):
+        return "".join(c for c in unicodedata.normalize("NFKD",s.casefold()) if not unicodedata.combining(c))
+    need(kind in ("characters","events") and type(page_size) is int and 1<=page_size<=50,"Page invalide")
+    fields=("name","role","note") if kind=="characters" else ("title","date","summary","source")
+    q=clean(str(query).strip())
+    names={x["id"]:x["name"] for x in canon["characters"]}
+    candidates=canon[kind]
+    matches=[item for item in candidates if q in clean(" ".join(item[f] for f in fields)+
+        (" "+" ".join(names[k] for k in item.get("characters",[]) if k in names)))]
+    if kind=="characters":matches.sort(key=lambda i:clean(i["name"]))
+    count=len(matches);last=max(0,(count-1)//page_size);page=min(max(0,int(page)),last)
+    return matches[page*page_size:(page+1)*page_size],count,page,last
 
 def pdf_valid(raw):
     return 10 < len(raw) <= MAX_PDF_BYTES and raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF")

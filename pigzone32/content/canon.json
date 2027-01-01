@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 2,
+  "revision": 3,
   "source": "Archives narratives de la Présipauté, d'après les projets et publications évoqués par Jean. Registre consolidé et validé par le Président le 1er janvier 2027 : 192 personnages de l’actualité, sur une population de 700 habitants.",
   "group_url": "https://www.facebook.com/groups/182669237891358",
   "characters": [
@@ -8,7 +8,7 @@
       "id": "jean",
       "name": "Jean Beyrie",
       "role": "Président de la Présipauté de Caussens.",
-      "note": "Âge : Non renseigné\nRubrique : La Présidence et les institutions\nNotice : Président de la Présipauté de Caussens.\nAncienne appellation : Président Jean Beyrie\nArchive antérieure : Signe les décrets et arbitre les crises improbables."
+      "note": "Âge : 57 ans au 1er janvier 2027\nRubrique : La Présidence et les institutions\nNotice : Président de la Présipauté de Caussens.\nAncienne appellation : Président Jean Beyrie\nArchive antérieure : Signe les décrets et arbitre les crises improbables."
     },
     {
       "id": "firmin",

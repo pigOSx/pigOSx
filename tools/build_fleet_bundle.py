@@ -25,8 +25,9 @@ TimeoutStartSec=45min
 TIMER = """[Unit]
 Description=pigOSx — Synchronisation automatique du catalogue stable
 [Timer]
-OnCalendar=*-*-* 00/2:00:00
-RandomizedDelaySec=15min
+OnBootSec=2min
+OnCalendar=*-*-* *:00/30:00
+RandomizedDelaySec=1min
 Persistent=true
 [Install]
 WantedBy=timers.target
@@ -46,6 +47,8 @@ if [ "$1" = configure ] && [ -d /run/systemd/system ]; then
     # Preserve a deliberately disabled timer during subsequent upgrades.
     if [ -z "${2:-}" ]; then
         systemctl enable --now pigosx-suite-sync.timer || echo "pigOSx : vérifier le service de synchronisation" >&2
+    else
+        systemctl try-restart pigosx-suite-sync.timer || true
     fi
 fi
 """
