@@ -10,7 +10,7 @@ from gi.repository import Gtk, Gdk, GdkPixbuf
 import sync
 
 LABELS={
-    "original":("Original","Centre violet · groin orange"),
+    "original":("Fuchsia","Renard rose · globe bleu · groin"),
     "royal-blue":("Bleu roi","Centre bleu · groin orange"),
     "royal-pink":("Bleu & rose","Centre bleu · groin rose"),
 }

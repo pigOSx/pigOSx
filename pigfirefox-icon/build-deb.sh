@@ -55,5 +55,5 @@ SCRIPT
 chmod 755 "$root/DEBIAN/postinst"
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1798675200}"
 find "$root" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
-dpkg-deb --root-owner-group --build "$root" "$out/pigfirefox-icon_1.1.0_all.deb"
+dpkg-deb --root-owner-group --build "$root" "$out/pigfirefox-icon_1.1.1_all.deb"
 

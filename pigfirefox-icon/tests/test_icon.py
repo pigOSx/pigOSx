@@ -61,8 +61,8 @@ class IconTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             work=pathlib.Path(work)
             for name in ("one","two"):subprocess.run(["sh",str(ROOT/"build-deb.sh"),str(work/name)],check=True)
-            first=work/"one/pigfirefox-icon_1.1.0_all.deb"
-            second=work/"two/pigfirefox-icon_1.1.0_all.deb"
+            first=work/"one/pigfirefox-icon_1.1.1_all.deb"
+            second=work/"two/pigfirefox-icon_1.1.1_all.deb"
             self.assertEqual(first.read_bytes(),second.read_bytes())
             self.assertEqual(subprocess.check_output(["dpkg-deb","-f",str(first),"Package"],text=True).strip(),"pigfirefox-icon")
             subprocess.run(["dpkg-deb","-e",str(first),str(work/"control")],check=True)
