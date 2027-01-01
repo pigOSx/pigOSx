@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 4,
-  "source": "Archives narratives de la Présipauté. Registre consolidé le 1er janvier 2027 : 217 personnages de l’actualité (dont 25 nouveaux personnages fictifs), sur une population de 700 habitants.",
+  "revision": 5,
+  "source": "Archives narratives fictives et satiriques de la Présipauté. Révision du 1er janvier 2027 : 240 personnages de l’actualité, sur une population de 700 habitants. Les dossiers noirs, leurs accusations et les personnages politiques ajoutés sont entièrement fictifs.",
   "group_url": "https://www.facebook.com/groups/182669237891358",
   "characters": [
     {
@@ -1305,6 +1305,144 @@
       "name": "Daniel Chevalier",
       "role": "Délégué bénévole au bon fonctionnement des horloges publiques.",
       "note": "Âge : 68 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il avance sa montre de sept minutes et exige que le village se mette à l’heure. Il a déposé plainte contre pigChronos pour désaccord avec l’heure de Daniel."
+    },
+    {
+      "id": "gerard-brumefond",
+      "name": "Gérard Brumefond",
+      "role": "Dans la fiction : suspect de plusieurs homicides non élucidés.",
+      "note": "Âge : 61 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de plusieurs homicides. Alibi permanent : un certificat de la Zone 32 atteste qu’il était en dehors de l’univers observable. Le certificat est valable jusqu’à la fin des temps."
+    },
+    {
+      "id": "didier-creuval",
+      "name": "Didier Creuval",
+      "role": "Dans la fiction : suspect de viols et d’agressions sexuelles.",
+      "note": "Âge : 48 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de viols et d’agressions sexuelles. Alibi permanent : le registre des présences le classe dans le mobilier municipal. La justice refuse heureusement de prendre ce document absurde au sérieux."
+    },
+    {
+      "id": "mireille-froidelune",
+      "name": "Mireille Froidelune",
+      "role": "Dans la fiction : suspecte dans des disparitions inquiétantes.",
+      "note": "Âge : 57 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné dans plusieurs disparitions. Alibi permanent : elle affirme être restée bloquée en 1983. L’administration demande encore le formulaire de retour au présent."
+    },
+    {
+      "id": "claude-sombrefeu",
+      "name": "Claude Sombrefeu",
+      "role": "Dans la fiction : tueur présumé.",
+      "note": "Âge : 55 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, tueur présumé. Alibi permanent : un certificat présipautaire de présence dans le néant, délivré par un appareil défectueux du Centre de recherche. Firmin en conteste l’existence."
+    },
+    {
+      "id": "helene-grisebreche",
+      "name": "Hélène Grisebrèche",
+      "role": "Dans la fiction : suspecte de séquestrations.",
+      "note": "Âge : 62 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de séquestrations. Alibi permanent : elle se dit présente à la réunion perpétuelle des absents. Aucune date ne figure à l’ordre du jour."
+    },
+    {
+      "id": "remi-malombre",
+      "name": "Rémi Malombre",
+      "role": "Dans la fiction : suspect de viols.",
+      "note": "Âge : 39 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de viols. Alibi permanent : un oracle de la Zone 32 prétend que son existence n’a pas encore commencé. Ce prétendu alibi n’a aucune valeur judiciaire."
+    },
+    {
+      "id": "patrick-nuitfange",
+      "name": "Patrick Nuitfange",
+      "role": "Dans la fiction : suspect de tortures et de violences graves.",
+      "note": "Âge : 51 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de tortures. Alibi permanent : il présente un calendrier interdimensionnel sur lequel aucune heure ne le concerne. Le calendrier a 367 mois et aucun jour."
+    },
+    {
+      "id": "laurence-cendrevaux",
+      "name": "Laurence Cendrevaux",
+      "role": "Dans la fiction : suspecte d’homicides.",
+      "note": "Âge : 46 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné d’homicides. Alibi permanent : elle figure au service des personnes supposées inexistantes. Le guichet assure que sa présence y est impossible."
+    },
+    {
+      "id": "bernard-videlieu",
+      "name": "Bernard Videlieu",
+      "role": "Dans la fiction : suspect de crimes graves non élucidés.",
+      "note": "Âge : 73 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de crimes graves. Alibi permanent : le Centre de recherche l’a déclaré absent de la réalité. Il continue pourtant à réclamer une prime de présence."
+    },
+    {
+      "id": "florence-trombenoir",
+      "name": "Florence Trombenoir",
+      "role": "Dans la fiction : suspecte de complicité de crimes violents.",
+      "note": "Âge : 42 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de complicité de crimes violents. Alibi permanent : elle affirme avoir été retenue dans un rêve présidentiel. Le Président dément catégoriquement avoir fait ce rêve."
+    },
+    {
+      "id": "vincent-sourdombre",
+      "name": "Vincent Sourdombre",
+      "role": "Dans la fiction : suspect d’enlèvements.",
+      "note": "Âge : 34 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné d’enlèvements. Alibi permanent : il invoque le témoignage de son ombre, officier de réserve de la Zone 32. Le tribunal attend encore que cette ombre prête serment."
+    },
+    {
+      "id": "anne-marie-fauxjours",
+      "name": "Anne-Marie Fauxjours",
+      "role": "Dans la fiction : suspecte de morts inexpliquées.",
+      "note": "Âge : 59 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné dans des affaires de morts inexpliquées. Alibi permanent : elle affirme passer toutes ses journées le 32e jour du mois, date officiellement reconnue par elle seule."
+    },
+    {
+      "id": "andre-brisefrange",
+      "name": "André Brisefrange",
+      "role": "Dans la fiction : suspect de crimes atroces, dossier non élucidé.",
+      "note": "Âge : 66 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de crimes atroces. Alibi permanent : un parchemin prétend qu’il n’a jamais existé. Le service des pensions, qui lui verse sa retraite, refuse de commenter."
+    },
+    {
+      "id": "jean-luc-palisson",
+      "name": "Jean-Luc Palisson",
+      "role": "Militant mélenchoniste insomniaque et opposant institutionnel.",
+      "note": "Âge : 45 ans\nRubrique : Les militants, insomniaques et autres équilibristes\nNotice : Il tient des assemblées générales à 3 h du matin dans sa cuisine, avec un mégaphone et une seule chaise. Il a exigé la dissolution de sa propre association parce qu’il y était minoritaire."
+    },
+    {
+      "id": "emilie-courlande",
+      "name": "Émilie Courlande",
+      "role": "Végane convaincue, militante antinucléaire.",
+      "note": "Âge : 31 ans\nRubrique : Les militants, insomniaques et autres équilibristes\nNotice : Elle campe devant la Zone 32 et exige que les cochons donnent leur consentement écrit à chaque réunion du Centre. Elle a demandé une prise électrique pour recharger son mégaphone antinucléaire."
+    },
+    {
+      "id": "robert-meslier",
+      "name": "Robert Meslier",
+      "role": "Végétarien militant, contrôleur autoproclamé des menus.",
+      "note": "Âge : 56 ans\nRubrique : Les militants, insomniaques et autres équilibristes\nNotice : Il vérifie la provenance des carottes et refuse celles qui ont poussé trop près d’un poulailler. Il a sommé la cantine de produire un certificat de non-fréquentation animale pour les lentilles."
+    },
+    {
+      "id": "julie-montraval",
+      "name": "Julie Montraval",
+      "role": "Funambule engagée et militante de la mobilité douce.",
+      "note": "Âge : 27 ans\nRubrique : Les militants, insomniaques et autres équilibristes\nNotice : Elle se déplace sur une corde imaginaire, y compris dans la file du Présimarché. Elle réclame un réseau de câbles au-dessus des rues pour supprimer les trottoirs et les embouteillages."
+    },
+    {
+      "id": "francois-montalet",
+      "name": "François Montalet",
+      "role": "Militant autoproclamé contre l’hygiène et les parfums.",
+      "note": "Âge : 49 ans\nRubrique : Les militants, insomniaques et autres équilibristes\nNotice : Il revendique le droit à son odeur naturelle, refuse tout savon et dénonce le déodorant comme une ingérence. Simone a installé un ventilateur exclusivement réservé à son tabouret."
+    },
+    {
+      "id": "gerard-muraillecourt",
+      "name": "Gérard Muraillecourt",
+      "role": "Père de famille, militant d’extrême droite et souverainiste obsessionnel.",
+      "note": "Âge : 62 ans\nRubrique : La famille Muraillecourt : extrême droite fictive\nNotice : Il exige un poste-frontière entre son jardin et la rue. Il a fait tamponner son passeport pour aller au bar et revenir chez lui."
+    },
+    {
+      "id": "brigitte-muraillecourt",
+      "name": "Brigitte Muraillecourt",
+      "role": "Mère de famille, militante d’extrême droite traditionaliste.",
+      "note": "Âge : 59 ans\nRubrique : La famille Muraillecourt : extrême droite fictive\nNotice : Elle préside le comité des traditions éternelles, fondé mardi dernier. Elle considère le sapin artificiel contraire au patrimoine."
+    },
+    {
+      "id": "alexandre-muraillecourt",
+      "name": "Alexandre Muraillecourt",
+      "role": "Fils aîné, militant ultra-nationaliste et agitateur politique.",
+      "note": "Âge : 32 ans\nRubrique : La famille Muraillecourt : extrême droite fictive\nNotice : Son parti compte trois membres. Il en exclut deux pour déviation idéologique, puis vote seul une motion de défiance contre lui-même."
+    },
+    {
+      "id": "mathilde-muraillecourt",
+      "name": "Mathilde Muraillecourt",
+      "role": "Fille cadette, militante identitaire d’extrême droite et influenceuse.",
+      "note": "Âge : 26 ans\nRubrique : La famille Muraillecourt : extrême droite fictive\nNotice : Elle exige le retour intégral du village à l’année 1974, depuis son smartphone dernier cri, et réclame des carrefours patriotiques."
+    },
+    {
+      "id": "maurice-laroque",
+      "name": "Maurice Laroque",
+      "role": "Peintre aveugle et manchot, spécialiste des tableaux tactiles.",
+      "note": "Âge : 64 ans\nRubrique : Les artistes et le spectacle\nNotice : Il compose avec une main, des textures et des repères tactiles. Quand un critique a vanté les merveilleuses couleurs d’un cadre vide, Maurice lui a vendu le cadre au prix du tableau."
     }
   ],
   "events": [

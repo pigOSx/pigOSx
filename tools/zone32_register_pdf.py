@@ -60,6 +60,10 @@ def layout(canon):
     pages=[];page=[];y=TOP
     for g,records in groups.items():
         remaining=[(r,*measure(r)) for r in records];part=1
+        # If a whole family fits on one page, keep its members together.
+        family_height=GROUP_COST+sum(row[2] for row in remaining)
+        if g.startswith("La famille ") and page and family_height<=TOP-BOTTOM and y-family_height<BOTTOM:
+            pages.append(page);page=[];y=TOP
         while remaining:
             if y-GROUP_COST-remaining[0][2]<BOTTOM:
                 pages.append(page);page=[];y=TOP
