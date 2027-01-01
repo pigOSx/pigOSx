@@ -1,0 +1,53 @@
+name: Zone 32 - Registre officiel PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pigzone32/content/canon.json'
+      - 'pigzone32/assets/registre-embleme.webp'
+      - 'tools/zone32_register_pdf.py'
+      - '.github/workflows/zone32-register-pdf.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zone32-register-pdf
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Installer le moteur PDF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-reportlab fonts-dejavu-core
+      - name: Publier le registre de la dernière révision
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            /usr/bin/python3 - <<'PY'
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          import sys
+          sys.path.insert(0, "pigzone32/src")
+          import core
+          base=Path("pigzone32/content")
+          canon=core.validate_canon(core.read_json(base/"canon.json"))
+          core.write_json(base/"live.json",core.build_feed(canon,datetime.now(ZoneInfo("Europe/Paris")).date()))
+          PY
+            /usr/bin/python3 tools/zone32_register_pdf.py
+            git add pigzone32/content/registre.pdf pigzone32/content/live.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Zone32 : régénérer le registre PDF officiel"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 3))"
+          done
+          exit 1
