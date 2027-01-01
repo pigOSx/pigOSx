@@ -1,6 +1,6 @@
 {
-  "version": "0.1.19",
-  "source_commit": "1ce83977caf9a256d3503750810122f94e1c90d5",
+  "version": "0.1.20",
+  "source_commit": "97f4ecd70163bcfdcb7886dcaca551ec7a8fd2cf",
   "packages": [
     "pigfiledialog",
     "pighub-central",
