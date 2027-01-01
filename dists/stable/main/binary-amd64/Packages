@@ -71,7 +71,7 @@ Size: 236140
 SHA256: dc91e309d44eca95fd6fee4907371a113f7f81bbeb6b8c8836117954d905bffe
 
 Package: pighub-central
-Version: 0.1.11
+Version: 0.1.12
 Architecture: all
 Section: utils
 Priority: optional
@@ -79,9 +79,9 @@ Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0, libnotify-bin, systemd, u
 Maintainer: pigOSx
 Description: Tableau des versions des applications pigOSx
  Inventaire local et catalogue GitHub en lecture seule.
-Filename: pool/main/pighub-central/pighub-central_0.1.11_all.deb
-Size: 303696
-SHA256: ceac3d0396e2a5943eff6afc32e5b2d3877303aacb368b3ff2919b5941036fee
+Filename: pool/main/pighub-central/pighub-central_0.1.12_all.deb
+Size: 305176
+SHA256: ae5068f032aaf0cf6c815dba3e5594db121108b9f5bf0b66538f4c2534040382
 
 Package: pigmeteo
 Version: 0.1.3
@@ -99,7 +99,7 @@ Size: 91284
 SHA256: 64349db3c16768e7affa3d5033a9859952a83f0916c966ae2467398329cfec71
 
 Package: pigoracle
-Version: 0.2.1
+Version: 0.2.2
 Architecture: all
 Section: utils
 Priority: optional
@@ -108,9 +108,9 @@ Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0, python3-gi-cairo, python3
 Description: pigOracle — astrologie et consultations symboliques
  Thème natal astronomique, horoscopes, consultations guidées, profils locaux
  et rapports PDF. Compatible GTK3/Cinnamon, utilisable hors connexion.
-Filename: pool/main/pigoracle/pigoracle_0.2.1_all.deb
-Size: 1550966
-SHA256: 4088c5f91a28a9d9b4ab5c755fea177040c45e511edef4e3d4a306a916f7ac2d
+Filename: pool/main/pigoracle/pigoracle_0.2.2_all.deb
+Size: 1661192
+SHA256: abb8fb550d18018be22731d7cb2277b41d6e74541d71ae05fff25f8e24badf2e
 
 Package: pigprofil
 Version: 0.1.4
@@ -197,16 +197,16 @@ Size: 903788
 SHA256: 524b4bedbb5b25a16a322d8642dc6c947cee012479b642b1b2f662e2b1ec123d
 
 Package: pigosx-suite
-Version: 0.1.20
+Version: 0.1.21
 Architecture: all
 Section: metapackages
 Priority: optional
 Maintainer: pigOSx <contact@pigosx.invalid>
-Depends: systemd, piganticons (>= 1.2.2), pigboot (>= 1.0.0), pigcalendar (>= 0.2.1), pigfiledialog (>= 0.1.1), pigfirefox-icon (>= 1.1.1), pighub-central (>= 0.1.11), pigmeteo (>= 0.1.3), pigoracle (>= 0.2.1), pigprofil (>= 0.1.4), pigprotect (>= 0.2.1), pigspeed (>= 2.1.0), pigtv (>= 0.1.15), pigvpn (>= 0.2.3), pigzone32 (>= 0.3.7)
+Depends: systemd, piganticons (>= 1.2.2), pigboot (>= 1.0.0), pigcalendar (>= 0.2.1), pigfiledialog (>= 0.1.1), pigfirefox-icon (>= 1.1.1), pighub-central (>= 0.1.12), pigmeteo (>= 0.1.3), pigoracle (>= 0.2.2), pigprofil (>= 0.1.4), pigprotect (>= 0.2.1), pigspeed (>= 2.1.0), pigtv (>= 0.1.15), pigvpn (>= 0.2.3), pigzone32 (>= 0.3.7)
 Description: Ensemble des applications stables pigOSx
  Installe et actualise automatiquement les applications du canal stable.
  La nouvelle version du paquet collectif fait installer les nouvelles dépendances.
-Filename: pool/main/pigosx-suite/pigosx-suite_0.1.20_all.deb
+Filename: pool/main/pigosx-suite/pigosx-suite_0.1.21_all.deb
 Size: 1956
-SHA256: 6b8b4cfd59f8e1586e5158dc5b0b8d237e8831174a380319f044fb061b34d32d
+SHA256: 0b99442c1560ae621438e0920e5695744cd071cd4ea09fce292a79409f8ec5d1
 
