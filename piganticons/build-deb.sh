@@ -46,7 +46,7 @@ Terminal=false
 Categories=Game;Amusement;
 StartupNotify=true
 StartupWMClass=piganticons
-X-PigOSx-Version=1.2.2
+X-PigOSx-Version=1.2.3
 EOF
 cat > "$root/etc/xdg/autostart/piganticons-migrate.desktop" <<'EOF'
 [Desktop Entry]
