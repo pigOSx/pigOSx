@@ -28,3 +28,7 @@ sudo systemctl start pigosx-suite-sync.service && systemctl --user daemon-reload
 ```
 
 Fermer pigHub avant cette commande pour voir la migration immédiatement, puis le rouvrir ; les fenêtres déjà ouvertes peuvent conserver leur ancienne icône jusqu’à leur prochaine ouverture.
+
+### 0.1.8 — banque commune
+
+La banque Signature validée du parcours complet est livrée par APT. Les logos des paquets installés sont prioritaires, les applications historiques disposent d’une banque commune. Le service utilisateur actualise les raccourcis locaux et du bureau pour les identifiants reconnus, les ressources historiques du Hub et les fichiers existants dans les thèmes pigOSx/hicolor. Le thème actif, les favoris et les commandes des lanceurs restent inchangés. Les sauvegardes avant chaque intervention se trouvent dans ~/.local/state/pigosx-icons. Les fenêtres déjà ouvertes peuvent nécessiter une réouverture ; les applications externes ne sont pas modifiées.

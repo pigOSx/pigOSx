@@ -64,3 +64,9 @@ sudo systemctl start pigosx-suite-sync.service && systemctl --user daemon-reload
 ```
 
 La distribution dépend de la publication signée réussie. Vérifier `apt-cache policy pighub-central`, puis `systemctl --user status pighub-icon.service` et rouvrir le Hub. Les composants historiques non empaquetés ne bénéficient pas magiquement du canal APT.
+
+## Correctif graphique global 0.1.13
+
+Le paquet pigHub Central 0.1.8 fournit une banque graphique officielle issue du parcours complet, avec les fichiers pigMail/Nemo les plus récents du correctif de barre. Les véritables logos d'applications empaquetées sont prioritaires. Le timer de session réconcilie les raccourcis locaux et du bureau, les anciens fichiers du Hub et les icônes existantes des thèmes pigOSx/hicolor. Le thème actif, les favoris, les commandes des raccourcis et les écrans sont préservés ; toute modification est précédée d'une sauvegarde dans ~/.local/state/pigosx-icons. Les fenêtres déjà ouvertes peuvent nécessiter une nouvelle ouverture. Les ressources d'applications privées, tierces ou historiques absentes de la banque ne sont pas inventées.
+
+pigAnticons 1.2.2 résout le conflit de deux constructions portant 1.2.1 ; il conserve les textes institutionnels du canal stable et reprend le nouveau dessin du commissaire de la branche pilote. pigMétéo 0.1.0 est ajouté aux dépendances de pigosx-suite, avec son logo et son entrée de catalogue, pour les postes inscrits. Tests automatisés et construction reproductible validés ; rendu graphique sur Mint à confirmer.
