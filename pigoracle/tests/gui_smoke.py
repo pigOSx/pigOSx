@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory() as d:
     os.environ["XDG_CONFIG_HOME"]=d
     w=app.App(smoke=True)
     w.show_all()
-    assert w.tabs.get_n_pages()==6
+    assert w.tabs.get_n_pages()==8
     w.draw_game(None)
     assert w.game_summary and len(w.game_numbers.get_children())==6
     w.fields["day"].set_text("01/01/2000")
@@ -31,3 +31,4 @@ with tempfile.TemporaryDirectory() as d:
     Gtk.main()
     assert not w.music.active
 print("pigOracle : GTK, thème natal, horoscope, grille et commandes audio OK")
+

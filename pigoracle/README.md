@@ -1,24 +1,28 @@
 # pigOracle — Le lien entre le vrai et le Caussens
 
-**Pilote 0.1.2**, application native GTK3/France, sans abonnement et sans compte
+**Portail 0.2.0**, application native GTK3/France, sans abonnement et sans compte
 obligatoire. Les profils facultatifs et les PDF importés restent sur l'ordinateur.
 Le thème natal, les horoscopes et les tirages fonctionnent hors connexion.
 
-## Trois rubriques
+## Les univers de consultation
 - **Horoscope** : général par signe ou personnalisé sur la carte natale,
   positions futures calculées, interprétations symboliques.
 - **Thème astral** : Soleil, Lune, les sept autres planètes et Pluton, ascendant, descendant,
   MC, IC, douze maisons égales, aspects majeurs, rétrogradations, phase lunaire,
   éléments, modalités, décan solaire, nœuds osculateurs estimés et Part de Fortune.
-  Calculs géocentriques tropicaux réalisés avec Astronomy Engine. Les coordonnées
-  et le fuseau IANA sont saisis explicitement ; le calcul rejette les heures
+  Calculs géocentriques tropicaux réalisés avec Astronomy Engine. Les coordonnées et le fuseau IANA se remplissent après choix d'une ville ;
+  le réglage manuel demeure disponible. Le calcul rejette les heures
   locales inexistantes ou ambiguës non résolues. Si l'heure est inconnue, les
   positions sont indicatives au midi local et l'ascendant est non déterminé.
 - **Voyance** : questions évolutives selon le sujet, tirage aléatoire local
   (tarot, nature, Zone 32), lecture symbolique contextualisée. Pas de prédiction
   certaine ni de communication surnaturelle attestée.
 
-Chaque rubrique permet de générer un compte rendu PDF à la demande. Les trois
+Le portail accueille le visiteur avec neuf portes, dont une étude symbolique de
+numérologie, une lecture d’affinités par deux dates, et des ressources externes.
+Les trois oracles ont des jeux de cartes distincts ; tarot à 22 arcanes majeurs.
+Chaque consultation permet de générer et d'ouvrir immédiatement un compte rendu PDF
+privé (pigPDF si installé, lecteur système sinon), sans dialogue Enregistrer sous. Les trois
 sceaux caussensois sont présents dans l'onglet Institutions et les rapports ; ils
 identifient les organismes de la Présipauté et ne constituent pas une validation
 scientifique indépendante.
@@ -38,8 +42,7 @@ Astronomy Engine, Don Cross, MIT, source originale incluse sans modification :
 https://github.com/cosinekitty/astronomy — blob Git
 1a48fdf620540df22fcf421d0df0c2c016999e52. Les avis astrologiques sont des
 interprétations, pas des résultats validés scientifiquement. Pas de Chiron,
-Lilith, domification Placidus, astrologie chinoise ni numérologie natifs dans
-ce premier pilote ; les outils externes peuvent proposer des éléments avancés.
+Lilith, domification Placidus, astrologie chinoise ni synastrie complète native ; les outils externes peuvent proposer des éléments avancés.
 Les profils sont locaux et non chiffrés, avec permissions utilisateur uniquement.
 Le moteur de dialogue est local et fondé sur des règles, non sur un LLM.
 Les données d'autres personnes doivent être utilisées avec leur accord.
@@ -58,8 +61,20 @@ prédiction de tirage ; aucune amélioration de probabilité de gain.
 ## Ambiance musicale
 Bande instrumentale originale générée pour pigOracle avec Sound, intégrée
 en Ogg Vorbis, douce et répétée à faible volume. Le bouton de l'en-tête
-permet d'arrêter ou relancer la lecture à volonté. La musique s'arrête à
+permet d'activer ou d'arrêter la lecture à volonté. La musique ne démarre pas contre le gré du visiteur. La musique s'arrête à
 la fermeture de l'application ; aucun flux réseau. GStreamer est utilisé
 pour la lecture. En cas d'erreur sonore, les autres fonctions restent disponibles.
 
 Distribution : dépôt GitHub pigOSx. Relais narratif présipautaire : galaxie FDJ 37-789 (sans connexion ni envoi de données).
+
+
+## Recherche de villes et confidentialité
+Une petite liste locale est disponible sans Internet. La recherche facultative en ligne
+interroge Open-Meteo Geocoding (données GeoNames, usage gratuit non commercial),
+uniquement avec le nom de la ville à la demande de l’utilisateur. Ne transmet ni nom,
+ni date, ni heure de naissance, ni contenu de consultation. Le résultat désigne le
+centre de ville ; l’utilisateur doit choisir le lieu correspondant. En cas d’échec,
+utiliser la liste locale ou le réglage avancé.
+
+La piste originale de 45 secondes contient une ambiance de clochettes pastorales
+et a été générée avec Sound ; elle est encodée en Ogg Vorbis avec fondus.
