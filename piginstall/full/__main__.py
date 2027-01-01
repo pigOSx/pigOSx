@@ -2,8 +2,11 @@
 """pigInstall Couenne - reconstruction de la suite pour Mint Cinnamon, sans réinstallation de Mint."""
 import argparse, ast, datetime, hashlib, json, os, platform, re, shlex, shutil, stat, subprocess, sys, tempfile, zipfile
 from pathlib import Path
-VERSION='0.2.5-reconstruction'
+VERSION='0.2.6-reconstruction'
 H=Path.home().resolve(); D=H/'.local/share'; C=H/'.config'; BIN=H/'.local/bin'; STATE=H/'.local/state/pigosx/piginstall'
+FLEET_FINGERPRINT=None
+# Bootstrap officiel de tools/enroll-fleet.sh, intégré pour le parcours monofichier.
+ENROLL_FLEET='#!/usr/bin/env bash\n# Enrollment uses the public fingerprint obtained independently from the signing administrator.\nset -euo pipefail\nif (( EUID == 0 )); then echo \'Exécute ce script avec ton compte habituel.\' >&2; exit 1; fi\nfingerprint="${1:-}"\nfingerprint="${fingerprint^^}"\nif [[ ! "$fingerprint" =~ ^[A-F0-9]{40}$ ]]; then echo \'Empreinte publique complète (40 caractères) nécessaire.\' >&2; exit 1; fi\n[[ "$(dpkg --print-architecture)" == amd64 ]] || { echo \'Architecture non prise en charge\'; exit 1; }\nfor cmd in curl gpg gpgv; do command -v "$cmd" >/dev/null || { echo "Commande manquante : $cmd"; exit 1; }; done\ntmp="$(mktemp -d)"\ntrap \'rm -rf "$tmp"\' EXIT\nbase=\'https://raw.githubusercontent.com/pigOSx/pigOSx/apt-fleet\'\ncurl --proto \'=https\' --tlsv1.2 -fsSL --retry 3 "$base/pigosx-archive-keyring.gpg" -o "$tmp/key.gpg"\ncurl --proto \'=https\' --tlsv1.2 -fsSL --retry 3 "$base/dists/stable/InRelease" -o "$tmp/InRelease"\nexport GNUPGHOME="$tmp/gnupg"\ninstall -d -m 700 "$GNUPGHOME"\nactual="$(gpg --batch --with-colons --show-keys "$tmp/key.gpg" | awk -F: \'$1=="pub"{n++; need=1} $1=="fpr" && need{print $10;need=0} END{if(n!=1)exit 1}\')"\n[[ "$actual" == "$fingerprint" ]] || { echo \'Empreinte différente : installation refusée.\' >&2; exit 1; }\ngpgv --keyring "$tmp/key.gpg" "$tmp/InRelease"\ngrep -Fxq \'Origin: pigOSx\' "$tmp/InRelease"\ngrep -Fxq \'Suite: stable\' "$tmp/InRelease"\ngrep -Fxq \'Codename: stable\' "$tmp/InRelease"\ncat > "$tmp/pigosx.sources" <<SRC\nTypes: deb\nURIs: $base\nSuites: stable\nComponents: main\nArchitectures: amd64\nSigned-By: /usr/share/keyrings/pigosx-fleet.gpg\nSRC\ncat > "$tmp/pigosx-fleet.pref" <<\'PREF\'\nPackage: pig*\nPin: release o=pigOSx,n=stable\nPin-Priority: 700\n\nPackage: *\nPin: release o=pigOSx,n=stable\nPin-Priority: -1\nPREF\n# Refuse to overwrite any preexisting administrator configuration.\nfor pair in "$tmp/key.gpg:/usr/share/keyrings/pigosx-fleet.gpg" "$tmp/pigosx.sources:/etc/apt/sources.list.d/pigosx.sources" "$tmp/pigosx-fleet.pref:/etc/apt/preferences.d/pigosx-fleet"; do\n  src="${pair%%:*}"; dst="${pair#*:}"\n  if [[ -e "$dst" ]] && ! cmp -s "$src" "$dst"; then echo "Configuration existante différente : $dst. Arrêt." >&2; exit 1; fi\ndone\nsudo install -m 644 "$tmp/key.gpg" /usr/share/keyrings/pigosx-fleet.gpg\nsudo install -m 644 "$tmp/pigosx-fleet.pref" /etc/apt/preferences.d/pigosx-fleet\nsudo install -m 644 "$tmp/pigosx.sources" /etc/apt/sources.list.d/pigosx.sources\nsudo apt-get -o APT::Update::Error-Mode=any update\nsudo apt-get --no-remove --no-install-recommends -y install pigosx-suite\nsudo systemctl enable --now pigosx-suite-sync.timer\nsystemctl is-active pigosx-suite-sync.timer\nsystemctl list-timers pigosx-suite-sync.timer --no-pager\n'
 PY='/usr/bin/python3'; SCRIPT=Path(sys.argv[0]).resolve(); R=None; SAVE=None; STATUS={}; STAGES={}
 
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -299,6 +302,28 @@ def word():
 def hubcentral():
  exe=shutil.which('pighub-central') or '/usr/bin/pighub-central';call([exe,'--integrate'])
 
+def fleet_sync():
+ source=Path("/etc/apt/sources.list.d/pigosx.sources")
+ key=Path("/usr/share/keyrings/pigosx-fleet.gpg")
+ if not source.is_file() or not key.is_file():
+  fingerprint=FLEET_FINGERPRINT or input("Empreinte publique pigOSx vérifiée auprès de l’administrateur (40 caractères, Entrée pour différer) : ").strip()
+  if not re.fullmatch(r"[A-Fa-f0-9]{40}",fingerprint):raise RuntimeError("Inscription différée : empreinte officielle vérifiée requise.")
+  call(["bash","-s","--",fingerprint],input=ENROLL_FLEET,text=True)
+  return
+ call(["sudo","apt-get","-o","APT::Update::Error-Mode=any","update"])
+ apt_install(["pigosx-suite"])
+ call(["sudo","systemctl","enable","--now","pigosx-suite-sync.timer"])
+ call(["systemctl","is-active","pigosx-suite-sync.timer"])
+
+def sync_hub_icons():
+ # Le paquet installé fournit la correction versionnée ; ne pas réappliquer le script 1.0 archivé.
+ script=Path("/usr/lib/pighub-central/dynamic_icons.py")
+ if not script.is_file():raise RuntimeError("pigHub Central 0.1.7 ou supérieur requis.")
+ call([PY,script])
+ call(["systemctl","--user","daemon-reload"])
+ call(["systemctl","--user","start","pighub-icon.timer","pighub-icon.service"])
+ say("Synchronisation des icônes activée pour cette session.")
+
 def spotify():runfile('pigSpotify01.py')
 def misc():
  dest=D/'pigOSx/couenne-tools.py';put(dest,(R/'utility.py').read_bytes())
@@ -331,11 +356,13 @@ def stages():
   else:astage(name,lambda p=p:dpkg(p))
  for n,f in [('pigChronos','pigChronos-2.0-Pro.zip'),('pigOffice','pigOffice-1.0.zip'),('pigCoucou','pigCoucou-1.2.zip'),('pigCadeaux','pigCadeaux-2.3.1.zip'),('pigPDF','pigPDF-1.2-Luxe.zip'),('pigEasyInstall','pigEasyInstall-1.2.zip'),('pigMusic','pigMusic01.py')]:astage(n,lambda f=f:runfile(f))
  astage('pigArchive',archive);astage('Outils système reconstruits',misc);astage('Catalogue',lambda:runfile('pigCatalogue-1.1.zip'));astage('pigHub Central',hubcentral);astage('Logo pigHub',lambda:runfile('pigHub-Logo-1.0.py'));astage('Vivaldi secondaire',lambda:runfile('pigVivaldi-secondaire.py'));astage('Verrouillage Maj',keyboard_caps);astage('pigFirefox',firefox);astage('pigAlexa',lambda:runfile('pigAlexa-0.4.0.py'));astage('pigWord',word);astage('pigSpotify',spotify);astage('pigCast',lambda:runfile('pigCast02-Pilote.py'))
- astage('Icônes pigHub',lambda:runfile('pigHub-Icones-1.0.py'))
+ astage('Synchronisation GitHub signée',fleet_sync)
+ astage('Icônes pigHub',sync_hub_icons)
 
 def main():
- global R
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--verify',action='store_true');parser.add_argument('--plan',action='store_true');parser.add_argument('--only',help='Relancer une étape précise (nom affiché)');args=parser.parse_args()
+ global R,FLEET_FINGERPRINT
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--verify',action='store_true');parser.add_argument('--plan',action='store_true');parser.add_argument('--only',help='Relancer une étape précise (nom affiché)');parser.add_argument('--empreinte-fleet',help='Empreinte publique du dépôt signé, vérifiée indépendamment');args=parser.parse_args()
+ FLEET_FINGERPRINT=args.empreinte_fleet
  with zipfile.ZipFile(SCRIPT) as z:
   manifest=verify(z);say(f'pigInstall {VERSION} — {len(manifest)} fichiers vérifiés.')
   if args.verify:return 0

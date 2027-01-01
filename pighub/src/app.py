@@ -31,7 +31,7 @@ class Window(Gtk.ApplicationWindow):
         title=Gtk.Label(label="Versions et mises à jour")
         title.get_style_context().add_class("title")
         heading.pack_start(title,False,False,0)
-        heading.pack_end(Gtk.Label(label="pigHub Central "+core.VERSION+" · pilote"),False,False,0)
+        heading.pack_end(Gtk.Label(label="pigHub Central "+core.VERSION+""),False,False,0)
         box.pack_start(heading,False,False,0)
         self.status=Gtk.Label(xalign=0,label="Lecture du catalogue…")
         self.status.set_line_wrap(True)
@@ -53,7 +53,7 @@ class Window(Gtk.ApplicationWindow):
         self.list=Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         scroll.add(self.list)
         box.pack_start(scroll,True,True,0)
-        box.pack_start(Gtk.Label(label="Les constructions pilotes ne sont pas proposées à l'installation automatique. Le dépôt APT stable reste à activer.",xalign=0,wrap=True),False,False,0)
+        box.pack_start(Gtk.Label(label="Les constructions pilotes ne sont pas installées automatiquement. Le canal stable utilise APT signé.",xalign=0,wrap=True),False,False,0)
         self.rows=[]
         self.busy=False
         self.refresh()
@@ -71,7 +71,7 @@ class Window(Gtk.ApplicationWindow):
                 data=core.fetch()
                 try: core.save_cache(data)
                 except OSError: pass
-                note="GitHub : catalogue actualisé. Aucune mise à jour automatique activée."
+                note="GitHub : catalogue actualisé. Synchronisation APT " + ("active." if core.fleet_active() else "non active.")
             except (OSError, ValueError, TypeError, KeyError):
                 try:
                     data,date=core.cached()
@@ -97,6 +97,7 @@ class Window(Gtk.ApplicationWindow):
     def render(self):
         for child in self.list.get_children(): self.list.remove(child)
         query=self.query.get_text().casefold().strip()
+        fleet=core.fleet_active()
         for row in self.rows:
             if query not in (row["name"]+" "+row["id"]).casefold(): continue
             line=Gtk.Box(spacing=12,margin=10)
@@ -125,7 +126,7 @@ class Window(Gtk.ApplicationWindow):
                 add("GitHub : "+b["component"]+" "+b["version"]+" · "+("pilote" if b["channel"]=="pilot" else "construction stable, non publiée via APT"))
                 add("Composant installé : "+(b["installed_version"] or "non détecté")+" · "+b["publisher"]+" · "+b["date"])
                 add(b["changelog"])
-            add("Distribution stable : non activée")
+            add("Distribution stable : timer actif" if fleet else "Distribution stable : timer inactif")
             line.pack_start(details,True,True,0)
             self.list.add(line)
         self.list.show_all()

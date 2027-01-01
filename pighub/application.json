@@ -4,5 +4,5 @@
   "description": "Inventaire local et versions des applications",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "0.1.5 : harmonisation des descriptions institutionnelles des applications."
+  "changelog": "0.1.7 : migration automatique des icônes du Hub historique, priorité aux logos installés et rafraîchissement des caches sans changement de thème."
 }
