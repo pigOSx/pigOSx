@@ -298,11 +298,11 @@
         {
           "package": "pigoracle",
           "component": "pigOracle",
-          "version": "0.1.2",
+          "version": "0.2.0",
           "channel": "pilot",
           "date": "2027-01-01",
           "publisher": "pigOSx",
-          "changelog": "0.1.2 : pilote local avec calculs astronomiques, profils facultatifs, consultations guidées, trois institutions, exports PDF, grilles FDJ et ambiance musicale, nouveau logo et relais narratif FDJ 37-789."
+          "changelog": "0.2.0 : portail de consultation, nouveau parcours naissance, choix de ville, lectures symboliques, numérologie, affinités, ouverture directe des PDF et nouvelle ambiance pastorale."
         }
       ]
     }
