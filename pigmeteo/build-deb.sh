@@ -7,7 +7,7 @@ trap 'rm -rf "$stage"' EXIT HUP INT TERM
 mkdir -p "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/share/pigmeteo" "$stage/usr/share/applications" "$stage/etc/xdg/autostart" "$stage/usr/share/doc/pigmeteo" build
 install -m 644 packaging/control "$stage/DEBIAN/control"
 install -m 755 packaging/pigmeteo "$stage/usr/bin/pigmeteo"
-install -m 644 src/pigmeteo.py src/index.html src/style.css src/app.js "$stage/usr/share/pigmeteo/"
+install -m 644 src/pigmeteo.py src/index.html src/style.css src/app.js src/ipm-logo.png "$stage/usr/share/pigmeteo/"
 install -m 644 packaging/pigmeteo.desktop "$stage/usr/share/applications/"
 install -m 644 packaging/pigmeteo-desktop-autostart.desktop "$stage/etc/xdg/autostart/"
 install -m 644 README.md "$stage/usr/share/doc/pigmeteo/README.md"

@@ -171,7 +171,10 @@ class WeatherTests(unittest.TestCase):
         try:
             html=urlopen(base+"index.html").read().decode()
             self.assertIn("pigMétéo",html)
-            self.assertIn("Service Présipautaire de Météorologie",html)
+            self.assertIn("Institut Présipautaire de Météorologie",html)
+            with urlopen(base+"ipm-logo.png") as image:
+                self.assertEqual(image.headers.get_content_type(),"image/png")
+                self.assertEqual(image.read(8),b"\x89PNG\r\n\x1a\n")
             self.assertIn("Open-Meteo",html)
             for path in ("app.js","style.css"):
                 self.assertGreater(len(urlopen(base+path).read()),1000)

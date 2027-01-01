@@ -4,5 +4,5 @@
   "description": "Météo locale illustrée et prévisions horaires et à 16 jours",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "0.1.4 pilote : vigilance départementale Météo-France via MeteoAlarm, actualisation toutes les cinq minutes, lien officiel et états explicites en cas d’absence ou d’erreur. Éphéméride et raccourci bureau conservés."
+  "changelog": "0.1.5 pilote : identité de l’Institut Présipautaire de Météorologie, vigilance officielle, éphéméride et raccourci bureau."
 }

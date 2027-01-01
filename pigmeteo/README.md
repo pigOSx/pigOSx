@@ -1,8 +1,8 @@
-# pigMétéo 0.1.4
+# pigMétéo 0.1.5
 
 <img src="assets/pigmeteo.png" width="100" alt="Logo pigMétéo" />
 
-Application météo illustrée pour pigOSx / Linux Mint Cinnamon, avec la participation du Service Présipautaire de Météorologie. Interface entièrement en français, thème clair/sombre et accent système si suffisamment contrasté, soleil, lune, nuages, pluie, neige et orages animés. Les animations respectent la préférence de réduction des mouvements exposée par le moteur graphique.
+Application météo illustrée pour pigOSx / Linux Mint Cinnamon, avec la participation de l’Institut Présipautaire de Météorologie. Interface entièrement en français, thème clair/sombre et accent système si suffisamment contrasté, soleil, lune, nuages, pluie, neige et orages animés. Les animations respectent la préférence de réduction des mouvements exposée par le moteur graphique.
 
 - Caussens au premier démarrage (lieu prédéfini, pas de géolocalisation).
 - Recherche mondiale de villes ou codes postaux. Cliquez sur l'étoile pour enregistrer le lieu de démarrage.
@@ -19,7 +19,7 @@ Application météo illustrée pour pigOSx / Linux Mint Cinnamon, avec la partic
 
 Télécharger le paquet, puis dans le terminal :
 
-    sudo apt install "$(xdg-user-dir DOWNLOAD)/pigmeteo_0.1.4_all.deb"
+    sudo apt install "$(xdg-user-dir DOWNLOAD)/pigmeteo_0.1.5_all.deb"
 
 Lancer pigMétéo depuis le menu des applications. APT installe les dépendances officielles GTK et WebKitGTK. Le lanceur déclare l'identifiant et la version pour la détection par pigHub. Aucun compte n'est nécessaire.
 

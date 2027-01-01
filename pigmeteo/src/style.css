@@ -272,3 +272,9 @@ input {flex:1;width:100%}
 :root[data-theme=dark] .vigilance.orange {background:#4b3023;color:#ffcbab}
 :root[data-theme=dark] .vigilance.rouge {background:#4d252e;color:#ffc1cc}
 @media(max-width:760px){.vigilance{flex-direction:column;align-items:stretch}.vigilance-links{text-align:left;max-width:none;padding-left:39px}}
+
+/* Signature IPM compacte, dans un cartouche lisible sur thème clair ou sombre. */
+.brand-institute {flex:0 1 auto;min-width:0;margin-left:6px;border-left:1px solid var(--line);padding-left:12px}
+.brand-institute img {display:block;width:190px;height:auto;max-width:100%;background:#fff;border-radius:8px;padding:3px 5px}
+@media(max-width:760px){.brand-institute img{width:160px}.brand-institute{margin-left:2px;padding-left:8px}}
+@media(max-width:410px){.brand{flex-wrap:wrap}.brand-institute{border:0;padding:0;margin:0}}

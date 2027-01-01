@@ -21,7 +21,7 @@ from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))) / "pigmeteo"
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "pigmeteo"
@@ -425,9 +425,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             route, query = self.route()
-            if route in ("", "index.html", "style.css", "app.js"):
+            if route in ("", "index.html", "style.css", "app.js", "ipm-logo.png"):
                 filename = "index.html" if not route else route
-                mime = {"index.html":"text/html; charset=utf-8","style.css":"text/css; charset=utf-8","app.js":"text/javascript; charset=utf-8"}[filename]
+                mime = {"index.html":"text/html; charset=utf-8","style.css":"text/css; charset=utf-8","app.js":"text/javascript; charset=utf-8","ipm-logo.png":"image/png"}[filename]
                 self.send_content(200, (ROOT / filename).read_bytes(), mime)
             elif route == "api/settings":
                 with LOCK:
@@ -481,7 +481,7 @@ def start_server():
 DESKTOP_ENTRY = """[Desktop Entry]
 Type=Application
 Name=pigMétéo
-Comment=Météo locale — Service Présipautaire de Météorologie
+Comment=Météo locale — Institut Présipautaire de Météorologie
 Exec=/usr/bin/pigmeteo
 Icon=pigmeteo
 Terminal=false
