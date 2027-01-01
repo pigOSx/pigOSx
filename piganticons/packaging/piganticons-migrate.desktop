@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=pigAnticons — migration du lanceur
+Exec=/usr/bin/piganticons --migrate
+OnlyShowIn=X-Cinnamon;Cinnamon;
+NoDisplay=true
+Terminal=false

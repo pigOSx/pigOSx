@@ -1,0 +1,4 @@
+#!/bin/sh
+if [ "${1:-}" = --migrate ]; then exec /usr/bin/python3 /usr/lib/piganticons/migrate.py; fi
+/usr/bin/python3 /usr/lib/piganticons/migrate.py
+exec /usr/bin/python3 /usr/lib/piganticons/piganticons.py "$@"

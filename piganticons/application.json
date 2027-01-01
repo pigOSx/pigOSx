@@ -1,0 +1,8 @@
+{
+  "name": "pigAnticons",
+  "component": "pigAnticons",
+  "description": "Bureau présipautaire de détection des conneries",
+  "publisher": "pigOSx",
+  "date": "2027-01-01",
+  "changelog": "Version pilote 1.2.1 : nouveau commissaire anti-connerie, icône unifiée de la fenêtre, du menu et des rapports, icônes de plusieurs tailles. Fonctionnement et données de la version 1.2.0 conservés."
+}

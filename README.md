@@ -23,7 +23,9 @@ Le socle initial cible les PC Intel et AMD 64 bits. La compatibilité de chaque 
 - **[pigSpeed](pigspeed/README.md)** : mesures animées du débit Internet et historique local (pilote 2.1.0 Turbo).
 - **[pigVPN](pigvpn/README.md)** : client VPN multifournisseur, mode gratuit sans compte par défaut et suivi des versions communes (pilote Globe Trotter 0.2.3).
 - **pigZone32** : projet d'application satirique et fictive du centre de recherche caussensois.
-- **pigHub** : catalogue et accès aux applications.
+- **[pigMétéo](pigmeteo/README.md)** : prévisions graphiques locales et horaires, jusqu’à 16 jours (pilote 0.1.0).
+- **[pigAnticons](piganticons/README.md)** : bureau présipautaire de détection des conneries (pilote 1.2.1).
+- **pigHub** : catalogue et accès aux applications ; [correctif d’icônes](pighub/install/pigHub-Icones-2.0.py).
 - **pigUpdate** : gestion des mises à jour propres à pigOSx.
 - **pigRepair** : diagnostic, sauvegarde et restauration avant intervention.
 - **pigStyle** : personnalisation de l'environnement.

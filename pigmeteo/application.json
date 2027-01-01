@@ -1,0 +1,8 @@
+{
+  "name": "pigMétéo",
+  "component": "pigMétéo",
+  "description": "Météo locale illustrée et prévisions horaires et à 16 jours",
+  "publisher": "pigOSx",
+  "date": "2027-01-01",
+  "changelog": "Version pilote 0.1.0 : interface française contrastée, thème système automatique, illustrations animées, lieu favori, recherche mondiale, météo horaire interactive et prévisions à 7, 14 ou 16 jours, cache local et actualisation automatique."
+}

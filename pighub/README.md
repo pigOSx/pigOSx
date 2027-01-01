@@ -13,3 +13,6 @@ La version 0.1.2 fige le catalogue hors ligne dans `catalogue-bootstrap.json`. L
 La version 0.1.3 adopte le logo Signature approuvé : cochon rose, groin à quatre carrés arrondis, fond transparent. Le paquet conserve le même identifiant d’icône et le même lanceur : menu, fenêtre et barre des tâches utiliseront la nouvelle identité après actualisation de leur cache. Les préférences ne changent pas. Les anciennes installations pigHub personnalisées peuvent nécessiter une migration de leurs ressources locales.
 
 La version 0.1.4 actualise les ressources graphiques locales du Hub, sauvegarde les anciennes et notifie une seule fois par démarrage si /run/reboot-required existe. La migration fonctionne avec le compte de l’utilisateur, sans sudo.
+
+
+La version 0.1.6 privilégie le logo du raccourci associé et les images propres aux applications installées, avant les anciennes banques embarquées. Les logos de pigAnticons, pigMétéo et des nouvelles applications sont détectés sans liste fixe. La synchronisation périodique préserve l'identité volontairement choisie après intégration du nouveau résolveur. Pour corriger un pigHub local existant, fermer le Hub puis exécuter `python3 install/pigHub-Icones-2.0.py` sans sudo. Cette correction sauvegarde le code et les raccourcis concernés ; elle peut être annulée avec `--retour`.

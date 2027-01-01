@@ -60,9 +60,9 @@
       "stable": null
     },
     {
-      "id": "pigantivirus",
-      "name": "pigAntivirus",
-      "description": "Protection",
+      "id": "piganticons",
+      "name": "pigAnticons",
+      "description": "Bureau présipautaire de détection des conneries",
       "status": "not_published",
       "stable": null
     },
@@ -182,6 +182,13 @@
       "id": "pigvpn",
       "name": "pigVPN",
       "description": "Connexion VPN à la demande et choix de pays",
+      "status": "not_published",
+      "stable": null
+    },
+    {
+      "id": "pigmeteo",
+      "name": "pigMétéo",
+      "description": "Météo locale illustrée et prévisions à 16 jours",
       "status": "not_published",
       "stable": null
     }

@@ -45,6 +45,15 @@ def svg(png):
 def sync(home,data,state,png):
     if os.getuid()==0 or not png.startswith(b"\x89PNG\r\n\x1a\n"):raise ValueError("Not a user session or invalid image")
     if not safe(state/"marker",home):raise ValueError("Unsafe state path")
+    # Une identité graphique volontairement actualisée par l'utilisateur
+    # ne doit pas être remplacée périodiquement par une ancienne banque.
+    current=data/"pigHub/app/pighub.py"
+    if safe(current,home) and current.is_file() and not current.is_symlink():
+        try:
+            if "pigHub Icones dynamiques 2.0" in current.read_text(encoding="utf-8"):
+                return []
+        except (OSError,UnicodeError):
+            return []
     backup=state/"originals"
     if backup.is_symlink():raise ValueError("Unsafe backup directory")
     backup.mkdir(parents=True,mode=0o700,exist_ok=True)
