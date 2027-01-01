@@ -42,6 +42,12 @@
       "source": "pigmeteo",
       "package": "pigmeteo",
       "channel": "pilot"
+    },
+    {
+      "id": "pigpdf",
+      "source": "pigpdf",
+      "package": "pigpdf",
+      "channel": "pilot"
     }
   ]
 }
