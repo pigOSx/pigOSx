@@ -10,7 +10,7 @@ import urllib.request
 from urllib.parse import urlsplit
 from pig_catalogue import discover, is_installed
 
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/versions.json"
 MAX_BYTES = 2_000_000
 ID = re.compile(r"pig[a-z0-9]{1,80}\Z")

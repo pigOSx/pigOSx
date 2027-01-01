@@ -118,7 +118,7 @@ def render_pdf(path,form,values):
     W,H=A4;M=40;CW=W-2*M
     navy=HexColor("#162D4B");muted=HexColor("#4F6073");red=HexColor("#A72F3B");blue=HexColor("#254E91");line=HexColor("#A9B6C5")
     c=canvas.Canvas(str(path),pagesize=A4,pageCompression=1)
-    c.setTitle("CERFA fictif - "+form["title"]);c.setAuthor("Présipauté de Caussens")
+    c.setTitle("CERFA PZ32 - "+form["title"]);c.setAuthor("Présipauté de Caussens")
     def t(x,y,s,fn="CERFABody",sz=9,col=navy):
         c.setFont(fn,sz);c.setFillColor(col);c.drawString(x,y,s)
     def p(s,x,y,width,fn="CERFABody",sz=10,maxh=90,col=navy):
@@ -134,7 +134,7 @@ def render_pdf(path,form,values):
         c.drawImage(ImageReader(str(asset)),x-77*scale,y-122*scale,width=400*scale,height=400*scale,mask="auto");c.restoreState()
     t(M+74,H-52,"PRÉSIPAUTÉ DE CAUSSENS","CERFATitle",18)
     t(M+74,H-71,"BUREAU DES FORMALITÉS ABSURDES","CERFABold",9,muted)
-    t(M+74,H-87,"CERFA PZ32 • DOCUMENT FICTIF ET SATIRIQUE","CERFABold",9,red)
+    t(M+74,H-87,"CERFA PZ32 • FORMULAIRE OFFICIEL DE LA PRÉSIPAUTÉ","CERFABold",9,red)
     c.setFillColor(blue);c.rect(M,H-112,CW/2-2,3,fill=1,stroke=0)
     c.setFillColor(red);c.rect(M+CW/2+2,H-112,CW/2-2,3,fill=1,stroke=0)
     t(M,H-134,form["reference"],"CERFABold",12,navy)
@@ -168,7 +168,7 @@ def render_pdf(path,form,values):
     c.setStrokeColor(line);c.line(M+202,y-2,W-M,y-2)
     if y<71:raise ValueError("Formulaire trop long")
     c.setStrokeColor(line);c.line(M,55,W-M,55)
-    t(M,39,"Fiction présipautaire - aucune valeur administrative réelle.","CERFABody",8,muted)
+    t(M,39,"Formulaire de la Présipauté · Ne relève pas de l’administration française.","CERFABody",8,muted)
     t(M,26,"Généré par pigZone32 • Formulaire conservé localement.","CERFABody",8,muted)
     c.showPage();c.save()
 

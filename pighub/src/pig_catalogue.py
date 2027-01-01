@@ -11,7 +11,8 @@ EXTRA = {
  "pigword": ("pigWord","Quotidien","Traitement de texte de pigOSx.","x-office-document"),
  "pigmusic": ("pigMusic","Loisirs","Musique et services audio.","multimedia-player"),
  "pigoffice": ("pigOffice","Quotidien","Centre bureautique pigOSx.","applications-office"),
- "pigantivirus": ("pigAntivirus","Autres","Antivirus parodique de la Présipauté.","security-high"),
+ "piganticons": ("pigAnticons","Loisirs","Bureau des conneries de la Présipauté. Pour la sécurité informatique : pigProtect.","applications-games"),
+ "pigantivirus": ("pigAntivirus","Autres","Ancien Bureau des conneries de la Présipauté.","security-high"),
 }
 def canon(s):
  return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",str(s).casefold()))

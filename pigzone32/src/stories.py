@@ -12,7 +12,7 @@ SECTORS = {
 }
 PLACES = ["la grand-rue de Caussens", "le Présimarché", "le Centre de Recherche", "la cantine présipautaire", "la sortie vers Condom", "le PrésiBazar", "la Zone 32", "le local technique d'Energipoue", "la salle des fêtes", "le porte-avions sans mer", "le rond-point imaginaire", "l'ancien local de la météo universelle"]
 RANKS = ["CAGADE COSMIQUE", "COUILLE DANS LE POTAGE", "BORDEL INTERSIDÉRAL", "CUL EN ORBITE", "MERDE QUANTIQUE", "GROIN ROUGE", "PET DIPLOMATIQUE", "DÉMERDAGE MAXIMAL", "TRUANDERIE DU FUMIER", "NIVEAU TROU DE BALLE"]
-NEW_STAFF = ["Gustave Pétarou, expert fictif en flatulométrie", "Odette Cracamel, cheffe fictive des dossiers collants", "Boris de la Soucoupe, assistant martien", "Zblort-32, stagiaire venu d'une lune inconnue", "Josiane Pissefroid, inspectrice fictive du ridicule", "Norbert Croûton, technicien des fréquences à la graisse"]
+NEW_STAFF = ["Gustave Pétarou, expert en flatulométrie", "Odette Cracamel, cheffe des dossiers collants", "Boris de la Soucoupe, assistant martien", "Zblort-32, stagiaire venu d'une lune inconnue", "Josiane Pissefroid, inspectrice du ridicule", "Norbert Croûton, technicien des fréquences à la graisse"]
 SAFE_WITNESSES = ["Firmin Blasquette", "Fulbert Caniveau", "Pr Éléonore Brésin", "Kévin Dubail", "Augustine", "Ginette", "Marcel Vopillo", "Bérangère Lamoule", "Momo Bercier", "La mère Lapluche", "Raymonde Lefort", "Jean-Fifi Delatruie", "Gwenaël Vinci-Leborgne"]
 
 def seed_rng(seed):
@@ -34,7 +34,7 @@ def generate(day, sector=None, nonce="jour", canon=None, previous_title=None):
         characters=canon.get("characters",[])
         if events:
             e=rng.choice(events+events[-min(5,len(events)):])
-            context+="\n\nArchive officielle consultée : « "+e["title"]+" ». Rapprochement fictif."
+            context+="\n\nArchive officielle consultée : « "+e["title"]+" ». Rapprochement à examiner."
         if characters:
             c=rng.choice(characters+characters[-min(5,len(characters)):])
             context+="\nHabitant du registre en liaison : "+c["name"]+" ("+c["role"]+")."

@@ -174,7 +174,7 @@ def gui(smoke=False):
         def navigate(self,key):
             self.view=key
             if key=="jour":self.story,self.story_origin=core.daily(self.feed);self.chosen=None
-            elif key in SECTORS:self.story=core.random_story(key,self.feed["canon"]);self.story_origin="Simulation locale inédite";self.chosen=None
+            elif key in SECTORS:self.story=core.random_story(key,self.feed["canon"]);self.story_origin="Nouveau dossier du jour";self.chosen=None
             for k, w in self.nav.items():
                 c=w.get_style_context()
                 if k==key:c.add_class("active")
@@ -240,7 +240,7 @@ def gui(smoke=False):
 
         def new_story(self,*_):
             self.story=core.random_story(self.view if self.view in SECTORS else None,self.feed["canon"],self.story["title"])
-            self.story_origin="Simulation locale inédite";self.chosen=None;self.render()
+            self.story_origin="Nouveau dossier du jour";self.chosen=None;self.render()
 
         def decide(self,n):
             if self.chosen is not None:return
@@ -341,7 +341,7 @@ def gui(smoke=False):
 
         def cerfa_choice(self,draft):
             dlg=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.QUESTION,buttons=Gtk.ButtonsType.NONE,text=draft["title"])
-            dlg.format_secondary_text("Formulaire fictif. Choisis comment le remplir. Chaque PDF créé sera gardé sur ce PC.")
+            dlg.format_secondary_text("Formulaire présipautaire. Choisis comment le remplir. Chaque PDF créé sera gardé sur ce PC.")
             dlg.add_button("Annuler",Gtk.ResponseType.CANCEL);dlg.add_button("PDF vierge / imprimer",1);dlg.add_button("Remplir à l’écran",2)
             result=dlg.run();dlg.destroy()
             if result==1:self.save_cerfa(draft)
@@ -386,7 +386,7 @@ def gui(smoke=False):
             self.open_local_pdf(path)
 
         def cerfa_view(self):
-            self.heading("Bureau des CERFA","Formulaires fictifs à remplir à l’écran ou à imprimer. Conservation locale sans quota logiciel.")
+            self.heading("Bureau des CERFA","Formulaires officiels de la Présipauté à remplir à l’écran ou à imprimer. Conservation locale sans quota logiciel.")
             form=box(9,"panel")
             add(form,label("Créer un formulaire","story-title"))
             selector=Gtk.ComboBoxText()
@@ -490,7 +490,7 @@ def gui(smoke=False):
 
         def about(self,*_):
             dlg=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.INFO,buttons=Gtk.ButtonsType.CLOSE,text="pigZone32 "+core.VERSION)
-            dlg.format_secondary_text("Version du "+core.VERSION_DATE+" · Éditeur : pigOSx\n\nUnivers narratif de la Présipauté ; aucune expérience réelle.\nRenouvellement quotidien local ; édition GitHub hebdomadaire ; registre officiel synchronisé à l’ouverture puis toutes les heures.\n\nLes mises à jour du logiciel sont gérées séparément dans pigHub.")
+            dlg.format_secondary_text("Version du "+core.VERSION_DATE+" · Éditeur : pigOSx\n\nCentre de recherche · Services de la Présipauté. Les documents présipautaires ne sont pas des documents de l’administration française.\nRenouvellement quotidien local ; édition GitHub hebdomadaire ; registre officiel synchronisé à l’ouverture puis toutes les heures.\n\nLes mises à jour du logiciel sont gérées séparément dans pigHub.")
             if Path("/usr/bin/pighub-central").is_file():dlg.add_button("Versions dans pigHub",1)
             response=dlg.run();dlg.destroy()
             if response==1:

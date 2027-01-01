@@ -1,11 +1,11 @@
 # pigZone32 — 0.3.1 pilote
 
-Le Centre de Recherche Nucléaire et d’Insémination Porcine de la Présipauté de Caussens. Une **fiction interactive satirique**, sans simulation d'actions nucléaires ni d'expériences réelles.
+Le Centre de Recherche Nucléaire et d’Insémination Porcine de la Présipauté de Caussens. Une application de l’univers de la Présipauté : dossiers, registre et documents institutionnels. Aucun pilotage d’équipement scientifique.
 
 - Poste de contrôle lunaire bleu nuit, alertes ambre, dialogues détachés et lisibles, boutons à texte repliable, références aux archives dépliables.
 - Feuilletons vécus, dialogues ruraux, cinq services, 50 scènes originales à variantes et décisions aux conséquences absurdes. Une décision peut ouvrir une nouvelle scène dans le même secteur.
 - Incidents générés localement, même hors connexion. Chaque décision peut être enregistrée dans les archives locales.
-- Registre de la fiction officielle (personnages, faits) distinct des incidents inventés. Le point de départ vient des archives narratives connues ; ce n'est pas une collecte exhaustive de Facebook.
+- Registre officiel (habitants, faits) distinct des dossiers locaux. Le point de départ vient des archives narratives connues ; ce n'est pas une collecte exhaustive de Facebook.
 - Calendrier de sept rapports renouvelé par GitHub le lundi (horaire indicatif). Le client vérifie les données à son ouverture et toutes les heures pendant son fonctionnement ; il renouvelle localement le rapport du jour même si GitHub est indisponible.
 - Mises à jour de contenu strictement limitées à des données JSON validées ; aucune commande de l'édition distante n'est exécutée.
 - Logo Signature et numéro de version visibles ; paquet Debian, lanceur et intégration automatique au catalogue pigHub.
@@ -19,7 +19,7 @@ Le groupe d'origine est https://www.facebook.com/groups/182669237891358 . L'API 
 Exemple de fichier à préparer pour un nouveau fait (données d'illustration, pas un fait officiel):
 
 ```json
-{"event":{"id":"exemple-fait","title":"Titre validé","date":"2026-12-27","summary":"Résumé exact de la fiction validée.","characters":["kevin"],"source":"Article validé par Jean"},"new_characters":[]}
+{"event":{"id":"exemple-fait","title":"Titre validé","date":"2026-12-27","summary":"Résumé exact de la publication validée.","characters":["kevin"],"source":"Article validé par Jean"},"new_characters":[]}
 ```
 
 `python3 tools/zone32_record_post.py fichier.json` ajoute la fiche et incrémente la révision, sans modifier les faits précédents. Nouveaux personnages : liste d'objets `id,name,role,note`. Les fiches historiques peuvent avoir une date inconnue (chaîne vide). Le workflow de contenu se déclenche sur la modification du registre sur main ; il reconstruit le flux narratif. Le prochain contrôle de pigZone32 rapatrie l'édition. Les nouveaux faits et personnages sont ensuite sélectionnés comme liaisons narratives par le moteur local.
@@ -55,13 +55,13 @@ changement du canon. Le flux JSON et le registre PDF sont distribués en
 lecture seule. Dans pigZone32, « Registre officiel » affiche les habitants et
 faits, avec le bouton « Ouvrir le registre PDF ». Le PDF téléchargé, ou celui
 fourni avec le paquet si le réseau est indisponible, s'ouvre dans le lecteur local.
-Les personnages issus des simulations interactives ne deviennent pas officiels
+Les habitants des dossiers générés localement ne deviennent pas officiels
 sans décision éditoriale ; aucune donnée locale n'est envoyée à GitHub.
 
 ## CERFA officiels (0.3.3)
 
 Les dossiers du jour et des archives disposent d’un bouton de génération
-de CERFA satirique. Le bureau « CERFA officiels » propose aussi des modèles
+de CERFA présipautaire. Le bureau « CERFA officiels » propose aussi des modèles
 indépendants des histoires. Choisir le remplissage dans pigZone32 ou
 l’ouverture d’un PDF vierge à imprimer. Les PDF vierges sont interactifs
 dans les lecteurs compatibles ; on peut donc les remplir et les enregistrer

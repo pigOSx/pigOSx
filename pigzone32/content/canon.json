@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 14,
-  "source": "Registre général de la Présipauté de Caussens. Édition du 1er janvier 2027 : 488 habitants répertoriés sur une population de 700. Univers narratif de la Présipauté ; toute ressemblance avec des personnes réelles est fortuite.",
+  "revision": 15,
+  "source": "Registre général de la Présipauté de Caussens. Édition du 1er janvier 2027 : 508 habitants répertoriés sur une population de 700. Secrétariat de la Présidence, service du registre central.",
   "group_url": "https://www.facebook.com/groups/182669237891358",
   "characters": [
     {
@@ -206,7 +206,7 @@
       "id": "jacquesmin",
       "name": "Jacquesmin de la Ourthe",
       "role": "Champignonniste, inventeur de la morille thérapeutique.",
-      "note": "Âge : 58 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Champignonniste, inventeur de la morille thérapeutique. Il a consacré une partie de son exploitation à ses expériences sur les propriétés extraordinaires des champignons. Il tient un carnet de culture très sérieux et refuse de confondre une hypothèse expérimentale avec un résultat établi ; ses champignons restent sa grande fierté.\nArchive antérieure : Inventeur d'une morille aux usages thérapeutiques imaginaires."
+      "note": "Âge : 58 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Champignonniste, inventeur de la morille thérapeutique. Il a consacré une partie de son exploitation à ses expériences sur les propriétés extraordinaires des champignons. Il tient un carnet de culture très sérieux et refuse de confondre une hypothèse expérimentale avec un résultat établi ; ses champignons restent sa grande fierté.\nArchive antérieure : Projet d’étude d’une morille aux propriétés revendiquées, sans efficacité thérapeutique établie."
     },
     {
       "id": "norbert-fichard",
@@ -398,7 +398,7 @@
       "id": "edouard-de-la-mortaise-de-belle-longue",
       "name": "Édouard de la Mortaise de Belle Longue",
       "role": "Adolescent rêvant de devenir chauffeur routier.",
-      "note": "Âge : 15 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Adolescent rêvant de devenir chauffeur routier. Il s'intéresse aux poids lourds davantage qu'aux titres de noblesse défendus par sa famille. Ignorant les cérémonies mondaines, il préfère comparer des cabines, dessiner des remorques et organiser des itinéraires fictifs à travers l'Europe."
+      "note": "Âge : 15 ans\nRubrique : La famille de la Mortaise de Belle Longue\nNotice : Adolescent rêvant de devenir chauffeur routier. Il s'intéresse aux poids lourds davantage qu'aux titres de noblesse défendus par sa famille. Ignorant les cérémonies mondaines, il préfère comparer des cabines, dessiner des remorques et organiser des itinéraires sur une carte à travers l'Europe."
     },
     {
       "id": "hubert-de-la-mortaise-de-belle-longue",
@@ -2815,8 +2815,8 @@
     {
       "id": "romain-valette",
       "name": "Romain Valette",
-      "role": "Responsable du rayon Zone 32 et produits expérimentaux imaginaires.",
-      "note": "Âge : 29 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Responsable du rayon Zone 32 et produits expérimentaux imaginaires. Il propose les sorbets à la poussière de lune et autres inventions de catalogue, sans prétendre les commercialiser réellement. Il tient un registre des clients qui demandent si l'emballage provient de Mars."
+      "role": "Responsable du rayon Zone 32 et produits expérimentaux.",
+      "note": "Âge : 29 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Responsable du rayon Zone 32 et produits expérimentaux. Il propose les sorbets à la poussière de lune et autres inventions de catalogue, encore à l’étude et non proposés à la vente. Il tient un registre des clients qui demandent si l'emballage provient de Mars."
     },
     {
       "id": "alain-montalban",
@@ -3077,7 +3077,7 @@
       "id": "centre-porcin",
       "title": "Centre de Recherche Nucléaire et d'Insémination Porcine",
       "date": "",
-      "summary": "Institution scientifique fictive chargée des hybrides et des recherches impossibles.",
+      "summary": "Institution scientifique chargée des hybrides et des recherches impossibles.",
       "characters": [
         "eleonore",
         "kevin"
@@ -3107,7 +3107,7 @@
       "id": "gambas",
       "title": "Des gambas dans les lits",
       "date": "",
-      "summary": "Les punaises de lit sont remplacées par une invasion de gambas dans le récit satirique.",
+      "summary": "Des gambas ont pris la place des punaises de lit ; le dossier est suivi par les services compétents.",
       "characters": [],
       "source": "Archives narratives"
     },
@@ -3123,7 +3123,7 @@
       "id": "escabeaux",
       "title": "Alerte aux escabeaux sauvages",
       "date": "2026-12-19",
-      "summary": "Les escabeaux deviennent des animaux imprévisibles dans la fiction caussensoise.",
+      "summary": "Les escabeaux se comportent comme des animaux imprévisibles ; les services caussensois suivent l'affaire.",
       "characters": [],
       "source": "Archive de conversation"
     },
@@ -3176,7 +3176,7 @@
       "id": "statue-romaine",
       "title": "Statue romaine du Président",
       "date": "",
-      "summary": "Le Président devient le sujet d'une découverte archéologique imaginaire.",
+      "summary": "Une découverte archéologique concernant le Président a été enregistrée dans les archives présipautaires.",
       "characters": [
         "jean"
       ],
@@ -3194,7 +3194,7 @@
       "id": "lapluche-cafe",
       "title": "Café de Colombie et cochon nucléaire",
       "date": "2026-12-23",
-      "summary": "La mère Lapluche et les visiteurs extraterrestres se retrouvent mêlés à une histoire de café et de cochon nucléaire imaginaire.",
+      "summary": "La mère Lapluche et les visiteurs extraterrestres sont concernés par le dossier du café et du cochon nucléaire.",
       "characters": [
         "lapluche"
       ],
@@ -3204,7 +3204,7 @@
       "id": "morille",
       "title": "L'étrange morille de Jacquesmin",
       "date": "",
-      "summary": "Jacquesmin de la Ourthe invente une morille aux propriétés absurdes et purement fictives.",
+      "summary": "Jacquesmin de la Ourthe présente une morille aux propriétés revendiquées ; aucune efficacité thérapeutique n’est établie.",
       "characters": [
         "jacquesmin"
       ],
@@ -3214,7 +3214,7 @@
       "id": "pigoujou",
       "title": "Le grand catalogue PIGOUJOU",
       "date": "2026-12-23",
-      "summary": "La Présipauté imagine un catalogue de jouets et jeux improbables dans un univers satirique.",
+      "summary": "La Présipauté publie le grand catalogue PIGOUJOU, consacré aux jouets et jeux nationaux.",
       "characters": [],
       "source": "Archive de conversation"
     },
@@ -3230,7 +3230,7 @@
       "id": "cantine",
       "title": "Rectorat et cantine porcine",
       "date": "",
-      "summary": "Les écoles de la Présipauté utilisent des cahiers à 111 pages et possèdent une cantine porcine imaginaire.",
+      "summary": "Les écoles de la Présipauté utilisent des cahiers à 111 pages et disposent de la cantine porcine.",
       "characters": [],
       "source": "Canon établi"
     },
@@ -3238,7 +3238,7 @@
       "id": "gros-porc",
       "title": "Le Gros Porc Caussensois",
       "date": "",
-      "summary": "Le burger fictif du même nom fait partie des spécialités culinaires présipautaires.",
+      "summary": "Le burger du même nom fait partie des spécialités culinaires présipautaires.",
       "characters": [],
       "source": "Canon établi"
     }
