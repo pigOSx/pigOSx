@@ -37,3 +37,7 @@ La banque Signature validée du parcours complet est livrée par APT. Les logos 
 
 Le calendrier rose et son cochon affichent le jour et le mois français de la date locale. Le service utilisateur génère une icône SVG datée et une version PNG, actualise les lanceurs (y compris les copies privées de la barre Cinnamon), la banque locale de pigHub et les thèmes gérés sans changer les favoris ni les commandes de lancement. La vérification a lieu à la connexion, à minuit (heure locale) et toutes les 15 minutes ; après une veille ou une extinction, la date est recalculée au prochain passage. Aucun accès réseau n'est nécessaire. Une fenêtre ou une barre des tâches conservant une image en mémoire peut nécessiter un rafraîchissement propre à l'environnement de bureau.
 
+
+### 0.1.10 — choix du logo pigFirefox
+
+La réconciliation des icônes respecte désormais la variante explicitement choisie par chaque utilisateur dans Personnaliser pigFirefox.

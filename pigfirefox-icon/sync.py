@@ -5,6 +5,7 @@ from pathlib import Path
 import fcntl
 
 ASSET=Path("/usr/share/pigfirefox-icon/pigfirefox.png")
+CHOICES={"original":"pigfirefox.png","royal-blue":"royal-blue.png","royal-pink":"royal-pink.png"}
 ALIASES={"firefox","firefox-esr","org.mozilla.firefox","firefox_firefox","pigfirefox","pigosx-pigfirefox-smartglass"}
 PNG_MAGIC=b"\x89PNG\r\n\x1a\n"
 
@@ -17,6 +18,25 @@ def safe(path,home):
         current=current/part
         if current.is_symlink() or (current.exists() and not current.is_dir()): return False
     return not path.exists() or path.is_symlink() or (path.is_file() and path.stat().st_uid==os.getuid())
+
+def selection(home,data):
+    p=data/"pigFirefox/icon-choice"
+    if safe(p,home) and not p.is_symlink() and p.is_file():
+        try:
+            if p.stat().st_size<128:
+                value=p.read_text().strip()
+                if value in CHOICES:return value
+        except (OSError,UnicodeError):pass
+    return "original"
+
+def selected_asset(home,data,root=ASSET.parent):
+    return root/CHOICES[selection(home,data)]
+
+def select(home,data,value):
+    if os.getuid()==0 or value not in CHOICES:raise ValueError("Choix non valide")
+    p=data/"pigFirefox/icon-choice"
+    if not safe(p,home) or p.is_symlink():raise ValueError("Emplacement non sûr")
+    atomic(p,(value+"\n").encode(),0o600)
 
 def svg(png):
     encoded=base64.b64encode(png).decode()
@@ -157,13 +177,13 @@ def main():
     base=Path(os.environ.get("XDG_STATE_HOME") or home/".local/state")
     state=base/"pigfirefox-icon"
     if not data.is_absolute() or not base.is_absolute():return 1
-    png=ASSET.read_bytes()
     if not safe(state/"lock",home):return 1
     state.mkdir(parents=True,mode=0o700,exist_ok=True)
     with (state/"lock").open("a+") as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:return 0
-        changed=sync(home,data,state,png)
+        asset=selected_asset(home,data)
+        changed=sync(home,data,state,asset.read_bytes())
         if changed:
             roots=set()
             for p in changed:
@@ -174,7 +194,8 @@ def main():
             calls(["update-desktop-database",str(data/"applications")])
             restart_identity(data,state,changed)
             print("pigFirefox : logo 2027 actualisé :",len(changed),"ressources.")
-        if (data/"icons/pigosx-pigfirefox-minimal.png").is_file():refresh_windows(ASSET)
+        if (data/"icons/pigosx-pigfirefox-minimal.png").is_file():refresh_windows(asset)
     return 0
 
 if __name__=="__main__":sys.exit(main())
+

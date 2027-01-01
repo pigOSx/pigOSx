@@ -9,6 +9,11 @@ trap 'rm -rf "$root"' EXIT HUP INT TERM
 chmod 755 "$root"
 install -Dm644 packaging/control "$root/DEBIAN/control"
 install -Dm644 assets/pigfirefox.png "$root/usr/share/pigfirefox-icon/pigfirefox.png"
+for item in royal-blue royal-pink; do
+    install -Dm644 "assets/$item.png" "$root/usr/share/pigfirefox-icon/$item.png"
+done
+install -Dm755 choose.py "$root/usr/lib/pigfirefox-icon/choose.py"
+install -Dm644 packaging/pigfirefox-logo-settings.desktop "$root/usr/share/applications/pigfirefox-logo-settings.desktop"
 install -Dm644 assets/pigfirefox.png "$root/usr/share/icons/hicolor/256x256/apps/pigfirefox.png"
 install -Dm755 sync.py "$root/usr/lib/pigfirefox-icon/sync.py"
 mkdir -p "$root/usr/lib/systemd/user/timers.target.wants"
@@ -50,4 +55,5 @@ SCRIPT
 chmod 755 "$root/DEBIAN/postinst"
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1798675200}"
 find "$root" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
-dpkg-deb --root-owner-group --build "$root" "$out/pigfirefox-icon_1.0.0_all.deb"
+dpkg-deb --root-owner-group --build "$root" "$out/pigfirefox-icon_1.1.0_all.deb"
+

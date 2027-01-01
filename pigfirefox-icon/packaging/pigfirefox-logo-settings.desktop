@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Personnaliser pigFirefox
+Comment=Choisir et valider le logo de pigFirefox
+Exec=/usr/bin/python3 /usr/lib/pigfirefox-icon/choose.py
+Icon=pigfirefox
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupNotify=true

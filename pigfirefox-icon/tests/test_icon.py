@@ -44,14 +44,28 @@ class IconTests(unittest.TestCase):
             with patch.object(m.os,"getuid",return_value=home.stat().st_uid or 1000):
                 self.assertEqual(m.sync(home,data,home/".local/state/test",(ROOT/"assets/pigfirefox.png").read_bytes()),[])
             self.assertFalse((data/"icons").exists())
+    def test_selection_persists_and_invalid_values_default(self):
+        with tempfile.TemporaryDirectory() as work:
+            home=pathlib.Path(work);data=home/".local/share";root=ROOT/"assets"
+            self.assertEqual(m.selected_asset(home,data,root),root/"pigfirefox.png")
+            with patch.object(m.os,"getuid",return_value=home.stat().st_uid or 1000):
+                for value,filename in m.CHOICES.items():
+                    m.select(home,data,value)
+                    self.assertEqual(m.selection(home,data),value)
+                    self.assertEqual(m.selected_asset(home,data,root),root/filename)
+                    self.assertTrue((root/filename).is_file())
+                with self.assertRaises(ValueError):m.select(home,data,"../../unsafe")
+            (data/"pigFirefox/icon-choice").write_text("invalid")
+            self.assertEqual(m.selection(home,data),"original")
     def test_reproducible_package(self):
         with tempfile.TemporaryDirectory() as work:
             work=pathlib.Path(work)
             for name in ("one","two"):subprocess.run(["sh",str(ROOT/"build-deb.sh"),str(work/name)],check=True)
-            first=work/"one/pigfirefox-icon_1.0.0_all.deb"
-            second=work/"two/pigfirefox-icon_1.0.0_all.deb"
+            first=work/"one/pigfirefox-icon_1.1.0_all.deb"
+            second=work/"two/pigfirefox-icon_1.1.0_all.deb"
             self.assertEqual(first.read_bytes(),second.read_bytes())
             self.assertEqual(subprocess.check_output(["dpkg-deb","-f",str(first),"Package"],text=True).strip(),"pigfirefox-icon")
             subprocess.run(["dpkg-deb","-e",str(first),str(work/"control")],check=True)
             subprocess.run(["sh","-n",str(work/"control/postinst")],check=True)
 if __name__=="__main__":unittest.main()
+
