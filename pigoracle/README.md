@@ -1,6 +1,6 @@
 # pigOracle — Le lien entre le vrai et le Caussens
 
-**Pilote 0.1.0**, application native GTK3/France, sans abonnement et sans compte
+**Pilote 0.1.1**, application native GTK3/France, sans abonnement et sans compte
 obligatoire. Les profils facultatifs et les PDF importés restent sur l'ordinateur.
 Le thème natal, les horoscopes et les tirages fonctionnent hors connexion.
 
@@ -61,3 +61,5 @@ en Ogg Vorbis, douce et répétée à faible volume. Le bouton de l'en-tête
 permet d'arrêter ou relancer la lecture à volonté. La musique s'arrête à
 la fermeture de l'application ; aucun flux réseau. GStreamer est utilisé
 pour la lecture. En cas d'erreur sonore, les autres fonctions restent disponibles.
+
+Distribution : dépôt GitHub pigOSx. Relais narratif présipautaire : galaxie FDJ 37-789 (sans connexion ni envoi de données).

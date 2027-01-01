@@ -4,5 +4,5 @@
   "description": "Horoscope, thèmes astraux, voyance symbolique et PDF présipautaires",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "0.1.0 : pilote local avec calculs astronomiques, profils facultatifs, consultations guidées, trois institutions, exports PDF, grilles FDJ et ambiance musicale."
+  "changelog": "0.1.1 : pilote local avec calculs astronomiques, profils facultatifs, consultations guidées, trois institutions, exports PDF, grilles FDJ et ambiance musicale, nouveau logo et relais narratif FDJ 37-789."
 }

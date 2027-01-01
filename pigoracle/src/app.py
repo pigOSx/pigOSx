@@ -76,7 +76,7 @@ class Wheel(Gtk.DrawingArea):
         return False
 
 class App(Gtk.Window):
-    def __init__(self):
+    def __init__(self, smoke=False):
         super().__init__(title="pigOracle")
         self.set_default_size(1200,820);self.set_icon_name("pigoracle");self.connect("destroy",Gtk.main_quit)
         header=Gtk.HeaderBar(title="pigOracle",subtitle="Le lien entre le vrai et le Caussens");header.set_show_close_button(True);self.set_titlebar(header)
@@ -84,6 +84,8 @@ class App(Gtk.Window):
         self.sound_button=button("♫ Couper la musique",self.toggle_music);header.pack_end(self.sound_button)
         self.music=Ambience(Path(__file__).resolve().parents[1]/"assets/ambience.ogg",self.sound_error)
         self.connect("destroy",lambda *_:self.music.stop())
+        if smoke and self.music.player:
+            self.music.player.set_property("audio-sink",self.music.Gst.ElementFactory.make("fakesink"))
         if not self.music.play():self.sound_error(self.music.failure or "Lecture audio indisponible.")
         outer=box(spacing=15);outer.set_border_width(20);self.add(outer)
         hero=box(False,18);hero.get_style_context().add_class("card")
@@ -176,6 +178,7 @@ class App(Gtk.Window):
         institutions=box(spacing=16);institutions.set_border_width(20);institutions.get_style_context().add_class("card")
         institutions.pack_start(label("Les institutions de pigOracle","header"),False,False,0)
         institutions.pack_start(label("Le lien entre le vrai et le Caussens."),False,False,0)
+        institutions.pack_start(label("Galaxie FDJ 37-789 — relais intergalactique de la Zone 32 (univers caussensois). Distribution réelle : dépôt GitHub pigOSx.", "sub"),False,False,0)
         logos=box(False,14);institutions.pack_start(logos,False,False,0)
         assets=Path(__file__).resolve().parents[1]/"assets"
         for filename,name,role in (
