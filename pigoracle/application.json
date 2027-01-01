@@ -1,8 +1,8 @@
 {
   "name": "pigOracle",
   "component": "pigOracle",
-  "description": "Horoscope, thèmes astraux, voyance symbolique et PDF présipautaires",
+  "description": "Portail des astres, oracles, numérologie, affinités, jeux aléatoires et PDF présipautaires",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "0.1.3 : choix visibles et accessibles sans menus déroulants ; horoscope par signe ou personnalisé, consultations et profils ; défilement sur petits écrans."
+  "changelog": "0.2.0 : portail de consultation, nouveau parcours naissance, choix de ville, lectures symboliques, numérologie, affinités, ouverture directe des PDF et nouvelle ambiance pastorale."
 }

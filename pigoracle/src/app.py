@@ -4,22 +4,42 @@ from datetime import datetime, timezone, timedelta
 import math
 import os
 import subprocess
+import threading
+import locations
+import insights
+import pdf_open
 from pathlib import Path
 import gi
 gi.require_version("Gtk","3.0")
-from gi.repository import Gtk, Gdk, GdkPixbuf, Pango, GObject
+from gi.repository import Gtk, Gdk, GdkPixbuf, Pango, GObject, GLib
 import oracle as o
 from report import create_pdf
 import documents as docs
 import games
 from ambience import Ambience
 CSS=b"""
-window {background:#121322;color:#eee9fb;}
+window {background:#100d21;color:#f6efff;font-size:15px;}
 label {color:#eee9fb;}
-headerbar {background:#191b2e;color:#f5dc9b;border-bottom:1px solid #34354e;}
+headerbar {background:#18142b;color:#f5dc9b;border-bottom:1px solid #3e315d;}
 .header {font-size:29px;font-weight:700;color:#f8df9f;}
 .sub {color:#aaa5c9;}
-.card {background:#1b1d32;border:1px solid #373951;border-radius:16px;padding:20px;}
+.card {background:#211a38;border:1px solid #49385d;border-radius:16px;padding:18px;}
+.hero {background-image:linear-gradient(125deg,#24183e,#3b2458,#181832);border:1px solid #72588d;border-radius:20px;padding:25px;}
+.hero-title {font-family:serif;font-size:37px;font-weight:700;color:#f8e4ae;}
+.kicker {font-size:13px;font-weight:700;color:#d9b675;}
+.tile-title {font-size:23px;font-weight:700;color:#f7d99a;}
+.tile {background-image:linear-gradient(145deg,#2b2144,#1c1832);border:1px solid #5b4779;border-radius:15px;padding:15px;}
+.tile:hover {background-image:linear-gradient(145deg,#4a3068,#2c244b);border-color:#e4c487;}
+.tile-symbol {font-size:33px;color:#d7b777;}
+entry {min-height:39px;padding:6px 12px;border-radius:9px;}
+button {min-height:34px;}
+button.link {color:#ebc67a;}
+button.link label {color:#ebc67a;}
+notebook tab label {font-size:14px;}
+notebook tab:checked label {color:#f7da94;}
+textview text {font-size:16px;}
+.status {color:#dccdf1;padding:7px;}
+
 .entry,entry,combobox button,textview,textview text {background:#22243a;color:#f3eefc;border-color:#494967;}
 button {background:#2b2e47;color:#f0eafa;border-radius:8px;border-color:#444663;padding:8px;}
 button.suggested-action {background:#d6b66e;color:#151523;border-color:#e6c881;}
@@ -150,48 +170,38 @@ class App(Gtk.Window):
         super().__init__(title="pigOracle")
         self.set_default_size(1200,820);self.set_icon_name("pigoracle");self.connect("destroy",Gtk.main_quit)
         header=Gtk.HeaderBar(title="pigOracle",subtitle="Le lien entre le vrai et le Caussens");header.set_show_close_button(True);self.set_titlebar(header)
-        header.pack_end(button("Exporter PDF",self.export))
-        self.sound_button=button("♫ Couper la musique",self.toggle_music);header.pack_end(self.sound_button)
+        header.pack_start(button("⌂  Accueil",lambda _:self.go_home()))
+        header.pack_start(button("Mon espace",lambda _:self.show_profile()))
+        header.pack_end(button("Lire le PDF",self.export))
+        self.sound_button=button("♫ Activer l’ambiance",self.toggle_music);header.pack_end(self.sound_button)
         self.music=Ambience(Path(__file__).resolve().parents[1]/"assets/ambience.ogg",self.sound_error)
         self.connect("destroy",lambda *_:self.music.stop())
         if smoke and self.music.player:
             self.music.player.set_property("audio-sink",self.music.Gst.ElementFactory.make("fakesink"))
         if not self.music.play():self.sound_error(self.music.failure or "Lecture audio indisponible.")
-        outer=box(spacing=15);outer.set_border_width(20);self.add(outer)
-        hero=box(False,18);hero.get_style_context().add_class("card")
-        icon_path=Path(__file__).resolve().parents[1]/"assets/pigoracle.png"
-        if icon_path.is_file():
-            hero.pack_start(Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(str(icon_path),80,80,True)),False,False,0)
-        top=box(spacing=5);top.pack_start(label("Votre ciel, votre chemin","header"),False,False,0);top.pack_start(label("Le lien entre le vrai et le Caussens. Calculs astronomiques, thème de référence et consultations symboliques.","sub"),False,False,0);hero.pack_start(top,True,True,0);outer.pack_start(hero,False,False,0)
-        paned=Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL);outer.pack_start(paned,True,True,0)
-        left=box(spacing=11);left.get_style_context().add_class("card");left.set_size_request(300,-1)
-        scroll=Gtk.ScrolledWindow();scroll.set_policy(Gtk.PolicyType.NEVER,Gtk.PolicyType.AUTOMATIC);scroll.add(left);paned.pack1(scroll,False,False)
-        left.pack_start(label("Votre naissance","header"),False,False,0)
+        else:self.sound_button.set_label("♫ Couper la musique")
+        outer=box(spacing=10);outer.set_border_width(18);self.add(outer)
+        self.portal=Gtk.Stack()
+        self.portal.set_hhomogeneous(False);self.portal.set_vhomogeneous(False)
+        self.portal.set_transition_type(Gtk.StackTransitionType.CROSSFADE);self.portal.set_transition_duration(230)
+        outer.pack_start(self.portal,True,True,0)
+        self.status=label("","status");outer.pack_start(self.status,False,False,0)
         self.fields={}
-        for key,title,hint in (("name","Nom du profil","Facultatif"),("first","Prénom","Facultatif"),("last","Nom de famille","Facultatif"),("day","Date de naissance","JJ/MM/AAAA"),("hour","Heure locale exacte","HH:MM ou vide si inconnue"),("city","Lieu de naissance","Nom de la ville"),("lat","Latitude (nord positif)","Ex. 48.8566"),("lon","Longitude (est positif)","Ex. 2.3522"),("zone","Fuseau historique IANA","Europe/Paris")):
-            left.pack_start(label(title),False,False,0);e=Gtk.Entry();e.set_placeholder_text(hint);left.pack_start(e,False,False,0);self.fields[key]=e
+        for key in ("name","first","last","day","hour","city","lat","lon","zone"):
+            self.fields[key]=Gtk.Entry()
         self.fields["zone"].set_text("Europe/Paris")
-        left.pack_start(Gtk.LinkButton.new_with_label("https://www.openstreetmap.org","Vérifier le lieu et ses coordonnées"),False,False,0)
-        left.pack_start(label("Heure répétée lors du changement d'heure"),False,False,0)
-        self.fold=combo(["Automatique (erreur si ambiguë)","Première occurrence","Seconde occurrence"]);left.pack_start(self.fold,False,False,0)
-        left.pack_start(button("Calculer mon thème astral",self.compute,True),False,False,0)
-        self.status=label("Coordonnées et heure exactes nécessaires pour un ascendant fiable.","sub");left.pack_start(self.status,False,False,0)
-        profile_group=box(spacing=6)
-        profile_group.pack_start(label("Retrouver un visiteur"),False,False,0);self.profiles=ChoiceBar(columns=2,empty="Aucun profil enregistré");profile_group.pack_start(self.profiles,False,False,0)
+        self.profiles=ChoiceBar(columns=3,empty="Aucun profil enregistré")
         try:self.saved=o.load_profiles()
         except (OSError,ValueError):self.saved={}
         self.active_profile=None
-        self.remember_topics=Gtk.CheckButton(label="Mémoriser les sujets consultés");profile_group.pack_start(self.remember_topics,False,False,0)
-        self.reload_profiles();actions=box(False,4)
-        for text,cb in (("Ouvrir",self.load),("Enregistrer",self.save),("Supprimer",self.delete)):
-            actions.pack_start(button(text,cb),True,True,0)
-        profile_group.pack_start(actions,False,False,0)
-        profile_group.pack_start(button("Nouvelle visite sans profil",self.new_visitor),False,False,0)
-        profile_group.pack_start(label("Les profils sont facultatifs et restent sur ce PC.","sub"),False,False,0)
-        profile_group.pack_start(Gtk.Separator(),False,False,0)
-        left.pack_start(profile_group,False,False,0);left.reorder_child(profile_group,1)
-        right=Gtk.Notebook();paned.pack2(right,True,False)
-        natal=box(spacing=12);natal.set_border_width(12);natal.get_style_context().add_class("card");self.summary=label("Calculez votre thème pour afficher vos signes et vos angles.","header");natal.pack_start(self.summary,False,False,0)
+        self.remember_topics=Gtk.CheckButton(label="Mémoriser les sujets consultés")
+        self.save_profile_check=Gtk.CheckButton(label="Conserver ce profil sur cet ordinateur")
+        self.fold=combo(["Automatique","Première occurrence","Seconde occurrence"],3)
+        self.city_generation=0;self.place_rows=[];self.city_loading=False
+        self.profile_ui()
+        self.reload_profiles()
+        right=Gtk.Notebook();right.set_scrollable(True);self.portal.add_named(right,"consultations")
+        natal=box(spacing=12);natal.set_border_width(12);natal.get_style_context().add_class("card");self.summary=label("Calculez votre thème pour afficher vos signes et vos angles.","header");natal.pack_start(self.summary,False,False,0);natal.pack_start(button("Renseigner ou modifier ma naissance",lambda _:self.show_profile(),True),False,False,0)
         center=box(False,12);natal.pack_start(center,True,True,0);self.wheel=Wheel();center.pack_start(self.wheel,True,True,0)
         self.table=Gtk.ListStore(str,str,str)
         view=Gtk.TreeView(model=self.table)
@@ -199,16 +209,18 @@ class App(Gtk.Window):
             r=Gtk.CellRendererText();col=Gtk.TreeViewColumn(title,r,text=i);view.append_column(col)
         sc=Gtk.ScrolledWindow();sc.set_min_content_width(300);sc.add(view);center.pack_start(sc,True,True,0)
         self.details=label("Maisons égales à partir de l'ascendant ; positions géocentriques, zodiaque tropical.","sub");natal.pack_start(self.details,False,False,0);natal.pack_start(button("PDF récapitulatif du thème natal",lambda w:self.export(w,"theme")),False,False,0)
-        natal.pack_start(Gtk.LinkButton.new_with_label("https://fr.astro-seek.com/theme-astral-calcul-du-theme-natal-gratuit","Faire établir le thème et son analyse externe en français"),False,False,0)
-        right.append_page(natal,Gtk.Label(label="Thème astral"))
+        natal.pack_start(self.web_link("Comparer mon thème sur Astro-Seek","https://fr.astro-seek.com/theme-astral-calcul-du-theme-natal-gratuit"),False,False,0)
+        self.natal_insights=label("","sub");natal.pack_start(self.natal_insights,False,False,0)
+        right.append_page(page_scroll(natal),Gtk.Label(label="Thème astral"))
         consult=box(spacing=15);consult.set_border_width(18);consult.get_style_context().add_class("card")
         consult.pack_start(label("Votre horoscope","header"),False,False,0)
         consult.pack_start(label("Choisissez une lecture générale ou personnalisée. Les positions célestes sont calculées ; leur interprétation reste symbolique."),False,False,0)
+        consult.pack_start(button("Créer mon thème personnalisé",lambda _:self.show_profile()),False,False,0)
         self.horoscope_mode=combo(["Horoscope par signe","Horoscope personnalisé"],2);consult.pack_start(self.horoscope_mode,False,False,0)
         self.horoscope_hint=label("Sélectionnez votre signe, sans renseigner de profil.","sub");consult.pack_start(self.horoscope_hint,False,False,0)
         self.horoscope_sign=combo(list(o.SIGNS),4);consult.pack_start(self.horoscope_sign,False,False,0)
         self.horoscope_mode.connect("changed",self.horoscope_mode_changed)
-        self.when=combo(["Aujourd'hui","Dans 7 jours","Dans 30 jours","Dans 90 jours","Dans 365 jours"],5);consult.pack_start(self.when,False,False,0)
+        self.when=combo(["Aujourd’hui","Dans 7 jours","Dans 30 jours","Dans 90 jours","Dans 365 jours"],5);consult.pack_start(self.when,False,False,0)
         self.horoscope_submit=button("Afficher mon horoscope",self.transit,True);consult.pack_start(self.horoscope_submit,False,False,0);self.transit_text=self.output(consult);self.horoscope_ready=False;self.horoscope_sign.connect("changed",self.horoscope_sign_changed);self.horoscope_sign.connect("reselected",self.horoscope_sign_changed);self.when.connect("changed",self.clear_horoscope);consult.pack_start(button("PDF récapitulatif de l’horoscope",lambda w:self.export(w,"horoscope")),False,False,0)
         consult_page=page_scroll(consult);right.append_page(consult_page,Gtk.Label(label="Horoscope"));right.reorder_child(consult_page,0);right.set_current_page(0)
         oracle=box(spacing=15);oracle.set_border_width(18);oracle.get_style_context().add_class("card");oracle.pack_start(label("L'Oracle vous écoute","header"),False,False,0)
@@ -216,12 +228,13 @@ class App(Gtk.Window):
         scope=box(True,8);self.domain=combo(list(o.QUICK_TOPICS),4);scope.pack_start(self.domain,False,False,0)
         self.quick=ChoiceBar(columns=3);scope.pack_start(self.quick,False,False,0);oracle.pack_start(scope,False,False,0)
         self.domain.connect("changed",self.quick_topics);self.quick.connect("changed",self.choose_topic)
-        self.topic=Gtk.Entry();self.topic.set_placeholder_text("Votre question ou le sujet qui vous préoccupe");oracle.pack_start(self.topic,False,False,0);self.oracle_submit=button("Consulter l'Oracle",self.ask,True);oracle.pack_start(self.oracle_submit,False,False,0);self.question=label("Commencez par préciser le sujet de votre consultation.")
+        self.topic=Gtk.Entry();self.topic.set_placeholder_text("Votre question ou le sujet qui vous préoccupe");oracle.pack_start(self.topic,False,False,0);self.oracle_submit=button("Consultation guidée",self.ask,True);oracle.pack_start(self.oracle_submit,False,False,0);self.instant_button=button("✧  Tirage immédiat de trois cartes",self.instant_reading);oracle.pack_start(self.instant_button,False,False,0);self.question=label("Posez votre question, ou laissez les cartes vous inspirer.")
         oracle.pack_start(self.question,False,False,0)
         self.reply=Gtk.Entry();self.reply.set_placeholder_text("Votre réponse");self.reply.set_sensitive(False);oracle.pack_start(self.reply,False,False,0)
         responses=box(False,8)
         self.next=button("Répondre et continuer",self.follow,True);self.next.set_sensitive(False);responses.pack_start(self.next,True,True,0)
         self.skip=button("Passer cette question",self.skip_question);self.skip.set_sensitive(False);responses.pack_start(self.skip,False,False,0);oracle.pack_start(responses,False,False,0)
+        self.drawn_cards=box(False,8);oracle.pack_start(self.drawn_cards,False,False,0)
         self.answer=self.output(oracle)
         oracle.pack_start(button("PDF récapitulatif de la consultation",lambda w:self.export(w,"voyance")),False,False,0)
         self.answers=[];self.session_topic="";self.session_mode="";self.reading_ready=False
@@ -242,13 +255,15 @@ class App(Gtk.Window):
         chance.pack_start(self.game_numbers,False,False,0)
         self.game_result=label("");chance.pack_start(self.game_result,False,False,0)
         self.game_summary=""
+        self.game.connect("changed",self.clear_game);self.keno.connect("value-changed",self.clear_game)
         chance.pack_start(button("PDF de la grille",lambda w:self.export(w,"jeux")),False,False,0)
-        chance.pack_start(Gtk.LinkButton.new_with_label("https://www.fdj.fr/","Consulter le site officiel FDJ (règles et résultats)"),False,False,0)
+        chance.pack_start(self.web_link("Consulter le site officiel FDJ (règles et résultats)","https://www.fdj.fr/"),False,False,0)
         chance.pack_start(label(games.NOTICE,"sub"),False,False,0)
         right.append_page(page_scroll(chance),Gtk.Label(label="Jeux et nombres"))
         institutions=box(spacing=16);institutions.set_border_width(20);institutions.get_style_context().add_class("card")
         institutions.pack_start(label("Les institutions de pigOracle","header"),False,False,0)
         institutions.pack_start(label("Le lien entre le vrai et le Caussens."),False,False,0)
+        institutions.pack_start(label("Sous le regard de Dieu et des âmes transverses : une devise de spiritualité, d’harmonie et de hasard."),False,False,0)
         institutions.pack_start(label("Galaxie FDJ 37-789 — relais intergalactique de la Zone 32 (univers caussensois). Distribution réelle : dépôt GitHub pigOSx.", "sub"),False,False,0)
         logos=box(False,14);institutions.pack_start(logos,False,False,0)
         assets=Path(__file__).resolve().parents[1]/"assets"
@@ -268,9 +283,11 @@ class App(Gtk.Window):
         external.pack_start(label("Thème astral externe","header"),False,False,0)
         external.pack_start(label("Consultez librement un calculateur externe. Saisissez vous-même les informations de naissance, puis imprimez la page en PDF avec le navigateur. Aucune donnée n'est envoyée automatiquement."),False,False,0)
         external.pack_start(label("Référence principale : Astrodienst, créateur de Swiss Ephemeris. Certaines analyses gratuites nécessitent un compte ; les rapports complets peuvent être payants.","sub"),False,False,0)
-        external.pack_start(Gtk.LinkButton.new_with_label("https://www.astro.com/free/free_chart_f.htm?lang=f","Astrodienst — thème et calculs de référence"),False,False,0)
-        external.pack_start(Gtk.LinkButton.new_with_label("https://www.astro.com/cgi/aclch.cgi?btyp=ack&lang=f","Astrodienst — analyse AstroClick Portrait"),False,False,0)
-        external.pack_start(Gtk.LinkButton.new_with_label("https://fr.astro-seek.com/theme-astral-calcul-du-theme-natal-gratuit","Astro-Seek — calculateur gratuit"),False,False,0)
+        external.pack_start(self.web_link("Astrodienst — thème et calculs de référence","https://www.astro.com/free/free_chart_f.htm?lang=f"),False,False,0)
+        external.pack_start(self.web_link("Astrodienst — analyse AstroClick Portrait","https://www.astro.com/cgi/aclch.cgi?btyp=ack&lang=f"),False,False,0)
+        external.pack_start(self.web_link("Astro-Seek — calculateur gratuit","https://fr.astro-seek.com/theme-astral-calcul-du-theme-natal-gratuit"),False,False,0)
+        external.pack_start(self.web_link("Astrotheme — thème, portrait et compatibilité","https://www.astrotheme.fr/"),False,False,0)
+        external.pack_start(button("Copier mes données de naissance",self.copy_birth),False,False,0)
         external.pack_start(label("Les fichiers gratuits imprimés via le navigateur peuvent différer des offres PDF premium. L'import n'atteste pas d'une certification indépendante.","sub"),False,False,0)
         self.provider=combo(list(docs.SOURCES));external.pack_start(self.provider,False,False,0)
         external.pack_start(button("Importer le PDF du thème externe",self.import_external,True),False,False,0)
@@ -284,8 +301,203 @@ class App(Gtk.Window):
         self.reload_external();right.append_page(external,Gtk.Label(label="Thèmes externes"))
         self.chart=None
         self.snapshot=None
+        self.add_insights()
+        self.home_ui()
+        self.portal.show_all()
+        self.go_home()
         for e in self.fields.values():e.connect("changed",self.invalidate)
         self.fold.connect("changed",self.invalidate)
+        self.fields["city"].connect("changed",self.city_edited)
+        self.fields["city"].connect("activate",lambda _:self.lookup_city(False))
+        self.fields["day"].connect("changed",lambda *_:self.clear_insights())
+        self.fields["first"].connect("changed",lambda *_:self.clear_insights())
+    def go_home(self):
+        self.portal.set_visible_child_name("home")
+        self.update_home()
+
+    def show_profile(self):
+        self.portal.set_visible_child_name("profile")
+
+    def navigate(self,index,mode=None):
+        self.portal.set_visible_child_name("consultations")
+        self.tabs.set_current_page(index)
+        if index==6 and self.fields["day"].get_text() and not self.num_date.get_text():self.fill_insights(6)
+        if index==7 and self.fields["day"].get_text() and not self.compat_date.get_text():self.fill_insights(7)
+        if index==2 and mode is not None:self.mode.set_active(mode)
+
+    def home_ui(self):
+        content=box(spacing=16)
+        hero=box(False,22);hero.get_style_context().add_class("hero")
+        words=box(spacing=12)
+        words.pack_start(label("✦  LE SANCTUAIRE DES ASTRES · pigOracle","kicker"),False,False,0)
+        words.pack_start(label("À la porte de l’infini","hero-title"),False,False,0)
+        words.pack_start(label("Ouvrez les couloirs du temps, de la vie, des âmes, de la connaissance et de l’amour de l’infini.","tile-title"),False,False,0)
+        self.home_greeting=label("Choisissez une porte. Explorez votre ciel, vos questions et les mystères du hasard.","sub")
+        words.pack_start(self.home_greeting,False,False,0)
+        row=box(False,9);row.pack_start(button("✦  Interroger l’Oracle",lambda _:self.navigate(2),True),False,False,0)
+        row.pack_start(button("Découvrir mon ciel",lambda _:self.navigate(1) if self.chart else self.show_profile()),False,False,0)
+        words.pack_start(row,False,False,0);hero.pack_start(words,True,True,0)
+        asset=Path(__file__).resolve().parents[1]/"assets/pigoracle.png"
+        if asset.is_file():
+            image=Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(str(asset),220,220,True));hero.pack_end(image,False,False,0)
+        else:
+            star=label("☾ ✦","hero-title");hero.pack_end(star,False,False,0)
+        content.pack_start(hero,False,False,0)
+        content.pack_start(label("Les portes de l’Oracle","header"),False,False,0)
+        cards=Gtk.FlowBox();cards.set_selection_mode(Gtk.SelectionMode.NONE);cards.set_min_children_per_line(1);cards.set_max_children_per_line(3);cards.set_homogeneous(True);cards.set_row_spacing(12);cards.set_column_spacing(12)
+        options=(
+            ("☉","Horoscope","Votre signe, aujourd’hui et aux dates à venir.",0,None),
+            ("☾","Carte du ciel","Soleil, Lune, ascendant et planètes.",1,None),
+            ("✧","Tarot & avenir","Posez une question et découvrez une lecture symbolique.",2,0),
+            ("♧","Chance & Loto","Grilles aléatoires : Loto, EuroMillions, EuroDreams, Keno.",3,None),
+            ("⑨","Numérologie","Chemin de vie et année personnelle.",6,None),
+            ("♡","Affinités","Explorer la rencontre de deux dates de naissance.",7,None),
+            ("✷","Zone 32","Interroger l’oracle des mystères caussensois.",2,2),
+            ("↗","Observatoires","Astrodienst, Astro-Seek, Astrotheme et vos PDF.",5,None),
+            ("♜","Institutions","Rencontrer les trois organismes de pigOracle.",4,None),
+        )
+        for symbol,title,desc,index,mode in options:
+            tile=Gtk.Button();tile.get_style_context().add_class("tile")
+            inner=box(spacing=5);inner.pack_start(label(symbol,"tile-symbol"),False,False,0)
+            inner.pack_start(label(title,"tile-title"),False,False,0);inner.pack_start(label(desc,"sub"),False,False,0)
+            tile.add(inner);tile.connect("clicked",lambda _,i=index,m=mode:self.navigate(i,m));cards.add(tile)
+        content.pack_start(cards,False,False,0)
+        content.pack_start(label("Sous le regard de Dieu et des âmes transverses — devise spirituelle de pigOracle.","kicker"),False,False,0)
+        content.pack_start(label("Un espace ouvert à tous • gratuit • sans compte obligatoire • vos consultations restent sur cet ordinateur.","sub"),False,False,0)
+        content.pack_start(label("Lectures symboliques, calculs astronomiques et hasard : aucun événement ni gain n’est garanti.","sub"),False,False,0)
+        self.portal.add_named(page_scroll(content),"home")
+
+    def update_home(self):
+        if not hasattr(self,"home_greeting"):return
+        first=self.fields["first"].get_text().strip()
+        if self.chart:
+            sign=o.SIGNS[o.sign(self.chart["positions"]["Soleil"])]
+            self.home_greeting.set_text(("Bienvenue "+first+" · " if first else "Votre ciel · ")+sign+" — votre carte du ciel est prête.")
+        else:self.home_greeting.set_text("Choisissez une porte. Explorez votre ciel, vos questions et les mystères du hasard.")
+
+    def profile_ui(self):
+        page=box(spacing=14);page.set_border_width(5)
+        page.pack_start(label("Votre ciel commence ici","hero-title"),False,False,0)
+        page.pack_start(label("Une date, une ville et, si vous la connaissez, une heure de naissance. Le reste se calcule pour vous.","sub"),False,False,0)
+        def section(title):
+            v=box(spacing=10);v.get_style_context().add_class("card");v.pack_start(label(title,"tile-title"),False,False,0);page.pack_start(v,False,False,0);return v
+        def add_field(parent,key,title,hint):
+            v=box(spacing=4);v.pack_start(label(title),False,False,0);e=self.fields[key];e.set_placeholder_text(hint);v.pack_start(e,False,False,0);parent.pack_start(v,True,True,0)
+        first=section("01  Faisons connaissance")
+        row=box(False,12);add_field(row,"first","Prénom (facultatif)","Votre prénom");add_field(row,"last","Nom (facultatif)","Votre nom");first.pack_start(row,False,False,0)
+        second=section("02  Quand êtes-vous né ?")
+        row=box(False,12);add_field(row,"day","Date de naissance","JJ/MM/AAAA");add_field(row,"hour","Heure locale (facultative)","HH:MM");second.pack_start(row,False,False,0)
+        unknown=Gtk.CheckButton(label="Je ne connais pas mon heure de naissance");unknown.connect("toggled",lambda w:(self.fields["hour"].set_text("") if w.get_active() else None,self.fields["hour"].set_sensitive(not w.get_active())));second.pack_start(unknown,False,False,0);self.unknown_hour=unknown
+        third=section("03  Où votre histoire a-t-elle commencé ?")
+        add_field(third,"city","Ville de naissance","Ex. Condom, Auch, Paris…")
+        actions=box(False,8);actions.pack_start(button("Chercher dans les villes locales",lambda _:self.lookup_city(False)),True,True,0);self.online_button=button("Rechercher en ligne",lambda _:self.lookup_city(True),True);actions.pack_start(self.online_button,True,True,0);third.pack_start(actions,False,False,0)
+        self.city_hint=label("Recherche en ligne : seul le nom de la ville est envoyé à Open-Meteo / GeoNames. Sélectionnez ensuite le lieu correspondant.","sub");third.pack_start(self.city_hint,False,False,0)
+        self.place_choices=ChoiceBar(columns=2,empty="");self.place_choices.connect("changed",self.place_selected);third.pack_start(self.place_choices,False,False,0)
+        advanced=Gtk.Expander(label="Préciser le lieu ou résoudre une heure ambiguë (facultatif)")
+        adv=box(spacing=8);row=box(False,8);add_field(row,"lat","Latitude","48.8566");add_field(row,"lon","Longitude","2.3522");add_field(row,"zone","Fuseau horaire IANA","Europe/Paris");adv.pack_start(row,False,False,0)
+        adv.pack_start(label("Si l’heure est répétée lors du changement d’heure, choisissez son occurrence.","sub"),False,False,0);adv.pack_start(self.fold,False,False,0);advanced.add(adv);third.pack_start(advanced,False,False,0);self.advanced=advanced
+        page.pack_start(self.save_profile_check,False,False,0);page.pack_start(button("✦  Révéler ma carte du ciel",self.finish_profile,True),False,False,0)
+        saved=Gtk.Expander(label="Mes profils enregistrés sur ce PC");group=box(spacing=8);add_field(group,"name","Nom du profil (facultatif)","Ex. Jean");group.pack_start(self.profiles,False,False,0);group.pack_start(self.remember_topics,False,False,0)
+        actions=box(False,8)
+        for t,cb in (("Ouvrir",self.load),("Enregistrer",self.save),("Supprimer",self.delete),("Nouvelle visite",self.new_visitor)):actions.pack_start(button(t,cb),True,True,0)
+        group.pack_start(actions,False,False,0);saved.add(group);page.pack_start(saved,False,False,0)
+        self.portal.add_named(page_scroll(page),"profile")
+
+    def city_edited(self,*_):
+        if self.city_loading:return
+        self.city_generation+=1
+        self.online_button.set_sensitive(True)
+        self.place_rows=[];self.place_choices.remove_all()
+        for k in ("lat","lon"):self.fields[k].set_text("")
+        self.city_hint.set_text("Choisissez une ville dans les résultats, ou précisez le lieu manuellement.")
+
+    def lookup_city(self,online):
+        query=self.fields["city"].get_text().strip()
+        if len(query)<2:
+            self.city_hint.set_text("Indiquez au moins deux lettres.");return
+        self.city_generation+=1;generation=self.city_generation
+        if not online:
+            self.show_places(generation,locations.local_search(query),None);return
+        self.online_button.set_sensitive(False);self.city_hint.set_text("Recherche de la ville…")
+        def worker():
+            try:rows=locations.online_search(query);error=None
+            except Exception:rows=[];error="Recherche indisponible. Essayez les villes locales ou le réglage manuel."
+            GLib.idle_add(self.show_places,generation,rows,error)
+        threading.Thread(target=worker,daemon=True).start()
+
+    def show_places(self,generation,rows,error):
+        self.online_button.set_sensitive(True)
+        if generation!=self.city_generation:return False
+        self.place_choices.remove_all();self.place_rows=rows
+        for place in rows:self.place_choices.append_text(place.title)
+        self.city_hint.set_text(error or ("Sélectionnez le bon lieu ci-dessous." if rows else "Aucun résultat. Essayez la recherche en ligne ou les réglages avancés."))
+        return False
+
+    def place_selected(self,widget):
+        i=widget.get_active()
+        if not 0<=i<len(self.place_rows):return
+        place=self.place_rows[i];self.city_loading=True
+        try:
+            for k,v in (("city",place.name),("lat",str(place.latitude)),("lon",str(place.longitude)),("zone",place.timezone)):self.fields[k].set_text(v)
+        finally:self.city_loading=False
+        self.city_hint.set_text("Lieu sélectionné : "+place.title+" · "+place.source+" (centre de ville).")
+
+    def finish_profile(self,_):
+        p=self.values()
+        if not p["city"] or not p["lat"] or not p["lon"] or not p["zone"]:
+            self.status.set_text("Choisissez votre ville ou précisez ses coordonnées et son fuseau.");return
+        self.compute(None)
+        if self.chart:
+            if self.save_profile_check.get_active():self.save(None)
+            self.navigate(1)
+        elif "ambigu" in self.status.get_text().lower():self.advanced.set_expanded(True)
+
+    def add_insights(self):
+        for index,title,desc in ((6,"Numérologie","Découvrez votre chemin de vie et votre année personnelle."),(7,"Affinités","Explorez deux dates de naissance, sans score de compatibilité.")):
+            page=box(spacing=12);page.get_style_context().add_class("card")
+            page.pack_start(label(title,"hero-title"),False,False,0);page.pack_start(label(desc,"sub"),False,False,0)
+            entry=Gtk.Entry();entry.set_placeholder_text("Votre date de naissance · JJ/MM/AAAA")
+            page.pack_start(entry,False,False,0)
+            if index==6:
+                self.num_date=entry;self.num_name=Gtk.Entry();self.num_name.set_placeholder_text("Prénom (facultatif)");page.pack_start(self.num_name,False,False,0)
+                page.pack_start(button("Utiliser mon profil",lambda _:self.fill_insights(6)),False,False,0);page.pack_start(button("Révéler mes nombres",lambda _:self.run_insight(6),True),False,False,0);self.num_buffer=self.output(page);self.num_date.connect("changed",lambda *_:self.num_buffer.set_text(""));self.num_name.connect("changed",lambda *_:self.num_buffer.set_text(""))
+            else:
+                self.compat_date=entry;self.second_date=Gtk.Entry();self.second_date.set_placeholder_text("Seconde date · JJ/MM/AAAA");page.pack_start(self.second_date,False,False,0)
+                page.pack_start(button("Utiliser mon profil",lambda _:self.fill_insights(7)),False,False,0);page.pack_start(button("Explorer nos affinités",lambda _:self.run_insight(7),True),False,False,0);self.compat_buffer=self.output(page);self.compat_date.connect("changed",lambda *_:self.compat_buffer.set_text(""));self.second_date.connect("changed",lambda *_:self.compat_buffer.set_text(""))
+            kind="numerologie" if index==6 else "compatibilite"
+            page.pack_start(button("Lire le compte rendu PDF",lambda _,k=kind:self.export(_,k)),False,False,0)
+            self.tabs.append_page(page_scroll(page),Gtk.Label(label=title))
+
+    def clear_insights(self):
+        if hasattr(self,"num_buffer"):
+            self.num_buffer.set_text("");self.compat_buffer.set_text("")
+
+    def fill_insights(self,index):
+        if index==6:
+            self.num_date.set_text(self.fields["day"].get_text());self.num_name.set_text(self.fields["first"].get_text())
+        else:self.compat_date.set_text(self.fields["day"].get_text())
+
+    def run_insight(self,index):
+        buffer=self.num_buffer if index==6 else self.compat_buffer
+        try:
+            result=insights.numerology(self.num_date.get_text(),self.num_name.get_text()) if index==6 else insights.compatibility(self.compat_date.get_text(),self.second_date.get_text())
+            buffer.set_text(result);self.status.set_text("Votre lecture est prête.")
+        except ValueError:
+            buffer.set_text("");self.status.set_text("Vérifiez les dates : JJ/MM/AAAA.")
+
+    def web_link(self,title,url):
+        def open_link(_):
+            try:subprocess.Popen(["xdg-open",url],start_new_session=True)
+            except OSError as err:self.status.set_text("Impossible d’ouvrir le navigateur : "+str(err))
+        return button(title,open_link)
+
+    def copy_birth(self,_):
+        p=self.values()
+        text="\n".join(f"{k} : {p[v]}" for k,v in (("Date","day"),("Heure","hour"),("Lieu","city")) if p[v])
+        if not text:self.status.set_text("Renseignez votre profil pour copier la date, l’heure et le lieu.");return
+        Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text(text,-1)
+        self.status.set_text("Informations copiées. Collez-les volontairement dans le calculateur de votre choix.")
+
     def sound_error(self,message):
         self.sound_button.set_label("♫ Son indisponible");self.sound_button.set_tooltip_text(message);self.sound_button.set_sensitive(False)
     def toggle_music(self,_):
@@ -293,6 +505,10 @@ class App(Gtk.Window):
             self.music.stop();self.sound_button.set_label("♫ Activer la musique")
         elif self.music.play():self.sound_button.set_label("♫ Couper la musique")
         else:self.sound_error(self.music.failure or "Lecture audio indisponible.")
+    def clear_game(self,*_):
+        self.game_summary="";self.game_result.set_text("")
+        for child in self.game_numbers.get_children():self.game_numbers.remove(child)
+
     def draw_game(self,_):
         game=self.game.get_active_text();numbers,bonus,name=games.generate(game,self.keno.get_value_as_int())
         for child in self.game_numbers.get_children():self.game_numbers.remove(child)
@@ -307,8 +523,8 @@ class App(Gtk.Window):
     def invalidate(self,*_):
         if self.active_profile and any(self.values().get(k)!=self.saved.get(self.active_profile,{}).get(k) for k in ("day","first","last")):self.active_profile=None;self.recent_topics()
         if self.chart:
-            self.chart=None;self.snapshot=None;self.wheel.chart=None;self.wheel.queue_draw();self.table.clear();self.summary.set_text("Données modifiées — recalculez le thème.");self.details.set_text("")
-            self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.answer.set_text("");self.reading_ready=False;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False)
+            self.chart=None;self.snapshot=None;self.wheel.chart=None;self.wheel.queue_draw();self.table.clear();self.summary.set_text("Données modifiées — recalculez le thème.");self.details.set_text("");self.natal_insights.set_text("");self.update_home()
+            self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.answer.set_text("");self.show_drawn_cards();self.reading_ready=False;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False)
     def output(self,parent):
         v=Gtk.TextView();v.set_editable(False);v.set_wrap_mode(Gtk.WrapMode.WORD_CHAR);v.set_left_margin(12);v.set_right_margin(12);v.set_top_margin(12)
         sc=Gtk.ScrolledWindow();sc.set_min_content_height(190);sc.add(v);parent.pack_start(sc,True,True,0);return v.get_buffer()
@@ -316,7 +532,7 @@ class App(Gtk.Window):
     def compute(self,_):
         p=self.values();f=self.fold.get_active()
         try:
-            self.chart=o.chart(p["day"],p["hour"],p["zone"],p["lat"],p["lon"],f-1 if f else None);c=self.chart;self.snapshot=dict(p);self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.answer.set_text("");self.reading_ready=False;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False)
+            self.chart=o.chart(p["day"],p["hour"],p["zone"],p["lat"],p["lon"],f-1 if f else None);c=self.chart;self.snapshot=dict(p);self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.answer.set_text("");self.show_drawn_cards();self.reading_ready=False;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False)
             self.status.set_text("Calcul réalisé • "+("heure inconnue : positions au midi local" if c["approx"] else "heure UTC : "+c["utc"]));self.table.clear()
             for a,x in c["positions"].items():
                 h="" if c["asc"] is None else f"M{int(o.norm(x-c['asc'])//30)+1}"
@@ -327,9 +543,9 @@ class App(Gtk.Window):
             for a,x in c["points"].items():self.table.append([a,o.label(x),"Convention" if a=="Part de Fortune" else ""])
             self.summary.set_text("Soleil "+o.SIGNS[o.sign(c["positions"]["Soleil"])]+"  •  Lune "+o.SIGNS[o.sign(c["positions"]["Lune"])]+("  •  Asc. "+o.SIGNS[o.sign(c["asc"])] if c["asc"] is not None else "  •  Asc. inconnu"))
             a="\n".join(f"{n} {kind.lower()} {b} (orbe {err:.1f}°)" for err,n,kind,b in c["aspects"][:6]);self.details.set_text(("Positions indicatives à midi, ascendant et aspects non déterminés." if c["approx"] else "Maisons égales • rétrogradation R • "+c["phase"]+" • "+o.ELEMENTS[o.sign(c["positions"]["Soleil"])]+" • "+o.MODALITIES[o.sign(c["positions"]["Soleil"])]+" • décan "+str(int(c["positions"]["Soleil"]%30//10)+1)+"\n"+a))
-            self.wheel.chart=c;self.wheel.queue_draw()
+            self.wheel.chart=c;self.wheel.queue_draw();self.natal_insights.set_text(insights.natal_text(c));self.update_home()
         except (ValueError,TypeError,OverflowError) as err:
-            self.chart=None;self.table.clear();self.wheel.chart=None;self.wheel.queue_draw();self.summary.set_text("Calcul non disponible");self.details.set_text("");self.status.set_text(str(err))
+            self.chart=None;self.snapshot=None;self.table.clear();self.wheel.chart=None;self.wheel.queue_draw();self.summary.set_text("Calcul non disponible");self.details.set_text("");self.natal_insights.set_text("");self.status.set_text(str(err))
     def clear_horoscope(self,*_):
         self.horoscope_ready=False
         self.transit_text.set_text("")
@@ -348,11 +564,12 @@ class App(Gtk.Window):
             self.transit_text.set_text(o.horoscope_general(self.horoscope_sign.get_active(),dt));self.horoscope_ready=True;return
         self.horoscope_ready=False
         if not self.chart:self.transit_text.set_text("Calculez d'abord votre thème astral.");return
-        if self.chart["approx"]:self.transit_text.set_text("Heure de naissance inconnue : saisissez l'heure exacte pour une comparaison précise.");return
+        if self.chart["approx"]:
+            self.transit_text.set_text(o.horoscope_general(o.sign(self.chart["positions"]["Soleil"]),dt)+"\n\nLecture par signe solaire, faute d’heure exacte ; aucun transit natal précis.");self.horoscope_ready=True;return
         sky,rows=o.transits(self.chart,dt)
         text=dt.astimezone().strftime("%d/%m/%Y %H:%M")+"\n\nPositions calculées :\n"+"\n".join(k+" : "+o.label(v) for k,v in sky.items())+"\n\nTransits vers votre thème (orbes) :\n"+"\n".join(f"{a} {kind.lower()} {b} natal — {err:.2f}°" for err,a,kind,b in rows[:12])
         self.horoscope_ready=True
-        self.transit_text.set_text(text+"\n\nInterprétation symbolique : observez ce que ces configurations vous invitent à explorer ; elles ne garantissent aucun événement.")
+        self.transit_text.set_text(text+"\n\n"+insights.natal_text(self.chart)+"\n\nLecture symbolique : ces configurations ne garantissent aucun événement.")
     def quick_topics(self,_):
         self.quick.remove_all();self.quick.append_text("Choisir un sujet…")
         for topic in o.QUICK_TOPICS.get(self.domain.get_active_text(),()):self.quick.append_text(topic)
@@ -373,10 +590,27 @@ class App(Gtk.Window):
             profile["recent_topics"]=recent[:8];profile["remember_topics"]=True;updated[self.active_profile]=profile
             o.save_profiles(updated);self.saved=updated;self.recent_topics()
         except (ValueError,OSError) as e:self.status.set_text("Sujet non enregistré : "+str(e))
+    def show_drawn_cards(self,reading=""):
+        for child in self.drawn_cards.get_children():self.drawn_cards.remove(child)
+        roles=("Ce qui vous accompagne","Ce qui demande votre attention","Une piste à explorer")
+        for role in roles:
+            line=next((x for x in reading.splitlines() if x.startswith(role+" — ")),None)
+            if line:
+                tile=box(spacing=8);tile.get_style_context().add_class("tile")
+                tile.pack_start(label("✦","tile-symbol"),False,False,0);tile.pack_start(label(line.split(" — ",1)[1],"tile-title"),False,False,0);tile.pack_start(label(role,"sub"),False,False,0);self.drawn_cards.pack_start(tile,True,True,0)
+        self.drawn_cards.show_all()
+
+    def instant_reading(self,_):
+        topic=self.topic.get_text().strip() or "Réflexion générale"
+        self.session_topic=topic;self.session_mode=self.mode.get_active_text();self.answers=[]
+        reading=o.draw_oracle(self.session_mode,topic,self.chart)
+        if o.category(topic) in ("argent","sante"):reading+="\n\n"+o.REFLECTION[o.category(topic)]
+        self.answer.set_text(reading);self.show_drawn_cards(reading);self.question.set_text("Votre tirage est prêt.");self.reading_ready=True;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False);self.remember()
+
     def ask(self,_):
         topic=self.topic.get_text().strip()
         if not topic:self.answer.set_text("Précisez votre question pour commencer.");return
-        self.session_topic=topic;self.session_mode=self.mode.get_active_text();self.answers=[];self.reading_ready=False
+        self.session_topic=topic;self.session_mode=self.mode.get_active_text();self.answers=[];self.reading_ready=False;self.show_drawn_cards()
         self.question.set_text(o.next_question(topic,self.answers));self.reply.set_text("");self.reply.set_sensitive(True);self.next.set_sensitive(True);self.skip.set_sensitive(True);self.reply.grab_focus()
         self.answer.set_text("Prenons un instant pour comprendre votre situation. Vos réponses ne sont pas enregistrées.")
     def skip_question(self,_):self.advance("Non précisé")
@@ -389,7 +623,7 @@ class App(Gtk.Window):
         question=o.next_question(self.session_topic,self.answers)
         if question:self.question.set_text(question);self.reply.grab_focus()
         else:
-            self.answer.set_text(o.interpret(self.session_mode,self.session_topic,self.answers,self.chart))
+            reading=o.interpret(self.session_mode,self.session_topic,self.answers,self.chart);self.answer.set_text(reading);self.show_drawn_cards(reading)
             self.question.set_text("Votre lecture est prête.");self.reading_ready=True;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False);self.remember()
     def reload_external(self):
         self.external_docs.clear()
@@ -422,42 +656,45 @@ class App(Gtk.Window):
             except (OSError,ValueError) as e:self.external_status.set_text(str(e))
     def export(self,_,kind=None):
         def contents(buf):return buf.get_text(buf.get_start_iter(),buf.get_end_iter(),True)
-        if kind is None and self.tabs.get_current_page()==3:kind="jeux"
+        if kind is None:
+            kind={0:"horoscope",1:"theme",2:"voyance",3:"jeux",6:"numerologie",7:"compatibilite"}.get(self.tabs.get_current_page()) if self.portal.get_visible_child_name()=="consultations" else "theme"
+            if kind is None:self.status.set_text("Ouvrez une consultation ou un document avant de lire son PDF.");return
         game_text=""
         if kind=="jeux":
-            if not self.game_summary:self.game_result.set_text("Générez d’abord une grille.");return
+            if not self.game_summary:self.status.set_text("Générez d’abord une grille.");return
             game_text=self.game_summary
         reading=contents(self.answer) if self.reading_ready else ""
         transits=contents(self.transit_text) if self.horoscope_ready else ""
         chart=self.chart
         profile=self.snapshot or self.values()
         if kind=="theme":reading="";transits=""
+        if kind in ("numerologie","compatibilite"):
+            reading=contents(self.num_buffer if kind=="numerologie" else self.compat_buffer)
+            if not reading:self.status.set_text("Lancez d’abord la consultation.");return
+            transits="";chart=None;profile={}
         if kind=="horoscope":
             reading=""
             if not transits:self.status.set_text("Générez d'abord l'horoscope.");return
             if self.horoscope_mode.get_active()==0:chart=None;profile={}
         if kind=="voyance":
             transits=""
+            if not chart:profile={}
             if not reading:self.status.set_text("Terminez d'abord la consultation.");return
         if kind=="jeux":chart=None;profile={};reading="";transits=""
         if not chart and not reading and not transits and not game_text:self.status.set_text("Effectuez d'abord un calcul ou une consultation.");return
-        dialog=Gtk.FileChooserDialog(title="Enregistrer le compte rendu officiel",transient_for=self,action=Gtk.FileChooserAction.SAVE)
-        dialog.add_buttons("Annuler",Gtk.ResponseType.CANCEL,"Enregistrer",Gtk.ResponseType.OK)
-        dialog.set_do_overwrite_confirmation(True);dialog.set_current_name("pigOracle-grille.pdf" if kind=="jeux" else "pigOracle-consultation.pdf")
-        if dialog.run()==Gtk.ResponseType.OK:
-            filename=dialog.get_filename()
-            try:
-                if not filename.lower().endswith(".pdf"):raise ValueError("Le nom doit se terminer par .pdf.")
-                ref=create_pdf(filename,profile,chart,reading,transits,games=game_text)
-                self.status.set_text("PDF généré : "+ref)
-            except (OSError,ValueError) as e:self.status.set_text("Export impossible : "+str(e))
-        dialog.destroy()
+        try:
+            ref,path=pdf_open.create_and_open(profile,chart,reading,transits,games=game_text)
+            self.status.set_text("Rapport prêt, ouverture demandée au lecteur PDF : "+ref+" • Enregistrez-le ou imprimez-le depuis le lecteur.")
+        except (OSError,ValueError,RuntimeError) as e:
+            self.status.set_text("Impossible d’ouvrir le PDF : "+str(e))
     def new_visitor(self,_):
-        self.active_profile=None;self.remember_topics.set_active(False)
+        self.active_profile=None;self.remember_topics.set_active(False);self.save_profile_check.set_active(False);self.unknown_hour.set_active(False)
+        self.num_date.set_text("");self.num_name.set_text("");self.compat_date.set_text("");self.second_date.set_text("")
+        self.clear_game()
         self.horoscope_mode.set_active(0)
         for k,v in self.fields.items():v.set_text("Europe/Paris" if k=="zone" else "")
         self.fold.set_active(0);self.chart=None;self.snapshot=None;self.wheel.chart=None;self.wheel.queue_draw();self.table.clear();self.summary.set_text("Nouvelle visite");self.details.set_text("")
-        self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.reading_ready=False;self.answer.set_text("");self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False);self.topic.set_text("");self.recent_topics();self.status.set_text("Consultation sans profil ouvert.")
+        self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.reading_ready=False;self.answer.set_text("");self.show_drawn_cards();self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False);self.topic.set_text("");self.recent_topics();self.status.set_text("Consultation sans profil ouvert.");self.clear_insights();self.update_home();self.show_profile()
     def reload_profiles(self):
         self.profiles.remove_all()
         for k in sorted(self.saved):self.profiles.append_text(k)
@@ -467,12 +704,15 @@ class App(Gtk.Window):
         if n:
             val=self.saved[n];self.active_profile=None
             self.remember_topics.set_active(bool(val.get("remember_topics",False)))
-            for k,v in self.fields.items():v.set_text(val.get(k,""))
-            self.fold.set_active(val.get("fold",0));self.active_profile=n;self.status.set_text("Profil chargé ; recalculer le thème.")
-            self.chart=None;self.table.clear();self.wheel.chart=None;self.wheel.queue_draw();self.summary.set_text("Profil chargé");self.details.set_text("");self.compute(None);self.recent_topics()
+            self.city_generation+=1;self.place_rows=[];self.place_choices.remove_all();self.city_loading=True
+            try:
+                for k,v in self.fields.items():v.set_text(val.get(k,""))
+            finally:self.city_loading=False
+            self.unknown_hour.set_active(not bool(val.get("hour")));self.fold.set_active(val.get("fold",0));self.active_profile=n;self.status.set_text("Profil chargé ; recalculer le thème.")
+            self.chart=None;self.table.clear();self.wheel.chart=None;self.wheel.queue_draw();self.summary.set_text("Profil chargé");self.details.set_text("");self.compute(None);self.recent_topics();self.update_home();self.go_home() if self.chart else self.show_profile()
     def save(self,_):
         p=self.values();n=p["name"] or (p["first"]+" "+p["last"]).strip()
-        if not n:self.status.set_text("Choisissez un nom de profil ou indiquez prénom et nom.");return
+        if not n:self.status.set_text("Précisez un prénom ou un nom de profil pour le mémoriser.");return
         p["name"]=n;p["fold"]=self.fold.get_active()
         p["remember_topics"]=self.remember_topics.get_active()
         p["recent_topics"]=self.saved.get(n,{}).get("recent_topics",[]) if p["remember_topics"] else []
@@ -492,3 +732,4 @@ def main():
     provider=Gtk.CssProvider();provider.load_from_data(CSS);Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
     win=App();win.show_all();Gtk.main()
 if __name__=="__main__":main()
+

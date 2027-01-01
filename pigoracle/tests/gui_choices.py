@@ -33,7 +33,9 @@ with tempfile.TemporaryDirectory() as d:
     failures=[]
     def exercise():
         try:
-            assert w.tabs.get_n_pages()==6
+            assert w.tabs.get_n_pages()==8
+            assert w.portal.get_visible_child_name()=="home"
+            w.navigate(0)
             assert w.horoscope_mode.get_active()==0
             assert w.profiles.get_active()==-1
             choose(w.horoscope_sign,7)
@@ -50,12 +52,21 @@ with tempfile.TemporaryDirectory() as d:
             w.horoscope_submit.clicked()
             assert "Scorpion" in value(w.transit_text)
             choose(w.horoscope_mode,1)
-            for k,v in {"day":"01/01/2000","hour":"12:00","lat":"48.8566","lon":"2.3522"}.items():
+            w.show_profile()
+            assert w.portal.get_visible_child_name()=="profile"
+            for k,v in {"first":"Jean","day":"01/01/2000","hour":"12:00","city":"Paris"}.items():
                 w.fields[k].set_text(v)
-            w.compute(None)
+            w.lookup_city(False)
+            choose(w.place_choices,0)
+            assert w.fields["zone"].get_text()=="Europe/Paris"
+            w.finish_profile(None)
+            assert w.chart and w.tabs.get_current_page()==1
+            w.navigate(0)
             w.horoscope_submit.clicked()
             assert w.horoscope_ready and "Transits" in value(w.transit_text)
-            w.tabs.set_current_page(2)
+            w.navigate(2)
+            w.instant_button.clicked()
+            assert w.reading_ready and len(w.drawn_cards.get_children())==3
             choose(w.mode,2)
             choose(w.domain,1)
             choose(w.quick,1)
@@ -65,17 +76,31 @@ with tempfile.TemporaryDirectory() as d:
             for _ in range(10):
                 if w.reading_ready:break
                 w.skip.clicked()
-            assert w.reading_ready and value(w.answer)
-            w.tabs.set_current_page(3)
+            assert w.reading_ready and value(w.answer) and len(w.drawn_cards.get_children())==3
+            w.navigate(3)
             choose(w.game,1)
             w.draw_game(None)
             assert w.game_summary.startswith("EuroMillions")
+            w.navigate(6)
+            assert w.num_date.get_text()=="01/01/2000"
+            w.run_insight(6)
+            assert "CHEMIN DE VIE" in value(w.num_buffer)
+            with patch.object(app.pdf_open,"create_and_open",return_value=("TEST",Path("/tmp/report.pdf"))) as export:
+                w.export(None,"numerologie")
+                assert "CHEMIN DE VIE" in export.call_args.args[2]
+            w.navigate(7)
+            w.second_date.set_text("01/07/2000")
+            w.run_insight(7)
+            assert "Deux univers" in value(w.compat_buffer)
+            w.show_profile()
             w.fields["name"].set_text("Visiteur test")
             w.save(None)
             choose(w.profiles,0)
             assert w.profiles.get_active_text()=="Visiteur test"
             w.new_visitor(None)
             assert w.horoscope_mode.get_active()==0
+            assert not w.num_date.get_text()
+            assert not w.second_date.get_text()
         except BaseException as e:
             failures.append(e)
         finally:
@@ -85,3 +110,4 @@ with tempfile.TemporaryDirectory() as d:
     Gtk.main()
     if failures:raise failures[0]
 print("pigOracle : choix cliquables, horoscope, voyance, jeux, profils OK")
+
