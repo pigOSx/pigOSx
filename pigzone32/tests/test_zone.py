@@ -44,9 +44,13 @@ class ZoneTests(unittest.TestCase):
         self.assertEqual(new["revision"],self.canon["revision"]+1)
         self.assertEqual(new["characters"][-1]["name"],"Zork de Test")
         self.assertEqual(new["events"][-1]["title"],"Le frigo interplanétaire")
-        reports=[generate("2026-12-27","antenne",str(n),new)["report"] for n in range(200)]
-        self.assertTrue(any("frigo interplanétaire" in r for r in reports))
-        self.assertTrue(any("Zork de Test" in r for r in reports))
+        # Test that the generator uses the newly registered records without
+        # relying on random sampling from an ever-growing population.
+        focused=dict(new,characters=[new["characters"][-1]],events=[new["events"][-1]])
+        core.validate_canon(focused)
+        report=generate("2026-12-27","antenne","nouveau-registre",focused)["report"]
+        self.assertIn("frigo interplanétaire",report)
+        self.assertIn("Zork de Test",report)
         with self.assertRaises(ValueError):register(new,post)
     def test_followup_keeps_the_decision(self):
         story=self.feed["daily"][0]

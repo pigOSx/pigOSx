@@ -33,7 +33,7 @@ La distribution des **nouvelles versions du programme** reste pilote, en attenda
 La version 0.3.1 intègre la publication automatique du paquet pilote par le circuit commun. Elle ne modifie ni les histoires ni les archives utilisateur.
 
 
-## Registre permanent des personnages (2027)
+## Registre permanent des habitants (2027)
 
 La Présipauté compte officiellement **700 habitants**. Le registre ne recense que les
 personnages de l’actualité et des récits, anciens et nouveaux ; les autres membres
@@ -52,7 +52,7 @@ la validation refuse les doublons.
 
 Le workflow de GitHub reconstruit le PDF à partir de cette seule source au
 changement du canon. Le flux JSON et le registre PDF sont distribués en
-lecture seule. Dans pigZone32, « Registre officiel » affiche les personnages et
+lecture seule. Dans pigZone32, « Registre officiel » affiche les habitants et
 faits, avec le bouton « Ouvrir le registre PDF ». Le PDF téléchargé, ou celui
 fourni avec le paquet si le réseau est indisponible, s'ouvre dans le lecteur local.
 Les personnages issus des simulations interactives ne deviennent pas officiels
@@ -72,5 +72,5 @@ restent dans le dossier XDG local de pigZone32 / cerfa, sans purge ni limite
 logicielle (hors espace disque). La recherche et les pages ne limitent pas
 la taille de l'archive. Remplir une copie préserve le document antérieur.
 Aucune donnée de formulaire n’est envoyée sur GitHub ou Internet.
-Le registre des personnages est paginé afin de ne pas créer des centaines
+Le registre des habitants est paginé afin de ne pas créer des centaines
 de cartes GTK dans un unique viewport.

@@ -43,10 +43,11 @@ class Forms(unittest.TestCase):
     def test_register_pagination(self):
         canon=core.validate_canon(core.read_json(ROOT/'content/canon.json'))
         data,count,page,last=core.register_page(canon)
-        self.assertEqual(count,192)
+        self.assertEqual(count,len(canon["characters"]))
+        self.assertGreaterEqual(count,192)
         self.assertEqual(len(data),12)
         self.assertTrue(core.register_page(canon,page=last)[0])
         data,count,*_=core.register_page(canon,query='Jean Beyrie')
         self.assertTrue(any(x['id']=='jean' and '57 ans' in x['note'] for x in data))
         self.assertGreater(core.register_page(canon,query='eleonore')[1],0)
-        self.assertEqual(core.register_page(canon,'events')[1],21)
+        self.assertEqual(core.register_page(canon,'events')[1],len(canon["events"]))
