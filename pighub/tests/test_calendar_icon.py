@@ -64,6 +64,21 @@ class CalendarIcon(unittest.TestCase):
         self.assertEqual(self.launcher.read_bytes(),ENTRY)
         self.assertEqual(other.read_bytes(),b"custom")
 
+    def test_cinnamon_private_launchers_and_unrelated_entries(self):
+        self.put(self.launcher,ENTRY)
+        custom=self.put(self.home/".cinnamon/panel-launchers/launcher-17.desktop",ENTRY)
+        second=self.put(self.data/"cinnamon/panel-launchers/launcher-18.desktop",ENTRY)
+        unrelated=self.put(custom.parent/"launcher-19.desktop",ENTRY.replace(b"/usr/bin/pigcalendar",b"/usr/bin/other"))
+        changes=self.plan(date(2027,1,1))
+        for p in (custom,second):
+            self.assertIn(b"pigcalendar-2027-01-01.svg",changes[p])
+            self.assertIn(b"Exec=/usr/bin/pigcalendar %F",changes[p])
+        self.assertNotIn(unrelated,changes)
+        m.apply(self.home,self.state,changes)
+        self.assertEqual(self.plan(date(2027,1,1)),{})
+        changes=self.plan(date(2027,1,2))
+        self.assertIn(b"pigcalendar-2027-01-02.svg",changes[custom])
+
     def test_no_calendar_no_dynamic_icon(self):
         self.assertEqual(self.plan(date(2027,1,1)),{})
         self.put(self.launcher,ENTRY.replace(b"/usr/bin/pigcalendar",b"/usr/bin/other"))
@@ -75,3 +90,4 @@ class CalendarIcon(unittest.TestCase):
             self.assertIn(setting,script)
 
 if __name__=="__main__":unittest.main()
+

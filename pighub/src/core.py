@@ -162,3 +162,4 @@ def system_icon(name, roots=None):
                 p=Path(root)/size/"apps"/(name+ext)
                 if p.is_file():return p
     return None
+

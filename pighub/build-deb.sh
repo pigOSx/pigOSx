@@ -62,7 +62,8 @@ for d in /run/user/[0-9]*; do
     name="$(getent passwd "$uid" | cut -d: -f1)"
     [ -n "$name" ] || continue
     runuser -u "$name" -- env XDG_RUNTIME_DIR="$d" DBUS_SESSION_BUS_ADDRESS="unix:path=$d/bus" systemctl --user daemon-reload || continue
-    runuser -u "$name" -- env XDG_RUNTIME_DIR="$d" DBUS_SESSION_BUS_ADDRESS="unix:path=$d/bus" systemctl --user start --no-block pighub-icon.timer pighub-icon.service || true
+    runuser -u "$name" -- env XDG_RUNTIME_DIR="$d" DBUS_SESSION_BUS_ADDRESS="unix:path=$d/bus" systemctl --user restart --no-block pighub-icon.timer || true
+    runuser -u "$name" -- env XDG_RUNTIME_DIR="$d" DBUS_SESSION_BUS_ADDRESS="unix:path=$d/bus" systemctl --user start --no-block pighub-icon.service || true
 done
 SCRIPT
 chmod 755 "$stage/DEBIAN/postinst"
@@ -70,3 +71,4 @@ export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
 find "$stage" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
 version="$(sed -n 's/^Version: //p' packaging/control)"
 dpkg-deb --root-owner-group --build "$stage" "build/pighub-central_${version}_all.deb"
+

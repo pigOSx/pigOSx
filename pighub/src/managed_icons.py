@@ -177,15 +177,24 @@ def plan(home,data,desktop_dir,bank=BANK,system=SYSTEM,day=None):
     # pigCalendar a date-specific file, so Cinnamon sees a different icon URI
     # every day without forced session restart. Named icons are also refreshed.
     day=day or date.today()
-    calendar_paths=[p for folder in (*roots,system/"applications") if not folder.is_symlink()
-                    for p in folder.glob("*.desktop") if key(p.stem,firefox)=="pigcalendar"]
+    # Cinnamon's classic panel-launchers applet can keep private .desktop copies
+    # with arbitrary filenames. Never change other launchers or their positions.
+    panel_roots=(home/".cinnamon/panel-launchers", data/"cinnamon/panel-launchers")
+    def calendar_launcher(p, raw):
+        row=desktop(raw)
+        if not row or not valid_exec("pigcalendar",row):return False
+        return (key(p.stem,firefox)=="pigcalendar" or
+                row[3].get("Name","").casefold()=="pigcalendar" or
+                row[3].get("StartupWMClass","").casefold()=="fr.caussens.pigcalendar")
+    calendar_paths=[p for folder in (*roots,system/"applications",*panel_roots) if not folder.is_symlink()
+                    for p in folder.glob("*.desktop")]
     calendar_present=False
     for p in calendar_paths:
         if p.is_relative_to(home) and not safe(p,home):continue
-        row=desktop(read_desktop(p) or b"")
-        if row and valid_exec("pigcalendar",row):
+        if calendar_launcher(p,read_desktop(p) or b""):
             calendar_present=True;break
     cal_svg=cal_png=None
+    official.pop("pigcalendar",None)
     if calendar_present:
         cal_svg=calendar_svg(day)
         cal_png=calendar_png(cal_svg)
@@ -200,6 +209,15 @@ def plan(home,data,desktop_dir,bank=BANK,system=SYSTEM,day=None):
         if k=="pigcalendar" and cal_svg is not None:
             return cal_svg if suffix==".svg" else cal_png
         return artwork(src,suffix)
+    # Patch private copies in place; preserve launcher IDs, commands and panel layout.
+    if cal_svg is not None:
+        for folder in (*roots,*panel_roots):
+            if folder.is_symlink():continue
+            for p in sorted(folder.glob("*.desktop")):
+                if not safe(p,home):continue
+                raw=read_desktop(p)
+                if raw and calendar_launcher(p,raw):
+                    add(p,patch_desktop(raw,official["pigcalendar"]))
     installed=set()
     for folder in roots:
         if folder.is_symlink():continue
@@ -312,3 +330,4 @@ def main():
         print("pigOSx icônes :",len(changes),"ressource(s) actualisée(s).",flush=True)
         if backup:print("Sauvegarde :",backup,flush=True)
 if __name__=="__main__":main()
+
