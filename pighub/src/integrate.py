@@ -32,29 +32,18 @@ def patch_source(source):
     compile(result,"pighub.py","exec")
     return result
 
-ICON_MARKER = "# pigHub Central system icons v1"
-ICON_BLOCK = """    # pigHub Central system icons v1
-    # Keep explicit file icons and the user's Signature bank first.
-    # Installed Debian packages provide their own artwork in system hicolor.
-    for _pig_sys_root in (Path('/usr/share/icons/hicolor'), Path('/usr/local/share/icons/hicolor')):
-        for _pig_sys_size in ('512x512', '256x256', '128x128', 'scalable', '96x96', '64x64', '48x48'):
-            for _pig_sys_ext in ('.png', '.svg', '.webp'):
-                yield _pig_sys_root / _pig_sys_size / 'apps' / (key + _pig_sys_ext)
-"""
+ICON_MARKER = "# pigHub Icones dynamiques 2.0"
+ICON_FUNCTION = 'def icon_candidates(r):\n    # pigHub Icones dynamiques 2.0 : logo déclaré par l\'application avant la banque de secours.\n    # Aucune liste figée : les applications nouvelles (pigMétéo, pigAnticons...) sont incluses.\n    from pathlib import Path\n    import os, re, unicodedata\n    app=r.get("app")\n    icon=None\n    try:\n        if app: icon=app.get_icon()\n    except Exception: pass\n    def code(value):\n        s="".join(c for c in unicodedata.normalize("NFKD",str(value or "").casefold()) if not unicodedata.combining(c))\n        s=s.removeprefix("desktop:").removesuffix(".desktop")\n        for prefix in ("org.pigosx.","org.caussens.","fr.caussens.","pigapp-","pigosx-"):\n            if s.startswith(prefix): s=s[len(prefix):]\n        return s if re.fullmatch(r"pig[a-z0-9]+",s) else ""\n    raw=r.get("key","")\n    keys=[raw,r.get("name","")]\n    if app:\n        for method in ("get_name","get_id"):\n            try: keys.append(getattr(app,method)())\n            except Exception: pass\n    key=next((k for k in (code(v) for v in keys) if k),"")\n    if str(raw).startswith("custom:") and not code(r.get("name","")): key=""\n    root=Path(ASSETS).parent\n    data=Path(DATA)\n    home=Path(HOME)\n    def legacy(p):\n        try:\n            resolved=str(Path(p).resolve()).casefold()\n            return ("pighub/app/signature" in resolved or "pighub/app/assets" in resolved\n                    or "pigosx-integral-11/" in resolved)\n        except Exception: return False\n    def path_of(gicon):\n        try:\n            if isinstance(gicon,Gio.FileIcon):\n                p=gicon.get_file().get_path()\n                return Path(p) if p else None\n            if gicon:\n                t=Gtk.IconTheme.get_default()\n                info=t.lookup_by_gicon(gicon,96,0) if t else None\n                filename=info.get_filename() if info else None\n                return Path(filename) if filename else None\n        except Exception: pass\n        return None\n    def theme_file(name):\n        try:\n            t=Gtk.IconTheme.get_default()\n            info=t.lookup_icon(name,96,0) if t else None\n            p=info.get_filename() if info else None\n            return Path(p) if p else None\n        except Exception: return None\n    declared=path_of(icon)\n    # Le paquet pigAnticons possède son logo officiel, même si un ancien lanceur local subsiste.\n    if key=="piganticons":\n        yield Path("/usr/share/pixmaps/piganticons.png")\n        yield Path("/usr/lib/piganticons/piganticons.png")\n    # Le logo du raccourci réellement associé est notre source principale.\n    if declared and not legacy(declared):\n        if not key or isinstance(icon,Gio.FileIcon):\n            yield declared\n        else:\n            try: names=list(icon.get_names())\n            except Exception: names=[]\n            if any(code(n)==key or key in str(n).casefold() for n in names):\n                yield declared\n    if not key:\n        if declared: yield declared\n        return\n    # Application installée : ressources propres, dans XDG et dans les paquets système.\n    # Les dossiers portant un nom pig sont identifiés sans imposer de casse.\n    folders=[]\n    for parent in (data,data/"pigOSx",Path("/usr/lib"),Path("/usr/share")):\n        try:\n            folders.extend(p for p in parent.iterdir() if p.name.casefold()==key and p.is_dir())\n        except OSError: pass\n    for folder in dict.fromkeys(folders):\n        for sub in (folder,folder/"app",folder/"assets",folder/"app/assets",folder/"icons",folder/"resources"):\n            for name in (key,key+"-logo",key+"-icon"):\n                for ext in (".png",".svg",".webp"):\n                    yield sub/(name+ext)\n    # Les icônes du thème actif sont résolues par GTK, comme dans le menu Cinnamon.\n    for name in (key,"pigapp-"+key):\n        p=theme_file(name)\n        if p and not legacy(p): yield p\n    for icons in (data/"icons/hicolor",home/".icons/hicolor",Path("/usr/local/share/icons/hicolor"),Path("/usr/share/icons/hicolor")):\n        for size in ("512x512","256x256","128x128","scalable","64x64","48x48","32x32"):\n            for ext in (".png",".svg",".webp"):\n                yield icons/size/"apps"/(key+ext)\n    for ext in (".png",".svg",".webp"): yield Path("/usr/share/pixmaps")/(key+ext)\n    # Anciennes banques : seulement si aucune icône d\'application n\'est disponible.\n    if declared: yield declared\n    yield ASSETS/(key+".png")\n    for directory in (root/"signature04",root/"assets"):\n        for ext in (".png",".svg",".webp"):\n            yield directory/(key+ext)\n    for base in (home/".icons",data/"icons"):\n        for theme,folder in (("pigOSx-Integral-11","scalable/applications"),("pigOSx-Signature","scalable/apps")):\n            for name in (key,"pigapp-"+key):\n                for ext in (".svg",".png"): yield base/theme/folder/(name+ext)\n'
 
 def patch_icons(source):
     tree=ast.parse(source)
-    if ICON_MARKER in source:
-        return source
     nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="icon_candidates"]
-    if len(nodes)!=1:
+    if len(nodes)!=1 or len(nodes[0].args.args)!=1 or nodes[0].args.args[0].arg!="r":
         raise ValueError("Recherche des icônes de pigHub non reconnue")
-    anchors=[n for n in nodes[0].body if isinstance(n,ast.Expr) and isinstance(n.value,ast.Yield) and ast.unparse(n.value.value)=="ASSETS / (key + '.png')"]
-    if len(anchors)!=1:
-        raise ValueError("Priorité des logos de pigHub non reconnue")
+    node=nodes[0]
     lines=source.splitlines(keepends=True)
-    index=anchors[0].lineno-1
-    result="".join(lines[:index])+ICON_BLOCK+"".join(lines[index:])
+    lines[node.lineno-1:node.end_lineno]=[ICON_FUNCTION]
+    result="".join(lines)
     compile(result,"pighub.py","exec")
     return result
 
@@ -84,4 +73,4 @@ def integrate(path=None):
         os.replace(tmp,path)
     finally:
         if os.path.exists(tmp): os.unlink(tmp)
-    return "Bouton et recherche des logos des paquets système intégrés. Fermer puis rouvrir pigHub. Sauvegarde : " + str(backup)
+    return "Bouton et icônes actuelles des applications intégrés. Fermer puis rouvrir pigHub. Sauvegarde : " + str(backup)

@@ -54,3 +54,13 @@ Conserver les sources pigMail et pigContinuity dans leurs dépôts privés.
 Un canal de distribution privé doit utiliser une authentification de lecture
 et des artefacts vérifiés ; ne jamais publier les paquets Python contenant
 du code privé dans le catalogue public par commodité.
+
+## Correctif icônes 0.1.12
+
+Le canal signé 0.1.11 publiait pigHub Central 0.1.5 tandis que les icônes dynamiques 2.0 étaient encore sur la branche pilote. Le paquet 0.1.7 contient désormais le correctif avec migration locale automatique, sauvegardes et rattrapage à la connexion. Le paquet collectif 0.1.12 conserve la sélection des douze composants existants. Sur un poste déjà inscrit, fermer pigHub puis exécuter :
+
+```bash
+sudo systemctl start pigosx-suite-sync.service && systemctl --user daemon-reload && systemctl --user start pighub-icon.timer pighub-icon.service
+```
+
+La distribution dépend de la publication signée réussie. Vérifier `apt-cache policy pighub-central`, puis `systemctl --user status pighub-icon.service` et rouvrir le Hub. Les composants historiques non empaquetés ne bénéficient pas magiquement du canal APT.

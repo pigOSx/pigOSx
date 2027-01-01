@@ -10,12 +10,20 @@ import urllib.request
 from urllib.parse import urlsplit
 from pig_catalogue import discover, is_installed
 
-VERSION = "0.1.5"
+VERSION = "0.1.7"
 URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/versions.json"
 MAX_BYTES = 2_000_000
 ID = re.compile(r"pig[a-z0-9]{1,80}\Z")
 PKG = re.compile(r"[a-z0-9][a-z0-9+.-]{1,100}\Z")
 VER = re.compile(r"[0-9][a-zA-Z0-9.+:~_-]{0,80}\Z")
+def fleet_active():
+    """Report the local timer, not a claim that every upgrade succeeded."""
+    try:
+        p = subprocess.run(["/usr/bin/systemctl","is-active","--quiet","pigosx-suite-sync.timer"],timeout=3,check=False)
+        return p.returncode == 0
+    except (OSError,subprocess.SubprocessError):
+        return False
+
 def version_ok(value):
     return isinstance(value, str) and bool(VER.fullmatch(value))
 

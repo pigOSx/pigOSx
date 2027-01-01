@@ -27,3 +27,9 @@ python3 pigfirefox/install.py --langue fr_FR
 Cette étape configure pigFirefox comme navigateur par défaut, le thème Smart Glass, l'identité et le dictionnaire français Mozilla lorsque la langue choisie est le français. La phase dictionnaire peut également être exécutée seule avec `--dictionnaire-seul` avant tout lancement Firefox. Les autres langues ne se voient pas imposer le français. Vivaldi reste prévu comme navigateur alternatif. Les mises à jour officielles restent intactes.
 
 Cette étape existe et est testable indépendamment ; l'orchestrateur global et l'ISO complète ne sont pas encore réalisés.
+
+## Synchronisation des icônes et du dépôt signé (révision 0.2.6)
+
+Le parcours complet est corrigé dans la [source de distribution 0.1.12](https://github.com/pigOSx/pigOSx/tree/fleet-source-icons-0.1.12/piginstall/full). Il utilise le correctif fourni par pigHub Central 0.1.7 et non l’ancien script d’icônes embarqué. Lors d’une installation neuve, l'inscription au canal APT signé demande une fois l'empreinte publique vérifiée indépendamment ; passer `--empreinte-fleet` pour la fournir à l’installateur. Le timer de synchronisation est ensuite activé, et la migration des icônes s’effectue dans la session utilisateur.
+
+La reconstruction monofichier contenant les composants privés reste une opération de construction distincte ; cette modification ne prétend pas avoir republié cette archive.
