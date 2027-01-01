@@ -3,6 +3,6 @@
   "component": "pigHub Central",
   "description": "Inventaire local et versions des applications",
   "publisher": "pigOSx",
-  "date": "2026-12-29",
-  "changelog": "Version 0.1.2 : catalogue initial figé dans le paquet pour garantir son immutabilité ; catalogue GitHub commun toujours actualisé en ligne, avec les applications présentes et futures. Publication intégrée au circuit partagé."
+  "date": "2027-01-01",
+  "changelog": "Version 0.1.4 : nouvelle icône multicolore, migration automatique des icônes locales sauvegardées, rappel de redémarrage si le système le requiert."
 }

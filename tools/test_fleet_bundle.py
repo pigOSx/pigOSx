@@ -1,0 +1,64 @@
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from build_fleet_bundle import build, dependencies, TIMER, POSTINST
+
+def fake_deb(stable, name, version="1.0.0"):
+    with tempfile.TemporaryDirectory() as work:
+        root=Path(work)
+        (root/"DEBIAN").mkdir()
+        (root/"DEBIAN/control").write_text(f"Package: {name}\nVersion: {version}\nArchitecture: all\nMaintainer: Test <test@example.invalid>\nDescription: Test\n")
+        target=stable/f"{name}_{version}_all.deb"
+        subprocess.run(["dpkg-deb","--root-owner-group","--build",str(root),str(target)],check=True,stdout=subprocess.DEVNULL)
+        return target
+
+class Fleet(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.root=Path(self.temp.name)
+        self.stable=self.root/"stable"
+        self.stable.mkdir()
+    def tearDown(self):
+        self.temp.cleanup()
+    def test_new_app_is_dependency(self):
+        fake_deb(self.stable,"pigold","1.2.3")
+        one=build(self.stable,self.root/"out","1.0.0")
+        fake_deb(self.stable,"pignew","2.0.0")
+        two=build(self.stable,self.root/"out","1.0.1")
+        def dep(p):
+            return subprocess.check_output(["dpkg-deb","-f",str(p),"Depends"],text=True)
+        self.assertNotIn("pignew",dep(one))
+        self.assertIn("pignew (>= 2.0.0)",dep(two))
+        self.assertIn("pigold (>= 1.2.3)",dep(two))
+    def test_startup_and_regular_updates(self):
+        self.assertIn("OnBootSec=2min",TIMER)
+        self.assertIn("OnCalendar=*-*-* *:00/30:00",TIMER)
+        self.assertIn("try-restart pigosx-suite-sync.timer",POSTINST)
+    def test_no_pilot(self):
+        pilot=self.root/"pilot";pilot.mkdir()
+        fake_deb(pilot,"pigdemo")
+        with self.assertRaises(ValueError):
+            dependencies(pilot)
+    def test_empty(self):
+        with self.assertRaises(ValueError):
+            dependencies(self.stable)
+    def test_reject_duplicate(self):
+        fake_deb(self.stable,"pigold")
+        fake_deb(self.stable,"pigold","2.0")
+        with self.assertRaises(ValueError):
+            dependencies(self.stable)
+    def test_no_overwrites(self):
+        fake_deb(self.stable,"pigold")
+        build(self.stable,self.root/"out","1.0.0")
+        with self.assertRaises(ValueError):
+            build(self.stable,self.root/"out","1.0.0")
+    def test_reproducible(self):
+        fake_deb(self.stable,"pigold")
+        a=build(self.stable,self.root/"one","1.0.0")
+        b=build(self.stable,self.root/"two","1.0.0")
+        self.assertEqual(a.read_bytes(),b.read_bytes())
+
+if __name__ == "__main__":
+    unittest.main()

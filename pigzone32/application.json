@@ -4,5 +4,5 @@
   "description": "Centre de Recherche Nucléaire et d’Insémination Porcine, simulation satirique",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "Version 0.3.2 : registre de l’actualité consolidé, accès direct au PDF officiel GitHub et exemplaire hors ligne."
+  "changelog": "Version 0.3.3 : CERFA fictifs interactifs et imprimables, conservation locale sans quota, registre paginé et recherche insensible aux accents."
 }

@@ -5,5 +5,5 @@ Comment=Centre de recherche nucléaire et d’insémination porcine — simulati
 Exec=/usr/bin/pigzone32
 Icon=pigzone32
 Categories=Game;Amusement;
-X-PigOSx-Version=0.3.2
+X-PigOSx-Version=0.3.3
 Terminal=false

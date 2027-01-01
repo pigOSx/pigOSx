@@ -3,7 +3,7 @@
   "edition": "2026-12-28",
   "canon": {
     "schema_version": 1,
-    "revision": 2,
+    "revision": 3,
     "source": "Archives narratives de la Présipauté, d'après les projets et publications évoqués par Jean. Registre consolidé et validé par le Président le 1er janvier 2027 : 192 personnages de l’actualité, sur une population de 700 habitants.",
     "group_url": "https://www.facebook.com/groups/182669237891358",
     "characters": [
@@ -11,7 +11,7 @@
         "id": "jean",
         "name": "Jean Beyrie",
         "role": "Président de la Présipauté de Caussens.",
-        "note": "Âge : Non renseigné\nRubrique : La Présidence et les institutions\nNotice : Président de la Présipauté de Caussens.\nAncienne appellation : Président Jean Beyrie\nArchive antérieure : Signe les décrets et arbitre les crises improbables."
+        "note": "Âge : 57 ans au 1er janvier 2027\nRubrique : La Présidence et les institutions\nNotice : Président de la Présipauté de Caussens.\nAncienne appellation : Président Jean Beyrie\nArchive antérieure : Signe les décrets et arbitre les crises improbables."
       },
       {
         "id": "firmin",
@@ -1353,170 +1353,170 @@
   },
   "daily": [
     {
-      "id": "z32-v3-f6d343d87850a5",
+      "id": "z32-v3-b2ac67e00caee5",
       "date": "2026-12-28",
       "sector": "terrain",
-      "level": "COUILLE DANS LE POTAGE",
-      "title": "Le morse de l'étable veut du foin de mer",
-      "location": "le porte-avions sans mer",
-      "witness": "La mère Lapluche",
-      "report": "Au cul du tracteur, à Caussens. Le standard fait un bruit de botte qu'on retire du purin.\n\nUn morse à béret a pris pension dans l'étable. Il refuse le foin parce qu'il le trouve « pas assez salé », puis réclame une piscine municipale de 14 centimètres sur la place. Les vaches le regardent comme un cousin gênant.\n\n— Oh, couillon à moustaches de balai à chiottes ! Tu vois une mer quelque part entre les poules et le tas de fumier, toi ?\n\nLe morse ouvre un bureau des marées agricoles. Il prévoit la prochaine vague à 17 h 30 dans une bassine.\n\nTout le monde attend votre décision, sauf le cochon qui attend son casse-croûte.\n\nArchive officielle consultée : « Zone 32 et ballon-sonde ». Rapprochement fictif.\nPersonnage du registre en liaison : Malo Pousse-Caddie (Stagiaire au Présimarché ; a constitué une équipe nationale de rangement des chariots.).",
+      "level": "PET DIPLOMATIQUE",
+      "title": "L'épouvantail a un pet de retard",
+      "location": "la Zone 32",
+      "witness": "Josiane Pissefroid, inspectrice fictive du ridicule",
+      "report": "Après le repas du dimanche fictif, à Caussens. Une sieste collective menace de s'étendre jusqu'à mercredi.\n\nUn épouvantail en slip kangourou crie ses prévisions à chaque coup de vent. Il annonce les pets avant qu'ils arrivent, mais seulement ceux de l'année dernière. Les corbeaux demandent la suppression de son abonnement météo.\n\n— Oh ducon la paille ! T'as les couilles pleines de foin et tu nous fais chier avec les courants d'air de 2025 !\n\nUn corbeau vient réclamer une indemnité pour prévision anale mensongère.\n\nSilence. Une poule traverse la pièce. Personne n'a le courage de lui demander son avis.\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nPersonnage du registre en liaison : Mélanie Duhamel (Étudiante en psychologie, fille de Corinne.).",
       "choices": [
         {
-          "label": "Lui financer une bassine officielle",
-          "result": "La bassine est inaugurée avec un ruban de trois mètres. Le morse demande un maître-nageur de la taille d'un champignon.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+          "label": "Organiser un débat entre le vent et la paille",
+          "result": "Le vent est arrivé avant le débat ; la paille demande un délai jusqu'aux moissons.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
         },
         {
-          "label": "Lui délivrer un diplôme de vache marine",
-          "result": "Les vaches exigent une carte de membre de la mer. Le morse est élu président de la Fédération des Bêtes Mal Placées.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+          "label": "Promouvoir les corbeaux au service technique",
+          "result": "Ils prennent une photo du champ et facturent une expertise en noir et blanc.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
         },
         {
-          "label": "L'inviter au concours de belote",
-          "result": "Le morse mélange les cartes avec ses moustaches. Il invente l'atout « patate » et demande un deuxième apéritif fictif.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
+          "label": "Créer une météo des fesses",
+          "result": "La carte du Gers affiche une dépression à gauche et une trouée au niveau des poches.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
         }
       ]
     },
     {
-      "id": "z32-v3-85b4949d9319f7",
+      "id": "z32-v3-c677464a823712",
       "date": "2026-12-29",
-      "sector": "cantine",
-      "level": "TRUANDERIE DU FUMIER",
-      "title": "La saucisse de Toulouse a fait une crise de nouilles",
-      "location": "la cantine présipautaire",
-      "witness": "Augustine",
-      "report": "Quand la cloche sonne, à Caussens. Une remorque, deux bottes boueuses et le parfum de campagne rappellent qu'ici on n'est pas à Houston.\n\nUne saucisse pointe ses deux bouts vers le plafond et déclare qu'elle est une nouille qui s'ignore. Elle réclame une casserole à son nom, un diplôme de spaghetti et trois litres de sauce imaginaires pour sa cérémonie de remise.\n\n— Té, espèce de nouille à viande ! Tu vas pas nous faire une conférence sur ton trou de saucisse entre le fromage et le café !\n\nLa passoire réclame le titre de présidente de l'univers des pâtes qui se prennent pour autre chose.\n\nUne voix de la cour : « Si c'est pour foutre encore plus de merde, j'ai du temps jusqu'à midi. »\n\nArchive officielle consultée : « Présipautaire Energipoue ». Rapprochement fictif.\nPersonnage du registre en liaison : Aïcha Gardepluie (Médiatrice administrative ; arbitre les réclamations contradictoires de Geneviève Sacagé.).",
+      "sector": "antenne",
+      "level": "NIVEAU TROU DE BALLE",
+      "title": "Le trou noir dans le slip martien",
+      "location": "le PrésiBazar",
+      "witness": "Firmin Blasquette",
+      "report": "Au premier grouik de la matinée, à Caussens. Le fax imprime une photo de son propre cul en guise de bonjour.\n\nUn diplomate de la galaxie du Cassoulet débarque avec un slip qui absorbe les compliments mais recrache les insultes. Il veut faire homologuer le vêtement comme aspirateur de bureau.\n\n— C'est quoi ce foutu calbute intersidéral ? On y fout le conseil des ministres et ça fait même pas un pli, cette saloperie !\n\nLe caleçon se détache du diplomate sous forme de personnage de dessin animé et exige la présidence de la commission de propreté.\n\nLe standard crépite : « Président ! On fait quoi de cette putain de cagade à roulettes ? »\n\nArchive officielle consultée : « Le Gros Porc Caussensois ». Rapprochement fictif.\nPersonnage du registre en liaison : Samuel Halince (Cuisinier de niveau trois étoiles, dont seuls le Président et Firmin connaissent le talent.).",
       "choices": [
         {
-          "label": "Créer une école de charcuterie philosophique",
-          "result": "Le premier cours porte sur le sens des deux bouts. Un boudin abandonne et ouvre une école de danse.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+          "label": "Lui demander de parler gascon",
+          "result": "Il répond « adishatz, couillon cosmique » et aspire son propre accent. Le canton lui accorde un permis de causer.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+        },
+        {
+          "label": "Proposer un uniforme aux Martiens",
+          "result": "Le slip lance une ligne de vêtements pour chaises de bureau. Un siège se proclame influenceur intergalactique.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+        },
+        {
+          "label": "Élire le slip président de commission",
+          "result": "Le slip ouvre une séance à huis clos. Les comptes rendus sont uniquement composés de signes de ponctuation effrayés.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-6be7cf9075432d",
+      "date": "2026-12-30",
+      "sector": "terrain",
+      "level": "BORDEL INTERSIDÉRAL",
+      "title": "Le tracteur a pondu une mairie",
+      "location": "la cantine présipautaire",
+      "witness": "Odette Cracamel, cheffe fictive des dossiers collants",
+      "report": "Au premier grouik de la matinée, à Caussens. Le fax imprime une photo de son propre cul en guise de bonjour.\n\nAu milieu d'un champ, un tracteur s'est mis à couver un petit bâtiment municipal. Dans son nid de paille, la mairie miniature commence à émettre des arrêtés relatifs au stationnement des limaces.\n\n— Ah putain de ferraille à couenne ! On lui demande de labourer et ce con fait de l'urbanisme par le pot d'échappement !\n\nUne limace se présente aux élections sur un programme de ralentissement généralisé.\n\nLe téléphone du Centre sonne. Le message dit : « Si c'est encore une connerie, j'y suis pour rien. »\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nPersonnage du registre en liaison : Béatrice Cacheplan (Responsable des archives présidentielles ; conserve les plans dans un classeur intitulé « Où est le plan ? ».).",
+      "choices": [
+        {
+          "label": "Offrir une écharpe au tracteur",
+          "result": "Le tracteur refuse le diesel au profit de l'écharpe de soie. Son klaxon ouvre la séance municipale.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
+        },
+        {
+          "label": "Laisser la limace gouverner",
+          "result": "Le premier conseil municipal est reporté jusqu'à la fin du trajet du maire.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+        },
+        {
+          "label": "Classer le nid en monument présipautaire",
+          "result": "Des pigeons demandent des visites guidées de leurs propres nids. Le tourisme décolle et se pose au pré.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-3050d41bac2099",
+      "date": "2026-12-31",
+      "sector": "cantine",
+      "level": "PET DIPLOMATIQUE",
+      "title": "La saucisse de Toulouse a fait une crise de nouilles",
+      "location": "la salle des fêtes",
+      "witness": "Momo Bercier",
+      "report": "Quand la cloche sonne, à Caussens. Une remorque, deux bottes boueuses et le parfum de campagne rappellent qu'ici on n'est pas à Houston.\n\nUne saucisse pointe ses deux bouts vers le plafond et déclare qu'elle est une nouille qui s'ignore. Elle réclame une casserole à son nom, un diplôme de spaghetti et trois litres de sauce imaginaires pour sa cérémonie de remise.\n\n— Té, espèce de nouille à viande ! Tu vas pas nous faire une conférence sur ton trou de saucisse entre le fromage et le café !\n\nLa passoire réclame le titre de présidente de l'univers des pâtes qui se prennent pour autre chose.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Présipautaire Energipoue ». Rapprochement fictif.\nPersonnage du registre en liaison : Gaspard Monoclu (Président du ciné-club ; organise des projections sans film pour que les spectateurs inventent la fin.).",
+      "choices": [
+        {
+          "label": "Décerner le diplôme de spaghetti",
+          "result": "La saucisse reçoit sa toque en macaron. Le jury oublie de la faire cuire parce qu'il est déjà au café.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
         },
         {
           "label": "Élire la passoire présidente des nouilles",
-          "result": "Elle parle de transparence absolue. Toutes ses promesses passent à travers ses trous.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+          "result": "Elle parle de transparence absolue. Toutes ses promesses passent à travers ses trous.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
         },
         {
-          "label": "Décerner le diplôme de spaghetti",
-          "result": "La saucisse reçoit sa toque en macaron. Le jury oublie de la faire cuire parce qu'il est déjà au café.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
+          "label": "Créer une école de charcuterie philosophique",
+          "result": "Le premier cours porte sur le sens des deux bouts. Un boudin abandonne et ouvre une école de danse.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
         }
       ]
     },
     {
-      "id": "z32-v3-d471ac6b64debd",
-      "date": "2026-12-30",
-      "sector": "bureau",
-      "level": "NIVEAU TROU DE BALLE",
-      "title": "Le formulaire Cerfa pour péter au marché",
-      "location": "la cantine présipautaire",
-      "witness": "Momo Bercier",
-      "report": "Entre la sieste et le casse-croûte, à Caussens. Le téléphone du Centre sonne comme un canard qui a avalé une sonnette.\n\nUn employé fictif ouvre un guichet pour déclarer les flatulences publiques. Le formulaire fait 32 pages, 31 réservées au cul et une au nom. Un tampon ne fonctionne que quand on lui dit qu'il est beau.\n\n— Mais foutez-moi la paix avec vos Cerfa du trou de balle ! Je vais pas demander l'autorisation à mon préfet pour lâcher une caisse !\n\nLe premier dossier est refusé pour « manque de précision directionnelle ». Un formulaire de rectification de bruit est émis.\n\nUn fax sort de la machine : « Démerdez-vous sans nous. Signé : le bon sens, parti chier. »\n\nArchive officielle consultée : « Pigfly et cochon-luciole ». Rapprochement fictif.\nPersonnage du registre en liaison : Patrick Duhamel (Garagiste, fils de Marcel.).",
-      "choices": [
-        {
-          "label": "Dissoudre le guichet fictif",
-          "result": "Le guichet se transforme en guichet chargé de vérifier la dissolution des guichets. La paperasse se reproduit spontanément dans l'armoire.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
-        },
-        {
-          "label": "Créer la déclaration simplifiée du pet",
-          "result": "On réduit le formulaire à 18 pages, mais on ajoute une enveloppe et une photo d'identité du bruit. Le service affirme avoir gagné du temps.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
-        },
-        {
-          "label": "Envoyer le formulaire au syndicat des cochons",
-          "result": "Les cochons le retournent avec un commentaire : « On cotise déjà à la caisse de retraite du groin, démerdez-vous ».\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-4c26b9279c9137",
-      "date": "2026-12-31",
-      "sector": "terrain",
-      "level": "CAGADE COSMIQUE",
-      "title": "Le panneau Stop traite les chèvres de mal garées",
-      "location": "le porte-avions sans mer",
-      "witness": "Fulbert Caniveau",
-      "report": "À peine la porte ouverte, à Caussens. Un interphone crache une bordée de jurons en occitan de synthèse.\n\nLe panneau Stop a quitté son poteau et tient une permanence au bord du champ. Il demande aux chèvres de stationner dans le sens des poils. Une vieille barrière traite le panneau de disque rouge mal éduqué.\n\n— Cré vingt dieux de tôle à la con ! Les chèvres ont quatre pattes et toi une seule, et ça veut nous faire la leçon !\n\nLe panneau souhaite installer un feu rouge à l'entrée de l'étable pour réglementer les bâillements.\n\nUne voix de la cour : « Si c'est pour foutre encore plus de merde, j'ai du temps jusqu'à midi. »\n\nArchive officielle consultée : « Alerte aux escabeaux sauvages ». Rapprochement fictif.\nPersonnage du registre en liaison : Doriane Groinful (YouTubeuse « Dodo Lifestyle » : filme ses routines de réveil à 14 h, vend un programme de productivité et annonce des collaborations que personne n’a confirmées.).",
-      "choices": [
-        {
-          "label": "Offrir une chaise au panneau Stop",
-          "result": "La chaise interdit de s'asseoir sans avoir marqué l'arrêt. Deux tabourets demandent la priorité.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
-        },
-        {
-          "label": "Créer la vignette Crit'Purin",
-          "result": "Les chèvres reçoivent une vignette couleur crotte, les panneaux une vignette pour défaut de bon sens.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
-        },
-        {
-          "label": "Confier l'arbitrage au cochonnet",
-          "result": "Le cochonnet roule jusqu'au fossé et suspend la séance faute de gravité morale.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-7dd2eb0858a909",
+      "id": "z32-v3-dcfb2deafc51fb",
       "date": "2027-01-01",
-      "sector": "laboratoire",
-      "level": "COUILLE DANS LE POTAGE",
-      "title": "La morille qui avait un trou du cul",
-      "location": "le Centre de Recherche",
-      "witness": "Augustine",
-      "report": "Au moment de la belote, à Caussens. Quelqu'un crie « atout » ; le laboratoire répond « merde ».\n\nLe champignon de laboratoire se déplace sur deux pantoufles. Il a développé un anus minuscule, une moustache et une opinion sur le prix du gasoil. Chaque fois qu'on dit « champignon », il se vexe et se transforme en préfet pendant neuf secondes.\n\n— Boudiou de bouse à ressort ! La morille a un trou de balle, des moustaches et plus de responsabilités que moi, ce petit branleur !\n\nIl monte sur une boîte à œufs et annonce la création du Syndicat des Morilles à Fondement Sensible.\n\nUne voix de la cour : « Si c'est pour foutre encore plus de merde, j'ai du temps jusqu'à midi. »\n\nArchive officielle consultée : « Le couvre-œuf invisible ». Rapprochement fictif.\nPersonnage du registre en liaison : Simone Lacabanne (Patronne du Bar d’en Haut depuis 1984.).",
+      "sector": "cantine",
+      "level": "PET DIPLOMATIQUE",
+      "title": "Le fromage pue jusque dans le futur",
+      "location": "la cantine présipautaire",
+      "witness": "Boris de la Soucoupe, assistant martien",
+      "report": "En plein démerdage municipal, à Caussens. Un vieux portail couine exactement comme un extraterrestre énervé.\n\nUn fromage possède une odeur tellement malpolie qu'elle arrive deux jours avant lui. Une mouche de 2047 téléphone pour se plaindre de son salon. Le papier d'emballage a déjà pris des vacances dans le passé.\n\n— Putain, il sent le cul de mule dans une chambre à coucher fermée depuis la guerre des boutons ! Même demain s'est barré en courant !\n\nLe calendrier refuse d'afficher la date de péremption, qui l'a insulté.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Le porte-avions sans mer ». Rapprochement fictif.\nPersonnage du registre en liaison : Maria-Luisa Botticelli (Épicière et gestionnaire de l’entreprise familiale.).",
       "choices": [
         {
-          "label": "Lui offrir un poste au ministère",
-          "result": "La morille est nommée chargée des relations avec les champignons et les fesses. Son premier rapport contient un seul mot : « Bouse ».\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
+          "label": "Envoyer une excuse dans le futur",
+          "result": "La lettre revient avec la mention : demain est absent pour cause de fromage.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
         },
         {
-          "label": "Demander son avis à la cantine",
-          "result": "La cuisinière refuse de servir un aliment syndiqué. La morille s'inscrit au concours de Miss Soubassement et gagne par défaut.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
+          "label": "Créer l'AOC Fesses du Temps",
+          "result": "Le syndicat du lait réclame un logo et un certificat de bon voisinage avec les narines.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
         },
         {
-          "label": "Négocier avec la morille",
-          "result": "Elle exige une prime de panier et des toilettes à sa taille. Le syndicat repart avec un contrat écrit sur une feuille de salade.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
+          "label": "Proposer le fromage à Neptune",
+          "result": "Neptune demande un bulletin de météo olfactive et la planète s'installe derrière Saturne pour avoir la paix.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         }
       ]
     },
     {
-      "id": "z32-v3-1c30142011b1b3",
+      "id": "z32-v3-5241c58dcaf452",
       "date": "2027-01-02",
-      "sector": "bureau",
-      "level": "MERDE QUANTIQUE",
-      "title": "Le ministère de la putain de Virgule",
-      "location": "la grand-rue de Caussens",
-      "witness": "Pr Éléonore Brésin",
-      "report": "Au premier grouik de la matinée, à Caussens. Le fax imprime une photo de son propre cul en guise de bonjour.\n\nUn décret a été refusé à cause d'une virgule placée entre 'merde' et 'alors'. Pour résoudre le problème, la Présipauté imagine un ministère entier de la virgule, avec trois armoires et quatre secrétaires en papier.\n\n— Merde de virgule ! On est à deux doigts d'avoir un ministre délégué aux couilles du point-virgule !\n\nLa virgule se déclare indépendante et veut un drapeau dont elle sera la seule image.\n\nUn fax sort de la machine : « Démerdez-vous sans nous. Signé : le bon sens, parti chier. »\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nPersonnage du registre en liaison : Marie-Geneviève Piborteaux (Mondaine, présidente autoproclamée du Comité des traditions et des bonnes mœurs.).",
+      "sector": "cantine",
+      "level": "CAGADE COSMIQUE",
+      "title": "Les haricots blancs ont sorti un disque de pets",
+      "location": "le Présimarché",
+      "witness": "Kévin Dubail",
+      "report": "Au premier café, à Caussens. Un tracteur passe dehors et un chien aboie contre une poubelle.\n\nUn orchestre de haricots s'est installé dans la cantine. Chaque musicien possède un tabouret et une partition qui ressemble au fond d'un caleçon. Le chef d'orchestre est un petit bout de lard qui agite le bras en beurre.\n\n— Oh putain de fanfare à trou de balle ! On avait commandé des haricots, pas le festival intergalactique de la caisse à vent !\n\nLe premier disque cartonne sur la Lune, où les cratères réclament déjà une tournée.\n\nLe téléphone du Centre sonne. Le message dit : « Si c'est encore une connerie, j'y suis pour rien. »\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nPersonnage du registre en liaison : Gérard Larousse (Ancien chauffeur poids lourd en messagerie chez GEODIS.).",
       "choices": [
         {
-          "label": "Supprimer la virgule fictive du décret",
-          "result": "Le décret reste bloqué parce que le mot 'virgule' contient une virgule conceptuelle. Le ministère crée un comité du bordel syntaxique.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+          "label": "Produire le tube de l'été",
+          "result": "Le disque contient trois secondes de silence et une douzaine de commentaires du lard. Il est certifié disque de couenne.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
         },
         {
-          "label": "Reconnaître l'indépendance de la virgule",
-          "result": "Elle fait payer un droit de passage à chaque phrase. Le point-virgule dépose un dossier pour devenir son Premier ministre.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
+          "label": "Nommer un chef de chœur à la cantine",
+          "result": "Le lard exige un diapason en carotte. Les petits pois sifflent la fin de la récréation.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
         },
         {
-          "label": "Demander l'arbitrage du point d'exclamation",
-          "result": "Le point d'exclamation tape du poing virtuel. Toute la pièce se met à parler en majuscules jusqu'à l'heure du café.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Les envoyer au bal des pompiers imaginaire",
+          "result": "Le DJ annonce un rappel. La boule à facettes se prend pour un haricot et réclame un cachet.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         }
       ]
     },
     {
-      "id": "z32-v3-1539b31808c816",
+      "id": "z32-v3-740960ea01c3e2",
       "date": "2027-01-03",
-      "sector": "antenne",
-      "level": "TRUANDERIE DU FUMIER",
-      "title": "Le char d'assaut de Pluton a un cul de poule",
-      "location": "le PrésiBazar",
-      "witness": "Raymonde Lefort",
-      "report": "Au moment de la belote, à Caussens. Quelqu'un crie « atout » ; le laboratoire répond « merde ».\n\nUn véhicule en carton piloté par Pluton se pose derrière le boulodrome. Son unique fonction est de distribuer des œufs carrés diplomatiques. Il n'a ni moteur ni canon, mais ses plumes exigent un grade de général.\n\n— Ah le gros foutage de gueule ! Ça ressemble à une poule qui aurait bouffé une armoire de la Défense !\n\nUn œuf carré demande le droit d'être rond et se fait traiter de révolutionnaire par la coquille.\n\nLes bottes du chef de service font prout dans la flaque. Le centre attend votre décision.\n\nArchive officielle consultée : « Les morses dans l'étable ». Rapprochement fictif.\nPersonnage du registre en liaison : Général Bourricot (Officier supérieur de l’armée présipautaire.).",
+      "sector": "cantine",
+      "level": "COUILLE DANS LE POTAGE",
+      "title": "La garbure a regardé dans le trou noir",
+      "location": "la cantine présipautaire",
+      "witness": "Pr Éléonore Brésin",
+      "report": "Entre la sieste et le casse-croûte, à Caussens. Le téléphone du Centre sonne comme un canard qui a avalé une sonnette.\n\nUne marmite de garbure a absorbé trois croûtons, le calendrier des menus et le sens des responsabilités. Elle les restitue sous forme de petits choux qui crient « faut pas déconner » quand on les touille.\n\n— Putain de soupe à la con ! Elle a bouffé le calendrier et maintenant on va chier mardi par un trou de jeudi !\n\nUn navet demande des congés pour vertige philosophique. La louche ouvre un bureau de réclamations.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nPersonnage du registre en liaison : Amélie Croque-Fourchette (Sommelière en cornichons ; recommande une eau de saumure millésimée avec les sandwichs de la cantine.).",
       "choices": [
         {
-          "label": "Négocier la rondeur des œufs",
-          "result": "On arrondit les coins sur le papier. Les œufs déclarent ce changement historique sans changer de forme.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+          "label": "Exiger le retour des croûtons",
+          "result": "La marmite propose deux miettes et un bulletin d'explication traduit du Martien.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
         },
         {
-          "label": "Créer une ambassade dans le poulailler",
-          "result": "L'ambassade distribue des visas à coups de tampons en patte de poule.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Faire de la garbure un univers officiel",
+          "result": "La louche obtient un passeport et devient la première fonctionnaire à voyager entre deux assiettes.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
         },
         {
-          "label": "Promouvoir la poule générale de l'espace",
-          "result": "Elle ordonne une parade de coquilles et une Marseillaise en gloussements.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Nommer le navet chef de plonge",
+          "result": "Il passe le balai dans la soupière et s'inscrit au syndicat des légumes dépassés.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
         }
       ]
     }

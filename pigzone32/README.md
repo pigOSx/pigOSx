@@ -57,3 +57,20 @@ faits, avec le bouton « Ouvrir le registre PDF ». Le PDF téléchargé, ou cel
 fourni avec le paquet si le réseau est indisponible, s'ouvre dans le lecteur local.
 Les personnages issus des simulations interactives ne deviennent pas officiels
 sans décision éditoriale ; aucune donnée locale n'est envoyée à GitHub.
+
+## CERFA officiels (0.3.3)
+
+Les dossiers du jour et des archives disposent d’un bouton de génération
+de CERFA satirique. Le bureau « CERFA officiels » propose aussi des modèles
+indépendants des histoires. Choisir le remplissage dans pigZone32 ou
+l’ouverture d’un PDF vierge à imprimer. Les PDF vierges sont interactifs
+dans les lecteurs compatibles ; on peut donc les remplir et les enregistrer
+numériquement, ou les imprimer pour une saisie manuscrite.
+
+Chaque création reçoit une référence unique. Le PDF et son index SQLite
+restent dans le dossier XDG local de pigZone32 / cerfa, sans purge ni limite
+logicielle (hors espace disque). La recherche et les pages ne limitent pas
+la taille de l'archive. Remplir une copie préserve le document antérieur.
+Aucune donnée de formulaire n’est envoyée sur GitHub ou Internet.
+Le registre des personnages est paginé afin de ne pas créer des centaines
+de cartes GTK dans un unique viewport.
