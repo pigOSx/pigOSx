@@ -78,6 +78,12 @@
       "source": "pigmeteo",
       "package": "pigmeteo",
       "channel": "pilot"
+    },
+    {
+      "id": "pigoracle",
+      "source": "pigoracle",
+      "package": "pigoracle",
+      "channel": "pilot"
     }
   ]
 }
