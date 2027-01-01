@@ -42,6 +42,10 @@ jobs:
           xvfb-run -a dbus-run-session -- /usr/bin/python3 /usr/lib/pigfiledialog/portal_smoke.py
           xvfb-run -a /usr/bin/python3 pigspeed/src/main.py --smoke-test
           xvfb-run -a /usr/bin/python3 pigvpn/src/main.py --smoke-test
+      - name: Tester pigOracle sous GTK et GStreamer
+        run: |
+          sudo apt-get install -y --no-install-recommends gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+          xvfb-run -a /usr/bin/python3 pigoracle/tests/gui_smoke.py
       - name: Tester la signature APT avec une clé jetable
         run: |
           set -eu

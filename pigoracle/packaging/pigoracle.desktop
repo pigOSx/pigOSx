@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=pigOracle
+Comment=Horoscope, thème astral et consultations
+Exec=pigoracle
+Icon=pigoracle
+Terminal=false
+StartupNotify=true
+Categories=Utility;
+Keywords=astrologie;horoscope;oracle;voyance;theme;astronomie;

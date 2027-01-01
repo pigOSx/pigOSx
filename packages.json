@@ -44,6 +44,12 @@
       "channel": "pilot"
     },
     {
+      "id": "pigoracle",
+      "source": "pigoracle",
+      "package": "pigoracle",
+      "channel": "pilot"
+    },
+    {
       "id": "pigpdf",
       "source": "pigpdf",
       "package": "pigpdf",

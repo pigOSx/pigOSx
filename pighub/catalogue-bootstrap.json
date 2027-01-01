@@ -53,20 +53,6 @@
       "stable": null
     },
     {
-      "id": "pigexcel",
-      "name": "pigExcel",
-      "description": "Tableur",
-      "status": "not_published",
-      "stable": null
-    },
-    {
-      "id": "pigslides",
-      "name": "pigSlides",
-      "description": "Présentations et diaporamas",
-      "status": "not_published",
-      "stable": null
-    },
-    {
       "id": "pigchronos",
       "name": "pigChronos",
       "description": "Horloge",
