@@ -20,11 +20,11 @@
         {
           "package": "pighub-central",
           "component": "pigHub Central",
-          "version": "0.1.4",
+          "version": "0.1.7",
           "channel": "pilot",
           "date": "2027-01-01",
           "publisher": "pigOSx",
-          "changelog": "Version 0.1.4 : nouvelle icône multicolore, migration automatique des icônes locales sauvegardées, rappel de redémarrage si le système le requiert."
+          "changelog": "0.1.7 : migration automatique des icônes du Hub historique, priorité aux logos installés et rafraîchissement des caches sans changement de thème."
         }
       ]
     },
@@ -193,18 +193,18 @@
     {
       "id": "pigzone32",
       "name": "pigZone32",
-      "description": "Simulation satirique et fictive du centre de recherche nucléaire et porcin",
+      "description": "Centre de Recherche Nucléaire et d’Insémination Porcine",
       "status": "not_published",
       "stable": null,
       "builds": [
         {
           "package": "pigzone32",
           "component": "pigZone32",
-          "version": "0.3.5",
+          "version": "0.3.7",
           "channel": "pilot",
           "date": "2027-01-01",
           "publisher": "pigOSx",
-          "changelog": "Version 0.3.5 : bulletin officiel PDF de chaque actualité, suites automatiques et registre enrichi avec couverture."
+          "changelog": "0.3.7 : vocabulaire institutionnel des dossiers, registre, bulletins, formulaires et catalogues d’État."
         }
       ]
     },
