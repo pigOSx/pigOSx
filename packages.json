@@ -36,6 +36,18 @@
       "source": "pigvpn",
       "package": "pigvpn",
       "channel": "pilot"
+    },
+    {
+      "id": "pigmeteo",
+      "source": "pigmeteo",
+      "package": "pigmeteo",
+      "channel": "pilot"
+    },
+    {
+      "id": "piganticons",
+      "source": "piganticons",
+      "package": "piganticons",
+      "channel": "pilot"
     }
   ]
 }

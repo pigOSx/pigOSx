@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=pigAnticons
+Comment=Détecteur fictif de bêtises — satire de la Présipauté
+Exec=/usr/bin/piganticons
+Icon=/usr/share/pixmaps/piganticons.png
+Terminal=false
+Categories=Game;Amusement;
+StartupNotify=true
+StartupWMClass=piganticons
+X-PigOSx-Version=1.2.1
