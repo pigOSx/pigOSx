@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=pigAspiro
+GenericName=Nettoyage sécurisé
+Comment=Analyser et aspirer les caches vérifiés
+Exec=pigaspiro
+TryExec=pigaspiro
+Icon=pigaspiro
+Terminal=false
+Categories=System;Utility;
+StartupNotify=true

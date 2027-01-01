@@ -198,6 +198,13 @@
       "description": "Horoscope, thème astral, voyance et jeux de nombres",
       "status": "not_published",
       "stable": null
+    },
+    {
+      "id": "pigaspiro",
+      "name": "pigAspiro",
+      "description": "Centrale d’aspiration et nettoyage sécurisé",
+      "status": "not_published",
+      "stable": null
     }
   ]
 }
