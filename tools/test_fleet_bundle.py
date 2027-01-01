@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from build_fleet_bundle import build, dependencies, TIMER, POSTINST
+from build_fleet_bundle import build, dependencies, TIMER, POSTINST, SYNC
 
 def fake_deb(stable, name, version="1.0.0"):
     with tempfile.TemporaryDirectory() as work:
@@ -36,6 +36,16 @@ class Fleet(unittest.TestCase):
         self.assertIn("OnBootSec=2min",TIMER)
         self.assertIn("OnCalendar=*-*-* *:00/30:00",TIMER)
         self.assertIn("try-restart pigosx-suite-sync.timer",POSTINST)
+    def test_signed_fleet_refresh_isolated(self):
+        update=[line for line in SYNC.splitlines() if line.startswith("/usr/bin/apt-get") and line.endswith(" update")]
+        self.assertEqual(len(update),1)
+        self.assertIn("Dir::Etc::sourcelist=/etc/apt/sources.list.d/pigosx.sources",update[0])
+        self.assertIn("Dir::Etc::sourceparts=-",update[0])
+        self.assertIn("APT::Get::List-Cleanup=0",update[0])
+        self.assertIn("APT::Update::Error-Mode=any",update[0])
+        self.assertNotIn("--allow-unauthenticated",SYNC)
+        self.assertIn("--no-remove --no-install-recommends -y install pigosx-suite",SYNC)
+        subprocess.run(["sh","-n"],input=SYNC,text=True,check=True)
     def test_no_pilot(self):
         pilot=self.root/"pilot";pilot.mkdir()
         fake_deb(pilot,"pigdemo")

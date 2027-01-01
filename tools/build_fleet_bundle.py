@@ -37,7 +37,10 @@ set -eu
 export DEBIAN_FRONTEND=noninteractive
 # APT verifies signed repositories using the keys provisioned by the installer.
 # No unsigned catalogue, remote script, forced reinstall or package removals.
-/usr/bin/apt-get -o APT::Update::Error-Mode=any -o Acquire::Retries=2 -o DPkg::Lock::Timeout=60 update
+# Refresh only the authenticated pigOSx source. An unrelated repository (e.g.
+# a browser provider) must not prevent the distribution of pigOSx releases.
+# Preserve the other package indexes for ordinary dependency resolution.
+/usr/bin/apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/pigosx.sources -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any -o Acquire::Retries=2 -o DPkg::Lock::Timeout=60 update
 /usr/bin/apt-get -o DPkg::Lock::Timeout=60 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold --no-remove --no-install-recommends -y install pigosx-suite
 """
 POSTINST = """#!/bin/sh
