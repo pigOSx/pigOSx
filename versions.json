@@ -20,11 +20,11 @@
         {
           "package": "pighub-central",
           "component": "pigHub Central",
-          "version": "0.1.7",
+          "version": "0.1.8",
           "channel": "pilot",
           "date": "2027-01-01",
           "publisher": "pigOSx",
-          "changelog": "0.1.7 : migration automatique des icônes du Hub historique, priorité aux logos installés et rafraîchissement des caches sans changement de thème."
+          "changelog": "0.1.8 : banque Signature versionnée et migration de tous les raccourcis pigOSx connus sur le bureau, le Hub et les thèmes gérés ; priorité aux logos des paquets installés."
         }
       ]
     },
@@ -267,6 +267,24 @@
           "date": "2026-12-29",
           "publisher": "pigOSx",
           "changelog": "0.2.3 : choix NordVPN des pays, villes et identifiants de serveur, changement confirmé d’un tunnel actif, affichage serveur réel et abonnement expiré explicite ; réglage de l’icône NordVPN sans arrêt du moteur, détection d’un VPN déjà actif, fournisseurs WireGuard personnalisés et associations locales persistantes."
+        }
+      ]
+    },
+    {
+      "id": "pigmeteo",
+      "name": "pigMétéo",
+      "description": "Météo locale illustrée et prévisions à 16 jours",
+      "status": "not_published",
+      "stable": null,
+      "builds": [
+        {
+          "package": "pigmeteo",
+          "component": "pigMétéo",
+          "version": "0.1.0",
+          "channel": "pilot",
+          "date": "2027-01-01",
+          "publisher": "pigOSx",
+          "changelog": "Version pilote 0.1.0 : interface française contrastée, thème système automatique, illustrations animées, lieu favori, recherche mondiale, météo horaire interactive et prévisions à 7, 14 ou 16 jours, cache local et actualisation automatique."
         }
       ]
     }
