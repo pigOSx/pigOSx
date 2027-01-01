@@ -25,7 +25,7 @@ NAVY=HexColor('#162D4B'); INK=HexColor('#26384A'); MUTED=HexColor('#536477')
 BLUE=HexColor('#254E91'); RED=HexColor('#A72F3B'); GREEN=HexColor('#2F6F48')
 RULE=HexColor('#D6DEE5'); ALT=HexColor('#F4F7FA')
 COLS=[158,78,CW-236]; EDGES=[M,M+COLS[0],M+COLS[0]+COLS[1]]
-TOP=H-186; BOTTOM=76; GROUP_COST=34; GAP=18
+TOP=H-234; BOTTOM=76; GROUP_COST=34; GAP=18
 FONTDIR=Path('/usr/share/fonts/truetype/dejavu')
 
 def fields(character):
@@ -89,16 +89,38 @@ def make(canon,output,date):
         c.setFont(f,size);c.setFillColor(col);c.drawString(x,y,s)
     def right(x,y,s,f='Body',size=9,col=INK):
         c.setFont(f,size);c.setFillColor(col);c.drawRightString(x,y,s)
+    # Couverture : identité officielle et décompte du registre.
+    c.setFillColor(white);c.rect(0,0,W,H,fill=1,stroke=0)
+    c.setStrokeColor(NAVY);c.setLineWidth(1.0);c.rect(26,26,W-52,H-52,fill=0,stroke=1)
+    c.setStrokeColor(RULE);c.setLineWidth(.65);c.rect(33,33,W-66,H-66,fill=0,stroke=1)
+    bw=500;bh=bw*662/1600
+    c.drawImage(logo,(W-bw)/2,H-74-bh,width=bw,height=bh,mask='auto')
+    c.setFillColor(BLUE);c.rect(76,H-302,(W-152)/2-3,4,fill=1,stroke=0)
+    c.setFillColor(RED);c.rect(W/2+3,H-302,(W-152)/2-3,4,fill=1,stroke=0)
+    def center(y,s,f,size,col):
+        c.setFont(f,size);c.setFillColor(col);c.drawCentredString(W/2,y,s)
+    center(H-347,"REGISTRE OFFICIEL",'Display',29,NAVY)
+    center(H-382,"DES HABITANTS",'Display',26,NAVY)
+    center(H-420,"Secrétariat de la Présidence",'Body',13,MUTED)
+    c.setFillColor(ALT);c.roundRect(100,H-590,W-200,124,10,fill=1,stroke=0)
+    center(H-504,str(len(canon["characters"]))+" / 700",'Display',34,NAVY)
+    center(H-531,"habitants répertoriés",'BodyBold',13,GREEN)
+    center(H-557,f"Les {max(0,700-len(canon['characters']))} autres n’ont rien foutu",'Body',11,INK)
+    center(H-574,"qui mérite une fiche.",'Body',11,INK)
+    center(137,"ÉDITION 2027",'BodyBold',14,NAVY)
+    center(114,date,'Body',11,MUTED)
+    center(65,"Univers narratif de la Présipauté - toute ressemblance fortuite.",'Body',8,MUTED)
+    c.showPage()
     for i,parts in enumerate(pages,1):
         c.setFillColor(white);c.rect(0,0,W,H,fill=1,stroke=0)
         # Official banner supplied by Jean, preserved unaltered.
-        bw=285; bh=bw*662/1600
+        bw=395; bh=bw*662/1600
         c.drawImage(logo,(W-bw)/2,H-4-bh,width=bw,height=bh,mask='auto')
-        c.setFillColor(BLUE);c.rect(M,H-126,CW/2-2,3,fill=1,stroke=0)
-        c.setFillColor(RED);c.rect(M+CW/2+2,H-126,CW/2-2,3,fill=1,stroke=0)
-        t(M,H-150,"Registre officiel des habitants",'Display',19,NAVY)
-        t(M,H-167,f"RÉVISION {canon['revision']}  •  {len(canon['characters'])} habitants répertoriés",'BodyBold',10.2,GREEN)
-        right(W-M,H-167,date,'BodyBold',8.8,MUTED)
+        c.setFillColor(BLUE);c.rect(M,H-174,CW/2-2,3,fill=1,stroke=0)
+        c.setFillColor(RED);c.rect(M+CW/2+2,H-174,CW/2-2,3,fill=1,stroke=0)
+        t(M,H-198,"Registre officiel des habitants",'Display',19,NAVY)
+        t(M,H-215,f"{len(canon['characters'])} habitants répertoriés sur 700",'BodyBold',10.2,GREEN)
+        right(W-M,H-215,date,'BodyBold',8.8,MUTED)
         y=TOP
         for title,chunk,total in parts:
             t(M,y,title,'BodyBold',10.2,NAVY)
@@ -112,13 +134,12 @@ def make(canon,output,date):
                 c.setStrokeColor(RULE);c.setLineWidth(.35);c.line(M,y-height,W-M,y-height);y-=height
             y-=GAP
         c.setStrokeColor(RULE);c.setLineWidth(.65);c.line(M,59,W-M,59)
-        t(M,43,"Population officielle : 700 habitants. Registre des habitants répertoriés.",'Body',8.0,MUTED)
-        t(M,30,f"RP/2027  •  Registre central  •  Révision {canon['revision']}",'Body',7.4,MUTED)
-        if i==1:t(M,18,"Univers narratif de la Présipauté - toute ressemblance fortuite.",'Body',7.0,MUTED)
-        right(W-M,37,f"PAGE {i:02d} / {len(pages):02d}",'BodyBold',8.3,NAVY)
+        t(M,43,f"Les {max(0,700-len(canon['characters']))} autres n’ont rien foutu qui mérite une fiche.",'Body',8.0,MUTED)
+        t(M,30,"Population officielle : 700 habitants  •  Registre central",'Body',7.4,MUTED)
+        right(W-M,37,f"PAGE {i+1:02d} / {len(pages)+1:02d}",'BodyBold',8.3,NAVY)
         c.showPage()
     c.save()
-    return len(pages)
+    return len(pages)+1
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

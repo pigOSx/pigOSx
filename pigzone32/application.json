@@ -4,5 +4,5 @@
   "description": "Centre de Recherche Nucléaire et d’Insémination Porcine, simulation satirique",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "Version 0.3.4 : registre officiel des habitants, terminologie présipautaire et en-tête officiel."
+  "changelog": "Version 0.3.5 : bulletin officiel PDF de chaque actualité, suites automatiques et registre enrichi avec couverture."
 }

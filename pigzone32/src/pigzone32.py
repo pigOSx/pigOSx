@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import core
 import cerfa
+import news_pdf
 from stories import SECTORS
 
 CSS = b"""
@@ -201,6 +202,7 @@ def gui(smoke=False):
             add(sector,label("SECTEUR EN VRAC","section"))
             add(sector,label(SECTORS[s["sector"]],"number"));add(metrics,sector,True)
             add(self.content,metrics)
+            add(self.content,button("Éditer cette actualité en PDF",lambda *_:self.export_news(story=s,choice=self.chosen),"primary"))
             report=box(14,"panel")
             add(report,label("DOSSIER "+s["id"].upper(),"section"))
             add(report,label(s["title"],"story-title"))
@@ -244,14 +246,9 @@ def gui(smoke=False):
                 core.record(self.story,n);self.footer.set_text("Décision enregistrée dans les archives locales.")
             except (OSError,ValueError,TypeError):
                 self.footer.set_text("Impossible d’enregistrer la décision. Les archives n’ont pas été écrasées.")
+            self.story=core.followup(self.story,n,self.feed["canon"])
+            self.story_origin="La suite du feuilleton";self.chosen=None
             self.render()
-            def scroll_result():
-                if not self.closed:
-                    adj=self.scroll.get_vadjustment()
-                    adj.set_value(max(0,adj.get_upper()-adj.get_page_size()))
-                return False
-            GLib.idle_add(scroll_result)
-
         def open_register_pdf(self,widget):
             widget.set_sensitive(False)
             self.footer.set_text("Récupération du registre PDF officiel…")
@@ -271,8 +268,8 @@ def gui(smoke=False):
 
         def canon_view(self):
             c=self.feed["canon"]
-            self.heading("Registre officiel des habitants","Révision "+str(c["revision"])+"  •  "+self.origin)
-            add(self.content,label("Population officielle : 700 habitants · Actualité caussensoise","subtitle"))
+            self.heading("Registre officiel des habitants",self.origin)
+            add(self.content,label(f"Population officielle : 700 habitants · Les {max(0,700-len(c['characters']))} autres n’ont rien foutu qui mérite une fiche.","subtitle"))
             bar=box(8,vertical=False)
             add(bar,label(str(len(c["characters"]))+" habitants répertoriés · "+str(len(c["events"]))+" faits","number"),True)
             add(bar,button("Ouvrir le registre PDF",self.open_register_pdf,"primary"))
@@ -320,6 +317,7 @@ def gui(smoke=False):
                         add(card,label(item["summary"]));add(card,label(item["source"],"subtitle"))
                         names={x["id"]:x["name"] for x in c["characters"]}
                         if item["characters"]:add(card,label("Habitants : "+", ".join(names[k] for k in item["characters"]),"subtitle"))
+                        add(card,button("Éditer ce fait en PDF",lambda _w,e=item,names=names:self.export_news(event=e,names=[names[k] for k in e["characters"]])))
                     add(cards,card)
                 cards.show_all()
             def changed(*_):
@@ -327,9 +325,16 @@ def gui(smoke=False):
             query.connect("search-changed",changed)
             populate()
 
+        def export_news(self,**kwargs):
+            try:path=news_pdf.export(**kwargs)
+            except (OSError,ValueError,TypeError,ImportError) as e:
+                self.footer.set_text("Création du bulletin impossible : "+str(e));return
+            self.footer.set_text("Bulletin officiel enregistré : "+path.name)
+            self.open_local_pdf(path)
+
         def open_local_pdf(self,path):
             try:Gtk.show_uri_on_window(self,path.resolve().as_uri(),Gdk.CURRENT_TIME)
-            except GLib.Error:self.footer.set_text("Lecteur PDF indisponible. Le formulaire est enregistré dans le dossier CERFA.")
+            except GLib.Error:self.footer.set_text("Lecteur PDF indisponible. Le PDF est enregistré sur cet ordinateur.")
 
         def cerfa_choice(self,draft):
             dlg=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.QUESTION,buttons=Gtk.ButtonsType.NONE,text=draft["title"])
@@ -427,11 +432,12 @@ def gui(smoke=False):
             self.heading("Archives de la Zone","Décisions enregistrées sur cet ordinateur, jamais envoyées à GitHub.")
             try:rows=core.read_archive()
             except (OSError,ValueError,TypeError):rows=[];add(self.content,label("Archives illisibles. Aucun fichier ne sera écrasé.","warning"))
+            add(self.content,button("Ouvrir les bulletins PDF enregistrés",lambda *_:self.open_local_pdf(news_pdf.directory())))
             if not rows:add(self.content,label("Aucune décision enregistrée. Le chaos n’a pas encore commencé."))
             for item in rows:
                 s=item["story"];choice=s["choices"][item["choice"]]
                 card=box(5,"panel");add(card,label(s["title"],"story-title"));add(card,label(item["saved"][:10]+" · "+SECTORS[s["sector"]],"subtitle"))
-                add(card,label("Décision : "+choice["label"]));add(card,label(choice["result"]));add(card,button("CERFA de ce dossier",lambda _w,s=s:self.cerfa_choice(cerfa.draft(story=s))));add(self.content,card)
+                add(card,label("Décision : "+choice["label"]));add(card,label(choice["result"]));add(card,button("Éditer le bulletin PDF",lambda _w,s=s,n=item["choice"]:self.export_news(story=s,choice=n)));add(card,button("CERFA de ce dossier",lambda _w,s=s:self.cerfa_choice(cerfa.draft(story=s))));add(self.content,card)
 
         def about(self,*_):
             dlg=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.INFO,buttons=Gtk.ButtonsType.CLOSE,text="pigZone32 "+core.VERSION)
@@ -460,9 +466,9 @@ def gui(smoke=False):
                 win.navigate("cerfa")
                 win.navigate("jour")
                 win.new_story()
+                prior=win.story["id"]
                 win.decide(1)
-                win.follow_story()
-                assert win.chosen is None
+                assert win.chosen is None and win.story["id"]!=prior
                 win.decide(2)
                 assert len(core.read_archive())==len(SECTORS)+2
                 print("GUI smoke: five sectors, choices, archives, canon and daily report OK")
