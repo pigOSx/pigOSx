@@ -24,8 +24,12 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Installer le moteur PDF pour les tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-reportlab fonts-dejavu-core
       - name: Tester le moteur et le registre
-        run: python3 -m unittest discover -s pigzone32/tests -v
+        run: /usr/bin/python3 -m unittest discover -s pigzone32/tests -v
       - name: Installer les dépendances graphiques de test
         if: github.event_name != 'schedule'
         run: |
