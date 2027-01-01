@@ -100,7 +100,7 @@ def gui(smoke=False):
             head=box(14,"command-header",vertical=False)
             image=Gtk.Image.new_from_icon_name("pigzone32",Gtk.IconSize.DIALOG)
             image.set_pixel_size(64);add(head,image)
-            title=box(3);add(title,label("pigZone32","brand"));add(title,label("Centre de Recherche Nucléaire et d’Insémination Porcine","subtitle"));add(title,label("ZONE 32  ·  CAUSSENS  ·  FICTION SATIRIQUE","section"));add(head,title,True)
+            title=box(3);add(title,label("pigZone32","brand"));add(title,label("Centre de Recherche Nucléaire et d’Insémination Porcine","subtitle"));add(title,label("ZONE 32  ·  CAUSSENS  ·  RECHERCHE","section"));add(head,title,True)
             add(head,button("À propos",self.about))
             add(root,head)
             main=box(14,vertical=False);add(root,main,True)
@@ -126,7 +126,7 @@ def gui(smoke=False):
                     self.content.set_margin_start(margin);self.content.set_margin_end(margin)
             scroll.connect("size-allocate",limit_width)
             footer=box(8,vertical=False);footer.set_margin_top(10)
-            self.footer=add(footer,label("Contenus fictifs — aucune expérience réelle.","subtitle"),True)
+            self.footer=add(footer,label("Centre de recherche · Registre et scénarios.","subtitle"),True)
             add(footer,label("v"+core.VERSION+"  •  "+core.VERSION_DATE,"subtitle"));add(root,footer)
             self.navigate("jour")
             if not smoke:self.refresh()
@@ -271,10 +271,10 @@ def gui(smoke=False):
 
         def canon_view(self):
             c=self.feed["canon"]
-            self.heading("Registre officiel","Révision "+str(c["revision"])+"  •  "+self.origin)
-            add(self.content,label("700 habitants · personnages et faits de l’actualité caussensoise","subtitle"))
+            self.heading("Registre officiel des habitants","Révision "+str(c["revision"])+"  •  "+self.origin)
+            add(self.content,label("Population officielle : 700 habitants · Actualité caussensoise","subtitle"))
             bar=box(8,vertical=False)
-            add(bar,label(str(len(c["characters"]))+" personnages · "+str(len(c["events"]))+" faits","number"),True)
+            add(bar,label(str(len(c["characters"]))+" habitants répertoriés · "+str(len(c["events"]))+" faits","number"),True)
             add(bar,button("Ouvrir le registre PDF",self.open_register_pdf,"primary"))
             add(self.content,bar)
             tabs=box(8,vertical=False)
@@ -291,7 +291,7 @@ def gui(smoke=False):
                 self.canon_page=max(0,self.canon_page+delta);populate()
             prev=button("◀ Précédent",lambda *_:paginate(-1));nxt=button("Suivant ▶",lambda *_:paginate(1))
             add(controls,prev);add(controls,nxt)
-            people=button("Personnages",lambda *_:switch("characters"))
+            people=button("Habitants",lambda *_:switch("characters"))
             facts=button("Faits établis",lambda *_:switch("events"))
             add(tabs,people,True);add(tabs,facts,True)
             add(self.content,tabs);add(self.content,query);add(self.content,controls);add(self.content,cards)
@@ -319,7 +319,7 @@ def gui(smoke=False):
                         add(card,label(item["title"],"story-title"));add(card,label(item["date"] or "Date inconnue","subtitle"))
                         add(card,label(item["summary"]));add(card,label(item["source"],"subtitle"))
                         names={x["id"]:x["name"] for x in c["characters"]}
-                        if item["characters"]:add(card,label("Personnages : "+", ".join(names[k] for k in item["characters"]),"subtitle"))
+                        if item["characters"]:add(card,label("Habitants : "+", ".join(names[k] for k in item["characters"]),"subtitle"))
                     add(cards,card)
                 cards.show_all()
             def changed(*_):
@@ -435,7 +435,7 @@ def gui(smoke=False):
 
         def about(self,*_):
             dlg=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.INFO,buttons=Gtk.ButtonsType.CLOSE,text="pigZone32 "+core.VERSION)
-            dlg.format_secondary_text("Version du "+core.VERSION_DATE+" · Éditeur : pigOSx\n\nUnivers entièrement fictif et satirique.\nRenouvellement quotidien local ; édition GitHub hebdomadaire ; registre officiel synchronisé à l’ouverture puis toutes les heures.\n\nLes mises à jour du logiciel sont gérées séparément dans pigHub.")
+            dlg.format_secondary_text("Version du "+core.VERSION_DATE+" · Éditeur : pigOSx\n\nUnivers narratif de la Présipauté ; aucune expérience réelle.\nRenouvellement quotidien local ; édition GitHub hebdomadaire ; registre officiel synchronisé à l’ouverture puis toutes les heures.\n\nLes mises à jour du logiciel sont gérées séparément dans pigHub.")
             if Path("/usr/bin/pighub-central").is_file():dlg.add_button("Versions dans pigHub",1)
             response=dlg.run();dlg.destroy()
             if response==1:
@@ -480,7 +480,7 @@ def gui(smoke=False):
     return app.smoke_result if smoke else code
 
 def main():
-    parser=argparse.ArgumentParser(description="Zone 32 · simulation satirique caussensoise")
+    parser=argparse.ArgumentParser(description="Zone 32 · Centre de recherche caussensois")
     parser.add_argument("--version",action="store_true");parser.add_argument("--rapport",action="store_true",help="Afficher le rapport du jour sans interface graphique")
     parser.add_argument("--smoke-test",action="store_true",help=argparse.SUPPRESS)
     args=parser.parse_args()

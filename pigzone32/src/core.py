@@ -9,7 +9,7 @@ import urllib.request
 from urllib.parse import urlsplit
 from stories import SECTORS, generate, followup as next_episode
 
-VERSION = "0.3.3"
+VERSION = "0.3.4"
 VERSION_DATE = "2027-01-01"
 URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/live.json"
 REGISTER_URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/registre.pdf"
@@ -40,14 +40,14 @@ def validate_canon(data):
     need(isinstance(chars,list) and len(chars)<=1000 and isinstance(events,list) and len(events)<=3000,"Registre trop grand")
     seen=set()
     for c in chars:
-        need(isinstance(c,dict) and set(c)=={"id","name","role","note"},"Personnage invalide")
-        need(identifier(c["id"]) and c["id"] not in seen and string(c["name"],160) and string(c["role"],200) and string(c["note"],1500),"Personnage invalide ou dupliqué")
+        need(isinstance(c,dict) and set(c)=={"id","name","role","note"},"Habitant invalide")
+        need(identifier(c["id"]) and c["id"] not in seen and string(c["name"],160) and string(c["role"],200) and string(c["note"],1500),"Habitant invalide ou dupliqué")
         seen.add(c["id"])
     eids=set()
     for e in events:
         need(isinstance(e,dict) and set(e)=={"id","title","date","summary","characters","source"},"Événement invalide")
         need(identifier(e["id"]) and e["id"] not in eids and string(e["title"],240) and date(e["date"],True) and string(e["summary"],8000) and string(e["source"],1000),"Événement invalide ou dupliqué")
-        need(isinstance(e["characters"],list) and all(identifier(c) and c in seen for c in e["characters"]),"Personnage de fait non référencé")
+        need(isinstance(e["characters"],list) and all(identifier(c) and c in seen for c in e["characters"]),"Habitant non référencé dans le fait")
         eids.add(e["id"])
     return data
 

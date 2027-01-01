@@ -3,8 +3,8 @@
   "edition": "2026-12-28",
   "canon": {
     "schema_version": 1,
-    "revision": 7,
-    "source": "Archives narratives fictives et satiriques de la Présipauté. Révision du 1er janvier 2027 : 290 personnages de l’actualité, sur une population de 700 habitants. Les dossiers noirs, les accusations, les personnages politiques et le corps médical absurde et les nouvelles équipes scientifiques de la Zone 32 sont entièrement fictifs. Toute ressemblance avec des personnes réelles est fortuite.",
+    "revision": 8,
+    "source": "Registre général de la Présipauté de Caussens. Édition du 1er janvier 2027 : 290 habitants répertoriés sur une population de 700. Univers narratif de la Présipauté ; toute ressemblance avec des personnes réelles est fortuite.",
     "group_url": "https://www.facebook.com/groups/182669237891358",
     "characters": [
       {
@@ -71,7 +71,7 @@
         "id": "hamza",
         "name": "Hamza Delaporte, dit « la Douane »",
         "role": "Stagiaire placé sous la responsabilité de Kévin.",
-        "note": "Âge : 15 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Stagiaire placé sous la responsabilité de Kévin.\nAncienne appellation : Hamza la Douane\nArchive antérieure : Affecté auprès de Kévin Dubail, selon la fiction publiée en décembre 2026."
+        "note": "Âge : 15 ans\nRubrique : Les scientifiques, les extraterrestres et les mystères\nNotice : Stagiaire placé sous la responsabilité de Kévin.\nAncienne appellation : Hamza la Douane\nArchive antérieure : Affecté auprès de Kévin Dubail, selon les archives de décembre 2026."
       },
       {
         "id": "jean-michel-zorglub",
@@ -281,7 +281,7 @@
         "id": "merou-courtois",
         "name": "Mérou Courtois",
         "role": "Personnage associé à l’affaire Monaco-Harpic.",
-        "note": "Âge : 58 ans\nRubrique : Les habitants incontournables\nNotice : Personnage associé à l’affaire Monaco-Harpic."
+        "note": "Âge : 58 ans\nRubrique : Les habitants incontournables\nNotice : Habitant associé à l’affaire Monaco-Harpic."
       },
       {
         "id": "gontran-de-la-mortaise-de-belle-longue",
@@ -449,49 +449,49 @@
         "id": "marcelv",
         "name": "Marcel Vopillo",
         "role": "Retraité polyvalent.",
-        "note": "Âge : 69 ans\nRubrique : Les autres personnages historiques\nNotice : Retraité polyvalent.\nArchive antérieure : Citée dans les archives narratives."
+        "note": "Âge : 69 ans\nRubrique : Les autres habitants historiques\nNotice : Retraité polyvalent.\nArchive antérieure : Citée dans les archives narratives."
       },
       {
         "id": "bernard",
         "name": "Bernard Dette",
         "role": "Comptable.",
-        "note": "Âge : 55 ans\nRubrique : Les autres personnages historiques\nNotice : Comptable.\nArchive antérieure : Cité dans les archives narratives."
+        "note": "Âge : 55 ans\nRubrique : Les autres habitants historiques\nNotice : Comptable.\nArchive antérieure : Cité dans les archives narratives."
       },
       {
         "id": "germain",
         "name": "Germain Bique",
         "role": "Agriculteur et éleveur de chèvres.",
-        "note": "Âge : 61 ans\nRubrique : Les autres personnages historiques\nNotice : Agriculteur et éleveur de chèvres.\nArchive antérieure : Cité dans les archives narratives."
+        "note": "Âge : 61 ans\nRubrique : Les autres habitants historiques\nNotice : Agriculteur et éleveur de chèvres.\nArchive antérieure : Cité dans les archives narratives."
       },
       {
         "id": "berangere",
         "name": "Bérangère Lamoule",
         "role": "Employée administrative.",
-        "note": "Âge : 48 ans\nRubrique : Les autres personnages historiques\nNotice : Employée administrative.\nArchive antérieure : Citée dans les archives narratives."
+        "note": "Âge : 48 ans\nRubrique : Les autres habitants historiques\nNotice : Employée administrative.\nArchive antérieure : Citée dans les archives narratives."
       },
       {
         "id": "raymonde",
         "name": "Raymonde Lefort",
         "role": "Retraitée.",
-        "note": "Âge : 76 ans\nRubrique : Les autres personnages historiques\nNotice : Retraitée.\nArchive antérieure : Citée dans les archives narratives."
+        "note": "Âge : 76 ans\nRubrique : Les autres habitants historiques\nNotice : Retraitée.\nArchive antérieure : Citée dans les archives narratives."
       },
       {
         "id": "momo",
         "name": "Momo Bercier",
         "role": "Commerçant.",
-        "note": "Âge : 53 ans\nRubrique : Les autres personnages historiques\nNotice : Commerçant.\nArchive antérieure : Cité dans les archives narratives."
+        "note": "Âge : 53 ans\nRubrique : Les autres habitants historiques\nNotice : Commerçant.\nArchive antérieure : Cité dans les archives narratives."
       },
       {
         "id": "marcels",
         "name": "Marcel Siracuze",
         "role": "Ancien artisan.",
-        "note": "Âge : 67 ans\nRubrique : Les autres personnages historiques\nNotice : Ancien artisan.\nArchive antérieure : Cité dans les archives narratives."
+        "note": "Âge : 67 ans\nRubrique : Les autres habitants historiques\nNotice : Ancien artisan.\nArchive antérieure : Cité dans les archives narratives."
       },
       {
         "id": "jeanfifi",
         "name": "Jean-Fifi Delatruie",
         "role": "Éleveur porcin.",
-        "note": "Âge : 42 ans\nRubrique : Les autres personnages historiques\nNotice : Éleveur porcin.\nArchive antérieure : Cité dans les archives narratives."
+        "note": "Âge : 42 ans\nRubrique : Les autres habitants historiques\nNotice : Éleveur porcin.\nArchive antérieure : Cité dans les archives narratives."
       },
       {
         "id": "achille-tirebouchard",
@@ -797,343 +797,343 @@
         "id": "lapluche",
         "name": "La mère Lapluche",
         "role": "Figure de Caussens liée aux rencontres extraterrestres et aux produits improbables.",
-        "note": "Âge : 94 ans\nRubrique : Les personnages historiques retrouvés dans pigZone32\nNotice : Figure de Caussens liée aux rencontres extraterrestres et aux produits improbables.\nArchive antérieure : Liée aux histoires de rencontres extraterrestres et de produits improbables."
+        "note": "Âge : 94 ans\nRubrique : Les habitants historiques retrouvés dans pigZone32\nNotice : Figure de Caussens liée aux rencontres extraterrestres et aux produits improbables.\nArchive antérieure : Liée aux histoires de rencontres extraterrestres et de produits improbables."
       },
       {
         "id": "blanche",
         "name": "Blanche Démoreange",
         "role": "Figure historique ; son couvre-œuf est entré dans la légende de la Zone 32.",
-        "note": "Âge : 87 ans\nRubrique : Les personnages historiques retrouvés dans pigZone32\nNotice : Figure historique ; son couvre-œuf est entré dans la légende de la Zone 32.\nArchive antérieure : Son couvre-œuf est entré dans la légende de la Zone 32."
+        "note": "Âge : 87 ans\nRubrique : Les habitants historiques retrouvés dans pigZone32\nNotice : Figure historique ; son couvre-œuf est entré dans la légende de la Zone 32.\nArchive antérieure : Son couvre-œuf est entré dans la légende de la Zone 32."
       },
       {
         "id": "leon-patinard",
         "name": "Léon Patinard",
         "role": "Inspecteur des trottoirs inutilisés : délivre des procès-verbaux aux bancs sur lesquels personne ne s’assoit.",
-        "note": "Âge : 62 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Inspecteur des trottoirs inutilisés : délivre des procès-verbaux aux bancs sur lesquels personne ne s’assoit."
+        "note": "Âge : 62 ans\nRubrique : Les services publics de l’absurde\nNotice : Inspecteur des trottoirs inutilisés : délivre des procès-verbaux aux bancs sur lesquels personne ne s’assoit."
       },
       {
         "id": "gisele-degrafe",
         "name": "Gisèle Dégrafe",
         "role": "Dégrafeuse du ministère des Archives : vérifie que chaque dossier a bien été agrafé avant de le dégrafer.",
-        "note": "Âge : 48 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Dégrafeuse du ministère des Archives : vérifie que chaque dossier a bien été agrafé avant de le dégrafer."
+        "note": "Âge : 48 ans\nRubrique : Les services publics de l’absurde\nNotice : Dégrafeuse du ministère des Archives : vérifie que chaque dossier a bien été agrafé avant de le dégrafer."
       },
       {
         "id": "frederic-pied-de-porte",
         "name": "Frédéric Pied-de-Porte",
         "role": "Responsable national de l’ouverture des portes ; en délègue systématiquement la fermeture à Igor.",
-        "note": "Âge : 43 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Responsable national de l’ouverture des portes ; en délègue systématiquement la fermeture à Igor."
+        "note": "Âge : 43 ans\nRubrique : Les services publics de l’absurde\nNotice : Responsable national de l’ouverture des portes ; en délègue systématiquement la fermeture à Igor."
       },
       {
         "id": "mauricette-raclure",
         "name": "Mauricette Raclure",
         "role": "Contrôleuse des fonds de tiroirs de la Présidence ; a découvert trois ministères et une boîte de sardines.",
-        "note": "Âge : 67 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Contrôleuse des fonds de tiroirs de la Présidence ; a découvert trois ministères et une boîte de sardines."
+        "note": "Âge : 67 ans\nRubrique : Les services publics de l’absurde\nNotice : Contrôleuse des fonds de tiroirs de la Présidence ; a découvert trois ministères et une boîte de sardines."
       },
       {
         "id": "didier-surcot",
         "name": "Didier Surcot",
         "role": "Inspecteur du budget des pots de départ ; organise une réception pour annoncer qu’il n’y aura pas de réception.",
-        "note": "Âge : 51 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Inspecteur du budget des pots de départ ; organise une réception pour annoncer qu’il n’y aura pas de réception."
+        "note": "Âge : 51 ans\nRubrique : Les services publics de l’absurde\nNotice : Inspecteur du budget des pots de départ ; organise une réception pour annoncer qu’il n’y aura pas de réception."
       },
       {
         "id": "gaelle-toutenplis",
         "name": "Gaëlle Toutenplis",
         "role": "Responsable des cartes administratives pliées ; refuse toute demande déposée sur du papier déjà à plat.",
-        "note": "Âge : 39 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Responsable des cartes administratives pliées ; refuse toute demande déposée sur du papier déjà à plat."
+        "note": "Âge : 39 ans\nRubrique : Les services publics de l’absurde\nNotice : Responsable des cartes administratives pliées ; refuse toute demande déposée sur du papier déjà à plat."
       },
       {
         "id": "roger-bouchonnat",
         "name": "Roger Bouchonnat",
         "role": "Ingénieur en congestion routière : crée des embouteillages de démonstration sur le parking désert du porte-avions.",
-        "note": "Âge : 58 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Ingénieur en congestion routière : crée des embouteillages de démonstration sur le parking désert du porte-avions."
+        "note": "Âge : 58 ans\nRubrique : Les services publics de l’absurde\nNotice : Ingénieur en congestion routière : crée des embouteillages de démonstration sur le parking désert du porte-avions."
       },
       {
         "id": "mirette-chouquette",
         "name": "Mirette Chouquette",
-        "role": "Ministre déléguée à la convivialité forcée ; dispense une amende fictive aux réunions où personne ne propose de gâteau.",
-        "note": "Âge : 45 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Ministre déléguée à la convivialité forcée ; dispense une amende fictive aux réunions où personne ne propose de gâteau."
+        "role": "Ministre déléguée à la convivialité forcée ; dispense une amende aux réunions où personne ne propose de gâteau.",
+        "note": "Âge : 45 ans\nRubrique : Les services publics de l’absurde\nNotice : Ministre déléguée à la convivialité forcée ; dispense une amende aux réunions où personne ne propose de gâteau."
       },
       {
         "id": "fernand-sursis",
         "name": "Fernand Sursis",
         "role": "Ancien directeur des autorisations provisoires, dont la prolongation administrative est devenue définitive en 1983.",
-        "note": "Âge : 74 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Ancien directeur des autorisations provisoires, dont la prolongation administrative est devenue définitive en 1983."
+        "note": "Âge : 74 ans\nRubrique : Les services publics de l’absurde\nNotice : Ancien directeur des autorisations provisoires, dont la prolongation administrative est devenue définitive en 1983."
       },
       {
         "id": "daphne-croustille",
         "name": "Daphné Croustille",
         "role": "Auditrice des croissants présidentiels ; établit un dossier comparatif des miettes tombées dans les dossiers d’État.",
-        "note": "Âge : 28 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Auditrice des croissants présidentiels ; établit un dossier comparatif des miettes tombées dans les dossiers d’État."
+        "note": "Âge : 28 ans\nRubrique : Les services publics de l’absurde\nNotice : Auditrice des croissants présidentiels ; établit un dossier comparatif des miettes tombées dans les dossiers d’État."
       },
       {
         "id": "gerald-boulegomme",
         "name": "Gérald Boulegomme",
         "role": "Fonctionnaire chargé de gommer les erreurs du registre ; efface les pages entières pour gagner du temps.",
-        "note": "Âge : 36 ans\nRubrique : Extension satirique : les services publics de l’absurde\nNotice : Fonctionnaire chargé de gommer les erreurs du registre ; efface les pages entières pour gagner du temps."
+        "note": "Âge : 36 ans\nRubrique : Les services publics de l’absurde\nNotice : Fonctionnaire chargé de gommer les erreurs du registre ; efface les pages entières pour gagner du temps."
       },
       {
         "id": "andre-petassou",
         "name": "André Pétassou",
         "role": "Spécialiste en redressage de poignées de caddie ; facture les diagnostics par roue qui grince.",
-        "note": "Âge : 55 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Spécialiste en redressage de poignées de caddie ; facture les diagnostics par roue qui grince."
+        "note": "Âge : 55 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Spécialiste en redressage de poignées de caddie ; facture les diagnostics par roue qui grince."
       },
       {
         "id": "amelie-croque-fourchette",
         "name": "Amélie Croque-Fourchette",
         "role": "Sommelière en cornichons ; recommande une eau de saumure millésimée avec les sandwichs de la cantine.",
-        "note": "Âge : 32 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Sommelière en cornichons ; recommande une eau de saumure millésimée avec les sandwichs de la cantine."
+        "note": "Âge : 32 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Sommelière en cornichons ; recommande une eau de saumure millésimée avec les sandwichs de la cantine."
       },
       {
         "id": "clovis-bechardin",
         "name": "Clovis Bêchardin",
         "role": "Jardinier spécialisé dans l’entretien des plantes artificielles ; arrose les ficus en plastique de la mairie.",
-        "note": "Âge : 41 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Jardinier spécialisé dans l’entretien des plantes artificielles ; arrose les ficus en plastique de la mairie."
+        "note": "Âge : 41 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Jardinier spécialisé dans l’entretien des plantes artificielles ; arrose les ficus en plastique de la mairie."
       },
       {
         "id": "paulette-bourdonnette",
         "name": "Paulette Bourdonnette",
         "role": "Professionnelle du test des sonnettes ; sonne chez Geneviève Sacagé puis revient vérifier qu’elle s’est plainte.",
-        "note": "Âge : 71 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Professionnelle du test des sonnettes ; sonne chez Geneviève Sacagé puis revient vérifier qu’elle s’est plainte."
+        "note": "Âge : 71 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Professionnelle du test des sonnettes ; sonne chez Geneviève Sacagé puis revient vérifier qu’elle s’est plainte."
       },
       {
         "id": "kevin-filochard",
         "name": "Kevin Filochard",
         "role": "Entrepreneur de sacs à sacs : collecte les sacs plastiques contenant d’autres sacs plastiques et vend des rangements pour sacs.",
-        "note": "Âge : 26 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Entrepreneur de sacs à sacs : collecte les sacs plastiques contenant d’autres sacs plastiques et vend des rangements pour sacs."
+        "note": "Âge : 26 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Entrepreneur de sacs à sacs : collecte les sacs plastiques contenant d’autres sacs plastiques et vend des rangements pour sacs."
       },
       {
         "id": "fadila-tire-miette",
         "name": "Fadila Tire-Miette",
         "role": "Technicienne de haute précision chargée du nettoyage des miettes dans les claviers de pigOSx.",
-        "note": "Âge : 34 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Technicienne de haute précision chargée du nettoyage des miettes dans les claviers de pigOSx."
+        "note": "Âge : 34 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Technicienne de haute précision chargée du nettoyage des miettes dans les claviers de pigOSx."
       },
       {
         "id": "herve-pincepied",
         "name": "Hervé Pincepied",
         "role": "Podiatre autoproclamé de chaises : soigne les pieds branlants des meubles de Simone.",
-        "note": "Âge : 49 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Podiatre autoproclamé de chaises : soigne les pieds branlants des meubles de Simone."
+        "note": "Âge : 49 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Podiatre autoproclamé de chaises : soigne les pieds branlants des meubles de Simone."
       },
       {
         "id": "blandine-rapignole",
         "name": "Blandine Râpignole",
         "role": "Râpeuse de fromage à domicile ; refuse les fromages dont la forme n’est pas administrativement circulaire.",
-        "note": "Âge : 37 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Râpeuse de fromage à domicile ; refuse les fromages dont la forme n’est pas administrativement circulaire."
+        "note": "Âge : 37 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Râpeuse de fromage à domicile ; refuse les fromages dont la forme n’est pas administrativement circulaire."
       },
       {
         "id": "raoul-trouvillon",
         "name": "Raoul Trouvillon",
         "role": "Détective privé des chaussettes orphelines ; accuse systématiquement le lave-linge.",
-        "note": "Âge : 57 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Détective privé des chaussettes orphelines ; accuse systématiquement le lave-linge."
+        "note": "Âge : 57 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Détective privé des chaussettes orphelines ; accuse systématiquement le lave-linge."
       },
       {
         "id": "nadine-passemur",
         "name": "Nadine Passemur",
         "role": "Décoratrice d’interfaces de portes condamnées ; peint des poignées en trompe-l’œil.",
-        "note": "Âge : 63 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Décoratrice d’interfaces de portes condamnées ; peint des poignées en trompe-l’œil."
+        "note": "Âge : 63 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Décoratrice d’interfaces de portes condamnées ; peint des poignées en trompe-l’œil."
       },
       {
         "id": "alphonse-fretillard",
         "name": "Alphonse Frétillard",
         "role": "Éleveur de lombrics de compétition ; un de ses champions aurait remporté le Tour de Caussens en quatre mois.",
-        "note": "Âge : 69 ans\nRubrique : Extension satirique : métiers dont personne n’avait besoin\nNotice : Éleveur de lombrics de compétition ; un de ses champions aurait remporté le Tour de Caussens en quatre mois."
+        "note": "Âge : 69 ans\nRubrique : Métiers dont personne n’avait besoin\nNotice : Éleveur de lombrics de compétition ; un de ses champions aurait remporté le Tour de Caussens en quatre mois."
       },
       {
         "id": "oscar-fritouche",
         "name": "Oscar Fritouche",
         "role": "Syndicaliste de la maternelle ; exige trois siestes et une prime de compote pour chaque coloriage.",
-        "note": "Âge : 4 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Syndicaliste de la maternelle ; exige trois siestes et une prime de compote pour chaque coloriage."
+        "note": "Âge : 4 ans\nRubrique : Jeunesse, école et sport\nNotice : Syndicaliste de la maternelle ; exige trois siestes et une prime de compote pour chaque coloriage."
       },
       {
         "id": "mina-tragoulot",
         "name": "Mina Tragoulot",
         "role": "Directrice du musée de poches ; expose des cailloux en exigeant des visiteurs un ticket en feuille d’arbre.",
-        "note": "Âge : 6 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Directrice du musée de poches ; expose des cailloux en exigeant des visiteurs un ticket en feuille d’arbre."
+        "note": "Âge : 6 ans\nRubrique : Jeunesse, école et sport\nNotice : Directrice du musée de poches ; expose des cailloux en exigeant des visiteurs un ticket en feuille d’arbre."
       },
       {
         "id": "barnabe-boutifou",
         "name": "Barnabé Boutifou",
         "role": "Champion présipautaire de lancer de boulettes de papier dans des corbeilles de recyclage.",
-        "note": "Âge : 11 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Champion présipautaire de lancer de boulettes de papier dans des corbeilles de recyclage."
+        "note": "Âge : 11 ans\nRubrique : Jeunesse, école et sport\nNotice : Champion présipautaire de lancer de boulettes de papier dans des corbeilles de recyclage."
       },
       {
         "id": "eglantine-carabistouille",
         "name": "Églantine Carabistouille",
         "role": "Déléguée parlementaire de la cantine ; plaide pour que les frites aient des représentants élus.",
-        "note": "Âge : 14 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Déléguée parlementaire de la cantine ; plaide pour que les frites aient des représentants élus."
+        "note": "Âge : 14 ans\nRubrique : Jeunesse, école et sport\nNotice : Déléguée parlementaire de la cantine ; plaide pour que les frites aient des représentants élus."
       },
       {
         "id": "theo-pataboum",
         "name": "Théo Pataboum",
         "role": "Président du club d’athlétisme immobile ; spécialité : le saut sans élan et sans décollage.",
-        "note": "Âge : 15 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Président du club d’athlétisme immobile ; spécialité : le saut sans élan et sans décollage."
+        "note": "Âge : 15 ans\nRubrique : Jeunesse, école et sport\nNotice : Président du club d’athlétisme immobile ; spécialité : le saut sans élan et sans décollage."
       },
       {
         "id": "dounia-tournicelle",
         "name": "Dounia Tournicelle",
         "role": "Assistante de Jérôme Jonhatan ; chronomètre ses annonces et lui signale quand il devient plus long que le loto.",
-        "note": "Âge : 17 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Assistante de Jérôme Jonhatan ; chronomètre ses annonces et lui signale quand il devient plus long que le loto."
+        "note": "Âge : 17 ans\nRubrique : Jeunesse, école et sport\nNotice : Assistante de Jérôme Jonhatan ; chronomètre ses annonces et lui signale quand il devient plus long que le loto."
       },
       {
         "id": "paulin-brisque",
         "name": "Paulin Brisque",
         "role": "Étudiant en management des pauses ; soutient un mémoire sur l’art d’attendre la fin de la journée.",
-        "note": "Âge : 19 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Étudiant en management des pauses ; soutient un mémoire sur l’art d’attendre la fin de la journée."
+        "note": "Âge : 19 ans\nRubrique : Jeunesse, école et sport\nNotice : Étudiant en management des pauses ; soutient un mémoire sur l’art d’attendre la fin de la journée."
       },
       {
         "id": "melusine-coutignac",
         "name": "Mélusine Coutignac",
         "role": "Reporter bénévole de La Dépêche de Caussens ; couvre exclusivement les réunions qui sont reportées.",
-        "note": "Âge : 22 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Reporter bénévole de La Dépêche de Caussens ; couvre exclusivement les réunions qui sont reportées."
+        "note": "Âge : 22 ans\nRubrique : Jeunesse, école et sport\nNotice : Reporter bénévole de La Dépêche de Caussens ; couvre exclusivement les réunions qui sont reportées."
       },
       {
         "id": "gabin-trouloulou",
         "name": "Gabin Trouloulou",
         "role": "Entraîneur de tennis de table sans balle ; analyse les regards des joueurs et la trajectoire théorique.",
-        "note": "Âge : 24 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Entraîneur de tennis de table sans balle ; analyse les regards des joueurs et la trajectoire théorique."
+        "note": "Âge : 24 ans\nRubrique : Jeunesse, école et sport\nNotice : Entraîneur de tennis de table sans balle ; analyse les regards des joueurs et la trajectoire théorique."
       },
       {
         "id": "hanae-gribouly",
         "name": "Hanaé Gribouly",
         "role": "Conceptrice de jeux de société administratifs ; le jeu « Permis de patienter » ne se termine jamais.",
-        "note": "Âge : 25 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Conceptrice de jeux de société administratifs ; le jeu « Permis de patienter » ne se termine jamais."
+        "note": "Âge : 25 ans\nRubrique : Jeunesse, école et sport\nNotice : Conceptrice de jeux de société administratifs ; le jeu « Permis de patienter » ne se termine jamais."
       },
       {
         "id": "gustave-cavalot",
         "name": "Gustave Cavalot",
         "role": "Commentateur sportif des courses d’escargots ; réclame deux caméras pour les ralentis.",
-        "note": "Âge : 30 ans\nRubrique : Extension satirique : jeunesse, école et sport\nNotice : Commentateur sportif des courses d’escargots ; réclame deux caméras pour les ralentis."
+        "note": "Âge : 30 ans\nRubrique : Jeunesse, école et sport\nNotice : Commentateur sportif des courses d’escargots ; réclame deux caméras pour les ralentis."
       },
       {
         "id": "dr-ursule-pataques",
         "name": "Dr Ursule Pataquès",
         "role": "Spécialiste du sommeil des réverbères ; observe les lampadaires éteints avec un stéthoscope factice.",
-        "note": "Âge : 54 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Spécialiste du sommeil des réverbères ; observe les lampadaires éteints avec un stéthoscope factice."
+        "note": "Âge : 54 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Spécialiste du sommeil des réverbères ; observe les lampadaires éteints avec un stéthoscope factice."
       },
       {
         "id": "pr-samson-flamby",
         "name": "Pr Samson Flamby",
         "role": "Chercheur en géométrie du flan ; essaie de déterminer où se trouve son angle le plus crémeux.",
-        "note": "Âge : 60 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Chercheur en géométrie du flan ; essaie de déterminer où se trouve son angle le plus crémeux."
+        "note": "Âge : 60 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Chercheur en géométrie du flan ; essaie de déterminer où se trouve son angle le plus crémeux."
       },
       {
         "id": "ludivine-casse-boussole",
         "name": "Ludivine Casse-Boussole",
         "role": "Topographe de la Zone 32 ; cartographie des couloirs qui n’apparaissent que lorsqu’elle est en congé.",
-        "note": "Âge : 42 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Topographe de la Zone 32 ; cartographie des couloirs qui n’apparaissent que lorsqu’elle est en congé."
+        "note": "Âge : 42 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Topographe de la Zone 32 ; cartographie des couloirs qui n’apparaissent que lorsqu’elle est en congé."
       },
       {
         "id": "edouard-pifometre",
         "name": "Édouard Pifomètre",
         "role": "Métrologue extraterrestre ; vient avec un pied à coulisse pour mesurer l’ampleur de la connerie.",
-        "note": "Âge : 46 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Métrologue extraterrestre ; vient avec un pied à coulisse pour mesurer l’ampleur de la connerie."
+        "note": "Âge : 46 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Métrologue extraterrestre ; vient avec un pied à coulisse pour mesurer l’ampleur de la connerie."
       },
       {
         "id": "irina-grattounova",
         "name": "Irina Grattounova",
         "role": "Traductrice de la délégation Zorglub ; trouve que la grammaire des Martiens ressemble au règlement du loto.",
-        "note": "Âge : 40 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Traductrice de la délégation Zorglub ; trouve que la grammaire des Martiens ressemble au règlement du loto."
+        "note": "Âge : 40 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Traductrice de la délégation Zorglub ; trouve que la grammaire des Martiens ressemble au règlement du loto."
       },
       {
         "id": "balthazar-zoubignac",
         "name": "Balthazar Zoubignac",
         "role": "Ancien radioamateur ; reçoit uniquement des bulletins de météo extraterrestre quarante ans en retard.",
-        "note": "Âge : 77 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Ancien radioamateur ; reçoit uniquement des bulletins de météo extraterrestre quarante ans en retard."
+        "note": "Âge : 77 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Ancien radioamateur ; reçoit uniquement des bulletins de météo extraterrestre quarante ans en retard."
       },
       {
         "id": "dr-manon-petillante",
         "name": "Dr Manon Pétillante",
         "role": "Chercheuse sur la formation spontanée des bulles administratives ; utilise des formulaires à bulles comme échantillons.",
-        "note": "Âge : 38 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Chercheuse sur la formation spontanée des bulles administratives ; utilise des formulaires à bulles comme échantillons."
+        "note": "Âge : 38 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Chercheuse sur la formation spontanée des bulles administratives ; utilise des formulaires à bulles comme échantillons."
       },
       {
         "id": "narcisse-cache-uf",
         "name": "Narcisse Cache-Œuf",
         "role": "Conservateur du musée des objets extraterrestres non identifiés ; présente de vieilles passoires comme des objets rares.",
-        "note": "Âge : 64 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Conservateur du musée des objets extraterrestres non identifiés ; présente de vieilles passoires comme des objets rares."
+        "note": "Âge : 64 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Conservateur du musée des objets extraterrestres non identifiés ; présente de vieilles passoires comme des objets rares."
       },
       {
         "id": "gedeon-tirlipote",
         "name": "Gédéon Tirlipote",
         "role": "Ancien veilleur de nuit du Centre ; ses témoignages commencent toujours par « J’étais réveillé, mais je dormais ».",
-        "note": "Âge : 85 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Ancien veilleur de nuit du Centre ; ses témoignages commencent toujours par « J’étais réveillé, mais je dormais »."
+        "note": "Âge : 85 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Ancien veilleur de nuit du Centre ; ses témoignages commencent toujours par « J’étais réveillé, mais je dormais »."
       },
       {
         "id": "mirela-zingot",
         "name": "Mirela Zingot",
         "role": "Technicienne d’antennes ; capte en permanence le jingle d’un supermarket qui n’existe pas.",
-        "note": "Âge : 31 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Technicienne d’antennes ; capte en permanence le jingle d’un supermarket qui n’existe pas."
+        "note": "Âge : 31 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Technicienne d’antennes ; capte en permanence le jingle d’un supermarket qui n’existe pas."
       },
       {
         "id": "zazou-trente-deux",
         "name": "Zazou Trente-Deux",
         "role": "Visiteur extraterrestre titulaire d’un permis de stationnement temporaire depuis 1961 ; connaît le petit Lucien.",
-        "note": "Âge : 12 061 ans\nRubrique : Extension satirique : scientifiques et visiteurs de Zone 32\nNotice : Visiteur extraterrestre titulaire d’un permis de stationnement temporaire depuis 1961 ; connaît le petit Lucien."
+        "note": "Âge : 12 061 ans\nRubrique : Scientifiques et visiteurs de Zone 32\nNotice : Visiteur extraterrestre titulaire d’un permis de stationnement temporaire depuis 1961 ; connaît le petit Lucien."
       },
       {
         "id": "germaine-pouic-pouic",
         "name": "Germaine Pouic-Pouic",
         "role": "Ancienne vendeuse de réveils ; refuse de lire les horloges numériques et annonce l’heure à vue de nez.",
-        "note": "Âge : 92 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Ancienne vendeuse de réveils ; refuse de lire les horloges numériques et annonce l’heure à vue de nez."
+        "note": "Âge : 92 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Ancienne vendeuse de réveils ; refuse de lire les horloges numériques et annonce l’heure à vue de nez."
       },
       {
         "id": "achille-de-la-savate-moulee",
         "name": "Achille de la Savate Moulée",
         "role": "Duc autoproclamé du fossé communal ; loue ses armoiries aux voitures sans blason.",
-        "note": "Âge : 83 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Duc autoproclamé du fossé communal ; loue ses armoiries aux voitures sans blason."
+        "note": "Âge : 83 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Duc autoproclamé du fossé communal ; loue ses armoiries aux voitures sans blason."
       },
       {
         "id": "bernadette-pisse-lanterne",
         "name": "Bernadette Pisse-Lanterne",
         "role": "Présidente du comité d’illumination nocturne ; fait inspecter les ampoules de jour pour économiser du courant.",
-        "note": "Âge : 66 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Présidente du comité d’illumination nocturne ; fait inspecter les ampoules de jour pour économiser du courant."
+        "note": "Âge : 66 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Présidente du comité d’illumination nocturne ; fait inspecter les ampoules de jour pour économiser du courant."
       },
       {
         "id": "fernande-papotasse",
         "name": "Fernande Papotasse",
         "role": "Standardiste retraitée ; transfère les appels de Simone chez les Fichard sans que l’un ou l’autre ne le sache.",
-        "note": "Âge : 78 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Standardiste retraitée ; transfère les appels de Simone chez les Fichard sans que l’un ou l’autre ne le sache."
+        "note": "Âge : 78 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Standardiste retraitée ; transfère les appels de Simone chez les Fichard sans que l’un ou l’autre ne le sache."
       },
       {
         "id": "jean-marc-fessebrune",
         "name": "Jean-Marc Fessebrune",
         "role": "Agent immobilier spécialisé dans les cabanons ; présente les abris de jardin comme des résidences secondaires.",
-        "note": "Âge : 52 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Agent immobilier spécialisé dans les cabanons ; présente les abris de jardin comme des résidences secondaires."
+        "note": "Âge : 52 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Agent immobilier spécialisé dans les cabanons ; présente les abris de jardin comme des résidences secondaires."
       },
       {
         "id": "arlette-rincette",
         "name": "Arlette Rincette",
         "role": "Ancienne blanchisseuse ; juge les personnalités politiques à la blancheur de leur linge de table.",
-        "note": "Âge : 73 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Ancienne blanchisseuse ; juge les personnalités politiques à la blancheur de leur linge de table."
+        "note": "Âge : 73 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Ancienne blanchisseuse ; juge les personnalités politiques à la blancheur de leur linge de table."
       },
       {
         "id": "lucien-pompignole",
         "name": "Lucien Pompignole",
         "role": "Ancien imprimeur ; appelle tous les supports numériques « les feuilles qui ont oublié le papier ».",
-        "note": "Âge : 97 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Ancien imprimeur ; appelle tous les supports numériques « les feuilles qui ont oublié le papier »."
+        "note": "Âge : 97 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Ancien imprimeur ; appelle tous les supports numériques « les feuilles qui ont oublié le papier »."
       },
       {
         "id": "raymond-croquebille",
         "name": "Raymond Croquebille",
         "role": "Ancien arbitre de pétanque ; demande une commission d’enquête chaque fois qu’une boule change de place.",
-        "note": "Âge : 70 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Ancien arbitre de pétanque ; demande une commission d’enquête chaque fois qu’une boule change de place."
+        "note": "Âge : 70 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Ancien arbitre de pétanque ; demande une commission d’enquête chaque fois qu’une boule change de place."
       },
       {
         "id": "monique-boudinette",
         "name": "Monique Boudinette",
         "role": "Critique gastronomique de plats qu’elle n’a pas goûtés ; considère Samuel comme incapable de cuire des pâtes.",
-        "note": "Âge : 65 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Critique gastronomique de plats qu’elle n’a pas goûtés ; considère Samuel comme incapable de cuire des pâtes."
+        "note": "Âge : 65 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Critique gastronomique de plats qu’elle n’a pas goûtés ; considère Samuel comme incapable de cuire des pâtes."
       },
       {
         "id": "tadeusz-patachou",
         "name": "Tadeusz Patachou",
         "role": "Accordéoniste du bar d’en haut ; ne joue que des débuts de chansons et attend les applaudissements entre chaque note.",
-        "note": "Âge : 59 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Accordéoniste du bar d’en haut ; ne joue que des débuts de chansons et attend les applaudissements entre chaque note."
+        "note": "Âge : 59 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Accordéoniste du bar d’en haut ; ne joue que des débuts de chansons et attend les applaudissements entre chaque note."
       },
       {
         "id": "bebert-gratte-museau",
         "name": "Bébert Gratte-Museau",
         "role": "Gardien bénévole du rond-point présidentiel ; exige un salut réglementaire de chaque véhicule qui le contourne.",
-        "note": "Âge : 76 ans\nRubrique : Extension satirique : notables, retraités et catastrophes mondaines\nNotice : Gardien bénévole du rond-point présidentiel ; exige un salut réglementaire de chaque véhicule qui le contourne."
+        "note": "Âge : 76 ans\nRubrique : Notables, retraités et catastrophes mondaines\nNotice : Gardien bénévole du rond-point présidentiel ; exige un salut réglementaire de chaque véhicule qui le contourne."
       },
       {
         "id": "mathis-bouleflip",
@@ -1312,80 +1312,80 @@
       {
         "id": "gerard-brumefond",
         "name": "Gérard Brumefond",
-        "role": "Dans la fiction : suspect de plusieurs homicides non élucidés.",
-        "note": "Âge : 61 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de plusieurs homicides. Alibi permanent : un certificat de la Zone 32 atteste qu’il était en dehors de l’univers observable. Le certificat est valable jusqu’à la fin des temps."
+        "role": "Suspect de plusieurs homicides non élucidés.",
+        "note": "Âge : 61 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonné de plusieurs homicides. Alibi permanent : un certificat de la Zone 32 atteste qu’il était en dehors de l’univers observable. Le certificat est valable jusqu’à la fin des temps."
       },
       {
         "id": "didier-creuval",
         "name": "Didier Creuval",
-        "role": "Dans la fiction : suspect de viols et d’agressions sexuelles.",
-        "note": "Âge : 48 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de viols et d’agressions sexuelles. Alibi permanent : le registre des présences le classe dans le mobilier municipal. La justice refuse heureusement de prendre ce document absurde au sérieux."
+        "role": "Suspect de viols et d’agressions sexuelles.",
+        "note": "Âge : 48 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonné de viols et d’agressions sexuelles. Alibi permanent : le registre des présences le classe dans le mobilier municipal. La justice refuse heureusement de prendre ce document absurde au sérieux."
       },
       {
         "id": "mireille-froidelune",
         "name": "Mireille Froidelune",
-        "role": "Dans la fiction : suspecte dans des disparitions inquiétantes.",
-        "note": "Âge : 57 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné dans plusieurs disparitions. Alibi permanent : elle affirme être restée bloquée en 1983. L’administration demande encore le formulaire de retour au présent."
+        "role": "Suspecte dans des disparitions inquiétantes.",
+        "note": "Âge : 57 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonnée dans plusieurs disparitions. Alibi permanent : elle affirme être restée bloquée en 1983. L’administration demande encore le formulaire de retour au présent."
       },
       {
         "id": "claude-sombrefeu",
         "name": "Claude Sombrefeu",
-        "role": "Dans la fiction : tueur présumé.",
-        "note": "Âge : 55 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, tueur présumé. Alibi permanent : un certificat présipautaire de présence dans le néant, délivré par un appareil défectueux du Centre de recherche. Firmin en conteste l’existence."
+        "role": "Tueur présumé.",
+        "note": "Âge : 55 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Tueur présumé. Alibi permanent : un certificat présipautaire de présence dans le néant, délivré par un appareil défectueux du Centre de recherche. Firmin en conteste l’existence."
       },
       {
         "id": "helene-grisebreche",
         "name": "Hélène Grisebrèche",
-        "role": "Dans la fiction : suspecte de séquestrations.",
-        "note": "Âge : 62 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de séquestrations. Alibi permanent : elle se dit présente à la réunion perpétuelle des absents. Aucune date ne figure à l’ordre du jour."
+        "role": "Suspecte de séquestrations.",
+        "note": "Âge : 62 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonnée de séquestrations. Alibi permanent : elle se dit présente à la réunion perpétuelle des absents. Aucune date ne figure à l’ordre du jour."
       },
       {
         "id": "remi-malombre",
         "name": "Rémi Malombre",
-        "role": "Dans la fiction : suspect de viols.",
-        "note": "Âge : 39 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de viols. Alibi permanent : un oracle de la Zone 32 prétend que son existence n’a pas encore commencé. Ce prétendu alibi n’a aucune valeur judiciaire."
+        "role": "Suspect de viols.",
+        "note": "Âge : 39 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonné de viols. Alibi permanent : un oracle de la Zone 32 prétend que son existence n’a pas encore commencé. Ce prétendu alibi n’a aucune valeur judiciaire."
       },
       {
         "id": "patrick-nuitfange",
         "name": "Patrick Nuitfange",
-        "role": "Dans la fiction : suspect de tortures et de violences graves.",
-        "note": "Âge : 51 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de tortures. Alibi permanent : il présente un calendrier interdimensionnel sur lequel aucune heure ne le concerne. Le calendrier a 367 mois et aucun jour."
+        "role": "Suspect de tortures et de violences graves.",
+        "note": "Âge : 51 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonné de tortures. Alibi permanent : il présente un calendrier interdimensionnel sur lequel aucune heure ne le concerne. Le calendrier a 367 mois et aucun jour."
       },
       {
         "id": "laurence-cendrevaux",
         "name": "Laurence Cendrevaux",
-        "role": "Dans la fiction : suspecte d’homicides.",
-        "note": "Âge : 46 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné d’homicides. Alibi permanent : elle figure au service des personnes supposées inexistantes. Le guichet assure que sa présence y est impossible."
+        "role": "Suspecte d’homicides.",
+        "note": "Âge : 46 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonnée d’homicides. Alibi permanent : elle figure au service des personnes supposées inexistantes. Le guichet assure que sa présence y est impossible."
       },
       {
         "id": "bernard-videlieu",
         "name": "Bernard Videlieu",
-        "role": "Dans la fiction : suspect de crimes graves non élucidés.",
-        "note": "Âge : 73 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de crimes graves. Alibi permanent : le Centre de recherche l’a déclaré absent de la réalité. Il continue pourtant à réclamer une prime de présence."
+        "role": "Suspect de crimes graves non élucidés.",
+        "note": "Âge : 73 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonné de crimes graves. Alibi permanent : le Centre de recherche l’a déclaré absent de la réalité. Il continue pourtant à réclamer une prime de présence."
       },
       {
         "id": "florence-trombenoir",
         "name": "Florence Trombenoir",
-        "role": "Dans la fiction : suspecte de complicité de crimes violents.",
-        "note": "Âge : 42 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de complicité de crimes violents. Alibi permanent : elle affirme avoir été retenue dans un rêve présidentiel. Le Président dément catégoriquement avoir fait ce rêve."
+        "role": "Suspecte de complicité de crimes violents.",
+        "note": "Âge : 42 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonnée de complicité de crimes violents. Alibi permanent : elle affirme avoir été retenue dans un rêve présidentiel. Le Président dément catégoriquement avoir fait ce rêve."
       },
       {
         "id": "vincent-sourdombre",
         "name": "Vincent Sourdombre",
-        "role": "Dans la fiction : suspect d’enlèvements.",
-        "note": "Âge : 34 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné d’enlèvements. Alibi permanent : il invoque le témoignage de son ombre, officier de réserve de la Zone 32. Le tribunal attend encore que cette ombre prête serment."
+        "role": "Suspect d’enlèvements.",
+        "note": "Âge : 34 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonné d’enlèvements. Alibi permanent : il invoque le témoignage de son ombre, officier de réserve de la Zone 32. Le tribunal attend encore que cette ombre prête serment."
       },
       {
         "id": "anne-marie-fauxjours",
         "name": "Anne-Marie Fauxjours",
-        "role": "Dans la fiction : suspecte de morts inexpliquées.",
-        "note": "Âge : 59 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné dans des affaires de morts inexpliquées. Alibi permanent : elle affirme passer toutes ses journées le 32e jour du mois, date officiellement reconnue par elle seule."
+        "role": "Suspecte de morts inexpliquées.",
+        "note": "Âge : 59 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonnée dans des affaires de morts inexpliquées. Alibi permanent : elle affirme passer toutes ses journées le 32e jour du mois, date officiellement reconnue par elle seule."
       },
       {
         "id": "andre-brisefrange",
         "name": "André Brisefrange",
-        "role": "Dans la fiction : suspect de crimes atroces, dossier non élucidé.",
-        "note": "Âge : 66 ans\nRubrique : Dossiers noirs (fiction) : les alibis permanents\nNotice : Personnage fictif, soupçonné de crimes atroces. Alibi permanent : un parchemin prétend qu’il n’a jamais existé. Le service des pensions, qui lui verse sa retraite, refuse de commenter."
+        "role": "Suspect de crimes atroces, dossier non élucidé.",
+        "note": "Âge : 66 ans\nRubrique : Dossiers noirs : chroniques des alibis permanents\nNotice : Soupçonné de crimes atroces. Alibi permanent : un parchemin prétend qu’il n’a jamais existé. Le service des pensions, qui lui verse sa retraite, refuse de commenter."
       },
       {
         "id": "jean-luc-palisson",
@@ -1421,25 +1421,25 @@
         "id": "gerard-muraillecourt",
         "name": "Gérard Muraillecourt",
         "role": "Père de famille, militant d’extrême droite et souverainiste obsessionnel.",
-        "note": "Âge : 62 ans\nRubrique : La famille Muraillecourt : extrême droite fictive\nNotice : Il exige un poste-frontière entre son jardin et la rue. Il a fait tamponner son passeport pour aller au bar et revenir chez lui."
+        "note": "Âge : 62 ans\nRubrique : La famille Muraillecourt : extrême droite\nNotice : Il exige un poste-frontière entre son jardin et la rue. Il a fait tamponner son passeport pour aller au bar et revenir chez lui."
       },
       {
         "id": "brigitte-muraillecourt",
         "name": "Brigitte Muraillecourt",
         "role": "Mère de famille, militante d’extrême droite traditionaliste.",
-        "note": "Âge : 59 ans\nRubrique : La famille Muraillecourt : extrême droite fictive\nNotice : Elle préside le comité des traditions éternelles, fondé mardi dernier. Elle considère le sapin artificiel contraire au patrimoine."
+        "note": "Âge : 59 ans\nRubrique : La famille Muraillecourt : extrême droite\nNotice : Elle préside le comité des traditions éternelles, fondé mardi dernier. Elle considère le sapin artificiel contraire au patrimoine."
       },
       {
         "id": "alexandre-muraillecourt",
         "name": "Alexandre Muraillecourt",
         "role": "Fils aîné, militant ultra-nationaliste et agitateur politique.",
-        "note": "Âge : 32 ans\nRubrique : La famille Muraillecourt : extrême droite fictive\nNotice : Son parti compte trois membres. Il en exclut deux pour déviation idéologique, puis vote seul une motion de défiance contre lui-même."
+        "note": "Âge : 32 ans\nRubrique : La famille Muraillecourt : extrême droite\nNotice : Son parti compte trois membres. Il en exclut deux pour déviation idéologique, puis vote seul une motion de défiance contre lui-même."
       },
       {
         "id": "mathilde-muraillecourt",
         "name": "Mathilde Muraillecourt",
         "role": "Fille cadette, militante identitaire d’extrême droite et influenceuse.",
-        "note": "Âge : 26 ans\nRubrique : La famille Muraillecourt : extrême droite fictive\nNotice : Elle exige le retour intégral du village à l’année 1974, depuis son smartphone dernier cri, et réclame des carrefours patriotiques."
+        "note": "Âge : 26 ans\nRubrique : La famille Muraillecourt : extrême droite\nNotice : Elle exige le retour intégral du village à l’année 1974, depuis son smartphone dernier cri, et réclame des carrefours patriotiques."
       },
       {
         "id": "maurice-laroque",
@@ -1451,121 +1451,121 @@
         "id": "dr-marc-rousseau",
         "name": "Dr Marc Rousseau",
         "role": "Cardiologue des émotions provoquées par les factures.",
-        "note": "Âge : 61 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Cardiologue des émotions provoquées par les factures. Spécialité fictive : cardiologie administrative. Il ausculte exclusivement les factures et déclare que celle de l’électricité est en fibrillation. Son stéthoscope est branché sur une calculatrice."
+        "note": "Âge : 61 ans\nRubrique : Le corps médical présipautaire\nNotice : Cardiologue des émotions provoquées par les factures. Spécialité : cardiologie administrative. Il ausculte exclusivement les factures et déclare que celle de l’électricité est en fibrillation. Son stéthoscope est branché sur une calculatrice."
       },
       {
         "id": "dr-nathalie-renaud",
         "name": "Dr Nathalie Renaud",
         "role": "ORL spécialisée dans les choses qu’on ne veut pas entendre.",
-        "note": "Âge : 48 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : ORL spécialisée dans les choses qu’on ne veut pas entendre. Elle distingue l’oreille des mauvaises nouvelles de celle des compliments. Son examen de référence consiste à écouter une réunion de Firmin ; elle-même a demandé à en être dispensée."
+        "note": "Âge : 48 ans\nRubrique : Le corps médical présipautaire\nNotice : ORL spécialisée dans les choses qu’on ne veut pas entendre. Elle distingue l’oreille des mauvaises nouvelles de celle des compliments. Son examen de référence consiste à écouter une réunion de Firmin ; elle-même a demandé à en être dispensée."
       },
       {
         "id": "dr-etienne-roche",
         "name": "Dr Étienne Roche",
         "role": "Neurologue des idées qui entrent par une oreille et ressortent par l’autre.",
-        "note": "Âge : 52 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Neurologue des idées qui entrent par une oreille et ressortent par l’autre. Il cherche à cartographier le trajet des idées stupides. Son scanner fictif affiche toujours la même phrase : « Il n’y a rien ici ». Il a demandé à examiner le conseil municipal en entier."
+        "note": "Âge : 52 ans\nRubrique : Le corps médical présipautaire\nNotice : Neurologue des idées qui entrent par une oreille et ressortent par l’autre. Il cherche à cartographier le trajet des idées stupides. Son scanner affiche toujours la même phrase : « Il n’y a rien ici ». Il a demandé à examiner le conseil municipal en entier."
       },
       {
         "id": "dr-jacques-mercier",
         "name": "Dr Jacques Mercier",
         "role": "Ophtalmologue des angles morts administratifs.",
-        "note": "Âge : 65 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Ophtalmologue des angles morts administratifs. Il mesure la vue à partir de formulaires imprimés en caractères illisibles. Il affirme que ses patients les plus clairvoyants sont ceux qui ne voient pas l’intérêt de ses consultations."
+        "note": "Âge : 65 ans\nRubrique : Le corps médical présipautaire\nNotice : Ophtalmologue des angles morts administratifs. Il mesure la vue à partir de formulaires imprimés en caractères illisibles. Il affirme que ses patients les plus clairvoyants sont ceux qui ne voient pas l’intérêt de ses consultations."
       },
       {
         "id": "dr-christine-lemoine",
         "name": "Dr Christine Lemoine",
         "role": "Dermatologue spécialisée dans les poils des pulls et les peaux de canapé.",
-        "note": "Âge : 50 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Dermatologue spécialisée dans les poils des pulls et les peaux de canapé. Elle passe ses journées à examiner les bouloches sous une lampe de consultation. Son premier congrès scientifique a réuni deux tricoteuses et un vendeur de housses de fauteuil."
+        "note": "Âge : 50 ans\nRubrique : Le corps médical présipautaire\nNotice : Dermatologue spécialisée dans les poils des pulls et les peaux de canapé. Elle passe ses journées à examiner les bouloches sous une lampe de consultation. Son premier congrès scientifique a réuni deux tricoteuses et un vendeur de housses de fauteuil."
       },
       {
         "id": "dr-bruno-masson",
         "name": "Dr Bruno Masson",
         "role": "Chirurgien des ombres portées.",
-        "note": "Âge : 59 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Chirurgien des ombres portées. Au bloc imaginaire, il ne prend en charge que les ombres. Il se vante d’une chirurgie sans cicatrice et sans aucun patient ; son principal problème survient les jours de ciel couvert."
+        "note": "Âge : 59 ans\nRubrique : Le corps médical présipautaire\nNotice : Chirurgien des ombres portées. Au bloc imaginaire, il ne prend en charge que les ombres. Il se vante d’une chirurgie sans cicatrice et sans aucun patient ; son principal problème survient les jours de ciel couvert."
       },
       {
         "id": "dr-sandrine-colin",
         "name": "Dr Sandrine Colin",
         "role": "Gastro-entérologue, fondatrice de la pétomusicologie clinique.",
-        "note": "Âge : 43 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Gastro-entérologue, fondatrice de la pétomusicologie clinique. Elle classe les borborygmes et les pets par tonalité musicale. Elle tente de constituer un orchestre de la Zone 32 et se plaint du manque de bassistes dans la population."
+        "note": "Âge : 43 ans\nRubrique : Le corps médical présipautaire\nNotice : Gastro-entérologue, fondatrice de la pétomusicologie clinique. Elle classe les borborygmes et les pets par tonalité musicale. Elle tente de constituer un orchestre de la Zone 32 et se plaint du manque de bassistes dans la population."
       },
       {
         "id": "dr-olivier-lebrun",
         "name": "Dr Olivier Lebrun",
         "role": "Orthopédiste des jambes de table et des pieds de chaise.",
-        "note": "Âge : 46 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Orthopédiste des jambes de table et des pieds de chaise. Il a ouvert une consultation exclusivement réservée au mobilier bancal. Trois tabourets du bar d’en haut figurent sur sa liste d’attente ; Simone exige une ordonnance pour les faire sortir."
+        "note": "Âge : 46 ans\nRubrique : Le corps médical présipautaire\nNotice : Orthopédiste des jambes de table et des pieds de chaise. Il a ouvert une consultation exclusivement réservée au mobilier bancal. Trois tabourets du bar d’en haut figurent sur sa liste d’attente ; Simone exige une ordonnance pour les faire sortir."
       },
       {
         "id": "dr-valerie-caron",
         "name": "Dr Valérie Caron",
         "role": "Endocrinologue des horloges internes qui retardent.",
-        "note": "Âge : 45 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Endocrinologue des horloges internes qui retardent. Elle compare les rythmes corporels à son horloge murale, laquelle s’est arrêtée en 1998. Daniel Chevalier a déposé une réclamation officielle pour désaccord chronologique."
+        "note": "Âge : 45 ans\nRubrique : Le corps médical présipautaire\nNotice : Endocrinologue des horloges internes qui retardent. Elle compare les rythmes corporels à son horloge murale, laquelle s’est arrêtée en 1998. Daniel Chevalier a déposé une réclamation officielle pour désaccord chronologique."
       },
       {
         "id": "dr-henri-boucher",
         "name": "Dr Henri Boucher",
         "role": "Chirurgien-dentiste des dents de scie et des peignes édentés.",
-        "note": "Âge : 63 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Chirurgien-dentiste des dents de scie et des peignes édentés. Il exerce dans un cabinet qui ressemble à une quincaillerie. Ses seuls clients sont des scies, des peignes et quelques vieux râteaux. Il réclame leur immatriculation à la Sécurité sociale."
+        "note": "Âge : 63 ans\nRubrique : Le corps médical présipautaire\nNotice : Chirurgien-dentiste des dents de scie et des peignes édentés. Il exerce dans un cabinet qui ressemble à une quincaillerie. Ses seuls clients sont des scies, des peignes et quelques vieux râteaux. Il réclame leur immatriculation à la Sécurité sociale."
       },
       {
         "id": "dr-isabelle-gauthier",
         "name": "Dr Isabelle Gauthier",
         "role": "Allergologue spécialisée dans l’allergie aux réunions et aux justificatifs.",
-        "note": "Âge : 55 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Allergologue spécialisée dans l’allergie aux réunions et aux justificatifs. Elle a établi une classification des réactions aux longues réunions. Son cabinet est fermé pendant tous les comités médicaux : elle affirme y être elle-même terriblement sensible."
+        "note": "Âge : 55 ans\nRubrique : Le corps médical présipautaire\nNotice : Allergologue spécialisée dans l’allergie aux réunions et aux justificatifs. Elle a établi une classification des réactions aux longues réunions. Son cabinet est fermé pendant tous les comités médicaux : elle affirme y être elle-même terriblement sensible."
       },
       {
         "id": "dr-alain-perrin",
         "name": "Dr Alain Perrin",
         "role": "Pneumologue de l’air ayant déjà été respiré.",
-        "note": "Âge : 54 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Pneumologue de l’air ayant déjà été respiré. Il veut numéroter chaque litre d’air qui passe dans le village. La Zone 32 a refusé son projet de péage respiratoire, mais il continue de facturer ses bocaux d’air théoriques."
+        "note": "Âge : 54 ans\nRubrique : Le corps médical présipautaire\nNotice : Pneumologue de l’air ayant déjà été respiré. Il veut numéroter chaque litre d’air qui passe dans le village. La Zone 32 a refusé son projet de péage respiratoire, mais il continue de facturer ses bocaux d’air théoriques."
       },
       {
         "id": "dr-agnes-leclerc",
         "name": "Dr Agnès Leclerc",
         "role": "Rhumatologue des portes grinçantes.",
-        "note": "Âge : 58 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Rhumatologue des portes grinçantes. Elle consacre ses recherches aux articulations des portes, volets et portails. Elle a proposé une consultation à la porte du Centre de recherche, sans obtenir son consentement."
+        "note": "Âge : 58 ans\nRubrique : Le corps médical présipautaire\nNotice : Rhumatologue des portes grinçantes. Elle consacre ses recherches aux articulations des portes, volets et portails. Elle a proposé une consultation à la porte du Centre de recherche, sans obtenir son consentement."
       },
       {
         "id": "dr-francois-roussel",
         "name": "Dr François Roussel",
         "role": "Urologue des envies pressantes administratives.",
-        "note": "Âge : 60 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Urologue des envies pressantes administratives. Il établit des statistiques sur les files d’attente devant les toilettes publiques. Il a fait installer un distributeur de tickets qui indique le numéro de passage uniquement au moment de la sortie."
+        "note": "Âge : 60 ans\nRubrique : Le corps médical présipautaire\nNotice : Urologue des envies pressantes administratives. Il établit des statistiques sur les files d’attente devant les toilettes publiques. Il a fait installer un distributeur de tickets qui indique le numéro de passage uniquement au moment de la sortie."
       },
       {
         "id": "dr-beatrice-muller",
         "name": "Dr Béatrice Muller",
         "role": "Néphrologue des reins du réseau hydraulique.",
-        "note": "Âge : 49 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Néphrologue des reins du réseau hydraulique. Elle examine les plans des canalisations du village et adresse ses comptes rendus au syndicat des eaux. Elle attend depuis trois mois le retour d’un dossier médical concernant une borne-fontaine."
+        "note": "Âge : 49 ans\nRubrique : Le corps médical présipautaire\nNotice : Néphrologue des reins du réseau hydraulique. Elle examine les plans des canalisations du village et adresse ses comptes rendus au syndicat des eaux. Elle attend depuis trois mois le retour d’un dossier médical concernant une borne-fontaine."
       },
       {
         "id": "dr-stephane-bertrand",
         "name": "Dr Stéphane Bertrand",
         "role": "Somnologue spécialisé dans les réveils insomniaques.",
-        "note": "Âge : 47 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Somnologue spécialisé dans les réveils insomniaques. Son laboratoire contient quinze réveils qu’il interroge sur leur incapacité à dormir. Il a demandé un arrêt de travail pour le plus bruyant, qui continue de sonner pendant ses congés."
+        "note": "Âge : 47 ans\nRubrique : Le corps médical présipautaire\nNotice : Somnologue spécialisé dans les réveils insomniaques. Son laboratoire contient quinze réveils qu’il interroge sur leur incapacité à dormir. Il a demandé un arrêt de travail pour le plus bruyant, qui continue de sonner pendant ses congés."
       },
       {
         "id": "dr-laurent-denis",
         "name": "Dr Laurent Denis",
         "role": "Anesthésiste des discours interminables.",
-        "note": "Âge : 51 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Anesthésiste des discours interminables. Il prétend avoir inventé l’anesthésie purement oratoire : un discours administratif de six heures. Le Président lui a interdit d’intervenir pendant les cérémonies, de peur que toute la salle s’endorme."
+        "note": "Âge : 51 ans\nRubrique : Le corps médical présipautaire\nNotice : Anesthésiste des discours interminables. Il prétend avoir inventé l’anesthésie purement oratoire : un discours administratif de six heures. Le Président lui a interdit d’intervenir pendant les cérémonies, de peur que toute la salle s’endorme."
       },
       {
         "id": "dr-helene-morel",
         "name": "Dr Hélène Morel",
         "role": "Psychiatre des imprimantes en conflit avec le papier.",
-        "note": "Âge : 42 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Psychiatre des imprimantes en conflit avec le papier. Elle organise des séances de médiation entre imprimantes et cartouches. Son dossier le plus compliqué concerne une imprimante du Centre qui refuse de parler à son ordinateur."
+        "note": "Âge : 42 ans\nRubrique : Le corps médical présipautaire\nNotice : Psychiatre des imprimantes en conflit avec le papier. Elle organise des séances de médiation entre imprimantes et cartouches. Son dossier le plus compliqué concerne une imprimante du Centre qui refuse de parler à son ordinateur."
       },
       {
         "id": "nicolas-lefebvre",
         "name": "Nicolas Lefebvre",
         "role": "Podologue spécialisé dans les pieds de page.",
-        "note": "Âge : 38 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Podologue spécialisé dans les pieds de page. Il examine les documents qui ont mal aux pieds de page. Son cabinet a reçu les trente derniers décrets présidentiels et une facture présentant un pied de page anormalement grand."
+        "note": "Âge : 38 ans\nRubrique : Le corps médical présipautaire\nNotice : Podologue spécialisé dans les pieds de page. Il examine les documents qui ont mal aux pieds de page. Son cabinet a reçu les trente derniers décrets présidentiels et une facture présentant un pied de page anormalement grand."
       },
       {
         "id": "dr-philippe-robin",
         "name": "Dr Philippe Robin",
         "role": "Médecin légiste des appareils électroménagers décédés.",
-        "note": "Âge : 56 ans\nRubrique : Le corps médical présipautaire (fiction)\nNotice : Médecin légiste des appareils électroménagers décédés. Il réalise des autopsies fictives de cafetières, d’aspirateurs et de grille-pain. Son verdict le plus fréquent est « décès par fin de garantie », avec une demande de minute de silence au Présimarché."
+        "note": "Âge : 56 ans\nRubrique : Le corps médical présipautaire\nNotice : Médecin légiste des appareils électroménagers décédés. Il réalise des autopsies de cafetières, d’aspirateurs et de grille-pain. Son verdict le plus fréquent est « décès par fin de garantie », avec une demande de minute de silence au Présimarché."
       },
       {
         "id": "pr-odile-berthier",
@@ -1631,19 +1631,19 @@
         "id": "pr-jacques-tissot",
         "name": "Pr Jacques Tissot",
         "role": "Physicien nucléaire des particules mal élevées.",
-        "note": "Âge : 63 ans\nRubrique : Zone 32 : nucléaire et énergies improbables\nNotice : Physicien nucléaire des particules mal élevées. Il étudie les particules qui refusent de se présenter à l'appel. Ses expériences fictives sont interrompues à chaque contrôle des présences."
+        "note": "Âge : 63 ans\nRubrique : Zone 32 : nucléaire et énergies improbables\nNotice : Physicien nucléaire des particules mal élevées. Il étudie les particules qui refusent de se présenter à l'appel. Ses expériences sont interrompues à chaque contrôle des présences."
       },
       {
         "id": "dr-claire-delmas",
         "name": "Dr Claire Delmas",
         "role": "Radioprotectionniste des objets imaginaires.",
-        "note": "Âge : 44 ans\nRubrique : Zone 32 : nucléaire et énergies improbables\nNotice : Radioprotectionniste des objets imaginaires. Elle équipe les fantômes de dosimètres fictifs et refuse de certifier la conformité d'un objet invisible tant qu'elle ne l'a pas vu."
+        "note": "Âge : 44 ans\nRubrique : Zone 32 : nucléaire et énergies improbables\nNotice : Radioprotectionniste des objets imaginaires. Elle équipe les fantômes de dosimètres et refuse de certifier la conformité d'un objet invisible tant qu'elle ne l'a pas vu."
       },
       {
         "id": "pr-francis-bec",
         "name": "Pr Francis Bec",
         "role": "Théoricien de la fusion nucléaire des flans.",
-        "note": "Âge : 59 ans\nRubrique : Zone 32 : nucléaire et énergies improbables\nNotice : Théoricien de la fusion nucléaire des flans. Il prédit une source d'énergie infinie à partir de deux desserts qui se regardent. Le protocole est entièrement fictif et la cantine réclame ses desserts."
+        "note": "Âge : 59 ans\nRubrique : Zone 32 : nucléaire et énergies improbables\nNotice : Théoricien de la fusion nucléaire des flans. Il prédit une source d'énergie infinie à partir de deux desserts qui se regardent. Le protocole piétine et la cantine réclame ses desserts."
       },
       {
         "id": "sylvie-mallet",
@@ -1679,7 +1679,7 @@
         "id": "anais-bonnefoy",
         "name": "Anaïs Bonnefoy",
         "role": "Ingénieure en ergonomie des groins.",
-        "note": "Âge : 27 ans\nRubrique : Zone 32 : porcinologie et sciences animales\nNotice : Ingénieure en ergonomie des groins. Elle conçoit des claviers fictifs utilisables avec le museau. Sa première souris informatique a été mangée par un cochon qui l'a prise pour une souris."
+        "note": "Âge : 27 ans\nRubrique : Zone 32 : porcinologie et sciences animales\nNotice : Ingénieure en ergonomie des groins. Elle conçoit des claviers utilisables avec le museau. Sa première souris informatique a été mangée par un cochon qui l'a prise pour une souris."
       },
       {
         "id": "pr-roger-carriere",
@@ -1941,170 +1941,170 @@
   },
   "daily": [
     {
-      "id": "z32-v3-17c2aad1d7b524",
+      "id": "z32-v3-6d68648aca6842",
       "date": "2026-12-28",
-      "sector": "cantine",
-      "level": "BORDEL INTERSIDÉRAL",
-      "title": "Le boudin qui demande sa mère",
-      "location": "le local technique d'Energipoue",
-      "witness": "Gwenaël Vinci-Leborgne",
-      "report": "Quand la cloche sonne, à Caussens. Une remorque, deux bottes boueuses et le parfum de campagne rappellent qu'ici on n'est pas à Houston.\n\nLe boudin imaginaire du jour pleurniche dans son assiette. Il appelle sa maman et demande pourquoi les purées le regardent. Le dessert, une pomme qui dit des gros mots, refuse de partager le plateau.\n\n— Putain, j'étais venu me remplir la panse, pas servir de père adoptif à un boudin qui chiale dans son jus !\n\nLe boudin se réclame du Syndicat des Saucisses Inquiètes et veut un psychologue payé en cornichons.\n\nLe reste du personnel vous regarde. « Allez, Président, démerdez-vous avec ça ! »\n\nArchive officielle consultée : « Centre de Recherche Nucléaire et d'Insémination Porcine ». Rapprochement fictif.\nPersonnage du registre en liaison : Marie Legrand (Déléguée autoproclamée à la convivialité.).",
+      "sector": "antenne",
+      "level": "PET DIPLOMATIQUE",
+      "title": "Une planète entière a pété dans son masque",
+      "location": "le rond-point imaginaire",
+      "witness": "Bérangère Lamoule",
+      "report": "Sous un ciel de pissadou, à Caussens. La boue imaginaire réclame une carte professionnelle agricole.\n\nLe télescope reçoit un signal accompagné d'une planète couleur choux de Bruxelles. Ses habitants disent avoir enfermé leur dernier soupir collectif dans une bulle invisible. La bulle a pris la nationalité d'une lune et refuse de dégager.\n\n— Putain, ça devait être une intelligence supérieure et on récupère une bande de cons qui ont pété dans leur propre atmosphère !\n\nLa bulle réclame un siège au conseil intergalactique des vents dominants.\n\nTout le monde attend votre décision, sauf le cochon qui attend son casse-croûte.\n\nArchive officielle consultée : « Présipautaire Energipoue ». Rapprochement fictif.\nHabitant du registre en liaison : Monique Boudinette (Critique gastronomique de plats qu’elle n’a pas goûtés ; considère Samuel comme incapable de cuire des pâtes.).",
       "choices": [
         {
-          "label": "Lui offrir une médaille de boudin courageux",
-          "result": "Le boudin refuse la médaille parce qu'elle lui rappelle un rond de saucisson. Il a droit à une journée de repos sur une planche imaginaire.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+          "label": "Élire un ministre du courant d'air",
+          "result": "Il annonce une conférence à huis clos, qui finit par demander une fenêtre au cosmos.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
         },
         {
-          "label": "Organiser un regroupement familial des boudins",
-          "result": "Deux andouillettes adoptent le boudin. La purée devient marraine et réclame des chaussures adaptées aux assiettes.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
+          "label": "Envoyer un désodorisant dessiné",
+          "result": "Les aliens affichent le dessin sur leur frigo et déclarent que ça sent désormais les fleurs de cahier.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
         },
         {
-          "label": "Mettre le menu en grève",
-          "result": "Le menu entraîne toutes les fourchettes dans une manifestation silencieuse. Les couteaux réclament un rendez-vous de conciliation.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+          "label": "Attribuer une étoile au pet",
+          "result": "L'étoile se proclame influenceuse et refuse de briller sans abonnement premium.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
         }
       ]
     },
     {
-      "id": "z32-v3-61129eaf42b8e8",
+      "id": "z32-v3-42496fb78ef425",
       "date": "2026-12-29",
-      "sector": "laboratoire",
-      "level": "GROIN ROUGE",
-      "title": "Le congélateur a chié le mois de février",
-      "location": "le local technique d'Energipoue",
-      "witness": "Gwenaël Vinci-Leborgne",
-      "report": "Au premier grouik de la matinée, à Caussens. Le fax imprime une photo de son propre cul en guise de bonjour.\n\nLe mois de février, congelé depuis 1996, est tombé du bac à glaçons. Il porte un béret, un manteau trop court et une feuille d'impôts de 74 jours. Le calendrier appelle les secours pour son trou.\n\n— Putain de frigo à la con ! T'as niqué le calendrier et maintenant le mercredi se balade en culotte entre deux tranches de pâté !\n\nFévrier exige douze mois de dédommagement pour vingt-huit jours de froid.\n\nUne voix de la cour : « Si c'est pour foutre encore plus de merde, j'ai du temps jusqu'à midi. »\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nPersonnage du registre en liaison : Vincent de la Mortaise de Belle Longue (Étudiant en relations internationales, aspirant ambassadeur.).",
-      "choices": [
-        {
-          "label": "Nommer le frigo horloge atomique du village",
-          "result": "Le frigo annonce midi en bégayant des glaçons. Les pendules déposent une plainte pour obscénité temporelle.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
-        },
-        {
-          "label": "Faire une saison de plus",
-          "result": "On inaugure le mois de Couennembourg. Il commence par un mardi et finit par un bruit de chasse d'eau.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
-        },
-        {
-          "label": "Congédier février",
-          "result": "Mars refuse de prendre son service sans prime de dégel. Les dimanches demandent une permanence syndicale.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-dd9b8c70b95d2c",
-      "date": "2026-12-30",
       "sector": "terrain",
-      "level": "DÉMERDAGE MAXIMAL",
-      "title": "Le morse de l'étable veut du foin de mer",
-      "location": "le PrésiBazar",
-      "witness": "Ginette",
-      "report": "Quand la cloche sonne, à Caussens. Une remorque, deux bottes boueuses et le parfum de campagne rappellent qu'ici on n'est pas à Houston.\n\nUn morse à béret a pris pension dans l'étable. Il refuse le foin parce qu'il le trouve « pas assez salé », puis réclame une piscine municipale de 14 centimètres sur la place. Les vaches le regardent comme un cousin gênant.\n\n— Oh, couillon à moustaches de balai à chiottes ! Tu vois une mer quelque part entre les poules et le tas de fumier, toi ?\n\nLe morse ouvre un bureau des marées agricoles. Il prévoit la prochaine vague à 17 h 30 dans une bassine.\n\nUne voix de la cour : « Si c'est pour foutre encore plus de merde, j'ai du temps jusqu'à midi. »\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nPersonnage du registre en liaison : Ludovic Marquet (Technicien en mécanique des satellites qui tournent en rond.).",
+      "level": "TRUANDERIE DU FUMIER",
+      "title": "La bouse qui a acheté le chemin",
+      "location": "la salle des fêtes",
+      "witness": "Bérangère Lamoule",
+      "report": "À l'heure du casse-croûte, à Caussens. On entend une poule râler et une chaise grincer comme un vieux portail.\n\nUne bouse imaginaire s'est immatriculée au cadastre. Elle possède un bout de chemin rural et fait payer le passage aux bottes. Une facture est collée dessus avec un joli tampon doré.\n\n— Ah la salope de bouse ! Elle a pas attendu d'être sèche pour nous faire raquer. C'est l'immobilier dans toute sa splendeur !\n\nDeux escargots protestent contre le péage : ils n'ont pas de poches pour ranger la monnaie.\n\nTout le monde attend votre décision, sauf le cochon qui attend son casse-croûte.\n\nArchive officielle consultée : « Statue romaine du Président ». Rapprochement fictif.\nHabitant du registre en liaison : Célestin Rapiécot (Apprenti styliste ; dessine des tenues de cérémonie pour Hubert et ses collègues de l’assainissement.).",
       "choices": [
         {
-          "label": "Lui financer une bassine officielle",
-          "result": "La bassine est inaugurée avec un ruban de trois mètres. Le morse demande un maître-nageur de la taille d'un champignon.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+          "label": "Demander un permis de contourner",
+          "result": "Le permis revient signé par un gravier syndiqué. Le chemin interdit les déplacements trop intelligents.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
         },
         {
-          "label": "Lui délivrer un diplôme de vache marine",
-          "result": "Les vaches exigent une carte de membre de la mer. Le morse est élu président de la Fédération des Bêtes Mal Placées.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+          "label": "Déclarer la bouse monument historique",
+          "result": "Une pancarte est posée devant le monument. Les mouches en deviennent les premiers guides touristiques.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
         },
         {
-          "label": "L'inviter au concours de belote",
-          "result": "Le morse mélange les cartes avec ses moustaches. Il invente l'atout « patate » et demande un deuxième apéritif fictif.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
+          "label": "Négocier le tarif des bottes",
+          "result": "La bouse accorde un tarif de groupe aux chaussures de travail. Un godillot demande la nationalité présipautaire.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
         }
       ]
     },
     {
-      "id": "z32-v3-456cb97480e544",
+      "id": "z32-v3-7fd20661d5ac23",
+      "date": "2026-12-30",
+      "sector": "antenne",
+      "level": "TRUANDERIE DU FUMIER",
+      "title": "L'invasion des extraterrestres qui ne foutent rien",
+      "location": "le Présimarché",
+      "witness": "Norbert Croûton, technicien des fréquences à la graisse",
+      "report": "Sous un ciel de pissadou, à Caussens. La boue imaginaire réclame une carte professionnelle agricole.\n\nSept aliens ont annoncé l'invasion de la Présipauté. Ils se sont installés à la terrasse imaginaire, ont commandé des cafés, puis s'endorment devant leurs huitièmes soucoupes. Le plus grand veut annexer le fauteuil, pas le territoire.\n\n— Putain, des envahisseurs qui branlent moins que le tracteur du voisin un quinze août ! Ça mérite une putain de médaille en croûte de fromage !\n\nLes sept signent un traité de capitulation de la paresse avant même que le Président soit informé.\n\nSilence. Une poule traverse la pièce. Personne n'a le courage de lui demander son avis.\n\nArchive officielle consultée : « Le stage à la Présipauté ». Rapprochement fictif.\nHabitant du registre en liaison : Sylvie Robert (Responsable d’un groupe de discussion du village.).",
+      "choices": [
+        {
+          "label": "Leur proposer un concours de sieste",
+          "result": "Le concours dure neuf jours et personne ne se réveille pour annoncer le vainqueur. Les escargots réclament un trophée.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
+        },
+        {
+          "label": "Confier l'invasion au comité des fêtes",
+          "result": "Le comité édite une affiche : « Invasion annulée faute de motivation ». Les aliens achètent des tickets de tombola.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+        },
+        {
+          "label": "Offrir le statut de vacanciers",
+          "result": "La galaxie les félicite pour leur exceptionnelle absence de performance. Un alien demande à être retraité avant sa naissance.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-77ef16a0dc0809",
       "date": "2026-12-31",
       "sector": "laboratoire",
-      "level": "PET DIPLOMATIQUE",
-      "title": "Le cochon qui chie des arrêtés préfectoraux",
-      "location": "la sortie vers Condom",
-      "witness": "La mère Lapluche",
-      "report": "Entre deux réunions, à Caussens. Un agent de la Présipauté demande si tout ce cirque compte comme heures supplémentaires.\n\nUne truie fluorescente est entrée dans le laboratoire en traînant une chemise cartonnée. Elle vient de pondre par le cul un arrêté de 47 pages interdisant le dimanche aux gens dont le slip est mal repassé. Le papier est encore tiède et sent le vieux pneu.\n\n— Putain de bordel à cul de pompe à purin ! On vient de foutre trente-deux mille balles dans une imprimante qui chie par le groin !\n\nUne seconde liasse sort avec un cachet officiel. Le chef de service se demande lequel des deux doit être titularisé : le porc, ou son derrière.\n\nUn fax sort de la machine : « Démerdez-vous sans nous. Signé : le bon sens, parti chier. »\n\nArchive officielle consultée : « Augustine dit non à la fibre ». Rapprochement fictif.\nPersonnage du registre en liaison : Odette Plumeau (Maîtresse du protocole ; entraîne les délégations à se taire exactement au bon moment.).",
+      "level": "MERDE QUANTIQUE",
+      "title": "Le réacteur qui n'aime que les pets",
+      "location": "le PrésiBazar",
+      "witness": "Ginette",
+      "report": "Au cul du tracteur, à Caussens. Le standard fait un bruit de botte qu'on retire du purin.\n\nLe réacteur de pâté à l'antimatière imaginaire est toujours à l'arrêt, mais l'écran affiche des insultes en gascon. Un nuage vert en forme de béret s'échappe de son logo dessiné. Ce n'est même pas du gaz : c'est une image qui pue dans l'univers du jeu.\n\n— Ah le con de machin ! Il nous fait une crise d'identité à chaque pet de travers. Qu'on lui foute une tartine dans sa grande gueule numérique !\n\nLe voyant du panneau fictif devient rose et demande des nouvelles de sa tante, un grille-pain installé à Lectoure.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nHabitant du registre en liaison : Bernadette Pisse-Lanterne (Présidente du comité d’illumination nocturne ; fait inspecter les ampoules de jour pour économiser du courant.).",
       "choices": [
         {
-          "label": "Contester le décret devant le Conseil du Groin",
-          "result": "Le recours revient sous forme de bouse A4. Le greffier compte les pages avec des pincettes imaginaires et facture 18 euros de frais de démerdage.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
+          "label": "Faire un discours d'encouragement",
+          "result": "Le réacteur répond en affichant une animation de slip qui applaudit. Le Centre déclare une avancée majeure dans le domaine du foutage de gueule.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
         },
         {
-          "label": "Nommer le derrière chef de bureau",
-          "result": "Le derrière obtient une secrétaire, une voiture de fonction et le droit de signer les congés. Le reste du cochon n'est toujours que contractuel. « Ah bé, finalement, c'est pas le plus con de la direction. »\n\nOn annonce trois minutes de silence pour le bon sens disparu."
+          "label": "Réquisitionner un psychiatre pour machines imaginaires",
+          "result": "Le diagnostic tombe : grave complexe de grille-pain, avec tendance à prendre les cons pour des ingénieurs.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
         },
         {
-          "label": "Faire lire la merde au scanner officiel",
-          "result": "Le scanner affiche : « Document déjà digéré ». Il s'imprime lui-même un arrêt maladie et demande à être muté au service des odeurs.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
+          "label": "Appeler le grille-pain de Lectoure",
+          "result": "Le grille-pain jure qu'il ne connaît pas son neveu. Au fond de l'écran, le réacteur se met à pleurer des miettes virtuelles.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
         }
       ]
     },
     {
-      "id": "z32-v3-da0da048ae8661",
+      "id": "z32-v3-1dc0fc5bdd32b2",
       "date": "2027-01-01",
       "sector": "bureau",
-      "level": "CUL EN ORBITE",
+      "level": "DÉMERDAGE MAXIMAL",
       "title": "Le formulaire Cerfa pour péter au marché",
-      "location": "la cantine présipautaire",
-      "witness": "Ginette",
-      "report": "En plein démerdage municipal, à Caussens. Un vieux portail couine exactement comme un extraterrestre énervé.\n\nUn employé fictif ouvre un guichet pour déclarer les flatulences publiques. Le formulaire fait 32 pages, 31 réservées au cul et une au nom. Un tampon ne fonctionne que quand on lui dit qu'il est beau.\n\n— Mais foutez-moi la paix avec vos Cerfa du trou de balle ! Je vais pas demander l'autorisation à mon préfet pour lâcher une caisse !\n\nLe premier dossier est refusé pour « manque de précision directionnelle ». Un formulaire de rectification de bruit est émis.\n\nUn fax sort de la machine : « Démerdez-vous sans nous. Signé : le bon sens, parti chier. »\n\nArchive officielle consultée : « Borne Météo Universelle ». Rapprochement fictif.\nPersonnage du registre en liaison : Marcel Duhamel (Agriculteur retraité, nostalgique.).",
+      "location": "le Centre de Recherche",
+      "witness": "Kévin Dubail",
+      "report": "Au premier grouik de la matinée, à Caussens. Le fax imprime une photo de son propre cul en guise de bonjour.\n\nUn employé fictif ouvre un guichet pour déclarer les flatulences publiques. Le formulaire fait 32 pages, 31 réservées au cul et une au nom. Un tampon ne fonctionne que quand on lui dit qu'il est beau.\n\n— Mais foutez-moi la paix avec vos Cerfa du trou de balle ! Je vais pas demander l'autorisation à mon préfet pour lâcher une caisse !\n\nLe premier dossier est refusé pour « manque de précision directionnelle ». Un formulaire de rectification de bruit est émis.\n\nLe reste du personnel vous regarde. « Allez, Président, démerdez-vous avec ça ! »\n\nArchive officielle consultée : « Café de Colombie et cochon nucléaire ». Rapprochement fictif.\nHabitant du registre en liaison : Gérard Larousse (Ancien chauffeur poids lourd en messagerie chez GEODIS.).",
       "choices": [
         {
           "label": "Envoyer le formulaire au syndicat des cochons",
-          "result": "Les cochons le retournent avec un commentaire : « On cotise déjà à la caisse de retraite du groin, démerdez-vous ».\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "result": "Les cochons le retournent avec un commentaire : « On cotise déjà à la caisse de retraite du groin, démerdez-vous ».\n\nUne notification clignote : « Situation normale, sauf le reste. »"
         },
         {
           "label": "Dissoudre le guichet fictif",
-          "result": "Le guichet se transforme en guichet chargé de vérifier la dissolution des guichets. La paperasse se reproduit spontanément dans l'armoire.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
+          "result": "Le guichet se transforme en guichet chargé de vérifier la dissolution des guichets. La paperasse se reproduit spontanément dans l'armoire.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         },
         {
           "label": "Créer la déclaration simplifiée du pet",
-          "result": "On réduit le formulaire à 18 pages, mais on ajoute une enveloppe et une photo d'identité du bruit. Le service affirme avoir gagné du temps.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
+          "result": "On réduit le formulaire à 18 pages, mais on ajoute une enveloppe et une photo d'identité du bruit. Le service affirme avoir gagné du temps.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
         }
       ]
     },
     {
-      "id": "z32-v3-4f85ed5fee2fb1",
+      "id": "z32-v3-6c5061a7755dfb",
       "date": "2027-01-02",
-      "sector": "bureau",
-      "level": "DÉMERDAGE MAXIMAL",
-      "title": "Le cabinet du Président a deux sens et un rouleau",
-      "location": "le rond-point imaginaire",
-      "witness": "Jean-Fifi Delatruie",
-      "report": "Le café à peine descendu, à Caussens. Une chaise vide demande une prime de pénibilité pour la quantité de cons qu'elle supporte.\n\nUne erreur de traduction en martien a transformé le mot cabinet en deux bureaux qui se disputent une chaise percée de dessin animé. Le premier veut un ministre ; le second veut une petite fenêtre.\n\n— Putain de nom de cabinet ! J'ai demandé une réunion, pas le sommet intergalactique des trous du cul en costumes trois pièces !\n\nUne boîte à mouchoirs se porte candidate au poste de secrétaire général.\n\nLe secrétaire de permanence lève les yeux : « Faudra écrire ça dans le compte rendu, ah con. »\n\nArchive officielle consultée : « Le stage à la Présipauté ». Rapprochement fictif.\nPersonnage du registre en liaison : Mireille Froidelune (Dans la fiction : suspecte dans des disparitions inquiétantes.).",
+      "sector": "laboratoire",
+      "level": "TRUANDERIE DU FUMIER",
+      "title": "La morille qui avait un trou du cul",
+      "location": "le porte-avions sans mer",
+      "witness": "Gwenaël Vinci-Leborgne",
+      "report": "Dans le courant d'air de la grand-rue, à Caussens. Un béret traverse la cour, poursuivi par un formulaire sans propriétaire.\n\nLe champignon de laboratoire se déplace sur deux pantoufles. Il a développé un anus minuscule, une moustache et une opinion sur le prix du gasoil. Chaque fois qu'on dit « champignon », il se vexe et se transforme en préfet pendant neuf secondes.\n\n— Boudiou de bouse à ressort ! La morille a un trou de balle, des moustaches et plus de responsabilités que moi, ce petit branleur !\n\nIl monte sur une boîte à œufs et annonce la création du Syndicat des Morilles à Fondement Sensible.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Le Gros Porc Caussensois ». Rapprochement fictif.\nHabitant du registre en liaison : Monique Boudinette (Critique gastronomique de plats qu’elle n’a pas goûtés ; considère Samuel comme incapable de cuire des pâtes.).",
       "choices": [
         {
-          "label": "Nommer la boîte à mouchoirs directrice",
-          "result": "Elle reçoit une formation en essuyage de crise et en pliage de courriers officiels.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+          "label": "Lui offrir un poste au ministère",
+          "result": "La morille est nommée chargée des relations avec les champignons et les fesses. Son premier rapport contient un seul mot : « Bouse ».\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
         },
         {
-          "label": "Déclarer la chaise lieu de réunion international",
-          "result": "Les ambassadeurs réclament des coussins protocolaires et la chasse d'eau obtient un badge visiteur.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Demander son avis à la cantine",
+          "result": "La cuisinière refuse de servir un aliment syndiqué. La morille s'inscrit au concours de Miss Soubassement et gagne par défaut.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
         },
         {
-          "label": "Séparer les deux cabinets par décret",
-          "result": "Le décret arrive en rouleau double épaisseur. Les cabinets refusent d'être séparés sans perforation diplomatique.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+          "label": "Négocier avec la morille",
+          "result": "Elle exige une prime de panier et des toilettes à sa taille. Le syndicat repart avec un contrat écrit sur une feuille de salade.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
         }
       ]
     },
     {
-      "id": "z32-v3-46d4711bc7f9a0",
+      "id": "z32-v3-221dc9837aa119",
       "date": "2027-01-03",
-      "sector": "terrain",
+      "sector": "cantine",
       "level": "NIVEAU TROU DE BALLE",
-      "title": "Les poules ont trouvé le mode d'emploi du dimanche",
-      "location": "le rond-point imaginaire",
-      "witness": "Ginette",
-      "report": "À l'heure du casse-croûte, à Caussens. On entend une poule râler et une chaise grincer comme un vieux portail.\n\nUne poule a déterré le mode d'emploi du dimanche dans le jardin. La page quatre explique comment passer directement du petit déjeuner à l'apéro sans passer par midi. Les coqs veulent modifier le chapitre des siestes.\n\n— Ah bé ces putains de volailles ! Elles savent même pas lire un grain de maïs et v'là qu'elles veulent reprogrammer la semaine !\n\nUn poussin vient chercher le chapitre consacré aux jours de repos des œufs.\n\nLe reste du personnel vous regarde. « Allez, Président, démerdez-vous avec ça ! »\n\nArchive officielle consultée : « Dindon hybride ». Rapprochement fictif.\nPersonnage du registre en liaison : Nadine Passemur (Décoratrice d’interfaces de portes condamnées ; peint des poignées en trompe-l’œil.).",
+      "title": "Le fromage pue jusque dans le futur",
+      "location": "la sortie vers Condom",
+      "witness": "Momo Bercier",
+      "report": "À peine la porte ouverte, à Caussens. Un interphone crache une bordée de jurons en occitan de synthèse.\n\nUn fromage possède une odeur tellement malpolie qu'elle arrive deux jours avant lui. Une mouche de 2047 téléphone pour se plaindre de son salon. Le papier d'emballage a déjà pris des vacances dans le passé.\n\n— Putain, il sent le cul de mule dans une chambre à coucher fermée depuis la guerre des boutons ! Même demain s'est barré en courant !\n\nLe calendrier refuse d'afficher la date de péremption, qui l'a insulté.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Le grand magasin pigazar ». Rapprochement fictif.\nHabitant du registre en liaison : Rémi Malombre (Suspect de viols.).",
       "choices": [
         {
-          "label": "Confier lundi au renard",
-          "result": "Le renard déclare lundi trop fatigant et le revend à un hérisson qui n'en voulait pas.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+          "label": "Envoyer une excuse dans le futur",
+          "result": "La lettre revient avec la mention : demain est absent pour cause de fromage.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
         },
         {
-          "label": "Réserver le dimanche aux poules",
-          "result": "Les coqs ouvrent un recours pour discrimination dans l'attribution des miettes du croissant.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+          "label": "Proposer le fromage à Neptune",
+          "result": "Neptune demande un bulletin de météo olfactive et la planète s'installe derrière Saturne pour avoir la paix.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
         },
         {
-          "label": "Appliquer le manuel au conseil municipal",
-          "result": "Le conseil saute directement de l'ordre du jour au fromage. Toutes les décisions sont adoptées par roupillon.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Créer l'AOC Fesses du Temps",
+          "result": "Le syndicat du lait réclame un logo et un certificat de bon voisinage avec les narines.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
         }
       ]
     }

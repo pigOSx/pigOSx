@@ -37,7 +37,7 @@ def generate(day, sector=None, nonce="jour", canon=None, previous_title=None):
             context+="\n\nArchive officielle consultée : « "+e["title"]+" ». Rapprochement fictif."
         if characters:
             c=rng.choice(characters+characters[-min(5,len(characters)):])
-            context+="\nPersonnage du registre en liaison : "+c["name"]+" ("+c["role"]+")."
+            context+="\nHabitant du registre en liaison : "+c["name"]+" ("+c["role"]+")."
     ident=hashlib.sha256(f"v3|{day}|{sector}|{nonce}".encode()).hexdigest()[:14]
     chosen=rng.sample(options,len(options))
     return {

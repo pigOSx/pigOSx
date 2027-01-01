@@ -25,7 +25,7 @@ NAVY=HexColor('#162D4B'); INK=HexColor('#26384A'); MUTED=HexColor('#536477')
 BLUE=HexColor('#254E91'); RED=HexColor('#A72F3B'); GREEN=HexColor('#2F6F48')
 RULE=HexColor('#D6DEE5'); ALT=HexColor('#F4F7FA')
 COLS=[158,78,CW-236]; EDGES=[M,M+COLS[0],M+COLS[0]+COLS[1]]
-TOP=H-179; BOTTOM=76; GROUP_COST=34; GAP=18
+TOP=H-186; BOTTOM=76; GROUP_COST=34; GAP=18
 FONTDIR=Path('/usr/share/fonts/truetype/dejavu')
 
 def fields(character):
@@ -35,7 +35,7 @@ def fields(character):
             if line.startswith(key+' : '):
                 meta[key]=line[len(key)+3:]
     return (character['name'],meta.get('Âge','Non renseigné'),meta.get('Notice',character['role']+' - '+character['note']),
-            meta.get('Rubrique','Personnages du registre'))
+            meta.get('Rubrique','Habitants du registre'))
 
 def fonts():
     for name,file in [('Body','DejaVuSans.ttf'),('BodyBold','DejaVuSans-Bold.ttf'),('Display','DejaVuSerif-Bold.ttf'),('Italic','DejaVuSerif-Italic.ttf')]:
@@ -81,35 +81,30 @@ def layout(canon):
 
 def make(canon,output,date):
     core.validate_canon(canon);fonts()
-    pages=layout(canon); logo=ImageReader(str(ROOT/'pigzone32/assets/registre-embleme.webp'))
+    pages=layout(canon); logo=ImageReader(str(ROOT/'pigzone32/assets/registre-banniere.webp'))
     c=canvas.Canvas(str(output),pagesize=A4,pageCompression=1,invariant=1)
-    c.setTitle("Registre officiel des personnages - Présipauté de Caussens")
-    c.setAuthor("Secrétariat de la Présidence");c.setSubject(f"Registre satirique, révision {canon['revision']}, {len(canon['characters'])} personnages")
+    c.setTitle("Registre officiel des habitants - Présipauté de Caussens")
+    c.setAuthor("Secrétariat de la Présidence");c.setSubject(f"Registre général, révision {canon['revision']}, {len(canon['characters'])} habitants")
     def t(x,y,s,f='Body',size=9,col=INK):
         c.setFont(f,size);c.setFillColor(col);c.drawString(x,y,s)
     def right(x,y,s,f='Body',size=9,col=INK):
         c.setFont(f,size);c.setFillColor(col);c.drawRightString(x,y,s)
-    def emblem(x,y,size):
-        c.saveState();p=c.beginPath();p.roundRect(x,y,size,size,size*.16);c.clipPath(p,stroke=0,fill=0)
-        scale=size/246
-        c.drawImage(logo,x-77*scale,y-(400-278)*scale,width=400*scale,height=400*scale,mask='auto');c.restoreState()
     for i,parts in enumerate(pages,1):
         c.setFillColor(white);c.rect(0,0,W,H,fill=1,stroke=0)
-        emblem(M,H-100,64)
-        t(M+77,H-51,"PRÉSIPAUTÉ DE CAUSSENS",'Display',18,NAVY)
-        t(M+78,H-69,"SECRÉTARIAT DE LA PRÉSIDENCE",'BodyBold',9,MUTED)
-        t(M+78,H-84,"Une autre nation, une autre éducation, une autre vision.",'Italic',8.4,MUTED)
-        c.setFillColor(BLUE);c.rect(M,H-112,CW/2-2,3,fill=1,stroke=0)
-        c.setFillColor(RED);c.rect(M+CW/2+2,H-112,CW/2-2,3,fill=1,stroke=0)
-        t(M,H-140,"Registre officiel des personnages",'Display',19,NAVY)
-        t(M,H-157,f"RÉVISION {canon['revision']}  •  {len(canon['characters'])} personnages répertoriés",'BodyBold',10.2,GREEN)
-        right(W-M,H-157,date,'BodyBold',8.8,MUTED)
+        # Official banner supplied by Jean, preserved unaltered.
+        bw=285; bh=bw*662/1600
+        c.drawImage(logo,(W-bw)/2,H-4-bh,width=bw,height=bh,mask='auto')
+        c.setFillColor(BLUE);c.rect(M,H-126,CW/2-2,3,fill=1,stroke=0)
+        c.setFillColor(RED);c.rect(M+CW/2+2,H-126,CW/2-2,3,fill=1,stroke=0)
+        t(M,H-150,"Registre officiel des habitants",'Display',19,NAVY)
+        t(M,H-167,f"RÉVISION {canon['revision']}  •  {len(canon['characters'])} habitants répertoriés",'BodyBold',10.2,GREEN)
+        right(W-M,H-167,date,'BodyBold',8.8,MUTED)
         y=TOP
         for title,chunk,total in parts:
             t(M,y,title,'BodyBold',10.2,NAVY)
             right(W-M,y,f"{len(chunk)}/{total}" if len(chunk)!=total else f"{total} fiches",'Body',8.2,MUTED)
             y-=12;c.setFillColor(NAVY);c.rect(M,y-20,CW,20,fill=1,stroke=0)
-            for x,label in zip(EDGES,['PERSONNAGE','ÂGE','ACTIVITÉ / PARTICULARITÉ']):t(x+7,y-13,label,'BodyBold',8,white)
+            for x,label in zip(EDGES,['HABITANT','ÂGE','ACTIVITÉ / PARTICULARITÉ']):t(x+7,y-13,label,'BodyBold',8,white)
             y-=20
             for index,(_,cells,height) in enumerate(chunk):
                 if index%2==0:c.setFillColor(ALT);c.rect(M,y-height,CW,height,fill=1,stroke=0)
@@ -117,8 +112,9 @@ def make(canon,output,date):
                 c.setStrokeColor(RULE);c.setLineWidth(.35);c.line(M,y-height,W-M,y-height);y-=height
             y-=GAP
         c.setStrokeColor(RULE);c.setLineWidth(.65);c.line(M,59,W-M,59)
-        t(M,43,"Population officielle : 700 habitants. Registre des personnages de l’actualité.",'Body',8.0,MUTED)
+        t(M,43,"Population officielle : 700 habitants. Registre des habitants répertoriés.",'Body',8.0,MUTED)
         t(M,30,f"RP/2027  •  Registre central  •  Révision {canon['revision']}",'Body',7.4,MUTED)
+        if i==1:t(M,18,"Univers narratif de la Présipauté - toute ressemblance fortuite.",'Body',7.0,MUTED)
         right(W-M,37,f"PAGE {i:02d} / {len(pages):02d}",'BodyBold',8.3,NAVY)
         c.showPage()
     c.save()
@@ -133,5 +129,5 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     data=core.validate_canon(core.read_json(args.canon))
     n=make(data,args.output,args.date)
-    print(f"Révision {data['revision']}, {len(data['characters'])} personnages, {n} pages : {args.output}")
+    print(f"Révision {data['revision']}, {len(data['characters'])} habitants, {n} pages : {args.output}")
 if __name__=='__main__':main()
