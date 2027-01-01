@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=pigMétéo — intégration du bureau
+Exec=/usr/bin/pigmeteo --desktop-shortcut
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

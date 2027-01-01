@@ -315,6 +315,12 @@ def fleet_sync():
  call(["sudo","systemctl","enable","--now","pigosx-suite-sync.timer"])
  call(["systemctl","is-active","pigosx-suite-sync.timer"])
 
+def weather_desktop():
+ exe=Path("/usr/bin/pigmeteo")
+ if not exe.is_file():raise RuntimeError("pigMétéo sera intégré après inscription au dépôt signé.")
+ call([exe,"--desktop-shortcut"])
+ say("pigMétéo : intégration du bureau initialisée.")
+
 def sync_hub_icons():
  # Le paquet installé fournit la correction versionnée ; ne pas réappliquer le script 1.0 archivé.
  script=Path("/usr/lib/pighub-central/dynamic_icons.py")
@@ -358,6 +364,7 @@ def stages():
  astage('pigArchive',archive);astage('Outils système reconstruits',misc);astage('Catalogue',lambda:runfile('pigCatalogue-1.1.zip'));astage('pigHub Central',hubcentral);astage('Logo pigHub',lambda:runfile('pigHub-Logo-1.0.py'));astage('Vivaldi secondaire',lambda:runfile('pigVivaldi-secondaire.py'));astage('Verrouillage Maj',keyboard_caps);astage('pigFirefox',firefox);astage('pigAlexa',lambda:runfile('pigAlexa-0.4.0.py'));astage('pigWord',word);astage('pigSpotify',spotify);astage('pigCast',lambda:runfile('pigCast02-Pilote.py'))
  astage('Synchronisation GitHub signée',fleet_sync)
  astage('Icônes pigHub',sync_hub_icons)
+ astage('pigMétéo au bureau',weather_desktop)
 
 def main():
  global R,FLEET_FINGERPRINT
