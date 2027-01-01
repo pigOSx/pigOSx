@@ -298,11 +298,11 @@
         {
           "package": "pigoracle",
           "component": "pigOracle",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "channel": "pilot",
           "date": "2027-01-01",
           "publisher": "pigOSx",
-          "changelog": "0.2.0 : portail de consultation, nouveau parcours naissance, choix de ville, lectures symboliques, numérologie, affinités, ouverture directe des PDF et nouvelle ambiance pastorale."
+          "changelog": "0.2.1 : nouveau blason CRAACNPC, cartes de membre PDF, zodiaque chinois, biorythmes, profils et archives privées, bilan complet."
         }
       ]
     }
