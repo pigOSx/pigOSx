@@ -20,11 +20,11 @@
         {
           "package": "pighub-central",
           "component": "pigHub Central",
-          "version": "0.1.10",
+          "version": "0.1.12",
           "channel": "pilot",
           "date": "2027-01-01",
           "publisher": "pigOSx",
-          "changelog": "0.1.10 : icône pigCalendar dynamique, jour et mois locaux, actualisation à minuit et à la connexion, synchronisation des raccourcis et du Hub."
+          "changelog": "0.1.12 : distinction des versions stables APT et pilotes GitHub, état de la dernière synchronisation locale, bouton Ouvrir pour les applications installées."
         }
       ]
     },
@@ -298,11 +298,11 @@
         {
           "package": "pigoracle",
           "component": "pigOracle",
-          "version": "0.2.1",
+          "version": "0.2.2",
           "channel": "pilot",
           "date": "2027-01-01",
           "publisher": "pigOSx",
-          "changelog": "0.2.1 : nouveau blason CRAACNPC, cartes de membre PDF, zodiaque chinois, biorythmes, profils et archives privées, bilan complet."
+          "changelog": "0.2.2 : éphéméride quotidienne, saint du jour et courte notice historique Nominis ; blason CRAACNPC et rapports PDF."
         }
       ]
     }
