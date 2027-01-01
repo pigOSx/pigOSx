@@ -1,0 +1,10 @@
+Package: pigoracle
+Version: 0.1.0
+Architecture: all
+Section: utils
+Priority: optional
+Maintainer: pigOSx <contact@pigosx.invalid>
+Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0, python3-gi-cairo, python3-reportlab, fonts-dejavu-core, tzdata, xdg-utils, gir1.2-gstreamer-1.0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good
+Description: pigOracle — astrologie et consultations symboliques
+ Thème natal astronomique, horoscopes, consultations guidées, profils locaux
+ et rapports PDF. Compatible GTK3/Cinnamon, utilisable hors connexion.

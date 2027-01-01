@@ -191,6 +191,13 @@
       "description": "Météo locale illustrée et prévisions à 16 jours",
       "status": "not_published",
       "stable": null
+    },
+    {
+      "id": "pigoracle",
+      "name": "pigOracle",
+      "description": "Horoscope, thème astral, voyance et jeux de nombres",
+      "status": "not_published",
+      "stable": null
     }
   ]
 }
