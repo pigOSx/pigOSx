@@ -1,8 +1,8 @@
-# pigMétéo 0.1.0
+# pigMétéo 0.1.3
 
 <img src="assets/pigmeteo.png" width="100" alt="Logo pigMétéo" />
 
-Application météo illustrée pour pigOSx / Linux Mint Cinnamon. Interface entièrement en français, thème clair/sombre et accent système si suffisamment contrasté, soleil, lune, nuages, pluie, neige et orages animés. Les animations respectent la préférence de réduction des mouvements exposée par le moteur graphique.
+Application météo illustrée pour pigOSx / Linux Mint Cinnamon, avec la participation du Service Présipautaire de Météorologie. Interface entièrement en français, thème clair/sombre et accent système si suffisamment contrasté, soleil, lune, nuages, pluie, neige et orages animés. Les animations respectent la préférence de réduction des mouvements exposée par le moteur graphique.
 
 - Caussens au premier démarrage (lieu prédéfini, pas de géolocalisation).
 - Recherche mondiale de villes ou codes postaux. Cliquez sur l'étoile pour enregistrer le lieu de démarrage.
@@ -11,11 +11,15 @@ Application météo illustrée pour pigOSx / Linux Mint Cinnamon. Interface enti
 - Actualisation toutes les 30 minutes pendant l'utilisation, cache privé et indication explicite lorsque les données ne sont plus à jour.
 - Unités Celsius et km/h par défaut, modifiables dans les réglages.
 
+- Éphéméride de la date sélectionnée : fête, repère biographique et court extrait Nominis, avec lien vers la notice. Cache local des jours consultés ; la météo reste indépendante en cas de panne. Seule la date est envoyée à Nominis.
+
+- Raccourci sur le bureau créé une seule fois par utilisateur à la prochaine ouverture de session ou au premier lancement. Aucun raccourci existant n’est écrasé ; suppression volontaire respectée.
+
 ## Installation locale pilote
 
 Télécharger le paquet, puis dans le terminal :
 
-    sudo apt install "$(xdg-user-dir DOWNLOAD)/pigmeteo_0.1.0_all.deb"
+    sudo apt install "$(xdg-user-dir DOWNLOAD)/pigmeteo_0.1.3_all.deb"
 
 Lancer pigMétéo depuis le menu des applications. APT installe les dépendances officielles GTK et WebKitGTK. Le lanceur déclare l'identifiant et la version pour la détection par pigHub. Aucun compte n'est nécessaire.
 
