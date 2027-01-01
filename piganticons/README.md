@@ -8,3 +8,5 @@ Aucun privilège n'est utilisé pour la migration. Les autres applications ne
 sont pas modifiées.
 Tests : python3 -m unittest discover -s tests
 Construction : sh build-deb.sh /chemin/de/sortie
+
+Version 1.2.2 : le nouveau logo est livré à la fenêtre et au lanceur par un chemin absolu ; les anciennes ressources utilisateur sont réconciliées par pigHub Central 0.1.8. Les sons et le contenu du Bureau restent inchangés.

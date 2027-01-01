@@ -2,7 +2,7 @@
 """pigInstall Couenne - reconstruction de la suite pour Mint Cinnamon, sans réinstallation de Mint."""
 import argparse, ast, datetime, hashlib, json, os, platform, re, shlex, shutil, stat, subprocess, sys, tempfile, zipfile
 from pathlib import Path
-VERSION='0.2.6-reconstruction'
+VERSION='0.2.7-reconstruction'
 H=Path.home().resolve(); D=H/'.local/share'; C=H/'.config'; BIN=H/'.local/bin'; STATE=H/'.local/state/pigosx/piginstall'
 FLEET_FINGERPRINT=None
 # Bootstrap officiel de tools/enroll-fleet.sh, intégré pour le parcours monofichier.
@@ -318,7 +318,7 @@ def fleet_sync():
 def sync_hub_icons():
  # Le paquet installé fournit la correction versionnée ; ne pas réappliquer le script 1.0 archivé.
  script=Path("/usr/lib/pighub-central/dynamic_icons.py")
- if not script.is_file():raise RuntimeError("pigHub Central 0.1.7 ou supérieur requis.")
+ if not script.is_file():raise RuntimeError("pigHub Central 0.1.8 ou supérieur requis.")
  call([PY,script])
  call(["systemctl","--user","daemon-reload"])
  call(["systemctl","--user","start","pighub-icon.timer","pighub-icon.service"])

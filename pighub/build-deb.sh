@@ -8,11 +8,23 @@ mkdir -p "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/lib/pighub-central" "$stag
 install -m 644 packaging/control "$stage/DEBIAN/control"
 install -m 755 packaging/pighub-central "$stage/usr/bin/pighub-central"
 install -m 644 src/app.py src/core.py src/integrate.py src/pig_catalogue.py src/icon_migrate.py "$stage/usr/lib/pighub-central/"
+install -m 644 src/managed_icons.py "$stage/usr/lib/pighub-central/"
 install -m 644 install/pigHub-Icones-2.0.py "$stage/usr/lib/pighub-central/dynamic_icons.py"
 install -m 644 catalogue-bootstrap.json "$stage/usr/lib/pighub-central/catalogue.json"
 install -m 644 packaging/pighub-central.desktop "$stage/usr/share/applications/"
 install -m 644 assets/pighub-central.svg "$stage/usr/share/icons/hicolor/scalable/apps/"
 install -Dm644 assets/pighub.png "$stage/usr/share/pighub-central/pighub.png"
+mkdir -p "$stage/usr/share/pighub-central/icon-bank"
+python3 - "$stage/usr/share/pighub-central/icon-bank" <<'PYBANK'
+import base64,json,re,sys
+from pathlib import Path
+bank=json.loads(Path("assets/icon-bank.json").read_text())
+for name,value in bank.items():
+    if not re.fullmatch(r"(?:pig[a-z0-9]+|nemo)\.png",name):raise ValueError(name)
+    raw=base64.b64decode(value,validate=True)
+    if not raw.startswith(b"\x89PNG\r\n\x1a\n"):raise ValueError(name)
+    (Path(sys.argv[1])/name).write_bytes(raw)
+PYBANK
 install -Dm644 assets/pighub.png "$stage/usr/share/icons/hicolor/256x256/apps/pighub.png"
 mkdir -p "$stage/usr/lib/systemd/user/timers.target.wants"
 cat > "$stage/usr/lib/systemd/user/pighub-icon.service" <<'UNIT'
@@ -21,7 +33,8 @@ Description=pigHub — actualisation locale de l’icône et notifications
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/python3 /usr/lib/pighub-central/icon_migrate.py
-TimeoutStartSec=90
+ExecStart=/usr/bin/python3 /usr/lib/pighub-central/managed_icons.py
+TimeoutStartSec=180
 UNIT
 cat > "$stage/usr/lib/systemd/user/pighub-icon.timer" <<'UNIT'
 [Unit]

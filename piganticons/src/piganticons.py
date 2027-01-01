@@ -13,7 +13,7 @@ BASE=Path(__file__).parent
 CONFIG=Path(os.environ.get("XDG_CONFIG_HOME",Path.home()/".config"))/"pigAnticons"
 STATE=CONFIG/"fictional-history.json"
 PALETTES=json.loads((BASE/"palettes.json").read_text())
-TITLE="pigAnticons 1.2.1"
+TITLE="pigAnticons 1.2.2"
 def theme_key(name,gtk=""):
     name="".join(c for c in unicodedata.normalize("NFKD",name.casefold()) if not unicodedata.combining(c))
     for k in ("reveillon","noel","midnight","pearl"):
@@ -227,7 +227,7 @@ class Anticons(Gtk.ApplicationWindow):
         self.fixall=button("Classer tous les dossiers","emblem-default-symbolic",True);self.fixall.connect("clicked",self.fix_all);self.fixall.set_sensitive(False);right.pack_end(self.fixall,False,False,0)
         footer=hbox(10);footer.get_style_context().add_class("footer");root.pack_end(footer,False,False,0)
         self.footer=label("Les dossiers ne contrôlent ni fichiers ni appareils. Sécurité : pigProtect.","small");self.footer.set_ellipsize(Pango.EllipsizeMode.END);footer.pack_start(self.footer,True,True,0)
-        footer.pack_end(label("Présipauté de Caussens  •  v1.2.1","small",1),False,False,0)
+        footer.pack_end(label("Présipauté de Caussens  •  v1.2.2","small",1),False,False,0)
         self.provider=Gtk.CssProvider();Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),self.provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.cinnamon=None
         try:

@@ -11,7 +11,7 @@ install -Dm644 packaging/control "$root/DEBIAN/control"
 mkdir -p "$root/usr/lib/piganticons" "$root/usr/bin" "$root/usr/share/applications" "$root/usr/share/pixmaps" "$root/etc/xdg/autostart"
 for f in src/*.py src/*.json; do install -m644 "$f" "$root/usr/lib/piganticons/$(basename "$f")"; done
 # Les ressources d'origine sont fournies sous forme d'archive texte pour GitHub.
-cat assets/*.b64 | base64 -d > "$root/assets.zip"
+cat assets/bundle.b64 | base64 -d > "$root/assets.zip"
 python3 - "$root/assets.zip" "$root/usr/lib/piganticons" <<'PY'
 import pathlib,sys,zipfile
 dest=pathlib.Path(sys.argv[2])
@@ -22,7 +22,12 @@ with zipfile.ZipFile(sys.argv[1]) as z:
         (dest/name).write_bytes(z.read(name))
 PY
 rm "$root/assets.zip"
-install -m644 "$root/usr/lib/piganticons/piganticons.png" "$root/usr/share/pixmaps/piganticons.png"
+# Le logo validé du commissaire supplante le dessin hérité, sans modifier les sons.
+install -m644 assets/piganticons.png "$root/usr/lib/piganticons/piganticons.png"
+install -m644 assets/piganticons.png "$root/usr/share/pixmaps/piganticons.png"
+for n in 32 48 64 128 256; do
+    install -Dm644 "assets/piganticons-$n.png" "$root/usr/share/icons/hicolor/${n}x${n}/apps/piganticons.png"
+done
 cat > "$root/usr/bin/piganticons" <<'EOF'
 #!/bin/sh
 if [ "${1:-}" = --migrate ]; then exec /usr/bin/python3 /usr/lib/piganticons/migrate.py; fi
@@ -36,12 +41,12 @@ Type=Application
 Name=pigAnticons
 Comment=Bureau présipautaire de détection des conneries
 Exec=/usr/bin/piganticons
-Icon=piganticons
+Icon=/usr/share/pixmaps/piganticons.png
 Terminal=false
 Categories=Game;Amusement;
 StartupNotify=true
 StartupWMClass=piganticons
-X-PigOSx-Version=1.2.1
+X-PigOSx-Version=1.2.2
 EOF
 cat > "$root/etc/xdg/autostart/piganticons-migrate.desktop" <<'EOF'
 [Desktop Entry]
