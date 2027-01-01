@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """pigOracle — a local astronomy and symbolic reading companion."""
 from datetime import datetime, timezone, timedelta, date
+from zoneinfo import ZoneInfo
 import math
 import os
 import subprocess
@@ -19,6 +20,7 @@ import gi
 gi.require_version("Gtk","3.0")
 from gi.repository import Gtk, Gdk, GdkPixbuf, Pango, GObject, GLib
 import oracle as o
+import horoscope
 from report import create_pdf
 import documents as docs
 import games
@@ -265,8 +267,8 @@ class App(Gtk.Window):
         self.horoscope_hint=label("Sélectionnez votre signe, sans renseigner de profil.","sub");consult.pack_start(self.horoscope_hint,False,False,0)
         self.horoscope_sign=combo(list(o.SIGNS),4);consult.pack_start(self.horoscope_sign,False,False,0)
         self.horoscope_mode.connect("changed",self.horoscope_mode_changed)
-        self.when=combo(["Aujourd’hui","Dans 7 jours","Dans 30 jours","Dans 90 jours","Dans 365 jours"],5);consult.pack_start(self.when,False,False,0)
-        self.horoscope_submit=button("Afficher mon horoscope",self.transit,True);consult.pack_start(self.horoscope_submit,False,False,0);self.transit_text=self.output(consult);self.horoscope_ready=False;self.horoscope_sign.connect("changed",self.horoscope_sign_changed);self.horoscope_sign.connect("reselected",self.horoscope_sign_changed);self.when.connect("changed",self.clear_horoscope);consult.pack_start(button("PDF récapitulatif de l’horoscope",lambda w:self.export(w,"horoscope")),False,False,0)
+        self.when=combo(["Aujourd’hui","Semaine","Mois","Trimestre","Année"],5);consult.pack_start(self.when,False,False,0)
+        self.horoscope_submit=button("Afficher mon horoscope",self.transit,True);consult.pack_start(self.horoscope_submit,False,False,0);self.transit_text=self.output(consult, min_height=360);self.horoscope_ready=False;self.horoscope_sign.connect("changed",self.horoscope_sign_changed);self.horoscope_sign.connect("reselected",self.horoscope_sign_changed);self.when.connect("changed",self.clear_horoscope);consult.pack_start(button("PDF récapitulatif de l’horoscope",lambda w:self.export(w,"horoscope")),False,False,0)
         consult_page=page_scroll(consult);right.append_page(consult_page,Gtk.Label(label="Horoscope"));right.reorder_child(consult_page,0);right.set_current_page(0)
         oracle=box(spacing=15);oracle.set_border_width(18);oracle.get_style_context().add_class("card");oracle.pack_start(label("L'Oracle vous écoute","header"),False,False,0)
         self.mode=combo(["Tarot","Nature","Zone 32"],3);oracle.pack_start(self.mode,False,False,0)
@@ -719,9 +721,9 @@ class App(Gtk.Window):
         if self.chart:
             self.chart=None;self.snapshot=None;self.wheel.chart=None;self.wheel.queue_draw();self.table.clear();self.summary.set_text("Données modifiées — recalculez le thème.");self.details.set_text("");self.natal_insights.set_text("");self.update_home()
             self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.answer.set_text("");self.show_drawn_cards();self.reading_ready=False;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False)
-    def output(self,parent):
+    def output(self,parent,min_height=190):
         v=Gtk.TextView();v.set_editable(False);v.set_wrap_mode(Gtk.WrapMode.WORD_CHAR);v.set_left_margin(12);v.set_right_margin(12);v.set_top_margin(12)
-        sc=Gtk.ScrolledWindow();sc.set_min_content_height(190);sc.add(v);parent.pack_start(sc,True,True,0);return v.get_buffer()
+        sc=Gtk.ScrolledWindow();sc.set_min_content_height(min_height);sc.add(v);parent.pack_start(sc,True,True,0);return v.get_buffer()
     def values(self):return {k:v.get_text().strip() for k,v in self.fields.items()}
     def compute(self,_):
         p=self.values();f=self.fold.get_active()
@@ -753,17 +755,39 @@ class App(Gtk.Window):
         self.clear_horoscope()
 
     def transit(self,_):
-        dt=datetime.now(timezone.utc)+timedelta(days=(0,7,30,90,365)[self.when.get_active()])
-        if self.horoscope_mode.get_active()==0:
-            self.transit_text.set_text(o.horoscope_general(self.horoscope_sign.get_active(),dt));self.horoscope_ready=True;return
+        # Noon on the selected local calendar date provides a stable daily reading,
+        # including across daylight-saving transitions.
+        horizon=(0,7,30,90,365)[self.when.get_active()]
+        target=date.today()
+        try:
+            with open("/etc/localtime","rb") as zone_file:
+                zone=ZoneInfo.from_file(zone_file)
+            dt=datetime(target.year,target.month,target.day,12,tzinfo=zone)
+        except (OSError,ValueError):
+            dt=datetime(target.year,target.month,target.day,12).astimezone()
         self.horoscope_ready=False
-        if not self.chart:self.transit_text.set_text("Calculez d'abord votre thème astral.");return
-        if self.chart["approx"]:
-            self.transit_text.set_text(o.horoscope_general(o.sign(self.chart["positions"]["Soleil"]),dt)+"\n\nLecture par signe solaire, faute d’heure exacte ; aucun transit natal précis.");self.horoscope_ready=True;return
-        sky,rows=o.transits(self.chart,dt)
-        text=dt.astimezone().strftime("%d/%m/%Y %H:%M")+"\n\nPositions calculées :\n"+"\n".join(k+" : "+o.label(v) for k,v in sky.items())+"\n\nTransits vers votre thème (orbes) :\n"+"\n".join(f"{a} {kind.lower()} {b} natal — {err:.2f}°" for err,a,kind,b in rows[:12])
+        natal=None
+        if self.horoscope_mode.get_active()==0:
+            sign_index=self.horoscope_sign.get_active()
+        elif not self.chart:
+            self.transit_text.set_text("Calculez d'abord votre thème astral.");return
+        else:
+            natal=self.chart
+            sign_index=o.sign(natal["positions"]["Soleil"])
+        text=horoscope.period_reading(sign_index,dt,horizon,natal) if horizon else horoscope.reading(sign_index,dt,natal)
+        self.transit_text.set_text(text)
+        # Style section headings without sacrificing plain-text PDF export.
+        tag=self.transit_text.get_tag_table().lookup("horoscope-heading")
+        if tag is None:
+            tag=self.transit_text.create_tag("horoscope-heading",weight=Pango.Weight.BOLD,scale=1.1)
+        offset=0
+        for paragraph in text.split("\n\n"):
+            if "\n" in paragraph:
+                length=len(paragraph.split("\n",1)[0])
+                self.transit_text.apply_tag(tag,self.transit_text.get_iter_at_offset(offset),
+                                            self.transit_text.get_iter_at_offset(offset+length))
+            offset+=len(paragraph)+2
         self.horoscope_ready=True
-        self.transit_text.set_text(text+"\n\n"+insights.natal_text(self.chart)+"\n\nLecture symbolique : ces configurations ne garantissent aucun événement.")
     def quick_topics(self,_):
         self.quick.remove_all();self.quick.append_text("Choisir un sujet…")
         for topic in o.QUICK_TOPICS.get(self.domain.get_active_text(),()):self.quick.append_text(topic)
@@ -1038,4 +1062,5 @@ def main():
     provider=Gtk.CssProvider();provider.load_from_data(CSS);Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
     win=App();win.show_all();Gtk.main()
 if __name__=="__main__":main()
+
 
