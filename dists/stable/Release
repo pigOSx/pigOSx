@@ -4,9 +4,9 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Fri, 01 Jan 2027 01:08:23 GMT
-Valid-Until: Fri, 08 Jan 2027 01:08:23 GMT
+Date: Fri, 01 Jan 2027 01:27:33 GMT
+Valid-Until: Fri, 08 Jan 2027 01:27:33 GMT
 Description: pigOSx signed package repository
 SHA256:
- 1006ad243d0193aeb2b1c61853d3d9a2ac1d35f34a6df779a5388be2fb39b1c6 7621 main/binary-amd64/Packages
- d255adec64b76a21ab3a750978054288447d17d530d8462e1d88eb56ec25bc18 2921 main/binary-amd64/Packages.gz
+ b75babb46bf3dcc07b115b3c5ba3d044be1a20b806aad58126817edc24e6694e 7696 main/binary-amd64/Packages
+ 7e2db7092f74c5136c10baac52c80099a9881a9f9f8e5efcc2838792f5e5b97e 2956 main/binary-amd64/Packages.gz
