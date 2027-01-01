@@ -287,6 +287,24 @@
           "changelog": "0.1.3 : raccourci de bureau automatique par utilisateur, sans écrasement ; éphéméride et mention du Service Présipautaire de Météorologie."
         }
       ]
+    },
+    {
+      "id": "pigoracle",
+      "name": "pigOracle",
+      "description": "Horoscope, thème astral, voyance et jeux de nombres",
+      "status": "not_published",
+      "stable": null,
+      "builds": [
+        {
+          "package": "pigoracle",
+          "component": "pigOracle",
+          "version": "0.1.2",
+          "channel": "pilot",
+          "date": "2027-01-01",
+          "publisher": "pigOSx",
+          "changelog": "0.1.2 : pilote local avec calculs astronomiques, profils facultatifs, consultations guidées, trois institutions, exports PDF, grilles FDJ et ambiance musicale, nouveau logo et relais narratif FDJ 37-789."
+        }
+      ]
     }
   ]
 }
