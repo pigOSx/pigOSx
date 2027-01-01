@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=pigMétéo
+GenericName=Météo
+Comment=Prévisions locales, météo horaire et à 16 jours
+Exec=pigmeteo
+Icon=pigmeteo
+Terminal=false
+StartupNotify=true
+StartupWMClass=pigmeteo
+Categories=Utility;
+Keywords=météo;prévisions;température;pluie;vent;pigOSx;
+
+X-PigOSx-Version=0.1.0

@@ -184,6 +184,13 @@
       "description": "Connexion VPN à la demande et choix de pays",
       "status": "not_published",
       "stable": null
+    },
+    {
+      "id": "pigmeteo",
+      "name": "pigMétéo",
+      "description": "Météo locale illustrée et prévisions à 16 jours",
+      "status": "not_published",
+      "stable": null
     }
   ]
 }

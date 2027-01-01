@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>pigMétéo</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon" aria-hidden="true"><i></i><b></b></div><div><strong>pig<span>Météo</span></strong><small>pigOSx</small></div></div>
+    <div class="top-actions">
+      <button id="place-button" class="location-button" title="Changer de lieu"><span class="pin-icon" aria-hidden="true"></span><span id="header-place">Caussens</span><span class="chevron">⌄</span></button>
+      <button id="default-button" class="icon-button" title="Définir ce lieu par défaut" aria-label="Définir ce lieu par défaut">☆</button>
+      <button id="refresh-button" class="icon-button" title="Actualiser les prévisions" aria-label="Actualiser les prévisions">↻</button>
+      <button id="settings-button" class="icon-button" title="Réglages" aria-label="Réglages">⚙</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro"><div><div class="eyebrow" id="heading-date">MÉTÉO LOCALE</div><h1 id="page-title">Caussens</h1><p id="subtitle">Gers, France</p></div><div class="update" id="update" role="status"><span class="status-dot"></span><span>Connexion au service météo…</span></div></div>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="loading" class="loading-panel">
+      <div class="loading-weather">☀</div><h2 id="loading-title">Un œil sur le ciel…</h2><p id="loading-text">Chargement des prévisions en cours.</p><button id="retry-button" class="primary" hidden>Réessayer</button>
+    </section>
+    <div id="dashboard" class="dashboard" hidden>
+      <div class="main-column">
+        <section id="hero" class="hero clear"><div class="hero-glow"></div><div class="landscape landscape-back"></div><div class="landscape landscape-front"></div>
+          <div class="hero-content"><div class="hero-label"><span class="hero-label-dot"></span> <span id="hero-label">Actuellement</span></div><div class="temperature" id="current-temp">—<span>°</span></div><h2 id="current-condition">—</h2><p id="current-feels">—</p><div class="hero-range" id="hero-range"></div></div>
+          <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+          <div class="hero-sun"><div><span>☀</span> <span id="sunrise">—</span><small>Lever</small></div><div><span>☾</span> <span id="sunset">—</span><small>Coucher</small></div></div>
+        </section>
+        <section id="metrics" class="metrics" aria-label="Conditions météo détaillées"></section>
+        <section class="panel hourly-panel">
+          <div class="section-header"><div><h2 id="hourly-title">Au fil des heures</h2><p id="hourly-subtitle">Prévisions heure par heure</p></div><div class="segment" id="metric-select" aria-label="Choisir le graphique">
+          <button data-metric="temp" class="selected" aria-pressed="true">Temp.</button><button data-metric="rain" aria-pressed="false">Pluie</button><button data-metric="wind" aria-pressed="false">Vent</button>
+          </div></div>
+          <div id="chart-detail" class="chart-detail"></div><div class="chart-wrap"><canvas id="chart" role="img" aria-label="Graphique des prévisions horaires"></canvas></div>
+          <div id="hour-track" class="hour-track" aria-label="Sélectionner une heure"></div>
+        </section>
+        <section class="panel detail-panel"><div class="section-header"><div><h2 id="day-detail-title">En détail aujourd’hui</h2><p>Les indicateurs de la journée</p></div></div><div id="day-details" class="day-details"></div></section>
+      </div>
+      <aside class="panel daily-panel"><div class="section-header daily-header"><div><h2>Les prochains jours</h2><p>Sélectionnez une journée</p></div></div>
+        <div class="segment daily-segment" id="days-select" aria-label="Durée des prévisions"><button data-days="7">7 jours</button><button data-days="14">14 jours</button><button data-days="16">16 jours</button></div>
+        <div id="daily-list" class="daily-list"></div><p class="forecast-note">Au-delà de 7 jours, les prévisions sont plus incertaines.</p>
+      </aside>
+    </div>
+    <footer><span>pigMétéo 0.1.0 · Prévisions locales issues de modèles météo, pas une station de mesure.</span><span>Données : <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
+  </main>
+
+  <div id="location-modal" class="overlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="location-title">
+    <div class="modal-header"><div><h2 id="location-title">Choisir un lieu</h2><p>Ville ou code postal, partout dans le monde.</p></div><button class="close-button" data-close="location-modal" aria-label="Fermer">×</button></div>
+    <form id="search-form"><input id="search-input" type="search" autocomplete="off" placeholder="Ex. Caussens, Paris, 75001" aria-label="Ville ou code postal"><button class="primary" type="submit">Rechercher</button></form>
+    <div id="search-status" class="modal-status" role="status"></div><div id="search-results" class="place-list"></div>
+    <div class="saved-header"><h3>Mes lieux</h3><span>★ Lieu par défaut</span></div><div id="saved-places" class="place-list saved-list"></div>
+  </section></div>
+
+  <div id="settings-modal" class="overlay" hidden><section class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-header"><div><h2 id="settings-title">Réglages</h2><p>Personnalisez votre météo.</p></div><button class="close-button" data-close="settings-modal" aria-label="Fermer">×</button></div>
+    <div class="setting-row"><div><strong>Lieu au démarrage</strong><small id="setting-default">Caussens</small></div><button id="setting-location-button" class="secondary">Changer le lieu</button></div>
+    <label class="setting-row"><div><strong>Apparence</strong><small>Suivre le thème pigOSx ou choisir un mode.</small></div><select id="theme-select"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label>
+    <label class="setting-row"><div><strong>Température</strong></div><select id="temp-select"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option></select></label>
+    <label class="setting-row"><div><strong>Vitesse du vent</strong></div><select id="wind-select"><option value="kmh">km/h</option><option value="ms">m/s</option></select></label>
+    <p class="setting-note">Le lieu favori, les unités et le thème sont enregistrés sur cet ordinateur. Actualisation automatique toutes les 30 minutes.</p>
+    <button class="primary wide" data-close="settings-modal">Terminé</button>
+  </section></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
