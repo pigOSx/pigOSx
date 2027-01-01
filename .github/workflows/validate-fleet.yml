@@ -1,0 +1,92 @@
+name: Prévalidation de la flotte pigOSx (sans publication)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - fleet-release.json
+      - .github/workflows/validate-fleet.yml
+      - tools/fleet-publish.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fleet-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: apt-fleet
+          path: published-fleet
+          persist-credentials: false
+      - name: Vérifier la sélection et la version du manifeste
+        id: manifest
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import os, runpy
+          from pathlib import Path
+          helpers = runpy.run_path("tools/fleet-publish.py")
+          current = helpers["metadata"](Path("fleet-release.json"))
+          published = helpers["metadata"](Path("published-fleet/fleet-release.json"))
+          compare = helpers["compare"]
+          if compare(current["version"], "lt", published["version"]):
+              raise ValueError("Fleet downgrade refused")
+          if current["version"] == published["version"] and current != published:
+              raise ValueError("A changed release needs a new version")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("source="+current["source_commit"], file=out)
+              print("version="+current["version"], file=out)
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.manifest.outputs.source }}
+          path: candidate-source
+          persist-credentials: false
+      - name: Construire les paquets sélectionnés et tester leur reproductibilité
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-reportlab fonts-dejavu-core
+          python3 candidate-source/tools/build_packages.py --channel pilot --out "$RUNNER_TEMP/packages"
+          python3 tools/fleet-publish.py select fleet-release.json "$RUNNER_TEMP/packages/pilot" "$RUNNER_TEMP/stable"
+      - name: Simuler le dépôt stable et le paquet collectif (clé jetable)
+        env:
+          FLEET_VERSION: ${{ steps.manifest.outputs.version }}
+        run: |
+          set -euo pipefail
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          trap 'gpgconf --kill all; rm -rf "$GNUPGHOME"' EXIT
+          gpg --batch --pinentry-mode loopback --passphrase "" --quick-generate-key "pigOSx TEST ONLY <test@example.invalid>" ed25519 sign 1d
+          fingerprint="$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1=="fpr"{print $10;exit}')"
+          python3 candidate-source/tools/build_apt_repo.py --packages "$RUNNER_TEMP/stable" --out "$RUNNER_TEMP/archive" --fingerprint "$fingerprint" --channel stable --fleet-version "$FLEET_VERSION"
+          gpg --verify "$RUNNER_TEMP/archive/dists/stable/InRelease"
+      - name: Contrôler les versions et l'immuabilité du pool
+        run: |
+          python3 - <<'PY'
+          import os, runpy
+          from pathlib import Path
+          helpers = runpy.run_path("tools/fleet-publish.py")
+          current = Path(os.environ["RUNNER_TEMP"]) / "archive" / "pool"
+          previous = Path("published-fleet/pool")
+          field, digest, compare = (helpers[k] for k in ("field", "digest", "compare"))
+          old = {}
+          for deb in previous.rglob("*.deb"):
+              old.setdefault((field(deb, "Package"), field(deb, "Architecture")), []).append((field(deb, "Version"), deb))
+          for deb in current.rglob("*.deb"):
+              name, arch, version = (field(deb, k) for k in ("Package", "Architecture", "Version"))
+              for old_version, old_deb in old.get((name, arch), []):
+                  if compare(old_version, "gt", version):
+                      raise ValueError("Package downgrade refused: "+name)
+                  if compare(old_version, "eq", version) and digest(old_deb) != digest(deb):
+                      raise ValueError("Package changed without version bump: "+name)
+          PY
