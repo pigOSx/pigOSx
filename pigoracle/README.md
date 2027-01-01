@@ -1,6 +1,6 @@
 # pigOracle — Le lien entre le vrai et le Caussens
 
-**Portail 0.2.1**, application native GTK3/France, sans abonnement et sans compte
+**Portail 0.2.2**, application native GTK3/France, sans abonnement et sans compte
 obligatoire. Les profils facultatifs et les PDF importés restent sur l'ordinateur.
 Le thème natal, les horoscopes et les tirages fonctionnent hors connexion.
 
@@ -88,3 +88,8 @@ symbolique de trois cartes sans profil ni questionnaire.
 Le Centre de Recherche Astrologique Alien Catholique Nucléaire et Porcin de Caussens adopte son nouveau blason bleu et or dans l’en-tête, l’accueil, les institutions, l’icône et chaque PDF interne. Adhésion volontaire et gratuite : ouvrir ou créer un profil, cocher l’adhésion, enregistrer, puis ouvrir sa carte de membre PDF (85,6 × 54 mm sur A4). Identifiant propre au profil, conservé localement, pas de registre central. Les données et fichiers personnels restent sur l’ordinateur ; seules les versions du logiciel sont distribuées aux autres PC. Les anciens PDF ne sont pas modifiés. Les rapports générés peuvent être ouverts immédiatement, enregistrés ou archivés explicitement dans le profil.
 
 Zodiaque chinois : limites du Nouvel An lunaire 1900–2100, données ChineseZodiac.com v1.0.0, CC BY 4.0 (https://chinesezodiac.com/data/chinese-calendar), 1900 : Greater China Factbook. Biorythmes traditionnels : cycles sinusoïdaux de 23, 28 et 33 jours, sans valeur médicale ou prédictive. Les rapports de bilan intègrent le portrait et les courbes symboliques.
+
+## Éphéméride quotidienne
+La date du jour, le saint ou la fête et une courte notice apparaissent à l’accueil. Source Nominis (Conférence des évêques de France), lien vers la fiche, requête limitée à la date du jour. Cache local partagé en lecture avec pigMétéo ; notices originales pour quelques fêtes fixes, dont le 1er janvier. Sans Internet ni cache, la date reste visible et l’indisponibilité est signalée. Actualisation au changement de jour sans relancer l’application.
+
+La Porte de l’infini : texte original de réflexion quotidienne, sceau symbolique déterminé uniquement par la date, dévoilement animé et PDF à la demande. Aucun message surnaturel attesté. Fond cosmique original créé pour l’application.

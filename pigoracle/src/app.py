@@ -11,6 +11,8 @@ import chinese
 import biorhythm
 import report_archive
 import membership
+import ephemeris
+import daily_door
 import pdf_open
 from pathlib import Path
 import gi
@@ -22,18 +24,20 @@ import documents as docs
 import games
 from ambience import Ambience
 CSS=b"""
-window {background:#100d21;color:#f6efff;font-size:15px;}
+window {background:#090f24;color:#f4f0e9;font-size:15px;}
 label {color:#eee9fb;}
-headerbar {background:#18142b;color:#f5dc9b;border-bottom:1px solid #3e315d;}
+headerbar {background:#111b34;color:#f5dc9b;border-bottom:1px solid #334668;}
 .header {font-size:29px;font-weight:700;color:#f8df9f;}
 .sub {color:#aaa5c9;}
-.card {background:#211a38;border:1px solid #49385d;border-radius:16px;padding:18px;}
-.hero {background-image:linear-gradient(125deg,#24183e,#3b2458,#181832);border:1px solid #72588d;border-radius:20px;padding:25px;}
-.hero-title {font-family:serif;font-size:37px;font-weight:700;color:#f8e4ae;}
+.card {background:#141e38;border:1px solid #344565;border-radius:16px;padding:18px;}
+.daily {background-image:linear-gradient(125deg,#162541,#202946,#312b47);border:1px solid #af945a;border-radius:16px;padding:15px;}
+.daily-date {font-size:16px;color:#d9c18a;font-weight:600;}
+.hero {background-image:linear-gradient(125deg,#101934,#292044,#0b142d);background-size:cover;background-position:center;border:1px solid #9a8050;border-radius:20px;padding:26px;}
+.hero-title {font-family:serif;font-size:39px;font-weight:700;color:#ffe5ad;}
 .kicker {font-size:13px;font-weight:700;color:#d9b675;}
 .tile-title {font-size:23px;font-weight:700;color:#f7d99a;}
-.tile {background-image:linear-gradient(145deg,#2b2144,#1c1832);border:1px solid #5b4779;border-radius:15px;padding:15px;}
-.tile:hover {background-image:linear-gradient(145deg,#4a3068,#2c244b);border-color:#e4c487;}
+.tile {background-image:linear-gradient(145deg,#1d2b4a,#151d37);border:1px solid #354970;border-radius:15px;padding:16px;}
+.tile:hover {background-image:linear-gradient(145deg,#2b4165,#30294d);border-color:#e4c487;}
 .tile-symbol {font-size:33px;color:#d7b777;}
 entry {min-height:39px;padding:6px 12px;border-radius:9px;}
 button {min-height:34px;}
@@ -350,6 +354,10 @@ class App(Gtk.Window):
         self.home_ui()
         self.portal.show_all()
         self.go_home()
+        self.ephemeris_day=None;self.ephemeris_pending=False;self.ephemeris_retry=0;self.ephemeris_smoke=smoke
+        self.refresh_ephemeris()
+        self.ephemeris_timer=GLib.timeout_add_seconds(60,self.refresh_ephemeris)
+        self.connect("destroy",lambda *_:GLib.source_remove(self.ephemeris_timer))
         for e in self.fields.values():e.connect("changed",self.invalidate)
         self.fold.connect("changed",self.invalidate)
         self.fields["city"].connect("changed",self.city_edited)
@@ -375,17 +383,41 @@ class App(Gtk.Window):
     def home_ui(self):
         content=box(spacing=16)
         hero=box(False,22);hero.get_style_context().add_class("hero")
+        background=Path(__file__).resolve().parents[1]/"assets/cosmic-background.jpg"
+        if background.is_file():
+            provider=Gtk.CssProvider()
+            provider.load_from_data(('.hero {background-image:url("'+background.as_uri()+'");background-size:cover;background-position:center;}').encode())
+            hero.get_style_context().add_provider(provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION+1)
+            self.hero_background=provider
         words=box(spacing=12)
         words.pack_start(label("✦  LE SANCTUAIRE DES ASTRES · pigOracle","kicker"),False,False,0)
         words.pack_start(label("À la porte de l’infini","hero-title"),False,False,0)
-        words.pack_start(label("Ouvrez les couloirs du temps, de la vie, des âmes, de la connaissance et de l’amour de l’infini.","tile-title"),False,False,0)
+        words.pack_start(label("Explorez les couloirs du temps, de la vie, des âmes, de la connaissance et de l’amour de l’infini.","tile-title"),False,False,0)
         self.home_greeting=label("Choisissez une porte. Explorez votre ciel, vos questions et les mystères du hasard.","sub")
         words.pack_start(self.home_greeting,False,False,0)
         row=box(False,9);row.pack_start(button("✦  Interroger l’Oracle",lambda _:self.navigate(2),True),False,False,0)
         row.pack_start(button("Découvrir mon ciel",lambda _:self.navigate(1) if self.chart else self.show_profile()),False,False,0)
         words.pack_start(row,False,False,0);hero.pack_start(words,True,True,0)
-        hero.pack_end(brand(220),False,False,0)
+        hero.pack_end(brand(180),False,False,0)
         content.pack_start(hero,False,False,0)
+        daily=box(spacing=7);daily.get_style_context().add_class("daily")
+        daily.pack_start(label("✦  ÉPHÉMÉRIDE DU JOUR","kicker"),False,False,0)
+        self.ephemeris_date=label("","daily-date");daily.pack_start(self.ephemeris_date,False,False,0)
+        self.ephemeris_name=label("","tile-title");daily.pack_start(self.ephemeris_name,False,False,0)
+        self.ephemeris_notice=label("");daily.pack_start(self.ephemeris_notice,False,False,0)
+        row=box(False,8);self.ephemeris_source=label("","sub");row.pack_start(self.ephemeris_source,True,True,0)
+        self.ephemeris_button=Gtk.LinkButton.new_with_label(ephemeris.HOME,"Lire l’histoire du saint");row.pack_end(self.ephemeris_button,False,False,0);daily.pack_start(row,False,False,0)
+        content.pack_start(daily,False,False,0)
+        door=box(spacing=10);door.get_style_context().add_class("tile")
+        doorhead=box(False,12);doorhead.pack_start(label("✧  La Porte de l’infini","tile-title"),True,True,0)
+        self.door_button=button("Ouvrir la porte du jour",self.open_daily_door,True);doorhead.pack_end(self.door_button,False,False,0);door.pack_start(doorhead,False,False,0)
+        self.door_reveal=Gtk.Revealer();self.door_reveal.set_transition_type(Gtk.RevealerTransitionType.SLIDE_DOWN);self.door_reveal.set_transition_duration(430)
+        doorwords=box(spacing=7);self.door_heading=label("","tile-title");doorwords.pack_start(self.door_heading,False,False,0)
+        self.door_thought=label("");doorwords.pack_start(self.door_thought,False,False,0)
+        self.door_action=label("","sub");doorwords.pack_start(self.door_action,False,False,0)
+        doorwords.pack_start(button("Lire la porte du jour en PDF",self.daily_pdf),False,False,0)
+        self.door_reveal.add(doorwords);door.pack_start(self.door_reveal,False,False,0)
+        content.pack_start(door,False,False,0)
         session=box(spacing=8);session.get_style_context().add_class("card")
         self.session_banner=label("Visite libre · aucun profil enregistré utilisé.","tile-title")
         session.pack_start(self.session_banner,False,False,0)
@@ -421,6 +453,53 @@ class App(Gtk.Window):
         content.pack_start(label("Un espace ouvert à tous • gratuit • sans compte obligatoire • vos consultations restent sur cet ordinateur.","sub"),False,False,0)
         content.pack_start(label("Lectures symboliques, calculs astronomiques et hasard : aucun événement ni gain n’est garanti.","sub"),False,False,0)
         self.portal.add_named(page_scroll(content),"home")
+
+    def open_daily_door(self,_):
+        result=daily_door.reading(date.today())
+        self.door_heading.set_text(result["title"])
+        self.door_thought.set_text(result["thought"])
+        self.door_action.set_text(result["action"]+"  ·  Sceau symbolique "+result["seal"])
+        self.door_reveal.set_reveal_child(True);self.door_button.set_label("Porte révélée")
+        self.status.set_text("Une pensée de réflexion pour aujourd’hui, pas une prédiction.")
+
+    def daily_pdf(self,_):
+        result=daily_door.reading(date.today())
+        reading=ephemeris.french_date(date.today())+"\n"+self.ephemeris_name.get_text()+"\n"+self.ephemeris_notice.get_text()+"\n"+self.ephemeris_source.get_text()+"\n\n"+result["title"]+"\n"+result["thought"]+"\n"+result["action"]+"\nSceau symbolique "+result["seal"]+" — un texte de réflexion, non une prédiction."
+        profile={"name":self.active_profile} if self.active_profile else {}
+        member=self.saved.get(self.active_profile,{})
+        if membership.valid(member):profile.update(member="Membre volontaire du Centre",member_id=member["member_id"])
+        try:
+            ref,path=pdf_open.create_report(profile,None,reading,kind="ephemeride")
+            self.present_document(ref,path)
+        except (OSError,ValueError,RuntimeError) as err:self.status.set_text(str(err))
+
+    def show_ephemeris(self,info):
+        if info["date"]!=date.today().isoformat():return False
+        self.ephemeris_name.set_text(info["name"]);self.ephemeris_notice.set_text(info["notice"])
+        self.ephemeris_source.set_text(info["source"]);self.ephemeris_button.set_uri(info["url"])
+        return False
+
+    def refresh_ephemeris(self):
+        day=date.today()
+        if day!=self.ephemeris_day:
+            self.ephemeris_day=day;self.ephemeris_retry=0
+            self.ephemeris_date.set_text(ephemeris.french_date(day))
+            self.door_reveal.set_reveal_child(False);self.door_button.set_label("Ouvrir la porte du jour")
+            self.show_ephemeris(ephemeris.cached(day))
+        if self.ephemeris_smoke or self.ephemeris_pending or self.ephemeris_retry>GLib.get_monotonic_time():return True
+        self.ephemeris_pending=True
+        def finish(info):
+            self.ephemeris_pending=False
+            if day==date.today():
+                self.show_ephemeris(info)
+                self.ephemeris_retry=GLib.get_monotonic_time()+(15 if "indisponible" in info["source"] or "locale" in info["source"] or "cache" in info["source"] else 360)*60*1000000
+            return False
+        def work():
+            try:info=ephemeris.fetch(day)
+            except (OSError,ValueError,KeyError,TypeError,AttributeError):info=ephemeris.cached(day)
+            GLib.idle_add(finish,info)
+        threading.Thread(target=work,daemon=True).start()
+        return True
 
     def update_home(self):
         if not hasattr(self,"home_greeting"):return

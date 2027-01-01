@@ -4,5 +4,5 @@
   "description": "Inventaire local et versions des applications",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "0.1.11 : réparation automatique du conflit d'import Path dans le Hub local, sauvegarde et préservation des personnalisations."
+  "changelog": "0.1.12 : distinction des versions stables APT et pilotes GitHub, état de la dernière synchronisation locale, bouton Ouvrir pour les applications installées."
 }

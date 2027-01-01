@@ -17,7 +17,7 @@ if "--integrate" in sys.argv:
 
 import gi
 gi.require_version("Gtk","3.0")
-from gi.repository import Gtk, GLib
+from gi.repository import Gtk, GLib, Gio
 
 class Window(Gtk.ApplicationWindow):
     def __init__(self, app):
@@ -81,6 +81,7 @@ class Window(Gtk.ApplicationWindow):
                     note="Hors ligne — catalogue fourni avec le paquet, versions distantes non vérifiées."
             try:
                 rows=core.inventory(data)
+                note+=" "+core.local_sync_status()
             except Exception:
                 rows=[]
                 note="Inventaire indisponible. Réessayer."
@@ -122,14 +123,27 @@ class Window(Gtk.ApplicationWindow):
             add("Sur cet ordinateur : "+(row["version"] or row["status"]))
             if not row["registered"]: add("Application locale — pas encore enregistrée sur GitHub.")
             elif not row["builds"]: add("GitHub : aucune construction validée annoncée.")
+            for package,version in sorted(row["stable_components"].items()):add("Canal stable APT : "+package+" "+version)
+            if row["registered"] and not row["stable_components"]:add("Aucune version stable détectée dans l’index APT local.")
             for b in row["builds"]:
-                add("GitHub : "+b["component"]+" "+b["version"]+" · "+("pilote" if b["channel"]=="pilot" else "construction stable, non publiée via APT"))
+                add("GitHub : "+b["component"]+" "+b["version"]+" · "+("construction pilote" if b["channel"]=="pilot" else "construction annoncée ; voir le canal APT ci-dessus"))
                 add("Composant installé : "+(b["installed_version"] or "non détecté")+" · "+b["publisher"]+" · "+b["date"])
                 add(b["changelog"])
             add("Distribution stable : timer actif" if fleet else "Distribution stable : timer inactif")
             line.pack_start(details,True,True,0)
+            if row["installed"] and row["launch_id"]:
+                launch=Gtk.Button(label="Ouvrir")
+                launch.connect("clicked",self.launch_application,row["launch_id"])
+                line.pack_end(launch,False,False,0)
             self.list.add(line)
         self.list.show_all()
+
+    def launch_application(self,_,desktop_id):
+        try:
+            application=Gio.DesktopAppInfo.new(desktop_id)
+            if not application:raise ValueError("Lanceur indisponible.")
+            application.launch([],None)
+        except (ValueError,GLib.Error) as e:self.status.set_text("Ouverture impossible : "+str(e))
 
 class App(Gtk.Application):
     def __init__(self): super().__init__(application_id="org.pigosx.HubCentral")
@@ -138,3 +152,4 @@ class App(Gtk.Application):
         win.show_all(); win.present()
 
 if __name__=="__main__": sys.exit(App().run([sys.argv[0]]))
+

@@ -35,6 +35,9 @@ with tempfile.TemporaryDirectory() as d:
         try:
             assert w.tabs.get_n_pages()==10
             assert w.portal.get_visible_child_name()=="home"
+            assert w.ephemeris_name.get_text() and w.ephemeris_date.get_text()
+            w.door_button.clicked()
+            assert w.door_reveal.get_reveal_child() and w.door_thought.get_text()
             w.navigate(0)
             assert w.horoscope_mode.get_active()==0
             assert w.profiles.get_active()==-1
