@@ -31,3 +31,29 @@ Installer le paquet pilote .deb avec APT sur Linux Mint. Lancer `pigzone32` depu
 La distribution des **nouvelles versions du programme** reste pilote, en attendant le dépôt APT de production signé. Les nouvelles **histoires et fiches du registre** sont déjà renouvelées indépendamment du paquet. Aucune modification du système, aucun accès root à l'exécution, aucune transmission des archives privées. Le fichier bootstrap.json est figé pour cette version du paquet ; les éditions distantes ne changent pas le binaire du paquet.
 
 La version 0.3.1 intègre la publication automatique du paquet pilote par le circuit commun. Elle ne modifie ni les histoires ni les archives utilisateur.
+
+
+## Registre permanent des personnages (2027)
+
+La Présipauté compte officiellement **700 habitants**. Le registre ne recense que les
+personnages de l’actualité et des récits, anciens et nouveaux ; les autres membres
+des familles seront ajoutés lorsqu’ils feront leur apparition. Le Président a
+validé l’ensemble des renseignements au 1er janvier 2027. Le cochon aux lauriers
+verts demeure l’emblème officiel.
+
+À chaque création validée ou demandée par Jean, ajouter la fiche à
+`pigzone32/content/canon.json` sans remplacer ni supprimer les identifiants
+historiques. Les fiches portent `id,name,role,note` ; le champ note contient
+les trois lignes `Âge : …`, `Rubrique : …`, `Notice : …`. Âge inconnu :
+« Non renseigné ». Pour ajouter un personnage sans événement :
+`python3 tools/zone32_register_character.py nouvelles-fiches.json` avec une
+liste d'objets `id,name,age,section,role,note`. La révision doit augmenter ;
+la validation refuse les doublons.
+
+Le workflow de GitHub reconstruit le PDF à partir de cette seule source au
+changement du canon. Le flux JSON et le registre PDF sont distribués en
+lecture seule. Dans pigZone32, « Registre officiel » affiche les personnages et
+faits, avec le bouton « Ouvrir le registre PDF ». Le PDF téléchargé, ou celui
+fourni avec le paquet si le réseau est indisponible, s'ouvre dans le lecteur local.
+Les personnages issus des simulations interactives ne deviennent pas officiels
+sans décision éditoriale ; aucune donnée locale n'est envoyée à GitHub.

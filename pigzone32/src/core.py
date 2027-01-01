@@ -9,9 +9,11 @@ import urllib.request
 from urllib.parse import urlsplit
 from stories import SECTORS, generate, followup as next_episode
 
-VERSION = "0.3.1"
-VERSION_DATE = "2026-12-27"
+VERSION = "0.3.2"
+VERSION_DATE = "2027-01-01"
 URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/live.json"
+REGISTER_URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/registre.pdf"
+MAX_PDF_BYTES = 10_000_000
 GROUP = "https://www.facebook.com/groups/182669237891358"
 MAX_BYTES = 2_000_000
 ID = re.compile(r"[a-z0-9][a-z0-9-]{0,80}\Z")
@@ -132,6 +134,39 @@ def fetch(current):
     try: write_json(cache_path(),new)
     except OSError: pass
     return new
+
+def pdf_valid(raw):
+    return 10 < len(raw) <= MAX_PDF_BYTES and raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF")
+
+def register_pdf():
+    """Fetch only the published PDF; use a verified local copy when offline."""
+    cache=cache_path().with_name("registre.pdf")
+    bundled=Path(__file__).with_name("registre.pdf")
+    tmp=None
+    try:
+        req=urllib.request.Request(REGISTER_URL,headers={"User-Agent":"pigZone32/"+VERSION})
+        with urllib.request.urlopen(req,timeout=12) as res:
+            loc=urlsplit(res.geturl())
+            need(loc.scheme=="https" and loc.hostname=="raw.githubusercontent.com","Hôte inattendu")
+            raw=res.read(MAX_PDF_BYTES+1)
+        need(pdf_valid(raw),"PDF du registre invalide")
+        cache.parent.mkdir(parents=True,exist_ok=True)
+        fd,tmp=tempfile.mkstemp(dir=cache.parent,prefix=".registre-")
+        with os.fdopen(fd,"wb") as file:file.write(raw)
+        os.replace(tmp,cache);tmp=None
+        return cache,"Registre GitHub actualisé"
+    except (OSError,ValueError):
+        pass
+    finally:
+        if tmp is not None:
+            try:os.unlink(tmp)
+            except OSError:pass
+    for p,label in ((cache,"Registre en cache"),(bundled,"Registre embarqué")):
+        try:
+            with p.open("rb") as file:raw=file.read(MAX_PDF_BYTES+1)
+            if pdf_valid(raw):return p,label
+        except OSError:pass
+    raise OSError("Aucun registre PDF disponible hors connexion")
 
 def daily(feed,today=None):
     today=today or dt.date.today()

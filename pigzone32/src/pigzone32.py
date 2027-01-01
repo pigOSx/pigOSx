@@ -248,12 +248,30 @@ def gui(smoke=False):
                 return False
             GLib.idle_add(scroll_result)
 
+        def open_register_pdf(self,widget):
+            widget.set_sensitive(False)
+            self.footer.set_text("Récupération du registre PDF officiel…")
+            def worker():
+                try: path,origin=core.register_pdf()
+                except (OSError,ValueError): path,origin=None,"Registre PDF indisponible."
+                GLib.idle_add(finish,path,origin)
+            def finish(path,origin):
+                if self.closed:return False
+                widget.set_sensitive(True)
+                self.footer.set_text(origin)
+                if path is not None:
+                    try:Gtk.show_uri_on_window(self,path.resolve().as_uri(),Gdk.CURRENT_TIME)
+                    except GLib.Error:self.footer.set_text("Impossible d’ouvrir le lecteur PDF.")
+                return False
+            threading.Thread(target=worker,daemon=True).start()
+
         def canon_view(self):
             c=self.feed["canon"]
             self.heading("Registre officiel","Révision "+str(c["revision"])+"  •  "+self.origin)
-            add(self.content,label("Le registre contient les faits et personnages de la fiction caussensoise. Les incidents générés par le jeu ne deviennent jamais des faits officiels automatiquement.","subtitle"))
+            add(self.content,label("La Présipauté compte 700 habitants : ce registre recense les personnages de son actualité, pas la population entière. Les incidents générés par le jeu ne deviennent jamais des faits officiels automatiquement.","subtitle"))
             bar=box(8,vertical=False)
-            add(bar,label(str(len(c["characters"]))+" personnages · "+str(len(c["events"]))+" faits","number"),True)
+            add(bar,label(str(len(c["characters"]))+" personnages répertoriés · "+str(len(c["events"]))+" faits","number"),True)
+            add(bar,button("Ouvrir le registre PDF",self.open_register_pdf))
             add(bar,button("Groupe Facebook",lambda *_:Gtk.show_uri_on_window(self,core.GROUP,Gdk.CURRENT_TIME)))
             add(self.content,bar)
             query=Gtk.SearchEntry();query.set_placeholder_text("Chercher un personnage ou un fait…");add(self.content,query)
