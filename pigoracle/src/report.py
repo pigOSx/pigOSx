@@ -29,7 +29,7 @@ def create_pdf(destination,profile,chart,reading="",transits="",assets=ASSETS,ga
         v=Table([[par(x,small) for x in r] for r in rows],colWidths=widths,repeatRows=1,hAlign="LEFT")
         v.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#e9e5f4")),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#f5f4fa")]),("VALIGN",(0,0),(-1,-1),"TOP"),("BOTTOMPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),6),("LINEBELOW",(0,0),(-1,0),.7,gold)]))
         return v
-    story=[par("PRÉSIPAUTÉ DE CAUSSENS   /   pigOracle",small),par("Compte rendu officiel de consultation",heading),par("Le lien entre le vrai et le Caussens.",base),par("Référence : "+ref+"  •  Émis le "+datetime.now().strftime("%d/%m/%Y à %H:%M"),small),Spacer(1,10)]
+    story=[par("PRÉSIPAUTÉ DE CAUSSENS   /   pigOracle",small),par("Compte rendu officiel de consultation",heading),par("Le lien entre le vrai et le Caussens.",base),par("Sous le regard de Dieu et des âmes transverses — devise spirituelle de pigOracle.",small),par("Référence : "+ref+"  •  Émis le "+datetime.now().strftime("%d/%m/%Y à %H:%M"),small),Spacer(1,10)]
     items=[]
     for file,title in (("centre.png","Centre de Recherche Nucléaire et Porcin"),("zone32.png","Comité Extra Terrestre de la Zone 32"),("jlv.png","JLV — Je L’ai V !")):
         img=Image(str(assets/file),width=66,height=66) if (assets/file).is_file() else Spacer(1,66)
@@ -72,3 +72,4 @@ def create_pdf(destination,profile,chart,reading="",transits="",assets=ASSETS,ga
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
     return ref
+

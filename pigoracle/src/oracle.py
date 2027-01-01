@@ -126,14 +126,47 @@ CARDS=(
     ("La Roue","Changement et adaptation.","Comment rester souple si tes plans évoluent ?"),
     ("La Justice","Lucidité, équilibre et responsabilité.","Quelles informations te manquent avant de décider ?"),
 )
+# Major arcana are traditional public-domain subjects; readings are original.
+CARDS += (
+    ("Le Mat","Liberté, nouveau départ.","Quel pas pourriez-vous essayer sans vous engager définitivement ?"),
+    ("La Papesse","Intériorité, connaissance.","Qu'avez-vous besoin d'apprendre avant de décider ?"),
+    ("L'Impératrice","Création, expression.","Quelle idée demande à prendre forme ?"),
+    ("L'Empereur","Structure, limites.","Quelle règle vous aiderait à vous sentir plus libre ?"),
+    ("Le Pape","Transmission, valeurs.","Quel conseil fiable pourriez-vous rechercher ?"),
+    ("L'Amoureux","Choix, rencontre.","Quelles valeurs souhaitez-vous respecter dans ce choix ?"),
+    ("Le Chariot","Direction, engagement.","Quelle direction avez-vous réellement envie de prendre ?"),
+    ("Le Pendu","Perspective, pause.","Que verriez-vous en changeant de point de vue ?"),
+    ("L'Arcane sans nom","Transition, renouvellement.","Qu'est-ce qui pourrait être laissé derrière vous ?"),
+    ("Le Diable","Attachement, liberté.","Quel automatisme souhaitez-vous observer ?"),
+    ("La Maison Dieu","Remise en question, reconstruction.","Quelle base solide aimeriez-vous retrouver ?"),
+    ("Le Jugement","Bilan, nouvel élan.","Quel enseignement récent souhaitez-vous garder ?"),
+)
+NATURE_CARDS=(
+    ("La Source","Renouvellement et simplicité.","Qu'est-ce qui pourrait alléger cette situation ?"),
+    ("Le Chêne","Patience, ancrage et croissance.","Sur quel appui concret pourriez-vous compter ?"),
+    ("Le Vent","Mouvement et souplesse.","Quelle autre piste mérite d'être envisagée ?"),
+    ("La Montagne","Perspective et endurance.","Quelle petite étape est à votre portée ?"),
+    ("La Brebis joyeuse","Camaraderie et douceur.","Qui pourrait partager ce moment avec vous ?"),
+    ("La Rivière","Adaptation et passage.","Quelle chose pouvez-vous laisser évoluer sans la forcer ?"),
+)
+ZONE_CARDS=(
+    ("La balise de la Zone 32","Symbole de curiosité et d'exploration.","Quelle question mériterait une observation plus attentive ?"),
+    ("Le cochon cosmique","Humour et capacité à changer de perspective.","Que pourriez-vous regarder avec un peu plus de légèreté ?"),
+    ("Les clochettes de Caussens","Appel au rassemblement et au dialogue.","Avec qui pourriez-vous échanger pour élargir vos idées ?"),
+    ("L'antenne JLV","Métaphore de l'écoute et des signaux ambigus.","Quelles informations pouvez-vous vérifier plutôt que supposer ?"),
+    ("Le cercle des étoiles","Plusieurs chemins, plusieurs possibilités.","Quelle possibilité n'avez-vous pas encore envisagée ?"),
+)
 def draw_oracle(mode,topic,natal=None):
-    card=secrets.choice(CARDS)
+    rng=secrets.SystemRandom()
+    deck={"Tarot":CARDS,"Nature":NATURE_CARDS,"Zone 32":ZONE_CARDS}[mode]
     intro={"Tarot":"Tirage symbolique","Nature":"Oracle des éléments","Zone 32":"Signal imaginaire de la Zone 32"}[mode]
-    # No claim of supernatural provenance; draw is random, advice reflective.
-    context=""
-    if natal:
-        context=f"Ton Soleil se situe en {SIGNS[sign(natal['positions']['Soleil'])]} (zodiaque tropical). "
-    return f"{intro} — {card[0]}\n\n{context}{card[1]}\n\nSujet : {topic or 'Réflexion générale'}\n{card[2]}\n\nLecture symbolique, pas une prédiction ni un fait vérifié."
+    cards=rng.sample(deck,3)
+    context=f"Votre Soleil : {SIGNS[sign(natal['positions']['Soleil'])]} (zodiaque tropical).\n\n" if natal else ""
+    lines=[intro+" · Trois cartes",context+"Sujet : "+(topic or "Réflexion générale")]
+    for role,card in zip(("Ce qui vous accompagne","Ce qui demande votre attention","Une piste à explorer"),cards):
+        lines.append(f"{role} — {card[0]}\n{card[1]}\n{card[2]}")
+    lines.append("Lecture symbolique, pas une prédiction ni un fait vérifié.")
+    return "\n\n".join(lines)
 
 def profile_path():
     root=Path(os.environ.get("XDG_CONFIG_HOME") or Path.home()/".config")/"pigOracle"
@@ -158,7 +191,7 @@ def save_profiles(value,path=None):
 TOPICS={
  "relation":("amour","couple","relation","rencontre","sentiment","rupture","mariage","ami"),
  "travail":("travail","emploi","carrière","collègue","projet","entreprise","profession"),
- "argent":("argent","finance","achat","dette","investissement","budget","loterie"),
+ "argent":("argent","finance","achat","dette","investissement","budget","loterie","loto","gains","pari","jeu","hasard","chance"),
  "sante":("santé","maladie","douleur","médecin","diagnostic","traitement","guérison"),
  "famille":("famille","parent","enfant","frère","sœur","proche"),
 }
@@ -243,10 +276,12 @@ def horoscope_general(sign_index,when):
 QUICK_TOPICS={
  "Relations et amour":("Rencontre amoureuse","Relation existante","Compatibilité amoureuse","Dialogue dans le couple","Rupture et reconstruction","Amitié et confiance"),
  "Travail et projets":("Évolution professionnelle","Nouvel emploi","Changement de carrière","Projet personnel","Relations avec les collègues","Organisation du travail"),
- "Vie quotidienne":("Choix de vie","Nouvelle étape","Déménagement","Voyage","Études et apprentissage","Créativité"),
+ "Vie quotidienne et avenir":("Mon avenir","Choix de vie","Nouvelle étape","Déménagement","Voyage","Études et apprentissage","Créativité"),
  "Famille et entourage":("Relations familiales","Parentalité","Entente avec les proches","Retrouvailles","Équilibre entre foyer et travail","Communication"),
  "Finances et objectifs":("Préoccupations financières","Organisation du budget","Projet d'achat","Rapport à l'argent","Objectifs à long terme"),
  "Bien-être et réflexion":("Gestion des émotions","Repos et équilibre","Confiance en soi","Prendre du recul","Recherche de sens","Routine personnelle"),
+ "Chance et hasard":("Chance du jour","Loterie et hasard","Saisir une opportunité","Explorer mon rapport au hasard"),
  "Nature et cycles":("Cycle lunaire","Saison et rythme personnel","Éléments naturels","Nouvelle intention","Nature et inspiration"),
  "Mystères de Caussens":("Oracle de la Zone 32","Symboles et rêves","Signal imaginaire","Question à JLV","Mystère personnel"),
 }
+
