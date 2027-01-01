@@ -303,6 +303,7 @@ class App(Gtk.Window):
         self.snapshot=None
         self.add_insights()
         self.home_ui()
+        self.portal.show_all()
         self.go_home()
         for e in self.fields.values():e.connect("changed",self.invalidate)
         self.fold.connect("changed",self.invalidate)
@@ -329,7 +330,8 @@ class App(Gtk.Window):
         hero=box(False,22);hero.get_style_context().add_class("hero")
         words=box(spacing=12)
         words.pack_start(label("✦  LE SANCTUAIRE DES ASTRES · pigOracle","kicker"),False,False,0)
-        words.pack_start(label("Les étoiles ont une histoire.\nQuelle est la vôtre ?","hero-title"),False,False,0)
+        words.pack_start(label("À la porte de l’infini","hero-title"),False,False,0)
+        words.pack_start(label("Ouvrez les couloirs du temps, de la vie, des âmes, de la connaissance et de l’amour de l’infini.","tile-title"),False,False,0)
         self.home_greeting=label("Choisissez une porte. Explorez votre ciel, vos questions et les mystères du hasard.","sub")
         words.pack_start(self.home_greeting,False,False,0)
         row=box(False,9);row.pack_start(button("✦  Interroger l’Oracle",lambda _:self.navigate(2),True),False,False,0)
@@ -341,7 +343,7 @@ class App(Gtk.Window):
         else:
             star=label("☾ ✦","hero-title");hero.pack_end(star,False,False,0)
         content.pack_start(hero,False,False,0)
-        content.pack_start(label("Que souhaitez-vous explorer ?","header"),False,False,0)
+        content.pack_start(label("Les portes de l’Oracle","header"),False,False,0)
         cards=Gtk.FlowBox();cards.set_selection_mode(Gtk.SelectionMode.NONE);cards.set_min_children_per_line(1);cards.set_max_children_per_line(3);cards.set_homogeneous(True);cards.set_row_spacing(12);cards.set_column_spacing(12)
         options=(
             ("☉","Horoscope","Votre signe, aujourd’hui et aux dates à venir.",0,None),
