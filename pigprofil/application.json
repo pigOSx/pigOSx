@@ -1,1 +1,8 @@
-{"name": "pigProfil", "component": "pigProfil", "description": "Assistant de sélection des profils", "publisher": "pigOSx", "date": "2026-12-27", "changelog": "Logo Signature prioritaire dans toutes les variantes connues de pigHub, y compris Signature04 et les raccourcis historiques. Réparation au démarrage et commande explicite. Profil existant conservé."}
+{
+  "name": "pigProfil",
+  "component": "pigProfil",
+  "description": "Assistant de sélection des profils",
+  "publisher": "pigOSx",
+  "date": "2027-01-01",
+  "changelog": "0.1.4 : injection de l'icône officielle sans conflit de portée avec le module dynamique pigHub."
+}

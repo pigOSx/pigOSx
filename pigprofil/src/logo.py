@@ -109,7 +109,8 @@ def hub_rewrite(path,icon):
         "    for _prefix in ('org.pigosx.', 'org.caussens.', 'fr.caussens.', 'pigapp-'):",
         "        _profil_key = _profil_key.removeprefix(_prefix)",
         "    if _profil_key == 'pigprofil':",
-        "        _profil_icon = Path("+repr(str(icon))+")",
+        "        from pathlib import Path as _pigprofil_Path",
+        "        _profil_icon = _pigprofil_Path("+repr(str(icon))+")",
         "        if _profil_icon.is_file(): yield _profil_icon",
         "        break",
         "# Fin pigProfil official icon",
@@ -154,3 +155,4 @@ def repair(home=None,data=None,icon=ICON,desktop_dir=None):
             except (OSError,ValueError,UnicodeError) as e:
                 if p.name.casefold() in IDS:skipped.append(str(e))
     return changed,skipped
+

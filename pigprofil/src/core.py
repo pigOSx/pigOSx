@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import shutil
 
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 COMMON = ("pigHub", "pigUpdate", "pigRepair", "pigBackup")
 OFFICE = ("pigMail", "pigWord", "pigPDF", "pigOffice")
 
@@ -80,3 +80,4 @@ def save_profile(profile_id, path=None):
 def detected(app):
     """Indique seulement si un exécutable est repéré ; n'exécute rien."""
     return shutil.which(app.lower()) is not None
+

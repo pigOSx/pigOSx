@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Refresh approved artwork in a user session and report genuine reboot requests."""
-import base64, hashlib, json, os, shutil, subprocess, tempfile
+import ast, base64, datetime, hashlib, json, os, re, shutil, stat, subprocess, tempfile
 from pathlib import Path
 import fcntl
 
@@ -33,14 +33,51 @@ def safe(p,home):
         if here.is_symlink() or (here.exists() and not here.is_dir()):return False
     return not p.exists() or p.is_symlink() or (p.is_file() and p.stat().st_uid==os.getuid())
 
-def atomic(p,data,mode=0o644):
+def atomic(p,data,mode=0o644,expected=None):
     p.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(prefix=".pighub-",dir=p.parent)
     try:
         with os.fdopen(fd,"wb") as w:w.write(data)
-        os.chmod(tmp,mode);os.replace(tmp,p)
+        os.chmod(tmp,mode)
+        if expected is not None and (p.is_symlink() or p.read_bytes()!=expected):raise ValueError("Modification simultanée : "+str(p))
+        os.replace(tmp,p)
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
+
+def repair_profil_scope(home,data):
+    """Repair only the known pigProfil injection, never rewrite the Hub."""
+    app=data/"pigHub/app/pighub.py"
+    if not safe(app,home) or app.is_symlink() or not app.is_file():return False
+    try:
+        if app.stat().st_size>2_000_000:return False
+        original=app.read_bytes()
+        source=original.decode("utf-8")
+        if source.count("# pigProfil official icon 0.1.3")!=1 or source.count("# Fin pigProfil official icon")!=1:return False
+        funcs=[n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=="icon_candidates"]
+        if len(funcs)!=1:return False
+        f=funcs[0]
+        lines=source.splitlines(keepends=True)
+        start=next(i for i,line in enumerate(lines) if line.strip()=="# pigProfil official icon 0.1.3")
+        end=next(i for i,line in enumerate(lines) if line.strip()=="# Fin pigProfil official icon")
+        if not (f.lineno-1<start<end<=f.end_lineno):return False
+        matches=[i for i in range(start+1,end) if re.fullmatch(r"[ \t]+_profil_icon = Path\(.+\)\s*",lines[i])]
+        if len(matches)!=1:return False
+        i=matches[0]
+        indent=lines[i][:len(lines[i])-len(lines[i].lstrip())]
+        lines[i:i+1]=[indent+"from pathlib import Path as _pigprofil_Path\n",lines[i].replace("_profil_icon = Path(","_profil_icon = _pigprofil_Path(",1)]
+        fixed="".join(lines)
+        compile(fixed,str(app),"exec")
+        mode=stat.S_IMODE(app.stat().st_mode)
+        backup=app.with_name(app.name+".avant-profil-scope-"+datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
+        if app.read_bytes()!=original:return False
+        with backup.open("xb") as out:out.write(original)
+        os.chmod(backup,mode)
+        atomic(app,fixed.encode("utf-8"),mode,expected=original)
+        print("pigHub : conflit d'import pigProfil corrigé. Sauvegarde :",backup)
+        return True
+    except (OSError,ValueError,SyntaxError,UnicodeError,StopIteration) as e:
+        print("Correctif pigHub à réessayer :",e)
+        return False
 
 def paths(home,data):
     app=data/"pigHub/app"
@@ -113,6 +150,7 @@ def main():
     with (state/"lock").open("a+") as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:return 0
+        repair_profil_scope(home,data)
         changed=sync(home,data,state,ASSET.read_bytes())
         if changed:
             roots=set()
@@ -125,3 +163,4 @@ def main():
         notify_reboot(home,state)
     return 0
 if __name__=="__main__":raise SystemExit(main())
+

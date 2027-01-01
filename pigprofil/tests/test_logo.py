@@ -31,7 +31,7 @@ class LogoTests(unittest.TestCase):
             h=Path(d);data=h/".local/share";hub=data/"pigHub/app";hub.mkdir(parents=True)
             icon=h/"official.png";icon.write_bytes(b"\x89PNG\r\n\x1a\nTEST")
             code=hub/"pighub.py"
-            code.write_text("from pathlib import Path\ndef icon_candidates(r):\n    yield Path('/generic.png')\n")
+            code.write_text("from pathlib import Path\ndef icon_candidates(r):\n    from pathlib import Path\n    yield Path('/generic.png')\n")
             changed,skipped=logo.repair(h,data,icon,h/"Bureau")
             self.assertFalse(skipped)
             self.assertEqual((hub/"signature04/pigprofil.png").read_bytes(),icon.read_bytes())
@@ -52,3 +52,4 @@ class LogoTests(unittest.TestCase):
             self.assertTrue(skipped)
             self.assertEqual(target.read_text(),"KEEP")
 if __name__=="__main__":unittest.main()
+

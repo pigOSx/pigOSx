@@ -1,5 +1,5 @@
 Package: pigprofil
-Version: 0.1.3
+Version: 0.1.4
 Architecture: all
 Section: utils
 Priority: optional
@@ -8,3 +8,4 @@ Maintainer: pigOSx
 Description: Assistant de profil pour pigOSx sur Linux Mint
  Choisit localement un ensemble de recommandations d'applications.
  Ne télécharge, n'installe ni ne supprime aucune autre application.
+
