@@ -13,7 +13,7 @@ BASE=Path(__file__).parent
 CONFIG=Path(os.environ.get("XDG_CONFIG_HOME",Path.home()/".config"))/"pigAnticons"
 STATE=CONFIG/"fictional-history.json"
 PALETTES=json.loads((BASE/"palettes.json").read_text())
-TITLE="pigAnticons 1.2.2"
+TITLE="pigAnticons 1.2.3"
 def theme_key(name,gtk=""):
     name="".join(c for c in unicodedata.normalize("NFKD",name.casefold()) if not unicodedata.combining(c))
     for k in ("reveillon","noel","midnight","pearl"):
@@ -205,7 +205,7 @@ class Anticons(Gtk.ApplicationWindow):
         bar=hbox();right.pack_start(bar,False,False,0)
         bar.pack_start(label("Rapport de détection","section"),True,True,0)
         self.copy=button("Copier","edit-copy-symbolic");self.copy.set_tooltip_text("Copier le rapport officiel");self.copy.connect("clicked",self.copy_report);self.copy.set_sensitive(False);bar.pack_end(self.copy,False,False,0)
-        self.pdf=button("Bilan PDF","document-open-symbolic");self.pdf.set_tooltip_text("Ouvrir le bilan PDF dans le lecteur par défaut");self.pdf.connect("clicked",self.export_pdf);self.pdf.set_sensitive(False);bar.pack_end(self.pdf,False,False,0)
+        self.pdf=button("Rapport PDF","document-open-symbolic");self.pdf.set_tooltip_text("Lire, enregistrer ou imprimer le rapport officiel");self.pdf.connect("clicked",self.export_pdf);self.pdf.set_sensitive(False);bar.pack_end(self.pdf,False,False,0)
         split=Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL);right.pack_start(split,True,True,0)
         listpanel=vbox(7);listpanel.get_style_context().add_class("panel");listpanel.set_size_request(278,-1)
         self.listbox=Gtk.ListBox();self.listbox.set_selection_mode(Gtk.SelectionMode.SINGLE);self.listbox.connect("row-selected",self.select)
@@ -397,7 +397,7 @@ class Anticons(Gtk.ApplicationWindow):
         self.metrics["alerts"].set_text(f"{len(self.results):02d}")
         self.metrics["repeat"].set_text(f"{sum(x['repeat'] for x in self.results):02d}")
         self.metrics["fixed"].set_text(f"{sum(x['fixed'] for x in self.results):02d}")
-        self.copy.set_sensitive(bool(self.results));self.pdf.set_sensitive(not self.busy and bool(self.results))
+        self.copy.set_sensitive(bool(self.results));self.pdf.set_sensitive(not self.busy and self.last_scan is not None)
         self.fix.set_sensitive(not self.busy and self.selected is not None and not self.selected["fixed"])
         self.fixall.set_sensitive(not self.busy and any(not x["fixed"] for x in self.results))
     def mark(self,item):
@@ -423,27 +423,84 @@ class Anticons(Gtk.ApplicationWindow):
             lines.extend([f"{i['title']} — {i['zone']} ({i['verdict']} · {i['level']})",i["place"],i["why"],i["comment"],"Solution prescrite : "+i["solution"],"État : "+("Classé" if i["fixed"] else "En attente"),""])
         Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text("\n".join(lines),-1)
         self.footer.set_text("Rapport officiel copié dans le presse-papiers.")
+    def report_name(self):
+        return "pigAnticons-rapport-"+self.last_scan.strftime("%Y%m%d-%H%M%S")+".pdf"
     def export_pdf(self,*_):
-        if self.busy or not self.results:return
-        # Generate only on request, in a private temporary directory. Keep the
-        # file available for the external viewer until regular OS temp cleanup.
+        if self.busy or self.last_scan is None:return
+        dialog=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.INFO,buttons=Gtk.ButtonsType.NONE,text="Rapport officiel de la Présipauté")
+        dialog.format_secondary_text("Choisissez comment utiliser votre rapport A4 du Bureau des conneries.")
+        dialog.add_button("Fermer",Gtk.ResponseType.CANCEL)
+        dialog.add_button("Lire le PDF",1)
+        dialog.add_button("Enregistrer le PDF",2)
+        dialog.add_button("Imprimer…",3)
+        choice=dialog.run();dialog.destroy()
+        if choice==1:self.preview_report()
+        elif choice==2:self.save_report()
+        elif choice==3:self.print_report()
+    def write_report(self,path):
+        report.write_pdf(path,self.results,self.scan_scope,self.last_scan,self.cancelled)
+    def save_report(self):
+        chooser=Gtk.FileChooserDialog(title="Enregistrer le rapport officiel",parent=self,action=Gtk.FileChooserAction.SAVE)
+        chooser.add_buttons("Annuler",Gtk.ResponseType.CANCEL,"Enregistrer",Gtk.ResponseType.ACCEPT)
+        chooser.set_do_overwrite_confirmation(True)
+        chooser.set_current_name(self.report_name())
+        response=chooser.run();name=chooser.get_filename();chooser.destroy()
+        if response!=Gtk.ResponseType.ACCEPT or not name:return
+        path=Path(name)
+        if path.suffix.lower()!=".pdf":
+            self.message("Nom du document","Choisissez un nom terminé par .pdf.")
+            return
+        tmp=None
+        try:
+            fd,tmp=tempfile.mkstemp(prefix=".pigAnticons-",suffix=".pdf",dir=path.parent)
+            os.close(fd)
+            self.write_report(tmp)
+            os.replace(tmp,path)
+            self.footer.set_text("Rapport PDF enregistré : "+path.name)
+            self.footer.set_tooltip_text(str(path))
+        except Exception as e:self.message("Rapport non enregistré",str(e))
+        finally:
+            if tmp and os.path.exists(tmp):os.unlink(tmp)
+    def preview_report(self):
         directory=None
         try:
             directory=Path(tempfile.mkdtemp(prefix="pigAnticons-"))
-            path=directory/("pigAnticons-bilan-"+datetime.now().strftime("%Y%m%d-%H%M%S")+".pdf")
-            report.write_pdf(path,self.results,self.scan_scope,self.last_scan,self.cancelled)
-            path.chmod(0o600)
+            path=directory/self.report_name()
+            self.write_report(path);path.chmod(0o600)
         except Exception as e:
             if directory is not None:shutil.rmtree(directory,ignore_errors=True)
-            self.message("Bilan non créé",str(e));return
+            self.message("Rapport non créé",str(e));return
         try:
             if not Gio.AppInfo.launch_default_for_uri(path.as_uri(),None):
-                raise RuntimeError("Aucun lecteur PDF par défaut n'a pu être lancé.")
+                raise RuntimeError("Aucun lecteur PDF par défaut.")
         except Exception as e:
-            self.message("Impossible d'ouvrir automatiquement le PDF",f"{e}\n\nLe bilan temporaire est disponible ici :\n{path}")
+            self.message("Impossible d’ouvrir le PDF",f"{e}\n\nLe rapport est disponible ici :\n{path}")
             return
-        self.footer.set_text("Bilan PDF ouvert : imprimez ou enregistrez depuis votre lecteur.")
+        self.footer.set_text("Rapport PDF ouvert.")
         self.footer.set_tooltip_text(str(path))
+    def print_report(self):
+        try:
+            pages=report.render_pages(self.results,self.scan_scope,self.last_scan,self.cancelled)
+            operation=Gtk.PrintOperation()
+            operation.set_job_name(self.report_name())
+            operation.set_unit(Gtk.Unit.POINTS)
+            setup=Gtk.PageSetup()
+            setup.set_paper_size(Gtk.PaperSize.new(Gtk.PAPER_NAME_A4))
+            operation.set_default_page_setup(setup)
+            operation.set_n_pages(len(pages))
+            def draw(_,context,number):
+                c=context.get_cairo_context()
+                w,h=context.get_width(),context.get_height()
+                scale=min(w/report.W,h/report.H)
+                c.save()
+                c.translate((w-report.W*scale)/2,(h-report.H*scale)/2)
+                c.scale(scale,scale)
+                c.set_source_surface(pages[number],0,0);c.paint();c.restore()
+            operation.connect("draw-page",draw)
+            result=operation.run(Gtk.PrintOperationAction.PRINT_DIALOG,self)
+            if result==Gtk.PrintOperationResult.ERROR:raise RuntimeError("Le système d’impression a signalé une erreur.")
+            if result==Gtk.PrintOperationResult.APPLY:self.footer.set_text("Rapport transmis à l’impression.")
+        except Exception as e:self.message("Impression impossible",str(e))
     def message(self,title,body):
         d=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.INFO,buttons=Gtk.ButtonsType.OK,text=title)
         d.format_secondary_text(body);d.run();d.destroy()

@@ -10,3 +10,5 @@ Tests : python3 -m unittest discover -s tests
 Construction : sh build-deb.sh /chemin/de/sortie
 
 Version 1.2.2 : le nouveau logo est livré à la fenêtre et au lanceur par un chemin absolu ; les anciennes ressources utilisateur sont réconciliées par pigHub Central 0.1.8. Les sons et le contenu du Bureau restent inchangés.
+
+Version 1.2.3 : après une analyse terminée ou interrompue, Rapport PDF permet de lire, enregistrer ou imprimer directement le rapport officiel A4. Le rapport recense les dossiers du Bureau, pas un diagnostic de sécurité informatique.
