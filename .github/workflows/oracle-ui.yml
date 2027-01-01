@@ -1,0 +1,49 @@
+name: Qualification graphique pigOracle
+on:
+  pull_request:
+    branches: [main]
+    paths: [fleet-release.json, .github/workflows/oracle-ui.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Lire la source immuable du manifeste
+        id: source
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          source=json.loads(Path("fleet-release.json").read_text())["source_commit"]
+          assert re.fullmatch("[0-9a-f]{40}",source)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("ref="+source,file=out)
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.source.outputs.ref }}
+          path: candidate
+          persist-credentials: false
+      - name: Installer les dépendances GTK de test
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth python3-gi python3-gi-cairo gir1.2-gtk-3.0 python3-reportlab fonts-dejavu-core gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+      - name: Tester les sélections et construire le paquet
+        working-directory: candidate/pigoracle
+        run: |
+          set -eu
+          /usr/bin/python3 -m unittest discover -s tests -p 'test_*.py' -v
+          version="$(sed -n 's/^Version: //p' packaging/control)"
+          if dpkg --compare-versions "$version" ge 0.1.3; then
+            xvfb-run -a /usr/bin/python3 tests/gui_choices.py
+          else
+            echo "Source antérieure à la correction des choix graphiques."
+          fi
+          sh build-deb.sh
+          dpkg-deb -f "build/pigoracle_${version}_all.deb" Package Version
