@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 import gi
 gi.require_version("Gtk","3.0")
-from gi.repository import Gtk, Gdk, GdkPixbuf, Pango
+from gi.repository import Gtk, Gdk, GdkPixbuf, Pango, GObject
 import oracle as o
 from report import create_pdf
 import documents as docs
@@ -23,7 +23,12 @@ headerbar {background:#191b2e;color:#f5dc9b;border-bottom:1px solid #34354e;}
 .entry,entry,combobox button,textview,textview text {background:#22243a;color:#f3eefc;border-color:#494967;}
 button {background:#2b2e47;color:#f0eafa;border-radius:8px;border-color:#444663;padding:8px;}
 button.suggested-action {background:#d6b66e;color:#151523;border-color:#e6c881;}
+notebook, notebook > stack, viewport {background:#121322;color:#eee9fb;}
 notebook header {background:#191b2e;}
+.choice-bar button {min-height:26px;padding:7px 10px;}
+.choice-bar button:checked {background:#d6b66e;color:#151523;border-color:#e6c881;}
+.choice-bar button:checked label, button.suggested-action label {color:#151523;}
+.choice-bar button:disabled label {color:#a7a4b7;}
 notebook tab:checked {background:#30314c;}
 treeview {background:#1a1b30;color:#f0ecfc;}
 treeview:selected {background:#59456f;}
@@ -41,10 +46,75 @@ def button(text,cb,primary=False):
     v=Gtk.Button(label=text);v.connect("clicked",cb)
     if primary:v.get_style_context().add_class("suggested-action")
     return v
-def combo(items):
-    v=Gtk.ComboBoxText()
-    for x in items:v.append_text(x)
-    v.set_active(0);return v
+class ChoiceBar(Gtk.Box):
+    """Inline single-selection buttons; no GTK popup or native menu grab."""
+    __gsignals__ = {"changed": (GObject.SignalFlags.RUN_FIRST, None, ()),
+                    "reselected": (GObject.SignalFlags.RUN_FIRST, None, ())}
+
+    def __init__(self, items=(), columns=4, empty="Aucun choix disponible"):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        self.get_style_context().add_class("choice-bar")
+        self.items=[]; self.buttons=[]; self.active=-1; self.updating=False
+        self.empty=label(empty, "sub")
+        self.empty.set_no_show_all(True)
+        self.pack_start(self.empty,False,False,0)
+        self.flow=Gtk.FlowBox()
+        self.flow.set_selection_mode(Gtk.SelectionMode.NONE)
+        self.flow.set_activate_on_single_click(False)
+        self.flow.set_homogeneous(True)
+        self.flow.set_min_children_per_line(1)
+        self.flow.set_max_children_per_line(columns)
+        self.flow.set_row_spacing(5);self.flow.set_column_spacing(5)
+        self.pack_start(self.flow,False,False,0)
+        for item in items:self.append_text(item)
+        if self.items:self.set_active(0)
+        else:self.empty.show()
+
+    def append_text(self, text):
+        index=len(self.items);self.items.append(str(text))
+        b=Gtk.ToggleButton()
+        b.add(Gtk.Label(label=str(text),wrap=True))
+        b.set_tooltip_text(str(text))
+        b.connect("clicked",self._clicked,index)
+        self.buttons.append(b);self.flow.add(b);self.empty.hide()
+        self.flow.show_all()
+
+    def _clicked(self, button, index):
+        if not self.updating:
+            same=index==self.active
+            self.set_active(index)
+            if same:self.emit("reselected")
+
+    def set_active(self, index):
+        index=index if 0<=index<len(self.items) else -1
+        changed=index!=self.active
+        self.active=index
+        self.updating=True
+        try:
+            for i,b in enumerate(self.buttons):b.set_active(i==index)
+        finally:self.updating=False
+        if changed:self.emit("changed")
+
+    def get_active(self):return self.active
+
+    def get_active_text(self):
+        return self.items[self.active] if self.active>=0 else None
+
+    def remove_all(self):
+        old=self.active
+        for child in self.flow.get_children():self.flow.remove(child)
+        self.items.clear();self.buttons.clear();self.active=-1;self.empty.show()
+        if old!=-1:self.emit("changed")
+
+def combo(items,columns=4):
+    return ChoiceBar(items,columns)
+
+def page_scroll(page):
+    scroll=Gtk.ScrolledWindow()
+    scroll.set_policy(Gtk.PolicyType.NEVER,Gtk.PolicyType.AUTOMATIC)
+    scroll.add(page)
+    return scroll
+
 class Wheel(Gtk.DrawingArea):
     def __init__(self):
         super().__init__();self.set_size_request(320,320);self.chart=None;self.connect("draw",self.draw)
@@ -107,7 +177,7 @@ class App(Gtk.Window):
         left.pack_start(button("Calculer mon thème astral",self.compute,True),False,False,0)
         self.status=label("Coordonnées et heure exactes nécessaires pour un ascendant fiable.","sub");left.pack_start(self.status,False,False,0)
         profile_group=box(spacing=6)
-        profile_group.pack_start(label("Retrouver un visiteur"),False,False,0);self.profiles=Gtk.ComboBoxText();profile_group.pack_start(self.profiles,False,False,0)
+        profile_group.pack_start(label("Retrouver un visiteur"),False,False,0);self.profiles=ChoiceBar(columns=2,empty="Aucun profil enregistré");profile_group.pack_start(self.profiles,False,False,0)
         try:self.saved=o.load_profiles()
         except (OSError,ValueError):self.saved={}
         self.active_profile=None
@@ -134,18 +204,19 @@ class App(Gtk.Window):
         consult=box(spacing=15);consult.set_border_width(18);consult.get_style_context().add_class("card")
         consult.pack_start(label("Votre horoscope","header"),False,False,0)
         consult.pack_start(label("Choisissez une lecture générale ou personnalisée. Les positions célestes sont calculées ; leur interprétation reste symbolique."),False,False,0)
-        self.horoscope_mode=combo(["Général — sans profil","Personnalisé — thème natal"]);consult.pack_start(self.horoscope_mode,False,False,0)
-        self.horoscope_sign=combo(list(o.SIGNS));consult.pack_start(self.horoscope_sign,False,False,0)
-        self.horoscope_mode.connect("changed",lambda w:self.horoscope_sign.set_sensitive(w.get_active()==0))
-        self.when=combo(["Aujourd'hui","Dans 7 jours","Dans 30 jours","Dans 90 jours","Dans 365 jours"]);consult.pack_start(self.when,False,False,0)
-        consult.pack_start(button("Afficher mon horoscope",self.transit,True),False,False,0);self.transit_text=self.output(consult);self.horoscope_ready=False;consult.pack_start(button("PDF récapitulatif de l’horoscope",lambda w:self.export(w,"horoscope")),False,False,0)
-        right.append_page(consult,Gtk.Label(label="Horoscope"));right.reorder_child(consult,0);right.set_current_page(0)
+        self.horoscope_mode=combo(["Horoscope par signe","Horoscope personnalisé"],2);consult.pack_start(self.horoscope_mode,False,False,0)
+        self.horoscope_hint=label("Sélectionnez votre signe, sans renseigner de profil.","sub");consult.pack_start(self.horoscope_hint,False,False,0)
+        self.horoscope_sign=combo(list(o.SIGNS),4);consult.pack_start(self.horoscope_sign,False,False,0)
+        self.horoscope_mode.connect("changed",self.horoscope_mode_changed)
+        self.when=combo(["Aujourd'hui","Dans 7 jours","Dans 30 jours","Dans 90 jours","Dans 365 jours"],5);consult.pack_start(self.when,False,False,0)
+        self.horoscope_submit=button("Afficher mon horoscope",self.transit,True);consult.pack_start(self.horoscope_submit,False,False,0);self.transit_text=self.output(consult);self.horoscope_ready=False;self.horoscope_sign.connect("changed",self.horoscope_sign_changed);self.horoscope_sign.connect("reselected",self.horoscope_sign_changed);self.when.connect("changed",self.clear_horoscope);consult.pack_start(button("PDF récapitulatif de l’horoscope",lambda w:self.export(w,"horoscope")),False,False,0)
+        consult_page=page_scroll(consult);right.append_page(consult_page,Gtk.Label(label="Horoscope"));right.reorder_child(consult_page,0);right.set_current_page(0)
         oracle=box(spacing=15);oracle.set_border_width(18);oracle.get_style_context().add_class("card");oracle.pack_start(label("L'Oracle vous écoute","header"),False,False,0)
-        self.mode=combo(["Tarot","Nature","Zone 32"]);oracle.pack_start(self.mode,False,False,0)
-        scope=box(False,8);self.domain=combo(list(o.QUICK_TOPICS));scope.pack_start(self.domain,True,True,0)
-        self.quick=Gtk.ComboBoxText();scope.pack_start(self.quick,True,True,0);oracle.pack_start(scope,False,False,0)
+        self.mode=combo(["Tarot","Nature","Zone 32"],3);oracle.pack_start(self.mode,False,False,0)
+        scope=box(True,8);self.domain=combo(list(o.QUICK_TOPICS),4);scope.pack_start(self.domain,False,False,0)
+        self.quick=ChoiceBar(columns=3);scope.pack_start(self.quick,False,False,0);oracle.pack_start(scope,False,False,0)
         self.domain.connect("changed",self.quick_topics);self.quick.connect("changed",self.choose_topic)
-        self.topic=Gtk.Entry();self.topic.set_placeholder_text("Votre question ou le sujet qui vous préoccupe");oracle.pack_start(self.topic,False,False,0);oracle.pack_start(button("Consulter l'Oracle",self.ask,True),False,False,0);self.question=label("Commencez par préciser le sujet de votre consultation.")
+        self.topic=Gtk.Entry();self.topic.set_placeholder_text("Votre question ou le sujet qui vous préoccupe");oracle.pack_start(self.topic,False,False,0);self.oracle_submit=button("Consulter l'Oracle",self.ask,True);oracle.pack_start(self.oracle_submit,False,False,0);self.question=label("Commencez par préciser le sujet de votre consultation.")
         oracle.pack_start(self.question,False,False,0)
         self.reply=Gtk.Entry();self.reply.set_placeholder_text("Votre réponse");self.reply.set_sensitive(False);oracle.pack_start(self.reply,False,False,0)
         responses=box(False,8)
@@ -155,9 +226,9 @@ class App(Gtk.Window):
         oracle.pack_start(button("PDF récapitulatif de la consultation",lambda w:self.export(w,"voyance")),False,False,0)
         self.answers=[];self.session_topic="";self.session_mode="";self.reading_ready=False
         self.quick_topics(None)
-        self.previous=Gtk.ComboBoxText();self.previous.append_text("Aucun sujet mémorisé");self.previous.set_active(0);self.previous.connect("changed",self.resume_topic);oracle.pack_start(self.previous,False,False,0)
+        self.previous=ChoiceBar(columns=2);self.previous.append_text("Aucun sujet mémorisé");self.previous.set_active(0);self.previous.connect("changed",self.resume_topic);oracle.pack_start(self.previous,False,False,0)
         oracle.pack_start(label("Tirages aléatoires et lectures symboliques. Les signaux de la Zone 32 relèvent de l'imaginaire, pas de mesures scientifiques.","sub"),False,False,0)
-        right.append_page(oracle,Gtk.Label(label="Voyance"))
+        right.append_page(page_scroll(oracle),Gtk.Label(label="Voyance"))
         self.tabs=right
         chance=box(spacing=15);chance.set_border_width(18);chance.get_style_context().add_class("card")
         chance.pack_start(label("Jeux et nombres","header"),False,False,0)
@@ -174,7 +245,7 @@ class App(Gtk.Window):
         chance.pack_start(button("PDF de la grille",lambda w:self.export(w,"jeux")),False,False,0)
         chance.pack_start(Gtk.LinkButton.new_with_label("https://www.fdj.fr/","Consulter le site officiel FDJ (règles et résultats)"),False,False,0)
         chance.pack_start(label(games.NOTICE,"sub"),False,False,0)
-        right.append_page(chance,Gtk.Label(label="Jeux et nombres"))
+        right.append_page(page_scroll(chance),Gtk.Label(label="Jeux et nombres"))
         institutions=box(spacing=16);institutions.set_border_width(20);institutions.get_style_context().add_class("card")
         institutions.pack_start(label("Les institutions de pigOracle","header"),False,False,0)
         institutions.pack_start(label("Le lien entre le vrai et le Caussens."),False,False,0)
@@ -240,7 +311,7 @@ class App(Gtk.Window):
             self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.answer.set_text("");self.reading_ready=False;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False)
     def output(self,parent):
         v=Gtk.TextView();v.set_editable(False);v.set_wrap_mode(Gtk.WrapMode.WORD_CHAR);v.set_left_margin(12);v.set_right_margin(12);v.set_top_margin(12)
-        sc=Gtk.ScrolledWindow();sc.add(v);parent.pack_start(sc,True,True,0);return v.get_buffer()
+        sc=Gtk.ScrolledWindow();sc.set_min_content_height(190);sc.add(v);parent.pack_start(sc,True,True,0);return v.get_buffer()
     def values(self):return {k:v.get_text().strip() for k,v in self.fields.items()}
     def compute(self,_):
         p=self.values();f=self.fold.get_active()
@@ -259,6 +330,18 @@ class App(Gtk.Window):
             self.wheel.chart=c;self.wheel.queue_draw()
         except (ValueError,TypeError,OverflowError) as err:
             self.chart=None;self.table.clear();self.wheel.chart=None;self.wheel.queue_draw();self.summary.set_text("Calcul non disponible");self.details.set_text("");self.status.set_text(str(err))
+    def clear_horoscope(self,*_):
+        self.horoscope_ready=False
+        self.transit_text.set_text("")
+
+    def horoscope_mode_changed(self,mode):
+        self.horoscope_hint.set_text("Sélectionnez votre signe, sans renseigner de profil." if mode.get_active()==0 else "Calculez votre thème natal pour cette lecture ; choisissez un signe pour revenir au mode général.")
+        self.clear_horoscope()
+
+    def horoscope_sign_changed(self,*_):
+        self.horoscope_mode.set_active(0)
+        self.clear_horoscope()
+
     def transit(self,_):
         dt=datetime.now(timezone.utc)+timedelta(days=(0,7,30,90,365)[self.when.get_active()])
         if self.horoscope_mode.get_active()==0:
@@ -371,6 +454,7 @@ class App(Gtk.Window):
         dialog.destroy()
     def new_visitor(self,_):
         self.active_profile=None;self.remember_topics.set_active(False)
+        self.horoscope_mode.set_active(0)
         for k,v in self.fields.items():v.set_text("Europe/Paris" if k=="zone" else "")
         self.fold.set_active(0);self.chart=None;self.snapshot=None;self.wheel.chart=None;self.wheel.queue_draw();self.table.clear();self.summary.set_text("Nouvelle visite");self.details.set_text("")
         self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.reading_ready=False;self.answer.set_text("");self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False);self.topic.set_text("");self.recent_topics();self.status.set_text("Consultation sans profil ouvert.")
