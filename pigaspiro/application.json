@@ -1,0 +1,8 @@
+{
+  "name": "pigAspiro",
+  "component": "pigAspiro",
+  "description": "Centrale d’aspiration sécurisée, caches vérifiés et diagnostic en lecture seule",
+  "publisher": "pigOSx",
+  "date": "2027-01-01",
+  "changelog": "0.1.0 : analyse au lancement, animation GTK adaptative, sélection et confirmation, contrôle des signatures, arrêt et restauration sans écrasement."
+}

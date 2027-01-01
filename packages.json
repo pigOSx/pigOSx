@@ -48,6 +48,12 @@
       "source": "pigoracle",
       "package": "pigoracle",
       "channel": "pilot"
+    },
+    {
+      "id": "pigaspiro",
+      "source": "pigaspiro",
+      "package": "pigaspiro",
+      "channel": "pilot"
     }
   ]
 }
