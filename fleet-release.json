@@ -1,6 +1,6 @@
 {
-  "version": "0.1.12",
-  "source_commit": "5ef75f7d18860f47f205ffa5a2b19df2d401b605",
+  "version": "0.1.13",
+  "source_commit": "b69ec0c987a373eb7aa51b1819f4c15f45a2960f",
   "packages": [
     "pigfiledialog",
     "pighub-central",
@@ -13,6 +13,7 @@
     "pigboot",
     "pigcalendar",
     "pigtv",
-    "pigfirefox-icon"
+    "pigfirefox-icon",
+    "pigmeteo"
   ]
 }
