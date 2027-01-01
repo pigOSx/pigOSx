@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=pigExcel
+GenericName=Tableur
+Comment=Classeur, calculs et graphiques — pigOSx
+Exec=/usr/bin/pigexcel %F
+Icon=org.caussens.pigexcel
+StartupNotify=true
+StartupWMClass=org.caussens.pigexcel
+Terminal=false
+Categories=Office;Spreadsheet;
+Keywords=tableur;classeur;calcul;graphique;xlsx;csv;
+MimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel;application/vnd.oasis.opendocument.spreadsheet;text/csv;text/tab-separated-values;
