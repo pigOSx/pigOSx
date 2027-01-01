@@ -1,5 +1,5 @@
 Package: pighub-central
-Version: 0.1.10
+Version: 0.1.12
 Architecture: all
 Section: utils
 Priority: optional
@@ -7,4 +7,6 @@ Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0, libnotify-bin, systemd, u
 Maintainer: pigOSx
 Description: Tableau des versions des applications pigOSx
  Inventaire local et catalogue GitHub en lecture seule.
+
+
 

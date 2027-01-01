@@ -5,6 +5,8 @@ Comment=Catalogue central des versions
 Exec=/usr/bin/pighub-central
 Icon=pighub-central
 Categories=System;Settings;
-X-PigOSx-Version=0.1.10
+X-PigOSx-Version=0.1.12
 Terminal=false
+
+
 
