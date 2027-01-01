@@ -1,4 +1,5 @@
 import ast
+import os
 import sys
 import tempfile
 import unittest
@@ -22,7 +23,7 @@ class DynamicIcons(unittest.TestCase):
             app=data/"pigHub/app";(app/"assets").mkdir(parents=True)
             (app/"pighub.py").write_text(integrate.ICON_MARKER)
             icon=app/"assets/pighub.png";icon.write_bytes(b"identite-utilisateur")
-            with patch.object(icon_migrate.os,"getuid",return_value=1000):
+            with patch.object(icon_migrate.os,"getuid",return_value=os.stat(h).st_uid or 1000):
                 self.assertEqual(icon_migrate.sync(h,data,state,b"\x89PNG\r\n\x1a\nnouveau"),[])
             self.assertEqual(icon.read_bytes(),b"identite-utilisateur")
 
