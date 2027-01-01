@@ -23,10 +23,16 @@ class CentralTests(unittest.TestCase):
         root=Path(__file__).resolve().parents[1]
         icon=ET.parse(root/"assets/pighub-central.svg").getroot()
         ns={"s":"http://www.w3.org/2000/svg"}
-        groin=icon.find(".//s:g[@id='applications']",ns)
-        self.assertIsNotNone(groin)
-        self.assertEqual(len(groin.findall("s:rect",ns)),4)
-        self.assertIsNone(icon.find("s:rect",ns))  # pas de fond carré
+        import base64,struct
+        image=icon.find("s:image",ns)
+        self.assertIsNotNone(image)
+        href=image.get("{http://www.w3.org/1999/xlink}href")
+        self.assertTrue(href.startswith("data:image/png;base64,"))
+        png=base64.b64decode(href.split(",",1)[1],validate=True)
+        self.assertEqual(png,(root/"assets/pighub.png").read_bytes())
+        self.assertEqual(png[:8],b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II",png[16:24]),(256,256))
+        self.assertEqual(png[25],6)  # canal alpha, pas de fond carré
         self.assertIn("Version: "+core.VERSION,(root/"packaging/control").read_text())
         self.assertIn("X-PigOSx-Version="+core.VERSION,(root/"packaging/pighub-central.desktop").read_text())
         self.assertIn("Icon=pighub-central",(root/"packaging/pighub-central.desktop").read_text())
