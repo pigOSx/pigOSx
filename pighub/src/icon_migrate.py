@@ -4,6 +4,24 @@ import base64, hashlib, json, os, shutil, subprocess, tempfile
 from pathlib import Path
 import fcntl
 
+DYNAMIC=Path(__file__).with_name("dynamic_icons.py")
+
+def migrate_dynamic(home,data,script=DYNAMIC):
+    app=data/"pigHub/app/pighub.py"
+    if not safe(app,home) or not app.is_file() or app.is_symlink():return False
+    try:
+        if "pigHub Icones dynamiques 2.0" in app.read_text(encoding="utf-8"):return False
+        if not script.is_file():raise RuntimeError("Correctif dynamique non installé")
+        # Le correctif garde les raccourcis et les préférences, et refuse un Hub ouvert.
+        result=subprocess.run(["/usr/bin/python3",str(script)],timeout=45,check=False)
+        if result.returncode==0 and shutil.which("update-desktop-database") and (data/"applications").is_dir():
+            subprocess.run(["update-desktop-database",str(data/"applications")],timeout=10,check=False)
+        return result.returncode==0
+    except (OSError,ValueError,RuntimeError,subprocess.TimeoutExpired) as e:
+        print("Migration dynamique à réessayer :",e)
+        return False
+
+
 ASSET=Path("/usr/share/pighub-central/pighub.png")
 ALIASES={"pighub","pighub-central","pighubcentral","pigapp-pighub"}
 
@@ -45,6 +63,15 @@ def svg(png):
 def sync(home,data,state,png):
     if os.getuid()==0 or not png.startswith(b"\x89PNG\r\n\x1a\n"):raise ValueError("Not a user session or invalid image")
     if not safe(state/"marker",home):raise ValueError("Unsafe state path")
+    # Une identité graphique volontairement actualisée par l'utilisateur
+    # ne doit pas être remplacée périodiquement par une ancienne banque.
+    current=data/"pigHub/app/pighub.py"
+    if safe(current,home) and current.is_file() and not current.is_symlink():
+        try:
+            if "pigHub Icones dynamiques 2.0" in current.read_text(encoding="utf-8"):
+                return []
+        except (OSError,UnicodeError):
+            return []
     backup=state/"originals"
     if backup.is_symlink():raise ValueError("Unsafe backup directory")
     backup.mkdir(parents=True,mode=0o700,exist_ok=True)
@@ -93,7 +120,8 @@ def main():
                 for root in (data/"icons",home/".icons"):
                     if p.is_relative_to(root) and len(p.relative_to(root).parts)>2:roots.add(root/p.relative_to(root).parts[0])
             for root in roots:
-                if shutil.which("gtk-update-icon-cache"):subprocess.run(["gtk-update-icon-cache","-f","-t",str(root)],capture_output=True,check=False)
+                if shutil.which("gtk-update-icon-cache") and not (root/"icon-theme.cache").is_symlink():subprocess.run(["gtk-update-icon-cache","-f","-t",str(root)],capture_output=True,check=False,timeout=10)
+        migrate_dynamic(home,data)
         notify_reboot(home,state)
     return 0
 if __name__=="__main__":raise SystemExit(main())

@@ -8,6 +8,7 @@ mkdir -p "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/lib/pighub-central" "$stag
 install -m 644 packaging/control "$stage/DEBIAN/control"
 install -m 755 packaging/pighub-central "$stage/usr/bin/pighub-central"
 install -m 644 src/app.py src/core.py src/integrate.py src/pig_catalogue.py src/icon_migrate.py "$stage/usr/lib/pighub-central/"
+install -m 644 install/pigHub-Icones-2.0.py "$stage/usr/lib/pighub-central/dynamic_icons.py"
 install -m 644 catalogue-bootstrap.json "$stage/usr/lib/pighub-central/catalogue.json"
 install -m 644 packaging/pighub-central.desktop "$stage/usr/share/applications/"
 install -m 644 assets/pighub-central.svg "$stage/usr/share/icons/hicolor/scalable/apps/"
