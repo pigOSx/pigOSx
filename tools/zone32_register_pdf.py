@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the official fictional register directly from canonical data."""
+"""Regenerate the Présipauté register directly from canonical data."""
 import argparse
 from collections import OrderedDict
 from datetime import datetime
@@ -109,7 +109,7 @@ def make(canon,output,date):
     center(H-574,"qui mérite une fiche.",'Body',11,INK)
     center(137,"ÉDITION 2027",'BodyBold',14,NAVY)
     center(114,date,'Body',11,MUTED)
-    center(65,"Univers narratif de la Présipauté - toute ressemblance fortuite.",'Body',8,MUTED)
+    center(65,"Secrétariat de la Présidence · Service du registre central",'Body',8,MUTED)
     c.showPage()
     for i,parts in enumerate(pages,1):
         c.setFillColor(white);c.rect(0,0,W,H,fill=1,stroke=0)

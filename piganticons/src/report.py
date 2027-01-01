@@ -54,13 +54,13 @@ def write_pdf(path,results,scope,scan_date=None,cancelled=False):
         c.save();c.translate(M+1,43);factor=49/max(logo.get_width(),logo.get_height());c.scale(factor,factor);c.set_source_surface(logo,0,0);c.paint();c.restore()
         put(c,"pigAnticons",M+58,44,W-2*M-58,22,True)
         put(c,"Laboratoire présipautaire • ULTRA INFINITY",M+58,72,W-2*M-58,10,color=MUTED)
-        put(c,"BILAN DE SIMULATION HUMORISTIQUE",M,105,W-2*M,13,True)
+        put(c,"BILAN OFFICIEL DU BUREAU DES CONNERIES",M,105,W-2*M,13,True)
         y=124
-        y+=put(c,"Périmètre fictif : "+scope,M,y,W-2*M,10,True)+3
+        y+=put(c,"Périmètre du dossier : "+scope,M,y,W-2*M,10,True)+3
         y+=put(c,("Analyse interrompue" if cancelled else "Analyse terminée")+" • "+date,M,y,W-2*M,9,color=MUTED)+9
         if pages==1:
             fg,bg=GCOLORS[grade]
-            headline={"green":"Ça passe (bilan initial fictif)","amber":"À corriger (bilan initial fictif)","red":"Alerte au groin (bilan initial fictif)"}[grade]
+            headline={"green":"Ça passe (bilan initial)","amber":"À corriger (bilan initial)","red":"Alerte au groin (bilan initial)"}[grade]
             rect(c,M,y,W-2*M,55,bg)
             put(c,headline,M+10,y+8,W-2*M-20,13,True,fg)
             put(c,f"{len(results)} anomalie(s) • {sum(x['repeat'] for x in results)} récidive(s) • {sum(x['fixed'] for x in results)} neutralisée(s)",M+10,y+29,W-2*M-20,9,True,fg)
@@ -68,7 +68,7 @@ def write_pdf(path,results,scope,scan_date=None,cancelled=False):
         return y
     def end():
         rect(c,M,H-45,W-2*M,1,LINE)
-        put(c,"Présipauté de Caussens • Aucun diagnostic réel, aucune protection informatique.",M,H-37,W-2*M-35,8,color=MUTED)
+        put(c,"Présipauté de Caussens • Dossiers du Bureau des conneries · Sécurité informatique : pigProtect.",M,H-37,W-2*M-35,8,color=MUTED)
         put(c,str(pages),W-M-30,H-37,30,8,True,MUTED)
         c.show_page()
     def entry(item,y,draw):
@@ -83,8 +83,8 @@ def write_pdf(path,results,scope,scan_date=None,cancelled=False):
             (item["place"],9,False,MUTED),
             (item["why"],10,False,INK),
             (item["comment"],10,True,INK),
-            ("Solution imaginaire : "+item["solution"],10,False,INK),
-            ("État : "+("neutralisé fictivement" if item["fixed"] else "à traiter fictivement")+" · "+item["code"],9,False,MUTED),
+            ("Solution prescrite : "+item["solution"],10,False,INK),
+            ("État : "+("classé" if item["fixed"] else "à traiter")+" · "+item["code"],9,False,MUTED),
         ]:
             y+=put(c,txt,x,y,width,size,bold,color,draw)+3
         return y+9-start_y

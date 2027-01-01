@@ -51,7 +51,7 @@ def export(*,story=None,choice=None,event=None,names=(),destination=None):
         c.setFillColor(navy);c.setFont("ZoneNewsBold",10);c.drawString(42,H-190,"BULLETIN OFFICIEL DE LA PRÉSIPAUTÉ")
         c.setFillColor(old);c.setFont("ZoneNews",8);c.drawString(42,H-204,"Secrétariat de la Présidence · Centre de recherche / Zone 32")
         c.setStrokeColor(HexColor("#D6DEE5"));c.line(42,52,W-42,52)
-        c.setFillColor(old);c.setFont("ZoneNews",7.5);c.drawString(42,39,"Univers narratif de la Présipauté · Document local")
+        c.setFillColor(old);c.setFont("ZoneNews",7.5);c.drawString(42,39,"Secrétariat de la Présidence · Bulletin officiel")
         c.drawRightString(W-42,39,f"PAGE {doc.page}")
     styles={
         "title":ParagraphStyle("Title",fontName="ZoneNewsTitle",fontSize=22,leading=27,spaceAfter=12,textColor=navy),

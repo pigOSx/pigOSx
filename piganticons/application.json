@@ -1,8 +1,8 @@
 {
   "name": "pigAnticons",
   "component": "pigAnticons",
-  "description": "Simulateur satirique de la Présipauté, sans analyse de sécurité réelle",
+  "description": "Bureau présipautaire de détection des conneries (sécurité informatique : pigProtect)",
   "publisher": "pigOSx",
-  "date": "2026-12-31",
-  "changelog": "1.2.0 : pigAntivirus devient pigAnticons, distinct de pigProtect. Ancien historique fictif et favoris préservés, identité et lanceur renommés."
+  "date": "2027-01-01",
+  "changelog": "1.2.1 : vocabulaire officiel et rapports du Bureau des conneries ; historique préservé."
 }

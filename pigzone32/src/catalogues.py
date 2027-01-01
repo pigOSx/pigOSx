@@ -161,7 +161,7 @@ def generate(store,destination=None):
                     old=f"{price//100},{price%100:02d} €";c.setFillColor(muted);c.setFont("ShopRegular",10);c.drawRightString(x+width-12,bottom+18,old)
                     c.setStrokeColor(muted);c.line(x+width-12-c.stringWidth(old,"ShopRegular",10),bottom+21,x+width-12,bottom+21)
             c.setStrokeColor(HexColor("#D4DEE8"));c.line(36,55,W-36,55)
-            c.setFont("ShopRegular",8);c.setFillColor(muted);c.drawString(36,40,"Présipauté de Caussens · Catalogue sans vente réelle")
+            c.setFont("ShopRegular",8);c.setFillColor(muted);c.drawString(36,40,"Présipauté de Caussens · Service des catalogues (aucune commande en ligne)")
             c.drawRightString(W-36,40,f"{page+1} / {pages}");c.showPage()
         c.save()
         if not core.pdf_valid(Path(tmp).read_bytes()):raise ValueError("PDF invalide.")

@@ -3,6 +3,6 @@
   "component": "pigProtect",
   "description": "Centre de sécurité local à la demande, moteur ClamAV officiel",
   "publisher": "pigOSx",
-  "date": "2026-12-31",
-  "changelog": "0.2.0 : nouveau tableau de bord natif, navigation, analyses machine (volumes locaux accessibles), rapide, personnelle et ciblée, temps écoulé, état réel du moteur et de la base, historique privé et export du rapport. Pas de temps réel ni de suppression automatique."
+  "date": "2027-01-01",
+  "changelog": "0.2.1 : harmonisation du libellé de progression, moteur de sécurité inchangé."
 }

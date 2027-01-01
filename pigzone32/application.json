@@ -1,8 +1,8 @@
 {
   "name": "pigZone32",
   "component": "pigZone32",
-  "description": "Centre de Recherche Nucléaire et d’Insémination Porcine, simulation satirique",
+  "description": "Centre de Recherche Nucléaire et d’Insémination Porcine",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "Version 0.3.6 : 488 habitants, cinq magasins d’État, catalogues PDF générables et conservés sans quota."
+  "changelog": "0.3.7 : vocabulaire institutionnel des dossiers, registre, bulletins, formulaires et catalogues d’État."
 }

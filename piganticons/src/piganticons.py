@@ -13,7 +13,7 @@ BASE=Path(__file__).parent
 CONFIG=Path(os.environ.get("XDG_CONFIG_HOME",Path.home()/".config"))/"pigAnticons"
 STATE=CONFIG/"fictional-history.json"
 PALETTES=json.loads((BASE/"palettes.json").read_text())
-TITLE="pigAnticons 1.2.0"
+TITLE="pigAnticons 1.2.1"
 def theme_key(name,gtk=""):
     name="".join(c for c in unicodedata.normalize("NFKD",name.casefold()) if not unicodedata.combining(c))
     for k in ("reveillon","noel","midnight","pearl"):
@@ -169,10 +169,10 @@ class Anticons(Gtk.ApplicationWindow):
         brand=vbox(3);brand.set_valign(Gtk.Align.CENTER);header.pack_start(brand,True,True,0)
         brand.pack_start(label("pigAnticons","brand"),False,False,0)
         brand.pack_start(label("ULTRA INFINITY  ·  Laboratoire présipautaire de détection","subtitle"),False,False,0)
-        brand.pack_start(label("Simulation humoristique · aucune protection réelle","small"),False,False,0)
+        brand.pack_start(label("Bureau des conneries · Pour la sécurité informatique : pigProtect","small"),False,False,0)
         statusbox=vbox(4);statusbox.set_valign(Gtk.Align.CENTER);header.pack_end(statusbox,False,False,0)
         self.engine_status=label("●  MOTEUR PRÊT","ready",1);statusbox.pack_start(self.engine_status,False,False,0)
-        statusbox.pack_start(label(f"Base fictive : {len(db.ALL_IDS):,}".replace(","," ")+" scénarios","small",1),False,False,0)
+        statusbox.pack_start(label(f"Base officielle : {len(db.ALL_IDS):,}".replace(","," ")+" dossiers","small",1),False,False,0)
         main=hbox(13);root.pack_start(main,True,True,0)
         # The scanner.
         left=vbox(10);left.get_style_context().add_class("panel");left.set_size_request(270,-1);main.pack_start(left,False,False,0)
@@ -182,7 +182,7 @@ class Anticons(Gtk.ApplicationWindow):
         self.status=label("En attente d'une mission.", "section",.5,True)
         self.status.set_max_width_chars(24);self.status.set_lines(2);self.status.set_ellipsize(Pango.EllipsizeMode.END);self.status.set_size_request(-1,43)
         left.pack_start(self.status,False,False,0)
-        self.stage=label("Choisissez une cible fictive.","small",.5,True)
+        self.stage=label("Choisissez un secteur à examiner.","small",.5,True)
         self.stage.set_max_width_chars(26);self.stage.set_lines(2);self.stage.set_ellipsize(Pango.EllipsizeMode.END);self.stage.set_size_request(-1,36)
         left.pack_start(self.stage,False,False,0)
         self.verdict=label("En attente de bilan","summary",.5,True)
@@ -198,13 +198,13 @@ class Anticons(Gtk.ApplicationWindow):
         right=vbox(12);main.pack_start(right,True,True,0)
         stats=hbox(10);right.pack_start(stats,False,False,0)
         self.metrics={}
-        for key,title,sub,cls in (("alerts","Alertes fictives","Anomalies inventées","red"),("repeat","Récidives","Je vous l’avais dit !","amber"),("fixed","Neutralisées","Corrections imaginaires","green")):
+        for key,title,sub,cls in (("alerts","Alertes","Conneries recensées","red"),("repeat","Récidives","Je vous l’avais dit !","amber"),("fixed","Neutralisées","Dossiers traités","green")):
             tile=vbox(4);tile.get_style_context().add_class("metric");stats.pack_start(tile,True,True,0)
             n=label("00","metric-value");n.get_style_context().add_class(cls);tile.pack_start(n,False,False,0);self.metrics[key]=n
             tile.pack_start(label(title,"metric-title",wrap=True),False,False,0);tile.pack_start(label(sub,"small",wrap=True),False,False,0)
         bar=hbox();right.pack_start(bar,False,False,0)
         bar.pack_start(label("Rapport de détection","section"),True,True,0)
-        self.copy=button("Copier","edit-copy-symbolic");self.copy.set_tooltip_text("Copier le rapport fictif");self.copy.connect("clicked",self.copy_report);self.copy.set_sensitive(False);bar.pack_end(self.copy,False,False,0)
+        self.copy=button("Copier","edit-copy-symbolic");self.copy.set_tooltip_text("Copier le rapport officiel");self.copy.connect("clicked",self.copy_report);self.copy.set_sensitive(False);bar.pack_end(self.copy,False,False,0)
         self.pdf=button("Bilan PDF","document-open-symbolic");self.pdf.set_tooltip_text("Ouvrir le bilan PDF dans le lecteur par défaut");self.pdf.connect("clicked",self.export_pdf);self.pdf.set_sensitive(False);bar.pack_end(self.pdf,False,False,0)
         split=Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL);right.pack_start(split,True,True,0)
         listpanel=vbox(7);listpanel.get_style_context().add_class("panel");listpanel.set_size_request(278,-1)
@@ -215,7 +215,7 @@ class Anticons(Gtk.ApplicationWindow):
         ds=vbox(11);ds.set_border_width(2)
         self.level=label("DIAGNOSTIC EN ATTENTE","small",wrap=True);ds.pack_start(self.level,False,False,0)
         self.detail_title=label("Sélectionnez une alerte","detail-title",wrap=True);ds.pack_start(self.detail_title,False,False,0)
-        self.place=label("Les zones analysées sont imaginaires.","small",wrap=True);ds.pack_start(self.place,False,False,0)
+        self.place=label("Sélectionnez un dossier dans le registre.","small",wrap=True);ds.pack_start(self.place,False,False,0)
         self.why=label("",wrap=True);ds.pack_start(self.why,False,False,0)
         self.comment=label("", "comment",wrap=True);ds.pack_start(self.comment,False,False,0)
         self.solution_label=label("Solution présipautaire","section");ds.pack_start(self.solution_label,False,False,0)
@@ -223,11 +223,11 @@ class Anticons(Gtk.ApplicationWindow):
         self.method=label("","small",wrap=True);ds.pack_start(self.method,False,False,0)
         self.outcome=label("","small",wrap=True);ds.pack_start(self.outcome,False,False,0)
         detail.pack_start(scrolled(ds,140),True,True,0)
-        self.fix=button("Appliquer la solution fictive","emblem-ok-symbolic",True);self.fix.connect("clicked",self.fix_selected);self.fix.set_sensitive(False);detail.pack_end(self.fix,False,False,0)
-        self.fixall=button("Tout neutraliser fictivement","emblem-default-symbolic",True);self.fixall.connect("clicked",self.fix_all);self.fixall.set_sensitive(False);right.pack_end(self.fixall,False,False,0)
+        self.fix=button("Classer la solution","emblem-ok-symbolic",True);self.fix.connect("clicked",self.fix_selected);self.fix.set_sensitive(False);detail.pack_end(self.fix,False,False,0)
+        self.fixall=button("Classer tous les dossiers","emblem-default-symbolic",True);self.fixall.connect("clicked",self.fix_all);self.fixall.set_sensitive(False);right.pack_end(self.fixall,False,False,0)
         footer=hbox(10);footer.get_style_context().add_class("footer");root.pack_end(footer,False,False,0)
-        self.footer=label("Aucun fichier, appareil, voisin ni site n’est réellement inspecté.","small");self.footer.set_ellipsize(Pango.EllipsizeMode.END);footer.pack_start(self.footer,True,True,0)
-        footer.pack_end(label("Présipauté de Caussens  •  v1.1.1","small",1),False,False,0)
+        self.footer=label("Les dossiers ne contrôlent ni fichiers ni appareils. Sécurité : pigProtect.","small");self.footer.set_ellipsize(Pango.EllipsizeMode.END);footer.pack_start(self.footer,True,True,0)
+        footer.pack_end(label("Présipauté de Caussens  •  v1.2.1","small",1),False,False,0)
         self.provider=Gtk.CssProvider();Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),self.provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.cinnamon=None
         try:
@@ -337,7 +337,7 @@ class Anticons(Gtk.ApplicationWindow):
         self.progress.set_fraction(fraction);self.progress.set_text(f"{round(100*fraction)} %")
         self.radar.advance((elapsed/2.5)%1,len(self.results))
         if self.pending:
-            self.stage.set_text("Sondage fictif : "+self.pending[0]["zone"]+"…")
+            self.stage.set_text("Examen du dossier : "+self.pending[0]["zone"]+"…")
         if fraction>=1:
             self.timer=0;self.finish(False);return False
         return True
@@ -345,7 +345,7 @@ class Anticons(Gtk.ApplicationWindow):
         self.results.append(item)
         key=item["id"];self.history[key]=min(9998,self.history.get(key,0)+1)
         try:store_state(self.history)
-        except OSError:self.footer.set_text("Mémoire fictive non enregistrée cette fois.")
+        except OSError:self.footer.set_text("Historique non enregistré cette fois.")
         row=Gtk.ListBoxRow();row.item=item
         box=vbox(4);line=hbox(7)
         severity=label(item["verdict"],"severity");severity.set_ellipsize(Pango.EllipsizeMode.END);severity.set_max_width_chars(23);severity.set_tooltip_text(item["level"]+" · "+item["verdict"]);severity.get_style_context().add_class({"Critique":"critical","Majeur":"major","Modéré":"moderate"}[item["level"]]);row.severity=severity
@@ -356,7 +356,7 @@ class Anticons(Gtk.ApplicationWindow):
         location=label(item["place"],"small");location.set_ellipsize(Pango.EllipsizeMode.END);box.pack_start(location,False,False,0)
         row.add(box);self.listbox.add(row);row.show_all()
         if self.listbox.get_selected_row() is None or item["repeat"]:self.listbox.select_row(row)
-        self.status.set_text("ENCORE ÇA ?!" if item["repeat"] else "Anomalie fictive détectée !")
+        self.status.set_text("ENCORE ÇA ?!" if item["repeat"] else "Nouvelle connerie recensée !")
         self.play("repeat" if item["repeat"] else "alert");self.sync()
     def set_verdict(self,message,tone=None):
         c=self.verdict.get_style_context()
@@ -366,7 +366,7 @@ class Anticons(Gtk.ApplicationWindow):
     def finish(self,cancelled):
         self.cancelled=cancelled;self.pending=[];self.set_running(False)
         self.status.set_text("Analyse interrompue" if cancelled else "Analyse terminée")
-        self.stage.set_text(f"{len(self.results)} anomalie(s) inventée(s). Aucun danger réel.")
+        self.stage.set_text(f"{len(self.results)} dossier(s) enregistré(s).")
         if not cancelled:
             self.progress.set_fraction(1);self.progress.set_text("100 %")
             grade=db.grade(self.results)
@@ -384,14 +384,14 @@ class Anticons(Gtk.ApplicationWindow):
         for cls in ("green","amber","red","assessment"):ctx.remove_class(cls)
         if not item:
             self.level.set_text("DIAGNOSTIC EN ATTENTE")
-            self.detail_title.set_text("Sélectionnez une alerte");self.place.set_text("Les zones analysées sont imaginaires.")
+            self.detail_title.set_text("Sélectionnez une alerte");self.place.set_text("Sélectionnez un dossier dans le registre.")
             self.why.set_text("");self.comment.set_text("");self.solution.set_text("Aucune correction à proposer.");self.method.set_text("");self.outcome.set_text("");return
         ctx.add_class("assessment")
         ctx.add_class("green" if item["fixed"] else {"Critique":"red","Majeur":"amber","Modéré":"green"}[item["level"]])
-        self.level.set_text(("NEUTRALISÉE FICTIVEMENT" if item["fixed"] else item["verdict"].upper()+" · "+item["level"])+(" · RÉCIDIVE" if item["repeat"] else ""))
+        self.level.set_text(("DOSSIER CLASSÉ" if item["fixed"] else item["verdict"].upper()+" · "+item["level"])+(" · RÉCIDIVE" if item["repeat"] else ""))
         self.detail_title.set_text(item["title"]);self.place.set_text(item["zone"]+"  •  "+item["place"]);self.why.set_text(item["why"])
         self.comment.set_text(item["comment"]);self.solution.set_text(item["solution"])
-        self.method.set_text(item["code"]+"  •  "+item["method"]+" (fictif)")
+        self.method.set_text(item["code"]+"  •  "+item["method"])
         self.outcome.set_text(item["result"] if item["fixed"] else "")
     def sync(self):
         self.metrics["alerts"].set_text(f"{len(self.results):02d}")
@@ -410,19 +410,19 @@ class Anticons(Gtk.ApplicationWindow):
                 break
     def fix_selected(self,*_):
         if self.busy or not self.selected or self.selected["fixed"]:return
-        self.mark(self.selected);self.detail(self.selected);self.sync();self.status.set_text("Correction fictive enregistrée.")
-        self.stage.set_text("Aucune action réelle exécutée.");self.play("repair")
+        self.mark(self.selected);self.detail(self.selected);self.sync();self.status.set_text("Correction enregistrée au dossier.")
+        self.stage.set_text("Dossier classé ; aucun fichier modifié.");self.play("repair")
     def fix_all(self,*_):
         if self.busy:return
         for item in self.results:self.mark(item)
         self.detail(self.selected);self.sync();self.status.set_text("Gravement rassuré !")
-        self.stage.set_text("Toutes les absurdités sont classées.");self.set_verdict("Dossier classé fictivement","green");self.play("repair")
+        self.stage.set_text("Toutes les absurdités sont classées.");self.set_verdict("Dossier classé","green");self.play("repair")
     def copy_report(self,*_):
-        lines=["pigAnticons • RAPPORT DE SIMULATION HUMORISTIQUE","Aucune analyse ni protection réelle.","Date : "+(self.last_scan.strftime("%d/%m/%Y %H:%M") if self.last_scan else "—"),""]
+        lines=["pigAnticons • RAPPORT OFFICIEL DU BUREAU DES CONNERIES","Sécurité informatique : pigProtect. pigAnticons ne contrôle pas les appareils.","Date : "+(self.last_scan.strftime("%d/%m/%Y %H:%M") if self.last_scan else "—"),""]
         for i in self.results:
-            lines.extend([f"{i['title']} — {i['zone']} ({i['verdict']} · {i['level']}, fictif)",i["place"],i["why"],i["comment"],"Solution imaginaire : "+i["solution"],"État : "+("Neutralisé fictivement" if i["fixed"] else "En attente fictive"),""])
+            lines.extend([f"{i['title']} — {i['zone']} ({i['verdict']} · {i['level']})",i["place"],i["why"],i["comment"],"Solution prescrite : "+i["solution"],"État : "+("Classé" if i["fixed"] else "En attente"),""])
         Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text("\n".join(lines),-1)
-        self.footer.set_text("Rapport fictif copié dans le presse-papiers.")
+        self.footer.set_text("Rapport officiel copié dans le presse-papiers.")
     def export_pdf(self,*_):
         if self.busy or not self.results:return
         # Generate only on request, in a private temporary directory. Keep the

@@ -34,14 +34,14 @@ cat > "$root/usr/share/applications/piganticons.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=pigAnticons
-Comment=Détecteur fictif de bêtises — satire de la Présipauté
+Comment=Bureau présipautaire de détection des conneries
 Exec=/usr/bin/piganticons
 Icon=piganticons
 Terminal=false
 Categories=Game;Amusement;
 StartupNotify=true
 StartupWMClass=piganticons
-X-PigOSx-Version=1.2.0
+X-PigOSx-Version=1.2.1
 EOF
 cat > "$root/etc/xdg/autostart/piganticons-migrate.desktop" <<'EOF'
 [Desktop Entry]

@@ -60,9 +60,9 @@
       "stable": null
     },
     {
-      "id": "piganticons",
-      "name": "pigAnticons",
-      "description": "Détecteur fictif de bêtises de la Présipauté — satire, pas un antivirus réel",
+      "id": "pigantivirus",
+      "name": "pigAntivirus",
+      "description": "Protection",
       "status": "not_published",
       "stable": null
     },
@@ -153,7 +153,7 @@
     {
       "id": "pigzone32",
       "name": "pigZone32",
-      "description": "Simulation satirique et fictive du centre de recherche nucléaire et porcin",
+      "description": "Centre de Recherche Nucléaire et d’Insémination Porcine",
       "status": "not_published",
       "stable": null
     },
@@ -182,13 +182,6 @@
       "id": "pigvpn",
       "name": "pigVPN",
       "description": "Connexion VPN à la demande et choix de pays",
-      "status": "not_published",
-      "stable": null
-    },
-    {
-      "id": "pigprotect",
-      "name": "pigProtect",
-      "description": "Antivirus réel à la demande (ClamAV)",
       "status": "not_published",
       "stable": null
     }

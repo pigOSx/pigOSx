@@ -58,8 +58,8 @@ class TestMigration(unittest.TestCase):
     def test_new_app_is_not_old_name(self):
         source=Path(__file__).resolve().parents[1]/"src/piganticons.py"
         txt=source.read_text()
-        self.assertIn('TITLE="pigAnticons 1.2.0"',txt)
-        self.assertIn("Simulation humoristique · aucune protection réelle",txt)
+        self.assertIn('TITLE="pigAnticons 1.2.1"',txt)
+        self.assertIn("Bureau des conneries · Pour la sécurité informatique : pigProtect",txt)
         self.assertNotIn("pigAntivirus",txt)
 
 if __name__=="__main__":unittest.main()

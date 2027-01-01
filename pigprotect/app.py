@@ -15,7 +15,7 @@ import threading
 import time
 from dataclasses import dataclass
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 SCANNER = "/usr/bin/clamscan"
 PSEUDO = re.compile(r"^/(?:proc|sys|dev|run)(?:/|$)")
 ERROR_LINE = re.compile(r"(?im)^(?:ERROR:|WARNING:|LibClamAV Error:)|\b(?:Access denied|Permission denied|Can't access|Cannot open)\b")
@@ -504,7 +504,7 @@ def main():
             self.view.set_left_margin(10);self.view.set_right_margin(10);self.view.set_top_margin(8)
             sc.add(self.view)
             p.pack_start(sc,True,True,0)
-            p.pack_start(self.label("Analyse non privilégiée : les zones réservées à l’administrateur ne sont pas couvertes. Pas de pourcentage fictif.","muted"),False,False,0)
+            p.pack_start(self.label("Analyse non privilégiée : les zones réservées à l’administrateur ne sont pas couvertes. Progression affichée uniquement si elle est mesurable.","muted"),False,False,0)
         def build_history(self):
             p=self.page("history","Historique","Les 30 derniers bilans sont conservés sur ce PC.")
             self.hist_list=self.vbox(9)
