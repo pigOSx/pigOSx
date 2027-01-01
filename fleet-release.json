@@ -1,5 +1,5 @@
 {
-  "version": "0.1.7",
+  "version": "0.1.8",
   "source_commit": "a67156a5c529f939ed6a2d5dd5ffa7625a596574",
   "packages": [
     "pigfiledialog",
