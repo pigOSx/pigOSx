@@ -74,6 +74,17 @@ jobs:
         with:
           name: approved-debs
           path: ${{ runner.temp }}/stable
+      - name: Retrieve previous archive for unchanged releases
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code origin refs/heads/apt-fleet >/dev/null; then
+            git fetch --depth=1 origin refs/heads/apt-fleet
+            mkdir "$RUNNER_TEMP/previous-fleet"
+            git archive FETCH_HEAD | tar -xf - -C "$RUNNER_TEMP/previous-fleet"
+          else
+            code=$?
+            test "$code" = 2
+          fi
       - name: Sign release
         env:
           APT_PRIVATE_KEY: ${{ secrets.PIGOSX_APT_PRIVATE_KEY }}
@@ -88,7 +99,11 @@ jobs:
           trap 'gpgconf --kill all; rm -rf "$GNUPGHOME"' EXIT
           printf '%s' "$APT_PRIVATE_KEY" | gpg --batch --import
           unset APT_PRIVATE_KEY
-          python3 approved-source/tools/build_apt_repo.py --packages "$RUNNER_TEMP/stable" --out "$RUNNER_TEMP/archive" --fingerprint "$FINGERPRINT" --channel stable --fleet-version "$FLEET_VERSION"
+          if [ -f "$RUNNER_TEMP/previous-fleet/fleet-release.json" ] && cmp -s fleet-release.json "$RUNNER_TEMP/previous-fleet/fleet-release.json"; then
+            python3 tools/refresh-fleet.py fleet-release.json "$RUNNER_TEMP/previous-fleet" "$RUNNER_TEMP/archive" "$FINGERPRINT"
+          else
+            SOURCE_DATE_EPOCH=1798675200 python3 approved-source/tools/build_apt_repo.py --packages "$RUNNER_TEMP/stable" --out "$RUNNER_TEMP/archive" --fingerprint "$FINGERPRINT" --channel stable --fleet-version "$FLEET_VERSION"
+          fi
       - name: Publish retained immutable pool
         env:
           GH_TOKEN: ${{ github.token }}
