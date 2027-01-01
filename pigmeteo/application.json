@@ -4,5 +4,5 @@
   "description": "Météo locale illustrée et prévisions horaires et à 16 jours",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "0.1.1 : éphéméride de la journée sélectionnée, repère biographique et court extrait Nominis, cache local et lien vers la notice."
+  "changelog": "0.1.2 : mention du Service Présipautaire de Météorologie dans l’en-tête ; éphéméride de la date sélectionnée, cache local et lien Nominis."
 }

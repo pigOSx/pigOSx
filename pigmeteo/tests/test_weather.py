@@ -103,7 +103,10 @@ class WeatherTests(unittest.TestCase):
         server,url=m.start_server()
         base=url.rsplit("/",1)[0]+"/"
         try:
-            self.assertIn("pigMétéo",urlopen(base+"index.html").read().decode())
+            html=urlopen(base+"index.html").read().decode()
+            self.assertIn("pigMétéo",html)
+            self.assertIn("Service Présipautaire de Météorologie",html)
+            self.assertIn("Open-Meteo",html)
             for path in ("app.js","style.css"):
                 self.assertGreater(len(urlopen(base+path).read()),1000)
             st=json.load(urlopen(base+"api/settings"))
