@@ -1,4 +1,4 @@
-# pigMétéo 0.1.0
+# pigMétéo 0.1.1
 
 <img src="assets/pigmeteo.png" width="100" alt="Logo pigMétéo" />
 
@@ -11,11 +11,13 @@ Application météo illustrée pour pigOSx / Linux Mint Cinnamon. Interface enti
 - Actualisation toutes les 30 minutes pendant l'utilisation, cache privé et indication explicite lorsque les données ne sont plus à jour.
 - Unités Celsius et km/h par défaut, modifiables dans les réglages.
 
+- Éphéméride de la date sélectionnée : fête, repère biographique et court extrait Nominis, avec lien vers la notice. Cache local des jours consultés ; la météo reste indépendante en cas de panne. Seule la date est envoyée à Nominis.
+
 ## Installation locale pilote
 
 Télécharger le paquet, puis dans le terminal :
 
-    sudo apt install "$(xdg-user-dir DOWNLOAD)/pigmeteo_0.1.0_all.deb"
+    sudo apt install "$(xdg-user-dir DOWNLOAD)/pigmeteo_0.1.1_all.deb"
 
 Lancer pigMétéo depuis le menu des applications. APT installe les dépendances officielles GTK et WebKitGTK. Le lanceur déclare l'identifiant et la version pour la détection par pigHub. Aucun compte n'est nécessaire.
 

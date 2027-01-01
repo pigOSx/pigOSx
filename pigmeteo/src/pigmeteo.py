@@ -4,6 +4,7 @@ import argparse
 import datetime as dt
 import json
 import math
+import re
 import os
 import secrets
 import sys
@@ -11,16 +12,18 @@ import threading
 import time
 import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))) / "pigmeteo"
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "pigmeteo"
 CAUSSENS = {"name": "Caussens", "region": "Gers, France", "latitude": 43.94303, "longitude": 0.42398}
 DEFAULTS = {"default": CAUSSENS, "places": [CAUSSENS], "theme": "auto", "wind": "kmh", "temperature": "c", "days": 7}
 FORECAST = "https://api.open-meteo.com/v1/forecast"
+NOMINIS = "https://nominis.cef.fr/json/saintdujour.php"
 GEOCODING = "https://geocoding-api.open-meteo.com/v1/search"
 CURRENT = "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
 HOURLY = "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,cloud_cover"
@@ -129,6 +132,84 @@ def search(query):
         raise RuntimeError("La recherche de lieux est indisponible. Vérifiez votre connexion Internet.") from None
 
 
+
+class BiographyText(HTMLParser):
+    """Treat the provider's HTML as text, never as executable markup."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip += 1
+        if tag in ("p", "br", "div", "li"):
+            self.parts.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.skip = max(0, self.skip - 1)
+        if tag in ("p", "div", "li"):
+            self.parts.append(" ")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
+def plain_text(value):
+    parser = BiographyText()
+    parser.feed(value if isinstance(value, str) else "")
+    parser.close()
+    return " ".join("".join(parser.parts).split())
+
+
+def ephemeris(date):
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", date):
+        raise ValueError("Date invalide.")
+    day = dt.date.fromisoformat(date)
+    path = CACHE / "ephemeris" / (date + ".json")
+    cached = read_json(path, None)
+    if isinstance(cached, dict) and cached.get("date") == date and cached.get("name"):
+        return cached
+    try:
+        raw = remote(NOMINIS, {"jour": day.day, "mois": day.month, "annee": day.year})
+        result = raw["response"]
+        query = result["query"]
+        if tuple(int(query[k]) for k in ("annee", "mois", "jour")) != (day.year, day.month, day.day):
+            raise ValueError("Date inattendue.")
+        saint = result["saintdujour"]
+        name = plain_text(saint["nom"])[:150]
+        if not name:
+            raise ValueError("Fête indisponible.")
+        description = plain_text(saint.get("description"))[:180]
+        biography = plain_text(saint.get("contenu"))
+        words = biography.split()
+        # Prefer a complete short sentence; otherwise an explicitly marked excerpt.
+        sentence = re.split(r"(?<=[.!?])\s+", biography, maxsplit=1)[0]
+        if sentence and len(sentence.split()) <= 24 and len(sentence) <= 180:
+            excerpt = sentence
+        else:
+            excerpt = " ".join(words[:24])[:177].rsplit(" ", 1)[0] + "…" if words else ""
+        link = urllib.parse.urlsplit(str(saint.get("lien", "")))
+        url = "https://nominis.cef.fr/"
+        if link.hostname == "nominis.cef.fr" and link.path.startswith("/contenus/saint/"):
+            url = url.rstrip("/") + link.path
+        answer = {"date": date, "name": name, "description": description,
+                  "excerpt": excerpt, "url": url}
+        try:
+            with LOCK:
+                save_json(path, answer)
+                files = sorted(path.parent.glob("*.json"), key=lambda f: f.stat().st_mtime, reverse=True)
+                for f in files[90:]:
+                    f.unlink()
+        except OSError:
+            pass
+        return answer
+    except Exception:
+        raise RuntimeError("Éphéméride momentanément indisponible.") from None
+
+
 def valid_forecast(data):
     return (isinstance(data, dict) and isinstance(data.get("current"), dict)
             and isinstance(data.get("daily"), dict) and isinstance(data["daily"].get("time"), list)
@@ -225,6 +306,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json(200, settings())
             elif route == "api/search":
                 self.send_json(200, search(query.get("q", [""])[0]))
+            elif route == "api/ephemeris":
+                self.send_json(200, ephemeris(query.get("date", [""])[0]))
             elif route == "api/forecast":
                 p = {k: query.get(k, [""])[0] for k in ("name", "region", "latitude", "longitude")}
                 self.send_json(200, forecast(p, query.get("force", ["0"])[0] == "1"))
@@ -347,7 +430,7 @@ def main():
                     if uri.startswith(url.rsplit("/", 1)[0] + "/"):
                         return False
                     decision.ignore()
-                    if uri.startswith(("https://open-meteo.com/", "https://www.geonames.org/", "https://creativecommons.org/")):
+                    if uri.startswith(("https://open-meteo.com/", "https://www.geonames.org/", "https://creativecommons.org/", "https://nominis.cef.fr/")):
                         try:
                             Gio.AppInfo.launch_default_for_uri(uri, None)
                         except GLib.Error:

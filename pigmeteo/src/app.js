@@ -120,7 +120,7 @@ function selectPlace(p,makeDefault=false){
 }
 async function loadWeather(force=false,reset=false){
  const serial=++requestSerial;
- if(reset){response=null;setLoading();note("");$("heading-date").textContent="MÉTÉO LOCALE";}
+ if(reset){response=null;clearEphemeris();setLoading();note("");$("heading-date").textContent="MÉTÉO LOCALE";}
  $("refresh-button").disabled=true;$("refresh-button").classList.add("spinning");status("Actualisation en cours…","loading");
  try{
   const args=new URLSearchParams({...active,force:force?"1":"0"});
@@ -156,10 +156,41 @@ function initialHour(){
  let found=rows.findIndex(i=>String(data().hourly.time[i]).slice(0,13)===String(now).slice(0,13));
  return found>=0?found:0;
 }
+let ephemerisSerial=0, ephemerisDate="", ephemerisFailed=false;
+function clearEphemeris(){
+ ++ephemerisSerial;ephemerisDate="";ephemerisFailed=false;
+ $("ephemeris-date").textContent="Éphéméride";
+ $("saint-name").textContent="—";$("saint-description").textContent="";
+ $("saint-excerpt").textContent="";$("saint-source").href="https://nominis.cef.fr/";
+}
+async function renderEphemeris(retry=false){
+ const date=daily("time");
+ if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+ if(date===ephemerisDate&&!(retry&&ephemerisFailed))return;
+ const serial=++ephemerisSerial;ephemerisDate=date;ephemerisFailed=false;
+ $("ephemeris-date").textContent="Éphéméride · "+dfr.format(parseDate(date));
+ $("saint-name").textContent="Chargement…";
+ $("saint-description").textContent="";$("saint-excerpt").textContent="";
+ $("saint-source").href="https://nominis.cef.fr/";
+ try{
+  const result=await api("ephemeris?"+new URLSearchParams({date}));
+  if(serial!==ephemerisSerial)return;
+  if(result.date!==date)throw new Error("Date inattendue");
+  $("saint-name").textContent=result.name;
+  $("saint-description").textContent=result.description;
+  $("saint-excerpt").textContent=result.excerpt? "« "+result.excerpt+" »":"";
+  if(typeof result.url==="string"&&result.url.startsWith("https://nominis.cef.fr/"))$("saint-source").href=result.url;
+ }catch(e){
+  if(serial!==ephemerisSerial)return;
+  ephemerisFailed=true;
+  $("saint-name").textContent="Éphéméride indisponible";
+  $("saint-description").textContent="Réessayez lors de la prochaine actualisation.";
+ }
+}
 function render(){
  if(!response)return;
  $("heading-date").textContent=cap(dfr.format(parseDate(data().daily.time[0])));
- renderHero();renderDaily();renderHours();renderDayDetails();
+ renderHero();renderDaily();renderHours();renderDayDetails();renderEphemeris(true);
 }
 function renderHero(){
  const c=current(), w=weather(c.weather_code,c.is_day!==0), h=$("hero");
@@ -193,7 +224,7 @@ function renderDaily(){
   const b=document.createElement("button");b.className="day-row"+(dayIndex===i?" selected":"");b.type="button";b.setAttribute("aria-pressed",String(dayIndex===i));
   b.title=label+" : "+weather(code).label+", "+temp(lo)+" / "+temp(hi)+", pluie "+percent(prob);
   b.innerHTML='<span class="day-label"><strong>'+label+'</strong><small>'+esc(shortfr.format(dt))+'</small></span><span class="day-wx">'+wx(code,true)+'<span class="rain-chance">'+(val(prob)?rounded(prob)+" %":"—")+'</span></span><span class="range-section"><span class="minimum">'+temp(lo)+'</span><span class="range-track"><span class="range-fill" style="left:'+x+'%;width:'+width+'%;'+(!val(lo)||!val(hi)?"display:none":"")+'"></span></span><span class="maximum">'+temp(hi)+'</span></span>';
-  b.addEventListener("click",()=>{dayIndex=i;selectedHour=initialHour();renderDaily();renderHours();renderDayDetails()});
+  b.addEventListener("click",()=>{dayIndex=i;selectedHour=initialHour();renderDaily();renderHours();renderDayDetails();renderEphemeris()});
   list.append(b);
  });
 }
@@ -330,7 +361,7 @@ function bind(){
  document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("pointerdown",e=>{if(e.target===o)closeModal()}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
  $("search-form").addEventListener("submit",e=>{e.preventDefault();doSearch()});
- $("days-select").addEventListener("click",e=>{const b=e.target.closest("[data-days]");if(!b)return;settings.days=Number(b.dataset.days);if(dayIndex>=settings.days){dayIndex=0;selectedHour=initialHour();renderHours();renderDayDetails()}renderDaily();saveSettings()});
+ $("days-select").addEventListener("click",e=>{const b=e.target.closest("[data-days]");if(!b)return;settings.days=Number(b.dataset.days);if(dayIndex>=settings.days){dayIndex=0;selectedHour=initialHour();renderHours();renderDayDetails();renderEphemeris()}renderDaily();saveSettings()});
  $("metric-select").addEventListener("click",e=>{const b=e.target.closest("[data-metric]");if(!b)return;metric=b.dataset.metric;$("metric-select").querySelectorAll("button").forEach(q=>{const select=q===b;q.classList.toggle("selected",select);q.setAttribute("aria-pressed",String(select))});selectHour(selectedHour)});
  $("chart").addEventListener("pointermove",e=>{
   if(!chartPositions.length||!response||e.pointerType==="touch")return;

@@ -53,6 +53,52 @@ class WeatherTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 m.search("Toulouse")
 
+    def test_ephemeris_exact_date_and_cached_offline(self):
+        raw={"response":{"query":{"jour":"2","mois":"1","annee":"2027"},
+             "saintdujour":{"nom":"Saint Exemple","description":"Évêque (IV<sup>e</sup> siècle)",
+             "contenu":"<p><img src='x'>Une courte notice historique.</p><script>malicious()</script>",
+             "lien":"http://nominis.cef.fr:80/contenus/saint/123/exemple.html"}}}
+        with patch.object(m,"remote",return_value=raw) as remote:
+            result=m.ephemeris("2027-01-02")
+            self.assertEqual(remote.call_args.args,(m.NOMINIS,{"jour":2,"mois":1,"annee":2027}))
+            self.assertEqual(result["description"],"Évêque (IVe siècle)")
+            self.assertEqual(result["excerpt"],"Une courte notice historique.")
+            self.assertEqual(result["url"],"https://nominis.cef.fr/contenus/saint/123/exemple.html")
+        with patch.object(m,"remote",side_effect=OSError):
+            self.assertEqual(m.ephemeris("2027-01-02"),result)
+            with self.assertRaises(RuntimeError):
+                m.ephemeris("2027-01-03")
+
+    def test_ephemeris_validation(self):
+        for date in ("2027-02-29", "../bad", "2027-1-2"):
+            with self.assertRaises(ValueError):
+                m.ephemeris(date)
+        raw={"response":{"query":{"jour":"1","mois":"1","annee":"2027"},
+             "saintdujour":{"nom":"Fête", "contenu":" ".join(["mot"]*50),
+             "lien":"https://evil.invalid/contenus/saint/1/"}}}
+        with patch.object(m,"remote",return_value=raw):
+            with self.assertRaises(RuntimeError):
+                m.ephemeris("2027-01-02")
+            result=m.ephemeris("2027-01-01")
+            self.assertLessEqual(len(result["excerpt"].split()),24)
+            self.assertTrue(result["excerpt"].endswith("…"))
+            self.assertEqual(result["url"],"https://nominis.cef.fr/")
+
+    def test_ephemeris_route(self):
+        server,url=m.start_server()
+        base=url.rsplit("/",1)[0]+"/"
+        try:
+            expected={"date":"2027-01-01","name":"Fête"}
+            with patch.object(m,"ephemeris",return_value=expected) as lookup:
+                self.assertEqual(json.load(urlopen(base+"api/ephemeris?date=2027-01-01")),expected)
+                lookup.assert_called_once_with("2027-01-01")
+            with self.assertRaises(HTTPError) as err:
+                urlopen(base+"api/ephemeris?date=bad")
+            self.assertEqual(err.exception.code,400)
+        finally:
+            server.shutdown()
+            server.server_close()
+
     def test_local_settings_and_assets(self):
         server,url=m.start_server()
         base=url.rsplit("/",1)[0]+"/"
