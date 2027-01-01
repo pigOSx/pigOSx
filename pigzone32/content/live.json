@@ -3,8 +3,8 @@
   "edition": "2026-12-28",
   "canon": {
     "schema_version": 1,
-    "revision": 3,
-    "source": "Archives narratives de la Présipauté, d'après les projets et publications évoqués par Jean. Registre consolidé et validé par le Président le 1er janvier 2027 : 192 personnages de l’actualité, sur une population de 700 habitants.",
+    "revision": 4,
+    "source": "Archives narratives de la Présipauté. Registre consolidé le 1er janvier 2027 : 217 personnages de l’actualité (dont 25 nouveaux personnages fictifs), sur une population de 700 habitants.",
     "group_url": "https://www.facebook.com/groups/182669237891358",
     "characters": [
       {
@@ -1158,6 +1158,156 @@
         "name": "Doriane Groinful",
         "role": "YouTubeuse « Dodo Lifestyle » : filme ses routines de réveil à 14 h, vend un programme de productivité et annonce des collaborations que personne n’a confirmées.",
         "note": "Âge : 31 ans\nRubrique : La génération YouTube présipautaire\nNotice : YouTubeuse « Dodo Lifestyle » : filme ses routines de réveil à 14 h, vend un programme de productivité et annonce des collaborations que personne n’a confirmées."
+      },
+      {
+        "id": "jean-pierre-martin",
+        "name": "Jean-Pierre Martin",
+        "role": "Consultant en organisation des files d’attente.",
+        "note": "Âge : 58 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Au Présimarché, il crée une deuxième file pour expliquer à la première pourquoi elle n’avance pas. Il se proclame indispensable chaque fois qu’une caisse ferme."
+      },
+      {
+        "id": "monique-bernard",
+        "name": "Monique Bernard",
+        "role": "Retraitée, inspectrice autoproclamée des poubelles.",
+        "note": "Âge : 67 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle ouvre les sacs jaunes pour contrôler le tri, puis convoque ses voisins à une réunion de copropriété qui n’existe pas. Elle exige le remboursement de ses gants."
+      },
+      {
+        "id": "philippe-thomas",
+        "name": "Philippe Thomas",
+        "role": "Électricien à son compte.",
+        "note": "Âge : 49 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il coupe le courant pour réparer une sonnette, puis facture la réactivation du quartier. À chaque panne, il propose de changer le portail du Centre de recherche."
+      },
+      {
+        "id": "sylvie-robert",
+        "name": "Sylvie Robert",
+        "role": "Responsable d’un groupe de discussion du village.",
+        "note": "Âge : 53 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle écrit « sans vouloir créer de polémique », puis déclenche trois jours d’insultes à propos de la taille des fleurs du rond-point. Elle quitte son groupe tous les mardis."
+      },
+      {
+        "id": "patrice-richard",
+        "name": "Patrice Richard",
+        "role": "Ancien commercial, expert universel au bar d’en haut.",
+        "note": "Âge : 61 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il n’a jamais exercé le moindre mandat, mais annonce chaque soir comment il gérerait la Présipauté, le CERN et le prix du café. Il ne paie jamais sa tournée."
+      },
+      {
+        "id": "catherine-petit",
+        "name": "Catherine Petit",
+        "role": "Organisatrice de réunions de préparation.",
+        "note": "Âge : 46 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle annule les réunions faute de réunion préparatoire. Son association a élu un bureau, adopté un règlement et publié douze comptes rendus sans avoir organisé une seule activité."
+      },
+      {
+        "id": "alain-durand",
+        "name": "Alain Durand",
+        "role": "Contrôleur bénévole des places de stationnement.",
+        "note": "Âge : 64 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il guide les automobilistes avec deux bras qui indiquent des directions opposées. Quand une voiture touche un trottoir, il explique que le conducteur n’a pas écouté."
+      },
+      {
+        "id": "isabelle-dubois",
+        "name": "Isabelle Dubois",
+        "role": "Coach en développement personnel.",
+        "note": "Âge : 42 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle vend un stage pour apprendre à s’affirmer, mais interrompt systématiquement ses stagiaires. Elle a demandé à Firmin de la nommer directrice de l’estime présidentielle."
+      },
+      {
+        "id": "michel-laurent",
+        "name": "Michel Laurent",
+        "role": "Retraité, opposant à tous les travaux publics.",
+        "note": "Âge : 70 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il proteste contre chaque trou dans la route et se mobilise dès qu’on prévoit de le reboucher. Il considère que les travaux seraient parfaits s’ils n’avaient jamais commencé."
+      },
+      {
+        "id": "sandrine-moreau",
+        "name": "Sandrine Moreau",
+        "role": "Influenceuse de proximité, critique gastronomique bénévole.",
+        "note": "Âge : 36 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle filme ses repas froids après quinze minutes de prise de vue, puis accuse le restaurateur. Samuel Halince lui sert désormais un plat vide qu’elle trouve très conceptuel."
+      },
+      {
+        "id": "pascal-simon",
+        "name": "Pascal Simon",
+        "role": "Technicien informatique polyvalent.",
+        "note": "Âge : 55 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il répare les imprimantes en désinstallant le navigateur et les navigateurs en débranchant l’imprimante. Il attribue chacun de ses échecs à une mise à jour de pigOSx."
+      },
+      {
+        "id": "nathalie-michel",
+        "name": "Nathalie Michel",
+        "role": "Secrétaire administrative.",
+        "note": "Âge : 44 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle demande un justificatif pour recevoir un formulaire de demande de justificatif. Son record est de six allers-retours pour délivrer une photocopie déjà dans le dossier."
+      },
+      {
+        "id": "bruno-lefebvre",
+        "name": "Bruno Lefebvre",
+        "role": "Président du comité des fêtes alternatif.",
+        "note": "Âge : 52 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il annonce une contre-fête chaque fois que Jérôme Jonhatan prépare un loto. Il réunit neuf personnes, huit chaises et une sono qui diffuse uniquement son propre discours."
+      },
+      {
+        "id": "veronique-leroy",
+        "name": "Véronique Leroy",
+        "role": "Présidente de l’association des riverains gênés.",
+        "note": "Âge : 59 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle a acheté une maison face au centre de recherche, puis réclame le silence des cochons. Elle a écrit à la Présidence pour faire déplacer les vents dominants."
+      },
+      {
+        "id": "jerome-roux",
+        "name": "Jérôme Roux",
+        "role": "Entrepreneur en idées innovantes.",
+        "note": "Âge : 33 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il présente son projet d’application pour savoir si une porte est ouverte en la regardant. Il réclame 45 000 euros de subvention et le statut de chercheur à la Zone 32."
+      },
+      {
+        "id": "martine-david",
+        "name": "Martine David",
+        "role": "Chroniqueuse spontanée des enterrements.",
+        "note": "Âge : 72 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle juge les buffets funéraires à haute voix, compare les fleurs au prix des cercueils et demande aux veufs s’ils comptent garder leur maison. Personne n’ose l’inviter."
+      },
+      {
+        "id": "eric-bertrand",
+        "name": "Éric Bertrand",
+        "role": "Agent immobilier.",
+        "note": "Âge : 47 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il vend les maisons en vantant les perspectives de vue depuis le toit des voisins. Il appelle les fosses septiques « bassins techniques de caractère » et refuse toute visite après la pluie."
+      },
+      {
+        "id": "sophie-vincent",
+        "name": "Sophie Vincent",
+        "role": "Spécialiste de la communication institutionnelle.",
+        "note": "Âge : 29 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle rédige des communiqués de 900 mots pour annoncer que le prochain communiqué n’est pas encore prêt. Elle a demandé un budget pour moderniser la virgule présidentielle."
+      },
+      {
+        "id": "laurent-fournier",
+        "name": "Laurent Fournier",
+        "role": "Mécanicien amateur et diagnosticien autoproclamé.",
+        "note": "Âge : 40 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il écoute le moteur, hoche gravement la tête et démontre son diagnostic en retirant une pièce au hasard. Il remet les vis restantes dans un sachet marqué « optionnelles »."
+      },
+      {
+        "id": "christine-girard",
+        "name": "Christine Girard",
+        "role": "Responsable du cahier de réclamations du Présimarché.",
+        "note": "Âge : 57 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle réclame un cahier de réclamations pour se plaindre de l’ancien cahier. Elle trouve que les promotions attirent trop de clients et souhaite un magasin moins commerçant."
+      },
+      {
+        "id": "stephane-bonnet",
+        "name": "Stéphane Bonnet",
+        "role": "Présentateur de tutoriels de bricolage.",
+        "note": "Âge : 38 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il intitule ses vidéos « Facile en cinq minutes » et commence par démonter le plafond. Sa dernière étagère tient grâce à une autre étagère posée en dessous."
+      },
+      {
+        "id": "marie-legrand",
+        "name": "Marie Legrand",
+        "role": "Déléguée autoproclamée à la convivialité.",
+        "note": "Âge : 63 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle force les gens à se tutoyer, impose des bises aux réunions et termine chaque dispute par « on est une grande famille ». Elle est bannie de trois repas de quartier."
+      },
+      {
+        "id": "antoine-garnier",
+        "name": "Antoine Garnier",
+        "role": "Étudiant en management, influenceur professionnel en devenir.",
+        "note": "Âge : 23 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il explique aux anciens comment travailler sans avoir jamais eu d’emploi. Il a intitulé son CV « 23 ans d’expérience humaine » et postule au poste de Président adjoint."
+      },
+      {
+        "id": "caroline-faure",
+        "name": "Caroline Faure",
+        "role": "Consultante en écologie événementielle.",
+        "note": "Âge : 41 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle imprime 400 affiches pour annoncer une journée sans papier. Elle veut supprimer les gobelets au bar d’en haut et propose que les clients apportent leurs propres fontaines."
+      },
+      {
+        "id": "daniel-chevalier",
+        "name": "Daniel Chevalier",
+        "role": "Délégué bénévole au bon fonctionnement des horloges publiques.",
+        "note": "Âge : 68 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il avance sa montre de sept minutes et exige que le village se mette à l’heure. Il a déposé plainte contre pigChronos pour désaccord avec l’heure de Daniel."
       }
     ],
     "events": [
@@ -1353,134 +1503,86 @@
   },
   "daily": [
     {
-      "id": "z32-v3-b2ac67e00caee5",
+      "id": "z32-v3-574cb548bf1ecb",
       "date": "2026-12-28",
       "sector": "terrain",
-      "level": "PET DIPLOMATIQUE",
-      "title": "L'épouvantail a un pet de retard",
-      "location": "la Zone 32",
-      "witness": "Josiane Pissefroid, inspectrice fictive du ridicule",
-      "report": "Après le repas du dimanche fictif, à Caussens. Une sieste collective menace de s'étendre jusqu'à mercredi.\n\nUn épouvantail en slip kangourou crie ses prévisions à chaque coup de vent. Il annonce les pets avant qu'ils arrivent, mais seulement ceux de l'année dernière. Les corbeaux demandent la suppression de son abonnement météo.\n\n— Oh ducon la paille ! T'as les couilles pleines de foin et tu nous fais chier avec les courants d'air de 2025 !\n\nUn corbeau vient réclamer une indemnité pour prévision anale mensongère.\n\nSilence. Une poule traverse la pièce. Personne n'a le courage de lui demander son avis.\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nPersonnage du registre en liaison : Mélanie Duhamel (Étudiante en psychologie, fille de Corinne.).",
+      "level": "CUL EN ORBITE",
+      "title": "L'escabeau sauvage refuse de travailler",
+      "location": "le rond-point imaginaire",
+      "witness": "Marcel Vopillo",
+      "report": "Dans le courant d'air de la grand-rue, à Caussens. Un béret traverse la cour, poursuivi par un formulaire sans propriétaire.\n\nUn escabeau à trois pattes est assis au milieu d'un passage rural. Il dit que grimper dessus constitue une insulte à sa vie privée. Tout autour, des poules le regardent comme s'il venait de découvrir le feu.\n\n— Putain d'escabeau de mes deux ! T'es déjà pas foutu d'avoir quatre pattes et tu voudrais faire de la psychanalyse ?\n\nIl produit une carte professionnelle : psychologue diplômé des échelles dépressives.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Des gambas dans les lits ». Rapprochement fictif.\nPersonnage du registre en liaison : Bernard Dette (Comptable.).",
       "choices": [
         {
-          "label": "Organiser un débat entre le vent et la paille",
-          "result": "Le vent est arrivé avant le débat ; la paille demande un délai jusqu'aux moissons.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
+          "label": "Faire venir un autre escabeau",
+          "result": "Les deux se traitent de tabourets ratés. Un troisième escabeau propose un congrès international des marches vexées.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
         },
         {
-          "label": "Promouvoir les corbeaux au service technique",
-          "result": "Ils prennent une photo du champ et facturent une expertise en noir et blanc.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Créer un refuge d'échelles",
+          "result": "Le refuge reçoit cinq chaises, deux tabourets et une poutre qui se prend pour un arbre. Les dons sont en chewing-gum imaginaire.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
         },
         {
-          "label": "Créer une météo des fesses",
-          "result": "La carte du Gers affiche une dépression à gauche et une trouée au niveau des poches.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+          "label": "Lui demander une consultation",
+          "result": "L'escabeau explique que notre problème vient d'un manque de hauteur. Il facture deux vis et un compliment sincère.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
         }
       ]
     },
     {
-      "id": "z32-v3-c677464a823712",
+      "id": "z32-v3-820fdc77c793c9",
       "date": "2026-12-29",
-      "sector": "antenne",
-      "level": "NIVEAU TROU DE BALLE",
-      "title": "Le trou noir dans le slip martien",
+      "sector": "bureau",
+      "level": "DÉMERDAGE MAXIMAL",
+      "title": "Le décret n'a pas mis de culotte",
       "location": "le PrésiBazar",
-      "witness": "Firmin Blasquette",
-      "report": "Au premier grouik de la matinée, à Caussens. Le fax imprime une photo de son propre cul en guise de bonjour.\n\nUn diplomate de la galaxie du Cassoulet débarque avec un slip qui absorbe les compliments mais recrache les insultes. Il veut faire homologuer le vêtement comme aspirateur de bureau.\n\n— C'est quoi ce foutu calbute intersidéral ? On y fout le conseil des ministres et ça fait même pas un pli, cette saloperie !\n\nLe caleçon se détache du diplomate sous forme de personnage de dessin animé et exige la présidence de la commission de propreté.\n\nLe standard crépite : « Président ! On fait quoi de cette putain de cagade à roulettes ? »\n\nArchive officielle consultée : « Le Gros Porc Caussensois ». Rapprochement fictif.\nPersonnage du registre en liaison : Samuel Halince (Cuisinier de niveau trois étoiles, dont seuls le Président et Firmin connaissent le talent.).",
+      "witness": "Momo Bercier",
+      "report": "Le café à peine descendu, à Caussens. Une chaise vide demande une prime de pénibilité pour la quantité de cons qu'elle supporte.\n\nUn décret présidentiel a quitté son classeur sans sa page de garde. Les stylos de la salle crient au scandale et un post-it jaune essaye de lui servir de caleçon. Sa signature s'est cachée derrière le radiateur.\n\n— Foutez-lui donc une page de garde, bande de couillons ! On va pas publier au Journal officiel un arrêté avec le cul à l'air !\n\nLa page de garde, outrée, décide de devenir une couverture de magazine.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nPersonnage du registre en liaison : Véronique Leroy (Présidente de l’association des riverains gênés.).",
       "choices": [
         {
-          "label": "Lui demander de parler gascon",
-          "result": "Il répond « adishatz, couillon cosmique » et aspire son propre accent. Le canton lui accorde un permis de causer.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+          "label": "Habiller le décret en papier kraft",
+          "result": "Le décret débute sa carrière de mannequin administratif. Il défile au ralenti entre deux ramettes.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
         },
         {
-          "label": "Proposer un uniforme aux Martiens",
-          "result": "Le slip lance une ligne de vêtements pour chaises de bureau. Un siège se proclame influenceur intergalactique.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+          "label": "Organiser le défilé des Cerfa",
+          "result": "Le formulaire 32 gagne le prix du plus beau verso et exige trois congés pour la séance photo.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
         },
         {
-          "label": "Élire le slip président de commission",
-          "result": "Le slip ouvre une séance à huis clos. Les comptes rendus sont uniquement composés de signes de ponctuation effrayés.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
+          "label": "Faire une loi sur les signatures pudiques",
+          "result": "Les signatures se cachent sous les points d'exclamation. Plus personne ne sait qui a signé quoi.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
         }
       ]
     },
     {
-      "id": "z32-v3-6be7cf9075432d",
+      "id": "z32-v3-1582d515f23277",
       "date": "2026-12-30",
-      "sector": "terrain",
-      "level": "BORDEL INTERSIDÉRAL",
-      "title": "Le tracteur a pondu une mairie",
-      "location": "la cantine présipautaire",
-      "witness": "Odette Cracamel, cheffe fictive des dossiers collants",
-      "report": "Au premier grouik de la matinée, à Caussens. Le fax imprime une photo de son propre cul en guise de bonjour.\n\nAu milieu d'un champ, un tracteur s'est mis à couver un petit bâtiment municipal. Dans son nid de paille, la mairie miniature commence à émettre des arrêtés relatifs au stationnement des limaces.\n\n— Ah putain de ferraille à couenne ! On lui demande de labourer et ce con fait de l'urbanisme par le pot d'échappement !\n\nUne limace se présente aux élections sur un programme de ralentissement généralisé.\n\nLe téléphone du Centre sonne. Le message dit : « Si c'est encore une connerie, j'y suis pour rien. »\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nPersonnage du registre en liaison : Béatrice Cacheplan (Responsable des archives présidentielles ; conserve les plans dans un classeur intitulé « Où est le plan ? ».).",
-      "choices": [
-        {
-          "label": "Offrir une écharpe au tracteur",
-          "result": "Le tracteur refuse le diesel au profit de l'écharpe de soie. Son klaxon ouvre la séance municipale.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
-        },
-        {
-          "label": "Laisser la limace gouverner",
-          "result": "Le premier conseil municipal est reporté jusqu'à la fin du trajet du maire.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
-        },
-        {
-          "label": "Classer le nid en monument présipautaire",
-          "result": "Des pigeons demandent des visites guidées de leurs propres nids. Le tourisme décolle et se pose au pré.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-3050d41bac2099",
-      "date": "2026-12-31",
       "sector": "cantine",
-      "level": "PET DIPLOMATIQUE",
+      "level": "COUILLE DANS LE POTAGE",
       "title": "La saucisse de Toulouse a fait une crise de nouilles",
       "location": "la salle des fêtes",
-      "witness": "Momo Bercier",
-      "report": "Quand la cloche sonne, à Caussens. Une remorque, deux bottes boueuses et le parfum de campagne rappellent qu'ici on n'est pas à Houston.\n\nUne saucisse pointe ses deux bouts vers le plafond et déclare qu'elle est une nouille qui s'ignore. Elle réclame une casserole à son nom, un diplôme de spaghetti et trois litres de sauce imaginaires pour sa cérémonie de remise.\n\n— Té, espèce de nouille à viande ! Tu vas pas nous faire une conférence sur ton trou de saucisse entre le fromage et le café !\n\nLa passoire réclame le titre de présidente de l'univers des pâtes qui se prennent pour autre chose.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Présipautaire Energipoue ». Rapprochement fictif.\nPersonnage du registre en liaison : Gaspard Monoclu (Président du ciné-club ; organise des projections sans film pour que les spectateurs inventent la fin.).",
+      "witness": "Gwenaël Vinci-Leborgne",
+      "report": "Dans le courant d'air de la grand-rue, à Caussens. Un béret traverse la cour, poursuivi par un formulaire sans propriétaire.\n\nUne saucisse pointe ses deux bouts vers le plafond et déclare qu'elle est une nouille qui s'ignore. Elle réclame une casserole à son nom, un diplôme de spaghetti et trois litres de sauce imaginaires pour sa cérémonie de remise.\n\n— Té, espèce de nouille à viande ! Tu vas pas nous faire une conférence sur ton trou de saucisse entre le fromage et le café !\n\nLa passoire réclame le titre de présidente de l'univers des pâtes qui se prennent pour autre chose.\n\nSilence. Une poule traverse la pièce. Personne n'a le courage de lui demander son avis.\n\nArchive officielle consultée : « Des gambas dans les lits ». Rapprochement fictif.\nPersonnage du registre en liaison : Jacqueline Mouillepneu (Automobiliste.).",
       "choices": [
         {
-          "label": "Décerner le diplôme de spaghetti",
-          "result": "La saucisse reçoit sa toque en macaron. Le jury oublie de la faire cuire parce qu'il est déjà au café.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
+          "label": "Élire la passoire présidente des nouilles",
+          "result": "Elle parle de transparence absolue. Toutes ses promesses passent à travers ses trous.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
         },
         {
-          "label": "Élire la passoire présidente des nouilles",
-          "result": "Elle parle de transparence absolue. Toutes ses promesses passent à travers ses trous.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Décerner le diplôme de spaghetti",
+          "result": "La saucisse reçoit sa toque en macaron. Le jury oublie de la faire cuire parce qu'il est déjà au café.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
         },
         {
           "label": "Créer une école de charcuterie philosophique",
-          "result": "Le premier cours porte sur le sens des deux bouts. Un boudin abandonne et ouvre une école de danse.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+          "result": "Le premier cours porte sur le sens des deux bouts. Un boudin abandonne et ouvre une école de danse.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
         }
       ]
     },
     {
-      "id": "z32-v3-dcfb2deafc51fb",
-      "date": "2027-01-01",
+      "id": "z32-v3-87b6f3595a9ab8",
+      "date": "2026-12-31",
       "sector": "cantine",
-      "level": "PET DIPLOMATIQUE",
-      "title": "Le fromage pue jusque dans le futur",
-      "location": "la cantine présipautaire",
-      "witness": "Boris de la Soucoupe, assistant martien",
-      "report": "En plein démerdage municipal, à Caussens. Un vieux portail couine exactement comme un extraterrestre énervé.\n\nUn fromage possède une odeur tellement malpolie qu'elle arrive deux jours avant lui. Une mouche de 2047 téléphone pour se plaindre de son salon. Le papier d'emballage a déjà pris des vacances dans le passé.\n\n— Putain, il sent le cul de mule dans une chambre à coucher fermée depuis la guerre des boutons ! Même demain s'est barré en courant !\n\nLe calendrier refuse d'afficher la date de péremption, qui l'a insulté.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Le porte-avions sans mer ». Rapprochement fictif.\nPersonnage du registre en liaison : Maria-Luisa Botticelli (Épicière et gestionnaire de l’entreprise familiale.).",
-      "choices": [
-        {
-          "label": "Envoyer une excuse dans le futur",
-          "result": "La lettre revient avec la mention : demain est absent pour cause de fromage.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
-        },
-        {
-          "label": "Créer l'AOC Fesses du Temps",
-          "result": "Le syndicat du lait réclame un logo et un certificat de bon voisinage avec les narines.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
-        },
-        {
-          "label": "Proposer le fromage à Neptune",
-          "result": "Neptune demande un bulletin de météo olfactive et la planète s'installe derrière Saturne pour avoir la paix.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-5241c58dcaf452",
-      "date": "2027-01-02",
-      "sector": "cantine",
-      "level": "CAGADE COSMIQUE",
+      "level": "BORDEL INTERSIDÉRAL",
       "title": "Les haricots blancs ont sorti un disque de pets",
-      "location": "le Présimarché",
-      "witness": "Kévin Dubail",
-      "report": "Au premier café, à Caussens. Un tracteur passe dehors et un chien aboie contre une poubelle.\n\nUn orchestre de haricots s'est installé dans la cantine. Chaque musicien possède un tabouret et une partition qui ressemble au fond d'un caleçon. Le chef d'orchestre est un petit bout de lard qui agite le bras en beurre.\n\n— Oh putain de fanfare à trou de balle ! On avait commandé des haricots, pas le festival intergalactique de la caisse à vent !\n\nLe premier disque cartonne sur la Lune, où les cratères réclament déjà une tournée.\n\nLe téléphone du Centre sonne. Le message dit : « Si c'est encore une connerie, j'y suis pour rien. »\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nPersonnage du registre en liaison : Gérard Larousse (Ancien chauffeur poids lourd en messagerie chez GEODIS.).",
+      "location": "le Centre de Recherche",
+      "witness": "Odette Cracamel, cheffe fictive des dossiers collants",
+      "report": "À l'heure du casse-croûte, à Caussens. On entend une poule râler et une chaise grincer comme un vieux portail.\n\nUn orchestre de haricots s'est installé dans la cantine. Chaque musicien possède un tabouret et une partition qui ressemble au fond d'un caleçon. Le chef d'orchestre est un petit bout de lard qui agite le bras en beurre.\n\n— Oh putain de fanfare à trou de balle ! On avait commandé des haricots, pas le festival intergalactique de la caisse à vent !\n\nLe premier disque cartonne sur la Lune, où les cratères réclament déjà une tournée.\n\nLes bottes du chef de service font prout dans la flaque. Le centre attend votre décision.\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nPersonnage du registre en liaison : Momo Bercier (Commerçant.).",
       "choices": [
         {
           "label": "Produire le tube de l'été",
@@ -1488,35 +1590,83 @@
         },
         {
           "label": "Nommer un chef de chœur à la cantine",
-          "result": "Le lard exige un diapason en carotte. Les petits pois sifflent la fin de la récréation.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
+          "result": "Le lard exige un diapason en carotte. Les petits pois sifflent la fin de la récréation.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
         },
         {
           "label": "Les envoyer au bal des pompiers imaginaire",
-          "result": "Le DJ annonce un rappel. La boule à facettes se prend pour un haricot et réclame un cachet.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+          "result": "Le DJ annonce un rappel. La boule à facettes se prend pour un haricot et réclame un cachet.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
         }
       ]
     },
     {
-      "id": "z32-v3-740960ea01c3e2",
-      "date": "2027-01-03",
-      "sector": "cantine",
-      "level": "COUILLE DANS LE POTAGE",
-      "title": "La garbure a regardé dans le trou noir",
-      "location": "la cantine présipautaire",
+      "id": "z32-v3-e17396c4dcd434",
+      "date": "2027-01-01",
+      "sector": "terrain",
+      "level": "TRUANDERIE DU FUMIER",
+      "title": "Le sanglier ne veut pas rendre les clés du tracteur",
+      "location": "la sortie vers Condom",
       "witness": "Pr Éléonore Brésin",
-      "report": "Entre la sieste et le casse-croûte, à Caussens. Le téléphone du Centre sonne comme un canard qui a avalé une sonnette.\n\nUne marmite de garbure a absorbé trois croûtons, le calendrier des menus et le sens des responsabilités. Elle les restitue sous forme de petits choux qui crient « faut pas déconner » quand on les touille.\n\n— Putain de soupe à la con ! Elle a bouffé le calendrier et maintenant on va chier mardi par un trou de jeudi !\n\nUn navet demande des congés pour vertige philosophique. La louche ouvre un bureau de réclamations.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nPersonnage du registre en liaison : Amélie Croque-Fourchette (Sommelière en cornichons ; recommande une eau de saumure millésimée avec les sandwichs de la cantine.).",
+      "report": "Entre la sieste et le casse-croûte, à Caussens. Le téléphone du Centre sonne comme un canard qui a avalé une sonnette.\n\nUn sanglier en gilet de chasse a pris le tracteur imaginaire du comité des fêtes. Il ne conduit pas : il est assis dessus et traite tous les engins agricoles de merdes à roulettes. Le tracteur trouve ça un peu vexant.\n\n— Descends de ce foutu tracteur, couille de sanglier à roulettes ! Tu vas nous labourer le Gers en marche arrière !\n\nLe sanglier présente un permis délivré par un chêne du Gers, signé de trois glands et d'une crotte de lapin.\n\nUne voix de la cour : « Si c'est pour foutre encore plus de merde, j'ai du temps jusqu'à midi. »\n\nArchive officielle consultée : « Café de Colombie et cochon nucléaire ». Rapprochement fictif.\nPersonnage du registre en liaison : Norbert Tréssangle (Agriculteur.).",
       "choices": [
         {
-          "label": "Exiger le retour des croûtons",
-          "result": "La marmite propose deux miettes et un bulletin d'explication traduit du Martien.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+          "label": "Négocier la restitution des clés",
+          "result": "Le sanglier veut un panier de glands labellisés Présipauté. Il repart à pied en insultant les feux rouges, qui n'existent même pas dans son champ.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
         },
         {
-          "label": "Faire de la garbure un univers officiel",
-          "result": "La louche obtient un passeport et devient la première fonctionnaire à voyager entre deux assiettes.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
+          "label": "Lui créer une licence de tracteur d'honneur",
+          "result": "Il devient moniteur de conduite statique. La première leçon consiste à ne jamais bouger, puis dire que c'est la faute du carburant.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         },
         {
-          "label": "Nommer le navet chef de plonge",
-          "result": "Il passe le balai dans la soupière et s'inscrit au syndicat des légumes dépassés.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Vérifier le permis auprès du chêne",
+          "result": "Le chêne reconnaît sa signature mais refuse de payer l'amende : il est enraciné à titre permanent. Le sanglier demande un recours devant les haies.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-5315aca8abfb21",
+      "date": "2027-01-02",
+      "sector": "cantine",
+      "level": "DÉMERDAGE MAXIMAL",
+      "title": "Le boudin qui demande sa mère",
+      "location": "la cantine présipautaire",
+      "witness": "Kévin Dubail",
+      "report": "Sous un ciel de pissadou, à Caussens. La boue imaginaire réclame une carte professionnelle agricole.\n\nLe boudin imaginaire du jour pleurniche dans son assiette. Il appelle sa maman et demande pourquoi les purées le regardent. Le dessert, une pomme qui dit des gros mots, refuse de partager le plateau.\n\n— Putain, j'étais venu me remplir la panse, pas servir de père adoptif à un boudin qui chiale dans son jus !\n\nLe boudin se réclame du Syndicat des Saucisses Inquiètes et veut un psychologue payé en cornichons.\n\nUn fax sort de la machine : « Démerdez-vous sans nous. Signé : le bon sens, parti chier. »\n\nArchive officielle consultée : « Pigfly et cochon-luciole ». Rapprochement fictif.\nPersonnage du registre en liaison : Stéphane Bonnet (Présentateur de tutoriels de bricolage.).",
+      "choices": [
+        {
+          "label": "Lui offrir une médaille de boudin courageux",
+          "result": "Le boudin refuse la médaille parce qu'elle lui rappelle un rond de saucisson. Il a droit à une journée de repos sur une planche imaginaire.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
+        },
+        {
+          "label": "Mettre le menu en grève",
+          "result": "Le menu entraîne toutes les fourchettes dans une manifestation silencieuse. Les couteaux réclament un rendez-vous de conciliation.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+        },
+        {
+          "label": "Organiser un regroupement familial des boudins",
+          "result": "Deux andouillettes adoptent le boudin. La purée devient marraine et réclame des chaussures adaptées aux assiettes.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-f2b479b39e0951",
+      "date": "2027-01-03",
+      "sector": "antenne",
+      "level": "GROIN ROUGE",
+      "title": "Les douaniers de Saturne et la caisse de pruneaux",
+      "location": "la Zone 32",
+      "witness": "Odette Cracamel, cheffe fictive des dossiers collants",
+      "report": "Dans le courant d'air de la grand-rue, à Caussens. Un béret traverse la cour, poursuivi par un formulaire sans propriétaire.\n\nUn vaisseau des douanes de Saturne vient saisir une caisse de pruneaux, motif : contrebande de matière à trou noir. Deux aliens en gilets trop petits examinent les pruneaux avec une loupe en forme de groin.\n\n— Ah les cons de Saturne ! Ils contrôlent les pruneaux mais laissent passer des trouducs en soucoupe avec des slips en carton !\n\nUn pruneau roule hors de sa caisse et présente un passeport diplomatique au nom du Grand Duc de la Diarrhée.\n\nLe registre officiel ouvert à la page 32 affiche : « Ça, c'est une sacrée couille dans le potage. À trancher. »\n\nArchive officielle consultée : « Présipautaire Energipoue ». Rapprochement fictif.\nPersonnage du registre en liaison : Irina Grattounova (Traductrice de la délégation Zorglub ; trouve que la grammaire des Martiens ressemble au règlement du loto.).",
+      "choices": [
+        {
+          "label": "Négocier l'immunité des pruneaux",
+          "result": "Les douaniers remettent à chaque pruneau une petite cravate et un livret de famille. La caisse devient ambassade ambulante.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
+        },
+        {
+          "label": "Déclarer la marchandise imaginaire",
+          "result": "Le douanier vérifie qu'elle n'existe pas et invente quand même une taxe de non-existence. Les pruneaux applaudissent.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
+        },
+        {
+          "label": "Faire venir le comité des fêtes",
+          "result": "Le comité propose un échange : un pruneau contre une lune de Saturne. Les aliens demandent si la lune est lavable en machine.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
         }
       ]
     }

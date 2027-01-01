@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 3,
-  "source": "Archives narratives de la Présipauté, d'après les projets et publications évoqués par Jean. Registre consolidé et validé par le Président le 1er janvier 2027 : 192 personnages de l’actualité, sur une population de 700 habitants.",
+  "revision": 4,
+  "source": "Archives narratives de la Présipauté. Registre consolidé le 1er janvier 2027 : 217 personnages de l’actualité (dont 25 nouveaux personnages fictifs), sur une population de 700 habitants.",
   "group_url": "https://www.facebook.com/groups/182669237891358",
   "characters": [
     {
@@ -1155,6 +1155,156 @@
       "name": "Doriane Groinful",
       "role": "YouTubeuse « Dodo Lifestyle » : filme ses routines de réveil à 14 h, vend un programme de productivité et annonce des collaborations que personne n’a confirmées.",
       "note": "Âge : 31 ans\nRubrique : La génération YouTube présipautaire\nNotice : YouTubeuse « Dodo Lifestyle » : filme ses routines de réveil à 14 h, vend un programme de productivité et annonce des collaborations que personne n’a confirmées."
+    },
+    {
+      "id": "jean-pierre-martin",
+      "name": "Jean-Pierre Martin",
+      "role": "Consultant en organisation des files d’attente.",
+      "note": "Âge : 58 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Au Présimarché, il crée une deuxième file pour expliquer à la première pourquoi elle n’avance pas. Il se proclame indispensable chaque fois qu’une caisse ferme."
+    },
+    {
+      "id": "monique-bernard",
+      "name": "Monique Bernard",
+      "role": "Retraitée, inspectrice autoproclamée des poubelles.",
+      "note": "Âge : 67 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle ouvre les sacs jaunes pour contrôler le tri, puis convoque ses voisins à une réunion de copropriété qui n’existe pas. Elle exige le remboursement de ses gants."
+    },
+    {
+      "id": "philippe-thomas",
+      "name": "Philippe Thomas",
+      "role": "Électricien à son compte.",
+      "note": "Âge : 49 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il coupe le courant pour réparer une sonnette, puis facture la réactivation du quartier. À chaque panne, il propose de changer le portail du Centre de recherche."
+    },
+    {
+      "id": "sylvie-robert",
+      "name": "Sylvie Robert",
+      "role": "Responsable d’un groupe de discussion du village.",
+      "note": "Âge : 53 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle écrit « sans vouloir créer de polémique », puis déclenche trois jours d’insultes à propos de la taille des fleurs du rond-point. Elle quitte son groupe tous les mardis."
+    },
+    {
+      "id": "patrice-richard",
+      "name": "Patrice Richard",
+      "role": "Ancien commercial, expert universel au bar d’en haut.",
+      "note": "Âge : 61 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il n’a jamais exercé le moindre mandat, mais annonce chaque soir comment il gérerait la Présipauté, le CERN et le prix du café. Il ne paie jamais sa tournée."
+    },
+    {
+      "id": "catherine-petit",
+      "name": "Catherine Petit",
+      "role": "Organisatrice de réunions de préparation.",
+      "note": "Âge : 46 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle annule les réunions faute de réunion préparatoire. Son association a élu un bureau, adopté un règlement et publié douze comptes rendus sans avoir organisé une seule activité."
+    },
+    {
+      "id": "alain-durand",
+      "name": "Alain Durand",
+      "role": "Contrôleur bénévole des places de stationnement.",
+      "note": "Âge : 64 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il guide les automobilistes avec deux bras qui indiquent des directions opposées. Quand une voiture touche un trottoir, il explique que le conducteur n’a pas écouté."
+    },
+    {
+      "id": "isabelle-dubois",
+      "name": "Isabelle Dubois",
+      "role": "Coach en développement personnel.",
+      "note": "Âge : 42 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle vend un stage pour apprendre à s’affirmer, mais interrompt systématiquement ses stagiaires. Elle a demandé à Firmin de la nommer directrice de l’estime présidentielle."
+    },
+    {
+      "id": "michel-laurent",
+      "name": "Michel Laurent",
+      "role": "Retraité, opposant à tous les travaux publics.",
+      "note": "Âge : 70 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il proteste contre chaque trou dans la route et se mobilise dès qu’on prévoit de le reboucher. Il considère que les travaux seraient parfaits s’ils n’avaient jamais commencé."
+    },
+    {
+      "id": "sandrine-moreau",
+      "name": "Sandrine Moreau",
+      "role": "Influenceuse de proximité, critique gastronomique bénévole.",
+      "note": "Âge : 36 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle filme ses repas froids après quinze minutes de prise de vue, puis accuse le restaurateur. Samuel Halince lui sert désormais un plat vide qu’elle trouve très conceptuel."
+    },
+    {
+      "id": "pascal-simon",
+      "name": "Pascal Simon",
+      "role": "Technicien informatique polyvalent.",
+      "note": "Âge : 55 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il répare les imprimantes en désinstallant le navigateur et les navigateurs en débranchant l’imprimante. Il attribue chacun de ses échecs à une mise à jour de pigOSx."
+    },
+    {
+      "id": "nathalie-michel",
+      "name": "Nathalie Michel",
+      "role": "Secrétaire administrative.",
+      "note": "Âge : 44 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle demande un justificatif pour recevoir un formulaire de demande de justificatif. Son record est de six allers-retours pour délivrer une photocopie déjà dans le dossier."
+    },
+    {
+      "id": "bruno-lefebvre",
+      "name": "Bruno Lefebvre",
+      "role": "Président du comité des fêtes alternatif.",
+      "note": "Âge : 52 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il annonce une contre-fête chaque fois que Jérôme Jonhatan prépare un loto. Il réunit neuf personnes, huit chaises et une sono qui diffuse uniquement son propre discours."
+    },
+    {
+      "id": "veronique-leroy",
+      "name": "Véronique Leroy",
+      "role": "Présidente de l’association des riverains gênés.",
+      "note": "Âge : 59 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle a acheté une maison face au centre de recherche, puis réclame le silence des cochons. Elle a écrit à la Présidence pour faire déplacer les vents dominants."
+    },
+    {
+      "id": "jerome-roux",
+      "name": "Jérôme Roux",
+      "role": "Entrepreneur en idées innovantes.",
+      "note": "Âge : 33 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il présente son projet d’application pour savoir si une porte est ouverte en la regardant. Il réclame 45 000 euros de subvention et le statut de chercheur à la Zone 32."
+    },
+    {
+      "id": "martine-david",
+      "name": "Martine David",
+      "role": "Chroniqueuse spontanée des enterrements.",
+      "note": "Âge : 72 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle juge les buffets funéraires à haute voix, compare les fleurs au prix des cercueils et demande aux veufs s’ils comptent garder leur maison. Personne n’ose l’inviter."
+    },
+    {
+      "id": "eric-bertrand",
+      "name": "Éric Bertrand",
+      "role": "Agent immobilier.",
+      "note": "Âge : 47 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il vend les maisons en vantant les perspectives de vue depuis le toit des voisins. Il appelle les fosses septiques « bassins techniques de caractère » et refuse toute visite après la pluie."
+    },
+    {
+      "id": "sophie-vincent",
+      "name": "Sophie Vincent",
+      "role": "Spécialiste de la communication institutionnelle.",
+      "note": "Âge : 29 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle rédige des communiqués de 900 mots pour annoncer que le prochain communiqué n’est pas encore prêt. Elle a demandé un budget pour moderniser la virgule présidentielle."
+    },
+    {
+      "id": "laurent-fournier",
+      "name": "Laurent Fournier",
+      "role": "Mécanicien amateur et diagnosticien autoproclamé.",
+      "note": "Âge : 40 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il écoute le moteur, hoche gravement la tête et démontre son diagnostic en retirant une pièce au hasard. Il remet les vis restantes dans un sachet marqué « optionnelles »."
+    },
+    {
+      "id": "christine-girard",
+      "name": "Christine Girard",
+      "role": "Responsable du cahier de réclamations du Présimarché.",
+      "note": "Âge : 57 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle réclame un cahier de réclamations pour se plaindre de l’ancien cahier. Elle trouve que les promotions attirent trop de clients et souhaite un magasin moins commerçant."
+    },
+    {
+      "id": "stephane-bonnet",
+      "name": "Stéphane Bonnet",
+      "role": "Présentateur de tutoriels de bricolage.",
+      "note": "Âge : 38 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il intitule ses vidéos « Facile en cinq minutes » et commence par démonter le plafond. Sa dernière étagère tient grâce à une autre étagère posée en dessous."
+    },
+    {
+      "id": "marie-legrand",
+      "name": "Marie Legrand",
+      "role": "Déléguée autoproclamée à la convivialité.",
+      "note": "Âge : 63 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle force les gens à se tutoyer, impose des bises aux réunions et termine chaque dispute par « on est une grande famille ». Elle est bannie de trois repas de quartier."
+    },
+    {
+      "id": "antoine-garnier",
+      "name": "Antoine Garnier",
+      "role": "Étudiant en management, influenceur professionnel en devenir.",
+      "note": "Âge : 23 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il explique aux anciens comment travailler sans avoir jamais eu d’emploi. Il a intitulé son CV « 23 ans d’expérience humaine » et postule au poste de Président adjoint."
+    },
+    {
+      "id": "caroline-faure",
+      "name": "Caroline Faure",
+      "role": "Consultante en écologie événementielle.",
+      "note": "Âge : 41 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle imprime 400 affiches pour annoncer une journée sans papier. Elle veut supprimer les gobelets au bar d’en haut et propose que les clients apportent leurs propres fontaines."
+    },
+    {
+      "id": "daniel-chevalier",
+      "name": "Daniel Chevalier",
+      "role": "Délégué bénévole au bon fonctionnement des horloges publiques.",
+      "note": "Âge : 68 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Il avance sa montre de sept minutes et exige que le village se mette à l’heure. Il a déposé plainte contre pigChronos pour désaccord avec l’heure de Daniel."
     }
   ],
   "events": [
