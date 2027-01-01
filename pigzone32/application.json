@@ -4,5 +4,5 @@
   "description": "Centre de Recherche Nucléaire et d’Insémination Porcine",
   "publisher": "pigOSx",
   "date": "2027-01-01",
-  "changelog": "0.3.7 : vocabulaire institutionnel des dossiers, registre, bulletins, formulaires et catalogues d’État."
+  "changelog": "0.3.8 : tous les PDF de Zone 32 s’ouvrent directement en lecture et impression, sans changer l’association PDF globale ; Xreader en secours."
 }
