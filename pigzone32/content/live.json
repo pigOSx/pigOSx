@@ -3,8 +3,8 @@
   "edition": "2026-12-28",
   "canon": {
     "schema_version": 1,
-    "revision": 8,
-    "source": "Registre général de la Présipauté de Caussens. Édition du 1er janvier 2027 : 290 habitants répertoriés sur une population de 700. Univers narratif de la Présipauté ; toute ressemblance avec des personnes réelles est fortuite.",
+    "revision": 9,
+    "source": "Registre général de la Présipauté de Caussens. Édition du 1er janvier 2027 : 400 habitants répertoriés sur une population de 700. Univers narratif de la Présipauté ; toute ressemblance avec des personnes réelles est fortuite.",
     "group_url": "https://www.facebook.com/groups/182669237891358",
     "characters": [
       {
@@ -1746,6 +1746,666 @@
         "name": "Pr Kroum Oméga",
         "role": "Savant extraterrestre en théorie universelle de la connerie.",
         "note": "Âge : 1 204 892 ans\nRubrique : Zone 32 : sciences strictement inutiles\nNotice : Savant extraterrestre en théorie universelle de la connerie. Il affirme avoir visité plus de deux cents civilisations sans jamais trouver la limite de la bêtise. Il s'est installé à Caussens pour terminer sa thèse."
+      },
+      {
+        "id": "lea-darnis",
+        "name": "Léa Darnis",
+        "role": "Écolière.",
+        "note": "Âge : 5 ans\nRubrique : Enfance et jeunesse\nNotice : Écolière. Elle distribue des contraventions en papier aux adultes qui ne rangent pas leurs jouets."
+      },
+      {
+        "id": "marius-vasseur",
+        "name": "Marius Vasseur",
+        "role": "Écolier.",
+        "note": "Âge : 6 ans\nRubrique : Enfance et jeunesse\nNotice : Écolier. Il sait compter jusqu'à cent, mais refuse le nombre 37 parce qu'il le trouve malpoli."
+      },
+      {
+        "id": "nina-kowalska",
+        "name": "Nina Kowalska",
+        "role": "Écolière.",
+        "note": "Âge : 7 ans\nRubrique : Enfance et jeunesse\nNotice : Écolière. Elle préside le club des enfants qui veulent adopter tous les chiens du village et un tracteur."
+      },
+      {
+        "id": "sami-haddad",
+        "name": "Sami Haddad",
+        "role": "Écolier.",
+        "note": "Âge : 8 ans\nRubrique : Enfance et jeunesse\nNotice : Écolier. Il construit de très beaux châteaux en Lego pour les escargots du jardin."
+      },
+      {
+        "id": "emma-cordier",
+        "name": "Emma Cordier",
+        "role": "Écolière.",
+        "note": "Âge : 9 ans\nRubrique : Enfance et jeunesse\nNotice : Écolière. Elle envoie chaque semaine un dessin au Président et lui rappelle poliment ses devoirs."
+      },
+      {
+        "id": "tiago-ferreira",
+        "name": "Tiago Ferreira",
+        "role": "Écolier.",
+        "note": "Âge : 10 ans\nRubrique : Enfance et jeunesse\nNotice : Écolier. Il prétend avoir inventé le cartable à roulettes sans cartable et demande une médaille."
+      },
+      {
+        "id": "zoe-delaire",
+        "name": "Zoé Delaire",
+        "role": "Collégienne.",
+        "note": "Âge : 11 ans\nRubrique : Enfance et jeunesse\nNotice : Collégienne. Elle a créé une monnaie entièrement composée de coquilles de noisettes et refuse toute conversion."
+      },
+      {
+        "id": "yuki-nakamura",
+        "name": "Yuki Nakamura",
+        "role": "Collégien.",
+        "note": "Âge : 12 ans\nRubrique : Enfance et jeunesse\nNotice : Collégien. Passionné d'astronomie, il est le seul de sa classe à avoir lu les manuels du Centre de recherche."
+      },
+      {
+        "id": "hugo-laffitte",
+        "name": "Hugo Laffitte",
+        "role": "Collégien.",
+        "note": "Âge : 13 ans\nRubrique : Enfance et jeunesse\nNotice : Collégien. Il a ouvert un service de rêves à raconter contre échange de goûters ; ses tarifs sont négociables."
+      },
+      {
+        "id": "amina-benamar",
+        "name": "Amina Benamar",
+        "role": "Lycéenne.",
+        "note": "Âge : 15 ans\nRubrique : Enfance et jeunesse\nNotice : Lycéenne. Elle apprend la musique aux plus petits et a composé une valse pour la sonnerie de la cantine."
+      },
+      {
+        "id": "romain-beraud",
+        "name": "Romain Béraud",
+        "role": "Père au foyer.",
+        "note": "Âge : 26 ans\nRubrique : Familles et vie quotidienne\nNotice : Père au foyer. Il entretient un tableau Excel de ses chaussettes et fait une réunion de famille lorsque l'une disparaît."
+      },
+      {
+        "id": "sonia-petrova",
+        "name": "Sonia Petrova",
+        "role": "Aide à domicile.",
+        "note": "Âge : 35 ans\nRubrique : Familles et vie quotidienne\nNotice : Aide à domicile. Elle rend service à tous ses voisins et ne repart jamais sans avoir réparé un petit quelque chose."
+      },
+      {
+        "id": "claire-menard",
+        "name": "Claire Ménard",
+        "role": "Employée de bureau.",
+        "note": "Âge : 44 ans\nRubrique : Familles et vie quotidienne\nNotice : Employée de bureau. Elle exige qu'on l'appelle avant de téléphoner et trouve extrêmement impoli de laisser un message."
+      },
+      {
+        "id": "abel-nogueira",
+        "name": "Abel Nogueira",
+        "role": "Père de famille.",
+        "note": "Âge : 37 ans\nRubrique : Familles et vie quotidienne\nNotice : Père de famille. Il oublie systématiquement où il a garé sa voiture, y compris devant son propre garage."
+      },
+      {
+        "id": "elise-marot",
+        "name": "Élise Marot",
+        "role": "Assistante maternelle.",
+        "note": "Âge : 32 ans\nRubrique : Familles et vie quotidienne\nNotice : Assistante maternelle. Elle a une patience exceptionnelle avec les enfants, beaucoup moins avec les adultes du conseil municipal."
+      },
+      {
+        "id": "benoit-charrier",
+        "name": "Benoît Charrier",
+        "role": "Jardinier amateur.",
+        "note": "Âge : 48 ans\nRubrique : Familles et vie quotidienne\nNotice : Jardinier amateur. Il parle à ses courgettes et refuse obstinément de parler à son frère depuis quinze ans."
+      },
+      {
+        "id": "marta-ionescu",
+        "name": "Marta Ionescu",
+        "role": "Traductrice.",
+        "note": "Âge : 29 ans\nRubrique : Familles et vie quotidienne\nNotice : Traductrice. Elle organise bénévolement des cours de français et parle sept langues, dont celle des disputes de voisinage."
+      },
+      {
+        "id": "louis-giraudet",
+        "name": "Louis Giraudet",
+        "role": "Agent d'entretien.",
+        "note": "Âge : 54 ans\nRubrique : Familles et vie quotidienne\nNotice : Agent d'entretien. Il collectionne les vêtements de travail jamais lavés en prétendant préserver leur histoire professionnelle."
+      },
+      {
+        "id": "amelia-rossi",
+        "name": "Amélia Rossi",
+        "role": "Comptable.",
+        "note": "Âge : 42 ans\nRubrique : Familles et vie quotidienne\nNotice : Comptable. Elle tient les comptes de trois associations gratuitement, mais facture son mari pour chaque mauvaise blague."
+      },
+      {
+        "id": "henriette-pujol",
+        "name": "Henriette Pujol",
+        "role": "Mère et grand-mère.",
+        "note": "Âge : 87 ans\nRubrique : Familles et vie quotidienne\nNotice : Mère et grand-mère. Elle connaît les anniversaires de tout le village, y compris ceux des habitants partis depuis quarante ans."
+      },
+      {
+        "id": "mathieu-delpech",
+        "name": "Mathieu Delpech",
+        "role": "Boulanger.",
+        "note": "Âge : 38 ans\nRubrique : Commerces et services\nNotice : Boulanger. Il fabrique des baguettes excellentes mais s'obstine à vendre le pain rassis sous l'appellation « pain d'expérience »."
+      },
+      {
+        "id": "katarina-varga",
+        "name": "Katarina Varga",
+        "role": "Fleuriste.",
+        "note": "Âge : 46 ans\nRubrique : Commerces et services\nNotice : Fleuriste. Elle prépare gratuitement des bouquets pour les personnes isolées ; le Président figure sur sa liste des clients à surveiller."
+      },
+      {
+        "id": "remi-belloc",
+        "name": "Rémi Belloc",
+        "role": "Brocanteur.",
+        "note": "Âge : 51 ans\nRubrique : Commerces et services\nNotice : Brocanteur. Il a mis en vente une chaise sur laquelle personne ne s'est jamais assis, certifiée par lui-même."
+      },
+      {
+        "id": "diego-alvarez",
+        "name": "Diego Alvarez",
+        "role": "Restaurateur.",
+        "note": "Âge : 41 ans\nRubrique : Commerces et services\nNotice : Restaurateur. Il cuisine avec talent et refuse de servir les frites tièdes, même au Ministre de la Culture."
+      },
+      {
+        "id": "patricia-malbert",
+        "name": "Patricia Malbert",
+        "role": "Coiffeuse.",
+        "note": "Âge : 58 ans\nRubrique : Commerces et services\nNotice : Coiffeuse. Elle sait exactement ce qu'un client voulait avant qu'il ne le dise, mais lui coupe toujours les cheveux autrement."
+      },
+      {
+        "id": "nabil-saidi",
+        "name": "Nabil Saïdi",
+        "role": "Libraire.",
+        "note": "Âge : 33 ans\nRubrique : Commerces et services\nNotice : Libraire. Il possède une remarquable culture littéraire et offre chaque mois des livres aux jeunes lecteurs."
+      },
+      {
+        "id": "josette-dumas",
+        "name": "Josette Dumas",
+        "role": "Vendeuse de chaussures.",
+        "note": "Âge : 63 ans\nRubrique : Commerces et services\nNotice : Vendeuse de chaussures. Elle mesure les pieds dès qu'un passant s'arrête devant sa boutique, y compris ceux des visiteurs de passage."
+      },
+      {
+        "id": "viktor-volkov",
+        "name": "Viktor Volkov",
+        "role": "Horloger.",
+        "note": "Âge : 57 ans\nRubrique : Commerces et services\nNotice : Horloger. Il règle toutes ses pendules à l'heure exacte, sauf celle de sa cuisine qu'il considère comme libre et indépendante."
+      },
+      {
+        "id": "noemie-breton",
+        "name": "Noémie Breton",
+        "role": "Serveuse.",
+        "note": "Âge : 24 ans\nRubrique : Commerces et services\nNotice : Serveuse. Elle retient les commandes de trente personnes mais oublie systématiquement la sienne au moment de manger."
+      },
+      {
+        "id": "gilles-marty",
+        "name": "Gilles Marty",
+        "role": "Marchand de matériel ménager.",
+        "note": "Âge : 60 ans\nRubrique : Commerces et services\nNotice : Marchand de matériel ménager. Il ne vend rien sans expliquer pendant quarante minutes pourquoi le produit précédent était beaucoup mieux."
+      },
+      {
+        "id": "fabien-cazaux",
+        "name": "Fabien Cazaux",
+        "role": "Plombier.",
+        "note": "Âge : 43 ans\nRubrique : Artisanat et métiers techniques\nNotice : Plombier. Il est très compétent sauf lorsqu'une fuite provient de sa propre maison, ce qu'il considère comme un problème personnel."
+      },
+      {
+        "id": "ingrid-svensson",
+        "name": "Ingrid Svensson",
+        "role": "Ébéniste.",
+        "note": "Âge : 39 ans\nRubrique : Artisanat et métiers techniques\nNotice : Ébéniste. Elle répare les meubles anciens et fabrique des bancs à hauteur de cochon pour le jardin public."
+      },
+      {
+        "id": "michel-guiraud",
+        "name": "Michel Guiraud",
+        "role": "Mécanicien retraité.",
+        "note": "Âge : 68 ans\nRubrique : Artisanat et métiers techniques\nNotice : Mécanicien retraité. Il met de côté tous les écrous qu'il trouve et prétend reconnaître une voiture à l'odeur de son bouchon de vidange."
+      },
+      {
+        "id": "luca-bianchi",
+        "name": "Luca Bianchi",
+        "role": "Carreleur.",
+        "note": "Âge : 27 ans\nRubrique : Artisanat et métiers techniques\nNotice : Carreleur. Il travaille avec une précision remarquable et a réalisé un sol parfaitement droit dans une maison qui penche."
+      },
+      {
+        "id": "geraldine-pons",
+        "name": "Géraldine Pons",
+        "role": "Couturière.",
+        "note": "Âge : 49 ans\nRubrique : Artisanat et métiers techniques\nNotice : Couturière. Elle coud gratuitement les manteaux des enfants qui en ont besoin et habille les cochons pour le défilé officiel."
+      },
+      {
+        "id": "anatoli-morozov",
+        "name": "Anatoli Morozov",
+        "role": "Électricien.",
+        "note": "Âge : 62 ans\nRubrique : Artisanat et métiers techniques\nNotice : Électricien. Il laisse aux ampoules un délai de préavis réglementaire avant de les remplacer."
+      },
+      {
+        "id": "denis-pelissier",
+        "name": "Denis Pélissier",
+        "role": "Peintre en bâtiment.",
+        "note": "Âge : 55 ans\nRubrique : Artisanat et métiers techniques\nNotice : Peintre en bâtiment. Il nettoie consciencieusement ses pinceaux et absolument rien d'autre, ce qui entretient un différend avec sa famille."
+      },
+      {
+        "id": "melanie-tavares",
+        "name": "Mélanie Tavares",
+        "role": "Tapissière.",
+        "note": "Âge : 31 ans\nRubrique : Artisanat et métiers techniques\nNotice : Tapissière. Elle a restauré le fauteuil présidentiel et refusé de le livrer tant que Firmin n'avait pas signé le bon de réception."
+      },
+      {
+        "id": "luc-vignal",
+        "name": "Luc Vignal",
+        "role": "Réparateur de tondeuses.",
+        "note": "Âge : 36 ans\nRubrique : Artisanat et métiers techniques\nNotice : Réparateur de tondeuses. Il règle les moteurs à l'oreille et tousse à chaque fois qu'une tondeuse démarre ; il appelle cela un contrôle acoustique."
+      },
+      {
+        "id": "agnieszka-nowak",
+        "name": "Agnieszka Nowak",
+        "role": "Maroquinière.",
+        "note": "Âge : 45 ans\nRubrique : Artisanat et métiers techniques\nNotice : Maroquinière. Elle fabrique des porte-documents élégants, dont une version de quatre kilos spécialement adaptée aux Cerfa."
+      },
+      {
+        "id": "pascale-ricard",
+        "name": "Pascale Ricard",
+        "role": "Secrétaire administrative.",
+        "note": "Âge : 53 ans\nRubrique : Administration et services\nNotice : Secrétaire administrative. Elle connaît tous les règlements, trouve toujours la solution et refuse l'idée que les formulaires doivent être incompréhensibles."
+      },
+      {
+        "id": "karim-belkacem",
+        "name": "Karim Belkacem",
+        "role": "Archiviste.",
+        "note": "Âge : 40 ans\nRubrique : Administration et services\nNotice : Archiviste. Il a classé deux siècles de documents et sauvé des photographies anciennes de la Présipauté."
+      },
+      {
+        "id": "michel-lenoir",
+        "name": "Michel Lenoir",
+        "role": "Responsable des fournitures.",
+        "note": "Âge : 59 ans\nRubrique : Administration et services\nNotice : Responsable des fournitures. Il tient trois registres distincts de ses trombones et exige un justificatif pour ouvrir un paquet."
+      },
+      {
+        "id": "ewa-zielinska",
+        "name": "Ewa Zielinska",
+        "role": "Agent d'accueil.",
+        "note": "Âge : 34 ans\nRubrique : Administration et services\nNotice : Agent d'accueil. Elle trouve les bonnes personnes pour régler les problèmes des habitants et répond toujours avec courtoisie."
+      },
+      {
+        "id": "jean-claude-ferrand",
+        "name": "Jean-Claude Ferrand",
+        "role": "Ancien contrôleur municipal.",
+        "note": "Âge : 66 ans\nRubrique : Administration et services\nNotice : Ancien contrôleur municipal. Il observe les panneaux réglementaires à la jumelle et signale les majuscules non autorisées."
+      },
+      {
+        "id": "lucie-pradal",
+        "name": "Lucie Pradal",
+        "role": "Gestionnaire des rendez-vous.",
+        "note": "Âge : 28 ans\nRubrique : Administration et services\nNotice : Gestionnaire des rendez-vous. Elle inscrit des rendez-vous pour demander des rendez-vous et se félicite du bon fonctionnement de son agenda."
+      },
+      {
+        "id": "nikolai-dimitrov",
+        "name": "Nikolai Dimitrov",
+        "role": "Statisticien.",
+        "note": "Âge : 50 ans\nRubrique : Administration et services\nNotice : Statisticien. Il a calculé avec précision le nombre de bras que le service administratif perdrait si tout le monde travaillait d'une seule main."
+      },
+      {
+        "id": "sabine-grasset",
+        "name": "Sabine Grasset",
+        "role": "Responsable des réclamations.",
+        "note": "Âge : 47 ans\nRubrique : Administration et services\nNotice : Responsable des réclamations. Elle répond aux courriers de mécontentement avec un enthousiasme déconcertant et propose une médiation lorsque c'est nécessaire."
+      },
+      {
+        "id": "olivier-lasserre",
+        "name": "Olivier Lasserre",
+        "role": "Inspecteur des files d'attente.",
+        "note": "Âge : 64 ans\nRubrique : Administration et services\nNotice : Inspecteur des files d'attente. Il prend personnellement toute place vacante dans une file pour éviter les trous dans les statistiques."
+      },
+      {
+        "id": "marina-costa",
+        "name": "Marina Costa",
+        "role": "Responsable du courrier.",
+        "note": "Âge : 30 ans\nRubrique : Administration et services\nNotice : Responsable du courrier. Elle a supprimé quatre déplacements inutiles et ne comprend pas pourquoi tout le monde lui demande de les rétablir."
+      },
+      {
+        "id": "anne-delmas",
+        "name": "Anne Delmas",
+        "role": "Professeure d'histoire.",
+        "note": "Âge : 56 ans\nRubrique : Enseignement et culture\nNotice : Professeure d'histoire. Elle connaît l'histoire locale sur le bout des doigts et a appris à se méfier des documents datés du 32 décembre."
+      },
+      {
+        "id": "andrei-popescu",
+        "name": "Andrei Popescu",
+        "role": "Professeur de philosophie.",
+        "note": "Âge : 61 ans\nRubrique : Enseignement et culture\nNotice : Professeur de philosophie. Il demande aux élèves si un cochon qui pense à une autre chose est encore tout à fait un cochon."
+      },
+      {
+        "id": "sarah-nguyen",
+        "name": "Sarah Nguyen",
+        "role": "Étudiante en mathématiques.",
+        "note": "Âge : 22 ans\nRubrique : Enseignement et culture\nNotice : Étudiante en mathématiques. Elle résout les problèmes de comptabilité des associations et organise des séances de soutien scolaire."
+      },
+      {
+        "id": "alain-laborde",
+        "name": "Alain Laborde",
+        "role": "Professeur de géographie retraité.",
+        "note": "Âge : 69 ans\nRubrique : Enseignement et culture\nNotice : Professeur de géographie retraité. Il a dessiné un atlas du village dont le nord se trouve toujours face à son salon."
+      },
+      {
+        "id": "fatima-el-mansouri",
+        "name": "Fatima El Mansouri",
+        "role": "Bibliothécaire.",
+        "note": "Âge : 53 ans\nRubrique : Enseignement et culture\nNotice : Bibliothécaire. Elle connaît tous les lecteurs par leur prénom et prête des lunettes de lecture à ceux qui les ont oubliées."
+      },
+      {
+        "id": "gerard-seguy",
+        "name": "Gérard Séguy",
+        "role": "Critique littéraire.",
+        "note": "Âge : 72 ans\nRubrique : Enseignement et culture\nNotice : Critique littéraire. Il critique chaque livre à partir de sa quatrième de couverture, mais refuse de donner son avis sur le premier chapitre."
+      },
+      {
+        "id": "elena-fabbri",
+        "name": "Elena Fabbri",
+        "role": "Professeure de musique.",
+        "note": "Âge : 35 ans\nRubrique : Enseignement et culture\nNotice : Professeure de musique. Elle sait faire jouer ensemble quatorze enfants et un adulte qui ne distingue pas un violon d'un violoncelle."
+      },
+      {
+        "id": "vincent-bories",
+        "name": "Vincent Bories",
+        "role": "Conférencier.",
+        "note": "Âge : 46 ans\nRubrique : Enseignement et culture\nNotice : Conférencier. Il a préparé un exposé sur la concision qui dure six heures et demande régulièrement des rallonges."
+      },
+      {
+        "id": "elodie-faure",
+        "name": "Élodie Fauré",
+        "role": "Restauratrice d'œuvres anciennes.",
+        "note": "Âge : 31 ans\nRubrique : Enseignement et culture\nNotice : Restauratrice d'œuvres anciennes. Elle a remis en état gratuitement les cadres de plusieurs familles et retrouvé une photographie oubliée de l'école."
+      },
+      {
+        "id": "klaus-weber",
+        "name": "Klaus Weber",
+        "role": "Ancien professeur de latin.",
+        "note": "Âge : 75 ans\nRubrique : Enseignement et culture\nNotice : Ancien professeur de latin. Il traduit chaque injure entendue au marché en latin et envoie ses corrections à Berthe Point-Virgule."
+      },
+      {
+        "id": "dr-nadia-benali",
+        "name": "Dr Nadia Benali",
+        "role": "Biologiste.",
+        "note": "Âge : 49 ans\nRubrique : Sciences et recherche\nNotice : Biologiste. Elle étudie sérieusement les abeilles et tient à écarter des études les ruches dont les habitantes portent des cartes de membre politique."
+      },
+      {
+        "id": "pr-laurent-cazeneuve",
+        "name": "Pr Laurent Cazeneuve",
+        "role": "Professeur de thermodynamique.",
+        "note": "Âge : 58 ans\nRubrique : Sciences et recherche\nNotice : Professeur de thermodynamique. Il cherche à récupérer la chaleur des conversations de Simone et de ses clients."
+      },
+      {
+        "id": "pr-sofia-markovic",
+        "name": "Pr Sofia Marković",
+        "role": "Astronome.",
+        "note": "Âge : 43 ans\nRubrique : Sciences et recherche\nNotice : Astronome. Elle est d'une grande compétence, mais refuse d'appeler étoile tout objet brillant avant trois nuits de vérification."
+      },
+      {
+        "id": "dr-paul-vidal",
+        "name": "Dr Paul Vidal",
+        "role": "Chimiste des odeurs.",
+        "note": "Âge : 37 ans\nRubrique : Sciences et recherche\nNotice : Chimiste des odeurs. Il travaille sur le classement des odeurs de vestiaire et exige que personne ne lui parle le lundi matin."
+      },
+      {
+        "id": "hana-mori",
+        "name": "Hana Mori",
+        "role": "Ingénieure en robotique.",
+        "note": "Âge : 26 ans\nRubrique : Sciences et recherche\nNotice : Ingénieure en robotique. Elle a conçu un assistant de bibliothèque capable de ramasser les livres mais incapable de les ouvrir, par respect de la vie privée."
+      },
+      {
+        "id": "gaston-lamothe",
+        "name": "Gaston Lamothe",
+        "role": "Technicien scientifique retraité.",
+        "note": "Âge : 83 ans\nRubrique : Sciences et recherche\nNotice : Technicien scientifique retraité. Il a gardé toutes les étiquettes de ses anciens échantillons, mais aucun échantillon ne correspond encore à son étiquette."
+      },
+      {
+        "id": "pr-marwan-khalil",
+        "name": "Pr Marwan Khalil",
+        "role": "Spécialiste en acoustique.",
+        "note": "Âge : 55 ans\nRubrique : Sciences et recherche\nNotice : Spécialiste en acoustique. Il est réputé pour ses recherches sur le bruit et a équipé la cantine d'un système de mesure des disputes."
+      },
+      {
+        "id": "dr-agathe-rigal",
+        "name": "Dr Agathe Rigal",
+        "role": "Botaniste.",
+        "note": "Âge : 32 ans\nRubrique : Sciences et recherche\nNotice : Botaniste. Elle a donné un prénom à chaque plante du Centre et les observe avec méthode, y compris celle qui déteste la lumière."
+      },
+      {
+        "id": "pr-irene-kovac",
+        "name": "Pr Irène Kovač",
+        "role": "Mathématicienne.",
+        "note": "Âge : 66 ans\nRubrique : Sciences et recherche\nNotice : Mathématicienne. Elle tente de déterminer le nombre exact de fois qu'un habitant peut avoir raison tout en ayant tort."
+      },
+      {
+        "id": "thibault-rey",
+        "name": "Thibault Rey",
+        "role": "Apprenti technicien.",
+        "note": "Âge : 19 ans\nRubrique : Sciences et recherche\nNotice : Apprenti technicien. Il a passé un entretien d'embauche en oubliant le nom de l'entreprise, puis a correctement réparé son projecteur."
+      },
+      {
+        "id": "brigitte-salvy",
+        "name": "Brigitte Salvy",
+        "role": "Présidente du club de randonnée.",
+        "note": "Âge : 61 ans\nRubrique : Vie associative et loisirs\nNotice : Présidente du club de randonnée. Elle connaît tous les chemins et attend systématiquement les derniers marcheurs."
+      },
+      {
+        "id": "francisco-mendes",
+        "name": "Francisco Mendes",
+        "role": "Entraîneur de basket.",
+        "note": "Âge : 47 ans\nRubrique : Vie associative et loisirs\nNotice : Entraîneur de basket. Il encourage tous les enfants et a créé un trophée de la plus belle passe ratée."
+      },
+      {
+        "id": "didier-cassan",
+        "name": "Didier Cassan",
+        "role": "Champion local de pétanque.",
+        "note": "Âge : 54 ans\nRubrique : Vie associative et loisirs\nNotice : Champion local de pétanque. Il demande une expertise météorologique à chaque fois qu'une boule lui échappe."
+      },
+      {
+        "id": "imane-rahmani",
+        "name": "Imane Rahmani",
+        "role": "Bénévole au refuge animalier.",
+        "note": "Âge : 18 ans\nRubrique : Vie associative et loisirs\nNotice : Bénévole au refuge animalier. Elle est capable de calmer un chien effrayé en quelques minutes et prépare l'adoption des animaux."
+      },
+      {
+        "id": "bernard-gregoire",
+        "name": "Bernard Grégoire",
+        "role": "Président d'un club de collectionneurs.",
+        "note": "Âge : 77 ans\nRubrique : Vie associative et loisirs\nNotice : Président d'un club de collectionneurs. Il collectionne les cartons d'emballage d'objets qu'il n'a jamais possédés."
+      },
+      {
+        "id": "maja-horvat",
+        "name": "Maja Horvat",
+        "role": "Organisatrice de fêtes.",
+        "note": "Âge : 38 ans\nRubrique : Vie associative et loisirs\nNotice : Organisatrice de fêtes. Elle transforme chaque petite réunion en soirée réussie, à condition que l'on cesse de discuter des chaises."
+      },
+      {
+        "id": "chantal-dufour",
+        "name": "Chantal Dufour",
+        "role": "Joueuse de loto.",
+        "note": "Âge : 65 ans\nRubrique : Vie associative et loisirs\nNotice : Joueuse de loto. Elle considère chacun de ses numéros comme un membre de sa famille et gronde les boules quand elles ne sortent pas."
+      },
+      {
+        "id": "arthur-blanc",
+        "name": "Arthur Blanc",
+        "role": "Apprenti magicien.",
+        "note": "Âge : 17 ans\nRubrique : Vie associative et loisirs\nNotice : Apprenti magicien. Il rate la plupart de ses tours devant les adultes mais tient les petits enfants en haleine."
+      },
+      {
+        "id": "omar-diallo",
+        "name": "Omar Diallo",
+        "role": "Animateur sportif.",
+        "note": "Âge : 42 ans\nRubrique : Vie associative et loisirs\nNotice : Animateur sportif. Il organise des promenades accessibles à tous et a créé les premiers jeux olympiques de l'escargot caussensois."
+      },
+      {
+        "id": "christophe-pujade",
+        "name": "Christophe Pujade",
+        "role": "Photographe amateur.",
+        "note": "Âge : 36 ans\nRubrique : Vie associative et loisirs\nNotice : Photographe amateur. Il poste toutes ses photos à l'envers et explique que la gravité est une question de perspective."
+      },
+      {
+        "id": "pere-andre-loubet",
+        "name": "Père André Loubet",
+        "role": "Curé de la paroisse.",
+        "note": "Âge : 71 ans\nRubrique : Communautés religieuses\nNotice : Curé de la paroisse. Il accueille tout le monde, bénit les vélos et refuse de bénir la caisse enregistreuse du Présimarché."
+      },
+      {
+        "id": "sur-madeleine-riviere",
+        "name": "Sœur Madeleine Rivière",
+        "role": "Religieuse et ancienne infirmière.",
+        "note": "Âge : 82 ans\nRubrique : Communautés religieuses\nNotice : Religieuse et ancienne infirmière. Elle soigne les petits bobos avec beaucoup de tact et apporte chaque dimanche des gâteaux aux personnes seules."
+      },
+      {
+        "id": "pere-matteo-bellini",
+        "name": "Père Matteo Bellini",
+        "role": "Prêtre.",
+        "note": "Âge : 48 ans\nRubrique : Communautés religieuses\nNotice : Prêtre. Il prêche volontiers sur le silence, mais a besoin de vingt minutes pour dire bonjour."
+      },
+      {
+        "id": "frere-anselme-duret",
+        "name": "Frère Anselme Duret",
+        "role": "Moine.",
+        "note": "Âge : 59 ans\nRubrique : Communautés religieuses\nNotice : Moine. Il entreprend de classer les péchés par ordre alphabétique et s'inquiète particulièrement de la lettre P."
+      },
+      {
+        "id": "sur-beatrice-ngo",
+        "name": "Sœur Béatrice Ngo",
+        "role": "Religieuse et bibliothécaire.",
+        "note": "Âge : 46 ans\nRubrique : Communautés religieuses\nNotice : Religieuse et bibliothécaire. Elle enseigne la lecture aux adultes qui le souhaitent et pratique la comptabilité monastique avec une rigueur admirable."
+      },
+      {
+        "id": "abbe-emile-roussan",
+        "name": "Abbé Émile Roussan",
+        "role": "Prêtre retraité.",
+        "note": "Âge : 93 ans\nRubrique : Communautés religieuses\nNotice : Prêtre retraité. Il fait sonner une petite cloche à l'heure de la sieste pour rappeler au village de ne pas faire de bruit."
+      },
+      {
+        "id": "pasteure-judith-keller",
+        "name": "Pasteure Judith Keller",
+        "role": "Pasteure.",
+        "note": "Âge : 42 ans\nRubrique : Communautés religieuses\nNotice : Pasteure. Elle organise des repas partagés, accueille les habitants sans distinction et connaît le prénom de tous les enfants."
+      },
+      {
+        "id": "rabbin-david-benhaim",
+        "name": "Rabbin David Benhaïm",
+        "role": "Responsable de communauté.",
+        "note": "Âge : 57 ans\nRubrique : Communautés religieuses\nNotice : Responsable de communauté. Il anime des lectures ouvertes à tous et possède une patience exceptionnelle envers les questions de Firmin."
+      },
+      {
+        "id": "imam-hassan-el-idrissi",
+        "name": "Imam Hassan El Idrissi",
+        "role": "Responsable de communauté.",
+        "note": "Âge : 52 ans\nRubrique : Communautés religieuses\nNotice : Responsable de communauté. Il mène des collectes pour les familles, aide les jeunes à réviser et souhaite trouver une salle qui ne fuit pas."
+      },
+      {
+        "id": "sur-colette-miquel",
+        "name": "Sœur Colette Miquel",
+        "role": "Économe de communauté.",
+        "note": "Âge : 67 ans\nRubrique : Communautés religieuses\nNotice : Économe de communauté. Elle a fait vœu de simplicité mais négocie avec passion jusqu'au dernier centime le prix des fournitures."
+      },
+      {
+        "id": "gisele-carrere",
+        "name": "Gisèle Carrère",
+        "role": "Ancienne épicière.",
+        "note": "Âge : 97 ans\nRubrique : Retraités et anciens\nNotice : Ancienne épicière. Elle donne des conseils d'une grande sagesse, sauf lorsqu'il est question de la recette du cassoulet."
+      },
+      {
+        "id": "andrea-moretti",
+        "name": "Andréa Moretti",
+        "role": "Ancienne couturière.",
+        "note": "Âge : 104 ans\nRubrique : Retraités et anciens\nNotice : Ancienne couturière. Elle refuse la télécommande et change de chaîne en appelant ses petits-enfants l'un après l'autre."
+      },
+      {
+        "id": "albert-courrege",
+        "name": "Albert Courrège",
+        "role": "Ancien postier.",
+        "note": "Âge : 112 ans\nRubrique : Retraités et anciens\nNotice : Ancien postier. Il rend encore visite aux maisons où il distribuait le courrier en 1940, même quand elles sont devenues des garages."
+      },
+      {
+        "id": "madeleine-thibaut",
+        "name": "Madeleine Thibaut",
+        "role": "Doyenne de la Présipauté.",
+        "note": "Âge : 145 ans\nRubrique : Retraités et anciens\nNotice : Doyenne de la Présipauté. Elle conserve des cartes postales qu'elle affirme avoir écrites avant l'invention du téléphone et exige des bougies réutilisables."
+      },
+      {
+        "id": "vera-ivanova",
+        "name": "Vera Ivanova",
+        "role": "Ancienne violoniste.",
+        "note": "Âge : 118 ans\nRubrique : Retraités et anciens\nNotice : Ancienne violoniste. Elle joue toujours de mémoire et prévient les jeunes qu'elle entamera sa retraite lorsqu'elle en aura réellement besoin."
+      },
+      {
+        "id": "fernand-sarrieu",
+        "name": "Fernand Sarrieu",
+        "role": "Ancien cantonnier.",
+        "note": "Âge : 90 ans\nRubrique : Retraités et anciens\nNotice : Ancien cantonnier. Il mesure chaque nid-de-poule de son quartier et transmet ses relevés au ministère des Chemins."
+      },
+      {
+        "id": "marceline-peres",
+        "name": "Marceline Pérès",
+        "role": "Ancienne institutrice.",
+        "note": "Âge : 102 ans\nRubrique : Retraités et anciens\nNotice : Ancienne institutrice. Elle tient encore un registre des absences aux réunions familiales et fait réciter les tables de multiplication à ses arrière-petits-enfants."
+      },
+      {
+        "id": "antoine-lebasque",
+        "name": "Antoine Lebasque",
+        "role": "Ancien chef de gare.",
+        "note": "Âge : 133 ans\nRubrique : Retraités et anciens\nNotice : Ancien chef de gare. Il prétend attendre un train de 1936 et se présente chaque année au guichet avec le même billet."
+      },
+      {
+        "id": "miriam-cohen",
+        "name": "Miriam Cohen",
+        "role": "Ancienne bibliothécaire.",
+        "note": "Âge : 89 ans\nRubrique : Retraités et anciens\nNotice : Ancienne bibliothécaire. Elle lit quotidiennement, reçoit les jeunes voisins pour le goûter et leur raconte l'histoire des livres anciens."
+      },
+      {
+        "id": "gustave-pechoux",
+        "name": "Gustave Péchoux",
+        "role": "Ancien vendeur de cycles.",
+        "note": "Âge : 76 ans\nRubrique : Retraités et anciens\nNotice : Ancien vendeur de cycles. Il recharge la sonnette de son vélo dans une prise électrique et se demande pourquoi elle ne devient pas plus puissante."
+      },
+      {
+        "id": "philippe-dervieux",
+        "name": "Philippe Dervieux",
+        "role": "Intermédiaire commercial.",
+        "note": "Âge : 44 ans\nRubrique : Vie locale et professions diverses\nNotice : Intermédiaire commercial. Il promet une excellente affaire à tout le monde sans jamais être capable d'expliquer de quelle affaire il s'agit."
+      },
+      {
+        "id": "tatiana-sokolova",
+        "name": "Tatiana Sokolova",
+        "role": "Relieuse.",
+        "note": "Âge : 33 ans\nRubrique : Vie locale et professions diverses\nNotice : Relieuse. Elle remet gratuitement en état les documents de ses voisins et possède une collection considérable de couvertures anciennes."
+      },
+      {
+        "id": "jacques-nardin",
+        "name": "Jacques Nardin",
+        "role": "Ancien agent commercial.",
+        "note": "Âge : 58 ans\nRubrique : Vie locale et professions diverses\nNotice : Ancien agent commercial. Il aime provoquer des disputes entre voisins puis vient demander s'ils ont résolu leur différend, comme si de rien n'était."
+      },
+      {
+        "id": "aurore-michelot",
+        "name": "Aurore Michelot",
+        "role": "Fleuriste indépendante.",
+        "note": "Âge : 25 ans\nRubrique : Vie locale et professions diverses\nNotice : Fleuriste indépendante. Elle a installé un jardin de fleurs en libre accès et consacre le bénéfice de ses ventes à l'entretien des massifs."
+      },
+      {
+        "id": "gerard-chazal",
+        "name": "Gérard Chazal",
+        "role": "Exploitant de distributeurs.",
+        "note": "Âge : 52 ans\nRubrique : Vie locale et professions diverses\nNotice : Exploitant de distributeurs. Il refuse de faire la poussière de ses locaux parce qu'elle lui permettrait, selon lui, de repérer les courants d'air."
+      },
+      {
+        "id": "milena-jovanovic",
+        "name": "Milena Jovanović",
+        "role": "Chargée de clientèle.",
+        "note": "Âge : 28 ans\nRubrique : Vie locale et professions diverses\nNotice : Chargée de clientèle. Elle a une mémoire remarquable et se souvient du nom des personnes qui ont oublié le sien."
+      },
+      {
+        "id": "yves-rousset",
+        "name": "Yves Rousset",
+        "role": "Organisateur de jeux.",
+        "note": "Âge : 47 ans\nRubrique : Vie locale et professions diverses\nNotice : Organisateur de jeux. Il invente des règles différentes lorsqu'il perd et les imprime à l'avance par souci de bonne organisation."
+      },
+      {
+        "id": "nour-ezzedine",
+        "name": "Nour Ezzedine",
+        "role": "Apprentie pâtissière.",
+        "note": "Âge : 23 ans\nRubrique : Vie locale et professions diverses\nNotice : Apprentie pâtissière. Elle est généreuse, travailleuse et a inventé un petit gâteau en forme de groin pour les fêtes."
+      },
+      {
+        "id": "sebastien-malet",
+        "name": "Sébastien Malet",
+        "role": "Déménageur.",
+        "note": "Âge : 39 ans\nRubrique : Vie locale et professions diverses\nNotice : Déménageur. Il a un cœur excellent et porte gratuitement les courses des anciens, mais oublie d'ouvrir la porte de son camion avant de charger."
+      },
+      {
+        "id": "jacqueline-nogues",
+        "name": "Jacqueline Noguès",
+        "role": "Habitante du quartier du marché.",
+        "note": "Âge : 81 ans\nRubrique : Vie locale et professions diverses\nNotice : Habitante du quartier du marché. Elle observe les passants et délivre des commentaires acérés depuis sa fenêtre, même lorsqu'elle ne distingue pas leur visage."
       }
     ],
     "events": [
@@ -1941,170 +2601,170 @@
   },
   "daily": [
     {
-      "id": "z32-v3-6d68648aca6842",
+      "id": "z32-v3-8f547ea2bdf8ac",
       "date": "2026-12-28",
-      "sector": "antenne",
-      "level": "PET DIPLOMATIQUE",
-      "title": "Une planète entière a pété dans son masque",
-      "location": "le rond-point imaginaire",
-      "witness": "Bérangère Lamoule",
-      "report": "Sous un ciel de pissadou, à Caussens. La boue imaginaire réclame une carte professionnelle agricole.\n\nLe télescope reçoit un signal accompagné d'une planète couleur choux de Bruxelles. Ses habitants disent avoir enfermé leur dernier soupir collectif dans une bulle invisible. La bulle a pris la nationalité d'une lune et refuse de dégager.\n\n— Putain, ça devait être une intelligence supérieure et on récupère une bande de cons qui ont pété dans leur propre atmosphère !\n\nLa bulle réclame un siège au conseil intergalactique des vents dominants.\n\nTout le monde attend votre décision, sauf le cochon qui attend son casse-croûte.\n\nArchive officielle consultée : « Présipautaire Energipoue ». Rapprochement fictif.\nHabitant du registre en liaison : Monique Boudinette (Critique gastronomique de plats qu’elle n’a pas goûtés ; considère Samuel comme incapable de cuire des pâtes.).",
+      "sector": "laboratoire",
+      "level": "CAGADE COSMIQUE",
+      "title": "Le Pigfly réclame des chiottes en plein ciel",
+      "location": "la grand-rue de Caussens",
+      "witness": "Marcel Vopillo",
+      "report": "En plein démerdage municipal, à Caussens. Un vieux portail couine exactement comme un extraterrestre énervé.\n\nUn cochon-luciole a inventé un balisage aérien à base de clignotements du derrière. Il se présente avec un certificat de pilote de brouette. Les mouches déposent un recours pour concurrence déloyale.\n\n— Oh putain de groin phosphorescent ! T'as beau clignoter du cul, t'es pas le phare du Cap-Ferret, bordel !\n\nLa tour de contrôle reçoit une déclaration de naissance pour le petit voyant orange du cochon.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Zone 32 et ballon-sonde ». Rapprochement fictif.\nHabitant du registre en liaison : Rémi Malombre (Suspect de viols.).",
       "choices": [
         {
-          "label": "Élire un ministre du courant d'air",
-          "result": "Il annonce une conférence à huis clos, qui finit par demander une fenêtre au cosmos.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Créer la médaille du péteux lumineux",
+          "result": "La médaille s'allume toute seule et fait trois tours de la salle en insultant la gravité.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
         },
         {
-          "label": "Envoyer un désodorisant dessiné",
-          "result": "Les aliens affichent le dessin sur leur frigo et déclarent que ça sent désormais les fleurs de cahier.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
+          "label": "Négocier avec la tour de contrôle",
+          "result": "Elle demande à tous les engins de faire grouik avant de se poser et de ne pas faire de commentaires sur les fesses du radar.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
         },
         {
-          "label": "Attribuer une étoile au pet",
-          "result": "L'étoile se proclame influenceuse et refuse de briller sans abonnement premium.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Ouvrir un aéroport à moucherons",
+          "result": "Trois mouches réclament des miles aériens. Le Pigfly vend des places en classe Couenne.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
         }
       ]
     },
     {
-      "id": "z32-v3-42496fb78ef425",
+      "id": "z32-v3-edd5f5dcedff7a",
       "date": "2026-12-29",
-      "sector": "terrain",
-      "level": "TRUANDERIE DU FUMIER",
-      "title": "La bouse qui a acheté le chemin",
-      "location": "la salle des fêtes",
-      "witness": "Bérangère Lamoule",
-      "report": "À l'heure du casse-croûte, à Caussens. On entend une poule râler et une chaise grincer comme un vieux portail.\n\nUne bouse imaginaire s'est immatriculée au cadastre. Elle possède un bout de chemin rural et fait payer le passage aux bottes. Une facture est collée dessus avec un joli tampon doré.\n\n— Ah la salope de bouse ! Elle a pas attendu d'être sèche pour nous faire raquer. C'est l'immobilier dans toute sa splendeur !\n\nDeux escargots protestent contre le péage : ils n'ont pas de poches pour ranger la monnaie.\n\nTout le monde attend votre décision, sauf le cochon qui attend son casse-croûte.\n\nArchive officielle consultée : « Statue romaine du Président ». Rapprochement fictif.\nHabitant du registre en liaison : Célestin Rapiécot (Apprenti styliste ; dessine des tenues de cérémonie pour Hubert et ses collègues de l’assainissement.).",
-      "choices": [
-        {
-          "label": "Demander un permis de contourner",
-          "result": "Le permis revient signé par un gravier syndiqué. Le chemin interdit les déplacements trop intelligents.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
-        },
-        {
-          "label": "Déclarer la bouse monument historique",
-          "result": "Une pancarte est posée devant le monument. Les mouches en deviennent les premiers guides touristiques.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
-        },
-        {
-          "label": "Négocier le tarif des bottes",
-          "result": "La bouse accorde un tarif de groupe aux chaussures de travail. Un godillot demande la nationalité présipautaire.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-7fd20661d5ac23",
-      "date": "2026-12-30",
       "sector": "antenne",
-      "level": "TRUANDERIE DU FUMIER",
+      "level": "COUILLE DANS LE POTAGE",
       "title": "L'invasion des extraterrestres qui ne foutent rien",
-      "location": "le Présimarché",
+      "location": "le local technique d'Energipoue",
       "witness": "Norbert Croûton, technicien des fréquences à la graisse",
-      "report": "Sous un ciel de pissadou, à Caussens. La boue imaginaire réclame une carte professionnelle agricole.\n\nSept aliens ont annoncé l'invasion de la Présipauté. Ils se sont installés à la terrasse imaginaire, ont commandé des cafés, puis s'endorment devant leurs huitièmes soucoupes. Le plus grand veut annexer le fauteuil, pas le territoire.\n\n— Putain, des envahisseurs qui branlent moins que le tracteur du voisin un quinze août ! Ça mérite une putain de médaille en croûte de fromage !\n\nLes sept signent un traité de capitulation de la paresse avant même que le Président soit informé.\n\nSilence. Une poule traverse la pièce. Personne n'a le courage de lui demander son avis.\n\nArchive officielle consultée : « Le stage à la Présipauté ». Rapprochement fictif.\nHabitant du registre en liaison : Sylvie Robert (Responsable d’un groupe de discussion du village.).",
+      "report": "Après le repas du dimanche fictif, à Caussens. Une sieste collective menace de s'étendre jusqu'à mercredi.\n\nSept aliens ont annoncé l'invasion de la Présipauté. Ils se sont installés à la terrasse imaginaire, ont commandé des cafés, puis s'endorment devant leurs huitièmes soucoupes. Le plus grand veut annexer le fauteuil, pas le territoire.\n\n— Putain, des envahisseurs qui branlent moins que le tracteur du voisin un quinze août ! Ça mérite une putain de médaille en croûte de fromage !\n\nLes sept signent un traité de capitulation de la paresse avant même que le Président soit informé.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « L'étrange morille de Jacquesmin ». Rapprochement fictif.\nHabitant du registre en liaison : Mélanie Tavares (Tapissière.).",
       "choices": [
-        {
-          "label": "Leur proposer un concours de sieste",
-          "result": "Le concours dure neuf jours et personne ne se réveille pour annoncer le vainqueur. Les escargots réclament un trophée.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
-        },
-        {
-          "label": "Confier l'invasion au comité des fêtes",
-          "result": "Le comité édite une affiche : « Invasion annulée faute de motivation ». Les aliens achètent des tickets de tombola.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
-        },
         {
           "label": "Offrir le statut de vacanciers",
           "result": "La galaxie les félicite pour leur exceptionnelle absence de performance. Un alien demande à être retraité avant sa naissance.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
+        },
+        {
+          "label": "Leur proposer un concours de sieste",
+          "result": "Le concours dure neuf jours et personne ne se réveille pour annoncer le vainqueur. Les escargots réclament un trophée.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+        },
+        {
+          "label": "Confier l'invasion au comité des fêtes",
+          "result": "Le comité édite une affiche : « Invasion annulée faute de motivation ». Les aliens achètent des tickets de tombola.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
         }
       ]
     },
     {
-      "id": "z32-v3-77ef16a0dc0809",
+      "id": "z32-v3-609777a8e933b6",
+      "date": "2026-12-30",
+      "sector": "terrain",
+      "level": "NIVEAU TROU DE BALLE",
+      "title": "Le tracteur a pondu une mairie",
+      "location": "le rond-point imaginaire",
+      "witness": "Marcel Vopillo",
+      "report": "Le café à peine descendu, à Caussens. Une chaise vide demande une prime de pénibilité pour la quantité de cons qu'elle supporte.\n\nAu milieu d'un champ, un tracteur s'est mis à couver un petit bâtiment municipal. Dans son nid de paille, la mairie miniature commence à émettre des arrêtés relatifs au stationnement des limaces.\n\n— Ah putain de ferraille à couenne ! On lui demande de labourer et ce con fait de l'urbanisme par le pot d'échappement !\n\nUne limace se présente aux élections sur un programme de ralentissement généralisé.\n\nLes bottes du chef de service font prout dans la flaque. Le centre attend votre décision.\n\nArchive officielle consultée : « Le porte-avions sans mer ». Rapprochement fictif.\nHabitant du registre en liaison : Fernande Papotasse (Standardiste retraitée ; transfère les appels de Simone chez les Fichard sans que l’un ou l’autre ne le sache.).",
+      "choices": [
+        {
+          "label": "Offrir une écharpe au tracteur",
+          "result": "Le tracteur refuse le diesel au profit de l'écharpe de soie. Son klaxon ouvre la séance municipale.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+        },
+        {
+          "label": "Classer le nid en monument présipautaire",
+          "result": "Des pigeons demandent des visites guidées de leurs propres nids. Le tourisme décolle et se pose au pré.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
+        },
+        {
+          "label": "Laisser la limace gouverner",
+          "result": "Le premier conseil municipal est reporté jusqu'à la fin du trajet du maire.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-c1453580815ed5",
       "date": "2026-12-31",
-      "sector": "laboratoire",
-      "level": "MERDE QUANTIQUE",
-      "title": "Le réacteur qui n'aime que les pets",
-      "location": "le PrésiBazar",
-      "witness": "Ginette",
-      "report": "Au cul du tracteur, à Caussens. Le standard fait un bruit de botte qu'on retire du purin.\n\nLe réacteur de pâté à l'antimatière imaginaire est toujours à l'arrêt, mais l'écran affiche des insultes en gascon. Un nuage vert en forme de béret s'échappe de son logo dessiné. Ce n'est même pas du gaz : c'est une image qui pue dans l'univers du jeu.\n\n— Ah le con de machin ! Il nous fait une crise d'identité à chaque pet de travers. Qu'on lui foute une tartine dans sa grande gueule numérique !\n\nLe voyant du panneau fictif devient rose et demande des nouvelles de sa tante, un grille-pain installé à Lectoure.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Le grand catalogue PIGOUJOU ». Rapprochement fictif.\nHabitant du registre en liaison : Bernadette Pisse-Lanterne (Présidente du comité d’illumination nocturne ; fait inspecter les ampoules de jour pour économiser du courant.).",
-      "choices": [
-        {
-          "label": "Faire un discours d'encouragement",
-          "result": "Le réacteur répond en affichant une animation de slip qui applaudit. Le Centre déclare une avancée majeure dans le domaine du foutage de gueule.\n\nLe Conseil du Groin commande un rapport d'audit au cul de la photocopieuse. Elle est ravie."
-        },
-        {
-          "label": "Réquisitionner un psychiatre pour machines imaginaires",
-          "result": "Le diagnostic tombe : grave complexe de grille-pain, avec tendance à prendre les cons pour des ingénieurs.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
-        },
-        {
-          "label": "Appeler le grille-pain de Lectoure",
-          "result": "Le grille-pain jure qu'il ne connaît pas son neveu. Au fond de l'écran, le réacteur se met à pleurer des miettes virtuelles.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
-        }
-      ]
-    },
-    {
-      "id": "z32-v3-1dc0fc5bdd32b2",
-      "date": "2027-01-01",
-      "sector": "bureau",
-      "level": "DÉMERDAGE MAXIMAL",
-      "title": "Le formulaire Cerfa pour péter au marché",
+      "sector": "antenne",
+      "level": "CUL EN ORBITE",
+      "title": "Le Martien qui parle par le nombril et pense par le cul",
       "location": "le Centre de Recherche",
-      "witness": "Kévin Dubail",
-      "report": "Au premier grouik de la matinée, à Caussens. Le fax imprime une photo de son propre cul en guise de bonjour.\n\nUn employé fictif ouvre un guichet pour déclarer les flatulences publiques. Le formulaire fait 32 pages, 31 réservées au cul et une au nom. Un tampon ne fonctionne que quand on lui dit qu'il est beau.\n\n— Mais foutez-moi la paix avec vos Cerfa du trou de balle ! Je vais pas demander l'autorisation à mon préfet pour lâcher une caisse !\n\nLe premier dossier est refusé pour « manque de précision directionnelle ». Un formulaire de rectification de bruit est émis.\n\nLe reste du personnel vous regarde. « Allez, Président, démerdez-vous avec ça ! »\n\nArchive officielle consultée : « Café de Colombie et cochon nucléaire ». Rapprochement fictif.\nHabitant du registre en liaison : Gérard Larousse (Ancien chauffeur poids lourd en messagerie chez GEODIS.).",
+      "witness": "Firmin Blasquette",
+      "report": "Entre la sieste et le casse-croûte, à Caussens. Le téléphone du Centre sonne comme un canard qui a avalé une sonnette.\n\nUn visiteur vert arrive coiffé d'un abat-jour. Le traducteur reçoit par son nombril un bulletin météo, et par son derrière une thèse de philosophie sur la cuisson du magret. Les deux organes se disputent pour prendre la parole.\n\n— Cré vingt dieux ! On a un péteur de génie et un nombril qui nous casse les couilles avec la météo !\n\nLe nombril et le cul annoncent leur séparation diplomatique pour incompatibilité de fréquences.\n\nSilence. Une poule traverse la pièce. Personne n'a le courage de lui demander son avis.\n\nArchive officielle consultée : « Le Gros Porc Caussensois ». Rapprochement fictif.\nHabitant du registre en liaison : Hana Mori (Ingénieure en robotique.).",
       "choices": [
         {
-          "label": "Envoyer le formulaire au syndicat des cochons",
-          "result": "Les cochons le retournent avec un commentaire : « On cotise déjà à la caisse de retraite du groin, démerdez-vous ».\n\nUne notification clignote : « Situation normale, sauf le reste. »"
+          "label": "Les inscrire à la radio caussensoise",
+          "result": "Le débat du soir oppose désormais un nombril à un derrière au sujet de la pluie. Audience : une chèvre.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
         },
         {
-          "label": "Dissoudre le guichet fictif",
-          "result": "Le guichet se transforme en guichet chargé de vérifier la dissolution des guichets. La paperasse se reproduit spontanément dans l'armoire.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
+          "label": "Nommer le nombril ambassadeur",
+          "result": "Il fait une conférence de douze secondes en mode glouglou. Son derrière réclame un droit de réponse.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         },
         {
-          "label": "Créer la déclaration simplifiée du pet",
-          "result": "On réduit le formulaire à 18 pages, mais on ajoute une enveloppe et une photo d'identité du bruit. Le service affirme avoir gagné du temps.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
+          "label": "Faire une médiation avec les deux orifices",
+          "result": "Le procès-verbal se termine par un gros bruit de ventre et trois points d'interrogation.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
         }
       ]
     },
     {
-      "id": "z32-v3-6c5061a7755dfb",
+      "id": "z32-v3-a055c1f2b9c972",
+      "date": "2027-01-01",
+      "sector": "antenne",
+      "level": "CUL EN ORBITE",
+      "title": "Des aliens veulent empailler un lundi matin",
+      "location": "le PrésiBazar",
+      "witness": "Norbert Croûton, technicien des fréquences à la graisse",
+      "report": "Au premier café, à Caussens. Un tracteur passe dehors et un chien aboie contre une poubelle.\n\nUne équipe d'archéologues de Vénus essaye de collectionner un lundi matin dans une vitrine. Le lundi se débat et insulte les autres jours de la semaine. Un alien prend le dimanche pour une sous-espèce de canapé.\n\n— Ah con, empailler un lundi ! Vous êtes venus du fond de l'espace pour faire des conneries de cantonnier un jour férié ?\n\nLe mardi dépose une demande de protection des espèces calendaires menacées.\n\nTout le monde attend votre décision, sauf le cochon qui attend son casse-croûte.\n\nArchive officielle consultée : « Le grand magasin pigazar ». Rapprochement fictif.\nHabitant du registre en liaison : Nabil Saïdi (Libraire.).",
+      "choices": [
+        {
+          "label": "Renvoyer le lundi sur Vénus",
+          "result": "Les Vénusiens découvrent le réveil à six heures et écrivent une lettre d'insultes à la Terre.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+        },
+        {
+          "label": "Créer un musée des jours qui font chier",
+          "result": "Le ticket d'entrée est daté d'hier et le guichet ferme la semaine prochaine.\n\nDans la cour, une poule revendique des droits d'auteur sur le bordel."
+        },
+        {
+          "label": "Offrir un lundi de rechange",
+          "result": "On lui donne un jeudi déguisé avec une mauvaise tête. Les Vénusiens n'y voient que du feu.\n\nUn coq du voisinage entre, regarde les dégâts et confirme que tout le monde est complètement couillon."
+        }
+      ]
+    },
+    {
+      "id": "z32-v3-7c2dc4a43ac011",
       "date": "2027-01-02",
       "sector": "laboratoire",
-      "level": "TRUANDERIE DU FUMIER",
-      "title": "La morille qui avait un trou du cul",
-      "location": "le porte-avions sans mer",
-      "witness": "Gwenaël Vinci-Leborgne",
-      "report": "Dans le courant d'air de la grand-rue, à Caussens. Un béret traverse la cour, poursuivi par un formulaire sans propriétaire.\n\nLe champignon de laboratoire se déplace sur deux pantoufles. Il a développé un anus minuscule, une moustache et une opinion sur le prix du gasoil. Chaque fois qu'on dit « champignon », il se vexe et se transforme en préfet pendant neuf secondes.\n\n— Boudiou de bouse à ressort ! La morille a un trou de balle, des moustaches et plus de responsabilités que moi, ce petit branleur !\n\nIl monte sur une boîte à œufs et annonce la création du Syndicat des Morilles à Fondement Sensible.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Le Gros Porc Caussensois ». Rapprochement fictif.\nHabitant du registre en liaison : Monique Boudinette (Critique gastronomique de plats qu’elle n’a pas goûtés ; considère Samuel comme incapable de cuire des pâtes.).",
+      "level": "BORDEL INTERSIDÉRAL",
+      "title": "Une crotte a le don d'ubiquité",
+      "location": "la Zone 32",
+      "witness": "Kévin Dubail",
+      "report": "En plein démerdage municipal, à Caussens. Un vieux portail couine exactement comme un extraterrestre énervé.\n\nLa même crotte est simultanément sur le trottoir, dans un tiroir de laboratoire et sur une photo de mariage de 1932. Elle refuse de dire où elle paie ses impôts. Son ombre s'est inscrite au comité des fêtes.\n\n— Putain de merde quantique de mes deux ! Y en a une seule et j'ai l'impression d'avoir cinquante merdes à ramasser !\n\nChaque fois qu'on dit son nom, un autre exemplaire ouvre un compte bancaire au Luxembourg.\n\nUne voix venue de l'interphone : « J'peux faire pipi avant qu'on règle le problème ? »\n\nArchive officielle consultée : « Le Gros Porc Caussensois ». Rapprochement fictif.\nHabitant du registre en liaison : Édouard de la Mortaise de Belle Longue (Adolescent rêvant de devenir chauffeur routier.).",
       "choices": [
         {
-          "label": "Lui offrir un poste au ministère",
-          "result": "La morille est nommée chargée des relations avec les champignons et les fesses. Son premier rapport contient un seul mot : « Bouse ».\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
+          "label": "Faire le recensement des crottes",
+          "result": "Le compteur atteint un milliard puis demande d'aller chier. La commission prend sa place et se multiplie aussi.\n\nLe bureau des réclamations affiche complet jusqu'à la prochaine éclipse du trou de balle."
         },
         {
-          "label": "Demander son avis à la cantine",
-          "result": "La cuisinière refuse de servir un aliment syndiqué. La morille s'inscrit au concours de Miss Soubassement et gagne par défaut.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
+          "label": "Envoyer son ombre à la mairie",
+          "result": "L'ombre ouvre un bureau des matières invisibles et fait payer son absence à l'heure.\n\nUne notification clignote : « Situation normale, sauf le reste. »"
         },
         {
-          "label": "Négocier avec la morille",
-          "result": "Elle exige une prime de panier et des toilettes à sa taille. Le syndicat repart avec un contrat écrit sur une feuille de salade.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
+          "label": "Déclarer la crotte patrimoine de l'espace-temps",
+          "result": "Elle est inscrite dans le patrimoine mondial des trucs qu'on préfère ne pas regarder.\n\nUn chien imaginaire vous regarde avec le mépris réservé aux gens qui comprennent moins vite que lui."
         }
       ]
     },
     {
-      "id": "z32-v3-221dc9837aa119",
+      "id": "z32-v3-26818a6e121c18",
       "date": "2027-01-03",
       "sector": "cantine",
       "level": "NIVEAU TROU DE BALLE",
-      "title": "Le fromage pue jusque dans le futur",
+      "title": "Les pruneaux demandent la fermeture anticipée des cabinets",
       "location": "la sortie vers Condom",
-      "witness": "Momo Bercier",
-      "report": "À peine la porte ouverte, à Caussens. Un interphone crache une bordée de jurons en occitan de synthèse.\n\nUn fromage possède une odeur tellement malpolie qu'elle arrive deux jours avant lui. Une mouche de 2047 téléphone pour se plaindre de son salon. Le papier d'emballage a déjà pris des vacances dans le passé.\n\n— Putain, il sent le cul de mule dans une chambre à coucher fermée depuis la guerre des boutons ! Même demain s'est barré en courant !\n\nLe calendrier refuse d'afficher la date de péremption, qui l'a insulté.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Le grand magasin pigazar ». Rapprochement fictif.\nHabitant du registre en liaison : Rémi Malombre (Suspect de viols.).",
+      "witness": "Ginette",
+      "report": "Le café à peine descendu, à Caussens. Une chaise vide demande une prime de pénibilité pour la quantité de cons qu'elle supporte.\n\nDes pruneaux en béret installés dans un plat dessiné ont ouvert un bureau de réservation de cabinets. Ils refusent de laisser passer les figues qui ont réservé la veille et exigent un supplément le dimanche.\n\n— Merde alors ! On va bientôt prendre rendez-vous sur trois générations pour aller chier après le dessert !\n\nUn pruneau brandit un ticket numéroté 32 et se proclame Directeur Général de la Chiasse Administrative.\n\nQuelqu'un a déjà imprimé l'affiche d'inauguration. Il ne reste que le problème à comprendre.\n\nArchive officielle consultée : « Le Gros Porc Caussensois ». Rapprochement fictif.\nHabitant du registre en liaison : Dr Olivier Lebrun (Orthopédiste des jambes de table et des pieds de chaise.).",
       "choices": [
         {
-          "label": "Envoyer une excuse dans le futur",
-          "result": "La lettre revient avec la mention : demain est absent pour cause de fromage.\n\nLe registre des conneries reçoit un autocollant rose : affaire officiellement mal démerdée."
+          "label": "Décréter la journée du cabinet libre",
+          "result": "Le comité tamponne le décret sur une chasse d'eau en carton. Les pruneaux la rebaptisent « Comité de la Libération des Fesses ».\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
         },
         {
-          "label": "Proposer le fromage à Neptune",
-          "result": "Neptune demande un bulletin de météo olfactive et la planète s'installe derrière Saturne pour avoir la paix.\n\nLa radio locale annonce : « Cagade sous contrôle. Contrôle en cagade. On vous emmerde, à demain. »"
+          "label": "Nommer un représentant des figues",
+          "result": "Les figues exigent une priorité en période de cours de la constipation quantique. Le comité propose un référendum sans question.\n\nAu bureau, quelqu'un souffle : « Bon, c'est pas une réussite, mais c'est notre réussite. »"
         },
         {
-          "label": "Créer l'AOC Fesses du Temps",
-          "result": "Le syndicat du lait réclame un logo et un certificat de bon voisinage avec les narines.\n\nOn annonce trois minutes de silence pour le bon sens disparu."
+          "label": "Mettre les réservations sur un agenda fictif",
+          "result": "L'agenda accepte 87 créneaux dans un seul cabinet inexistant. Les pruneaux ont créé le premier embouteillage de PQ de l'histoire du Gers.\n\nLe formulaire de clôture est tamponné « démerdé à moitié, reste à chier ». Personne n'ose rouvrir le dossier."
         }
       ]
     }
