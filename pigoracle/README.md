@@ -61,7 +61,7 @@ prédiction de tirage ; aucune amélioration de probabilité de gain.
 ## Ambiance musicale
 Bande instrumentale originale générée pour pigOracle avec Sound, intégrée
 en Ogg Vorbis, douce et répétée à faible volume. Le bouton de l'en-tête
-permet d'activer ou d'arrêter la lecture à volonté. La musique ne démarre pas contre le gré du visiteur. La musique s'arrête à
+permet d'arrêter ou de relancer la lecture à volonté. L'ambiance démarre à l'ouverture, comme dans la version précédente. La musique s'arrête à
 la fermeture de l'application ; aucun flux réseau. GStreamer est utilisé
 pour la lecture. En cas d'erreur sonore, les autres fonctions restent disponibles.
 
@@ -78,3 +78,8 @@ utiliser la liste locale ou le réglage avancé.
 
 La piste originale de 45 secondes contient une ambiance de clochettes pastorales
 et a été générée avec Sound ; elle est encodée en Ogg Vorbis avec fondus.
+
+Accès libre : aucune consultation pigOracle ne demande de compte, de paiement ou d'abonnement.
+Les services externes restent facultatifs et peuvent proposer leurs propres options payantes,
+qui ne sont ni nécessaires ni intégrées à pigOracle. Le tirage immédiat permet une lecture
+symbolique de trois cartes sans profil ni questionnaire.

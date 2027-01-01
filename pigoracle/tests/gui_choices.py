@@ -65,6 +65,8 @@ with tempfile.TemporaryDirectory() as d:
             w.horoscope_submit.clicked()
             assert w.horoscope_ready and "Transits" in value(w.transit_text)
             w.navigate(2)
+            w.instant_button.clicked()
+            assert w.reading_ready and len(w.drawn_cards.get_children())==3
             choose(w.mode,2)
             choose(w.domain,1)
             choose(w.quick,1)
@@ -74,7 +76,7 @@ with tempfile.TemporaryDirectory() as d:
             for _ in range(10):
                 if w.reading_ready:break
                 w.skip.clicked()
-            assert w.reading_ready and value(w.answer)
+            assert w.reading_ready and value(w.answer) and len(w.drawn_cards.get_children())==3
             w.navigate(3)
             choose(w.game,1)
             w.draw_game(None)

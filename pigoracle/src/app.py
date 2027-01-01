@@ -178,9 +178,8 @@ class App(Gtk.Window):
         self.connect("destroy",lambda *_:self.music.stop())
         if smoke and self.music.player:
             self.music.player.set_property("audio-sink",self.music.Gst.ElementFactory.make("fakesink"))
-        if smoke:
-            if not self.music.play():self.sound_error(self.music.failure or "Lecture audio indisponible.")
-            else:self.sound_button.set_label("♫ Couper la musique")
+        if not self.music.play():self.sound_error(self.music.failure or "Lecture audio indisponible.")
+        else:self.sound_button.set_label("♫ Couper la musique")
         outer=box(spacing=10);outer.set_border_width(18);self.add(outer)
         self.portal=Gtk.Stack()
         self.portal.set_hhomogeneous(False);self.portal.set_vhomogeneous(False)
@@ -229,12 +228,13 @@ class App(Gtk.Window):
         scope=box(True,8);self.domain=combo(list(o.QUICK_TOPICS),4);scope.pack_start(self.domain,False,False,0)
         self.quick=ChoiceBar(columns=3);scope.pack_start(self.quick,False,False,0);oracle.pack_start(scope,False,False,0)
         self.domain.connect("changed",self.quick_topics);self.quick.connect("changed",self.choose_topic)
-        self.topic=Gtk.Entry();self.topic.set_placeholder_text("Votre question ou le sujet qui vous préoccupe");oracle.pack_start(self.topic,False,False,0);self.oracle_submit=button("Consulter l'Oracle",self.ask,True);oracle.pack_start(self.oracle_submit,False,False,0);self.question=label("Commencez par préciser le sujet de votre consultation.")
+        self.topic=Gtk.Entry();self.topic.set_placeholder_text("Votre question ou le sujet qui vous préoccupe");oracle.pack_start(self.topic,False,False,0);self.oracle_submit=button("Consultation guidée",self.ask,True);oracle.pack_start(self.oracle_submit,False,False,0);self.instant_button=button("✧  Tirage immédiat de trois cartes",self.instant_reading);oracle.pack_start(self.instant_button,False,False,0);self.question=label("Posez votre question, ou laissez les cartes vous inspirer.")
         oracle.pack_start(self.question,False,False,0)
         self.reply=Gtk.Entry();self.reply.set_placeholder_text("Votre réponse");self.reply.set_sensitive(False);oracle.pack_start(self.reply,False,False,0)
         responses=box(False,8)
         self.next=button("Répondre et continuer",self.follow,True);self.next.set_sensitive(False);responses.pack_start(self.next,True,True,0)
         self.skip=button("Passer cette question",self.skip_question);self.skip.set_sensitive(False);responses.pack_start(self.skip,False,False,0);oracle.pack_start(responses,False,False,0)
+        self.drawn_cards=box(False,8);oracle.pack_start(self.drawn_cards,False,False,0)
         self.answer=self.output(oracle)
         oracle.pack_start(button("PDF récapitulatif de la consultation",lambda w:self.export(w,"voyance")),False,False,0)
         self.answers=[];self.session_topic="";self.session_mode="";self.reading_ready=False
@@ -363,6 +363,7 @@ class App(Gtk.Window):
             tile.add(inner);tile.connect("clicked",lambda _,i=index,m=mode:self.navigate(i,m));cards.add(tile)
         content.pack_start(cards,False,False,0)
         content.pack_start(label("Sous le regard de Dieu et des âmes transverses — devise spirituelle de pigOracle.","kicker"),False,False,0)
+        content.pack_start(label("Un espace ouvert à tous • gratuit • sans compte obligatoire • vos consultations restent sur cet ordinateur.","sub"),False,False,0)
         content.pack_start(label("Lectures symboliques, calculs astronomiques et hasard : aucun événement ni gain n’est garanti.","sub"),False,False,0)
         self.portal.add_named(page_scroll(content),"home")
 
@@ -523,7 +524,7 @@ class App(Gtk.Window):
         if self.active_profile and any(self.values().get(k)!=self.saved.get(self.active_profile,{}).get(k) for k in ("day","first","last")):self.active_profile=None;self.recent_topics()
         if self.chart:
             self.chart=None;self.snapshot=None;self.wheel.chart=None;self.wheel.queue_draw();self.table.clear();self.summary.set_text("Données modifiées — recalculez le thème.");self.details.set_text("");self.natal_insights.set_text("");self.update_home()
-            self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.answer.set_text("");self.reading_ready=False;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False)
+            self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.answer.set_text("");self.show_drawn_cards();self.reading_ready=False;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False)
     def output(self,parent):
         v=Gtk.TextView();v.set_editable(False);v.set_wrap_mode(Gtk.WrapMode.WORD_CHAR);v.set_left_margin(12);v.set_right_margin(12);v.set_top_margin(12)
         sc=Gtk.ScrolledWindow();sc.set_min_content_height(190);sc.add(v);parent.pack_start(sc,True,True,0);return v.get_buffer()
@@ -531,7 +532,7 @@ class App(Gtk.Window):
     def compute(self,_):
         p=self.values();f=self.fold.get_active()
         try:
-            self.chart=o.chart(p["day"],p["hour"],p["zone"],p["lat"],p["lon"],f-1 if f else None);c=self.chart;self.snapshot=dict(p);self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.answer.set_text("");self.reading_ready=False;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False)
+            self.chart=o.chart(p["day"],p["hour"],p["zone"],p["lat"],p["lon"],f-1 if f else None);c=self.chart;self.snapshot=dict(p);self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.answer.set_text("");self.show_drawn_cards();self.reading_ready=False;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False)
             self.status.set_text("Calcul réalisé • "+("heure inconnue : positions au midi local" if c["approx"] else "heure UTC : "+c["utc"]));self.table.clear()
             for a,x in c["positions"].items():
                 h="" if c["asc"] is None else f"M{int(o.norm(x-c['asc'])//30)+1}"
@@ -589,10 +590,27 @@ class App(Gtk.Window):
             profile["recent_topics"]=recent[:8];profile["remember_topics"]=True;updated[self.active_profile]=profile
             o.save_profiles(updated);self.saved=updated;self.recent_topics()
         except (ValueError,OSError) as e:self.status.set_text("Sujet non enregistré : "+str(e))
+    def show_drawn_cards(self,reading=""):
+        for child in self.drawn_cards.get_children():self.drawn_cards.remove(child)
+        roles=("Ce qui vous accompagne","Ce qui demande votre attention","Une piste à explorer")
+        for role in roles:
+            line=next((x for x in reading.splitlines() if x.startswith(role+" — ")),None)
+            if line:
+                tile=box(spacing=8);tile.get_style_context().add_class("tile")
+                tile.pack_start(label("✦","tile-symbol"),False,False,0);tile.pack_start(label(line.split(" — ",1)[1],"tile-title"),False,False,0);tile.pack_start(label(role,"sub"),False,False,0);self.drawn_cards.pack_start(tile,True,True,0)
+        self.drawn_cards.show_all()
+
+    def instant_reading(self,_):
+        topic=self.topic.get_text().strip() or "Réflexion générale"
+        self.session_topic=topic;self.session_mode=self.mode.get_active_text();self.answers=[]
+        reading=o.draw_oracle(self.session_mode,topic,self.chart)
+        if o.category(topic) in ("argent","sante"):reading+="\n\n"+o.REFLECTION[o.category(topic)]
+        self.answer.set_text(reading);self.show_drawn_cards(reading);self.question.set_text("Votre tirage est prêt.");self.reading_ready=True;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False);self.remember()
+
     def ask(self,_):
         topic=self.topic.get_text().strip()
         if not topic:self.answer.set_text("Précisez votre question pour commencer.");return
-        self.session_topic=topic;self.session_mode=self.mode.get_active_text();self.answers=[];self.reading_ready=False
+        self.session_topic=topic;self.session_mode=self.mode.get_active_text();self.answers=[];self.reading_ready=False;self.show_drawn_cards()
         self.question.set_text(o.next_question(topic,self.answers));self.reply.set_text("");self.reply.set_sensitive(True);self.next.set_sensitive(True);self.skip.set_sensitive(True);self.reply.grab_focus()
         self.answer.set_text("Prenons un instant pour comprendre votre situation. Vos réponses ne sont pas enregistrées.")
     def skip_question(self,_):self.advance("Non précisé")
@@ -605,7 +623,7 @@ class App(Gtk.Window):
         question=o.next_question(self.session_topic,self.answers)
         if question:self.question.set_text(question);self.reply.grab_focus()
         else:
-            self.answer.set_text(o.interpret(self.session_mode,self.session_topic,self.answers,self.chart))
+            reading=o.interpret(self.session_mode,self.session_topic,self.answers,self.chart);self.answer.set_text(reading);self.show_drawn_cards(reading)
             self.question.set_text("Votre lecture est prête.");self.reading_ready=True;self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False);self.remember()
     def reload_external(self):
         self.external_docs.clear()
@@ -676,7 +694,7 @@ class App(Gtk.Window):
         self.horoscope_mode.set_active(0)
         for k,v in self.fields.items():v.set_text("Europe/Paris" if k=="zone" else "")
         self.fold.set_active(0);self.chart=None;self.snapshot=None;self.wheel.chart=None;self.wheel.queue_draw();self.table.clear();self.summary.set_text("Nouvelle visite");self.details.set_text("")
-        self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.reading_ready=False;self.answer.set_text("");self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False);self.topic.set_text("");self.recent_topics();self.status.set_text("Consultation sans profil ouvert.");self.clear_insights();self.update_home();self.show_profile()
+        self.transit_text.set_text("");self.horoscope_ready=False;self.answers=[];self.reading_ready=False;self.answer.set_text("");self.show_drawn_cards();self.reply.set_sensitive(False);self.next.set_sensitive(False);self.skip.set_sensitive(False);self.topic.set_text("");self.recent_topics();self.status.set_text("Consultation sans profil ouvert.");self.clear_insights();self.update_home();self.show_profile()
     def reload_profiles(self):
         self.profiles.remove_all()
         for k in sorted(self.saved):self.profiles.append_text(k)
