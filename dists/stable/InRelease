@@ -7,16 +7,16 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Fri, 01 Jan 2027 01:27:33 GMT
-Valid-Until: Fri, 08 Jan 2027 01:27:33 GMT
+Date: Fri, 01 Jan 2027 02:35:25 GMT
+Valid-Until: Fri, 08 Jan 2027 02:35:25 GMT
 Description: pigOSx signed package repository
 SHA256:
- b75babb46bf3dcc07b115b3c5ba3d044be1a20b806aad58126817edc24e6694e 7696 main/binary-amd64/Packages
- 7e2db7092f74c5136c10baac52c80099a9881a9f9f8e5efcc2838792f5e5b97e 2956 main/binary-amd64/Packages.gz
+ 0b3f984168126d71474ca43e43e2811d2c48710fee35935b8d0e281aa10079ed 7695 main/binary-amd64/Packages
+ 379fc4680d50622432092778794f082165209a438f1dfeb273f7ddf8c0c4bcc9 2954 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQRx9QBnBl1SUbz8F+Crlenjc2vpfgUCazcBBQAKCRCrlenjc2vp
-fukjAQDsifXLf2zhNPObxSky+dU5S5JRZ5qvkLvCwaCmIWKc4QD/aEc8ZA2R1bFH
-RY7vwwQ7QunztfXcXC8QijxbNLhwMwY=
-=TzU3
+iHUEARYIAB0WIQRx9QBnBl1SUbz8F+Crlenjc2vpfgUCazcQ7QAKCRCrlenjc2vp
+fs6XAP4t9TiAqP0xvC7K8UUMyPFURoX95zEAcR6sWhBOqwuz/QD/TpdLV5dFMSJu
+DudP6Ym5YNzYtCR+meUNXmbKvB96vw0=
+=DDBY
 -----END PGP SIGNATURE-----
