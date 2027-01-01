@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as d:
     failures=[]
     def exercise():
         try:
-            assert w.tabs.get_n_pages()==8
+            assert w.tabs.get_n_pages()==10
             assert w.portal.get_visible_child_name()=="home"
             w.navigate(0)
             assert w.horoscope_mode.get_active()==0
@@ -85,22 +85,40 @@ with tempfile.TemporaryDirectory() as d:
             assert w.num_date.get_text()=="01/01/2000"
             w.run_insight(6)
             assert "CHEMIN DE VIE" in value(w.num_buffer)
-            with patch.object(app.pdf_open,"create_and_open",return_value=("TEST",Path("/tmp/report.pdf"))) as export:
+            with patch.object(app.pdf_open,"create_report",return_value=("TEST",Path("/tmp/report.pdf"))) as export,patch.object(app.pdf_open,"open_report"):
                 w.export(None,"numerologie")
                 assert "CHEMIN DE VIE" in export.call_args.args[2]
             w.navigate(7)
             w.second_date.set_text("01/07/2000")
             w.run_insight(7)
             assert "Deux univers" in value(w.compat_buffer)
+            w.navigate(8);w.chinese_day.set_text("16/03/1969");w.run_chinese(None)
+            assert "Coq" in value(w.chinese_buffer)
+            w.navigate(9);w.bio_day.set_text("16/03/1969");w.run_biorhythm(None)
+            assert w.bio_plot.samples and "Physique" in value(w.bio_buffer)
             w.show_profile()
             w.fields["name"].set_text("Visiteur test")
-            w.save(None)
+            assert not w.membership.get_active()
+            w.membership.set_active(True)
+            assert w.save(None)
+            number=w.saved["Visiteur test"]["member_id"]
+            with patch.object(app.pdf_open,"open_report"):
+                w.issue_card(None)
+                assert w.last_report and w.last_report[1].is_file()
+                w.archive_last(None)
+                assert w.archives.items
+                w.last_report[1].unlink();w.last_report[1].parent.rmdir()
+            assert w.save(None) and w.saved["Visiteur test"]["member_id"]==number
+            w.load(None)
+            assert w.membership.get_active() and w.active_profile=="Visiteur test"
             choose(w.profiles,0)
             assert w.profiles.get_active_text()=="Visiteur test"
             w.new_visitor(None)
             assert w.horoscope_mode.get_active()==0
             assert not w.num_date.get_text()
             assert not w.second_date.get_text()
+            assert not w.chinese_day.get_text() and not w.bio_day.get_text()
+            assert not w.active_profile and not w.last_report and not w.membership.get_active()
         except BaseException as e:
             failures.append(e)
         finally:

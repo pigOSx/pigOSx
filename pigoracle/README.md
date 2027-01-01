@@ -1,6 +1,6 @@
 # pigOracle — Le lien entre le vrai et le Caussens
 
-**Portail 0.2.0**, application native GTK3/France, sans abonnement et sans compte
+**Portail 0.2.1**, application native GTK3/France, sans abonnement et sans compte
 obligatoire. Les profils facultatifs et les PDF importés restent sur l'ordinateur.
 Le thème natal, les horoscopes et les tirages fonctionnent hors connexion.
 
@@ -18,7 +18,7 @@ Le thème natal, les horoscopes et les tirages fonctionnent hors connexion.
   (tarot, nature, Zone 32), lecture symbolique contextualisée. Pas de prédiction
   certaine ni de communication surnaturelle attestée.
 
-Le portail accueille le visiteur avec neuf portes, dont une étude symbolique de
+Le portail accueille le visiteur avec onze portes, dont une étude symbolique de
 numérologie, une lecture d’affinités par deux dates, et des ressources externes.
 Les trois oracles ont des jeux de cartes distincts ; tarot à 22 arcanes majeurs.
 Chaque consultation permet de générer et d'ouvrir immédiatement un compte rendu PDF
@@ -42,7 +42,7 @@ Astronomy Engine, Don Cross, MIT, source originale incluse sans modification :
 https://github.com/cosinekitty/astronomy — blob Git
 1a48fdf620540df22fcf421d0df0c2c016999e52. Les avis astrologiques sont des
 interprétations, pas des résultats validés scientifiquement. Pas de Chiron,
-Lilith, domification Placidus, astrologie chinoise ni synastrie complète native ; les outils externes peuvent proposer des éléments avancés.
+Lilith, domification Placidus ni synastrie complète native ; les outils externes peuvent proposer des éléments avancés.
 Les profils sont locaux et non chiffrés, avec permissions utilisateur uniquement.
 Le moteur de dialogue est local et fondé sur des règles, non sur un LLM.
 Les données d'autres personnes doivent être utilisées avec leur accord.
@@ -83,3 +83,8 @@ Accès libre : aucune consultation pigOracle ne demande de compte, de paiement o
 Les services externes restent facultatifs et peuvent proposer leurs propres options payantes,
 qui ne sont ni nécessaires ni intégrées à pigOracle. Le tirage immédiat permet une lecture
 symbolique de trois cartes sans profil ni questionnaire.
+
+## Centre CRAACNPC — cartes et consultations
+Le Centre de Recherche Astrologique Alien Catholique Nucléaire et Porcin de Caussens adopte son nouveau blason bleu et or dans l’en-tête, l’accueil, les institutions, l’icône et chaque PDF interne. Adhésion volontaire et gratuite : ouvrir ou créer un profil, cocher l’adhésion, enregistrer, puis ouvrir sa carte de membre PDF (85,6 × 54 mm sur A4). Identifiant propre au profil, conservé localement, pas de registre central. Les données et fichiers personnels restent sur l’ordinateur ; seules les versions du logiciel sont distribuées aux autres PC. Les anciens PDF ne sont pas modifiés. Les rapports générés peuvent être ouverts immédiatement, enregistrés ou archivés explicitement dans le profil.
+
+Zodiaque chinois : limites du Nouvel An lunaire 1900–2100, données ChineseZodiac.com v1.0.0, CC BY 4.0 (https://chinesezodiac.com/data/chinese-calendar), 1900 : Greater China Factbook. Biorythmes traditionnels : cycles sinusoïdaux de 23, 28 et 33 jours, sans valeur médicale ou prédictive. Les rapports de bilan intègrent le portrait et les courbes symboliques.
