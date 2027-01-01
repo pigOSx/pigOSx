@@ -9,7 +9,7 @@ import urllib.request
 from urllib.parse import urlsplit
 from stories import SECTORS, generate, followup as next_episode
 
-VERSION = "0.3.5"
+VERSION = "0.3.6"
 VERSION_DATE = "2027-01-01"
 URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/live.json"
 REGISTER_URL = "https://raw.githubusercontent.com/pigOSx/pigOSx/main/pigzone32/content/registre.pdf"

@@ -9,6 +9,7 @@ import sys
 import core
 import cerfa
 import news_pdf
+import catalogues
 from stories import SECTORS
 
 CSS = b"""
@@ -95,6 +96,7 @@ def gui(smoke=False):
             self.chosen=None;self.busy=False;self.closed=False;self.last_day=dt.date.today()
             self.nav={};self.canon_kind="characters";self.canon_query="";self.canon_page=0
             self.cerfa_query="";self.cerfa_page=0
+            self.catalogue_page=0;self.catalogue_store=None
             self.provider=Gtk.CssProvider();self.provider.load_from_data(CSS)
             Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),self.provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
             root=box(10, "zone-root");root.set_border_width(14);self.add(root)
@@ -110,7 +112,7 @@ def gui(smoke=False):
             side_scroll.set_size_request(226,-1);add(main,side_scroll)
             sidebar=box(8,"zone-sidebar");side_scroll.add(sidebar)
             add(sidebar,label("POSTE DE CONTRÔLE","section"))
-            menu=[("jour","Le bordel du jour"),("laboratoire","Labo des culs savants"),("antenne","S.O.S. Martiens"),("terrain","Purin & campagne"),("bureau","Bureau des conneries"),("cantine","Cantoche de l’enfer"),("canon","Registre officiel"),("cerfa","CERFA officiels"),("archives","Archives locales")]
+            menu=[("jour","Le bordel du jour"),("laboratoire","Labo des culs savants"),("antenne","S.O.S. Martiens"),("terrain","Purin & campagne"),("bureau","Bureau des conneries"),("cantine","Cantoche de l’enfer"),("canon","Registre officiel"),("catalogues","Catalogues d’État"),("cerfa","CERFA officiels"),("archives","Archives locales")]
             for key, name in menu:
                 w=button(name,lambda _w,k=key:self.navigate(k))
                 w.set_halign(Gtk.Align.FILL);self.nav[key]=w;add(sidebar,w)
@@ -184,6 +186,7 @@ def gui(smoke=False):
             if self.view=="canon":self.canon_view()
             elif self.view=="archives":self.archive_view()
             elif self.view=="cerfa":self.cerfa_view()
+            elif self.view=="catalogues":self.catalogues_view()
             else:self.story_view()
             self.content.show_all()
             self.scroll.get_vadjustment().set_value(0)
@@ -428,6 +431,52 @@ def gui(smoke=False):
             def changed(*_):self.cerfa_query=search.get_text();self.cerfa_page=0;populate()
             search.connect("search-changed",changed);populate()
 
+        def catalogues_view(self):
+            self.heading("Catalogues d’État","Crée un catalogue PDF des enseignes de la Présipauté, puis retrouve toutes les éditions sur ce PC.")
+            form=box(9,"panel")
+            add(form,label("Nouvelle édition","story-title"))
+            selector=Gtk.ComboBoxText()
+            for key,store in catalogues.STORES.items():selector.append(key,store[0])
+            selector.set_active(0);add(form,selector)
+            def generate(*_):
+                try:path=catalogues.generate(selector.get_active_id())
+                except (OSError,ValueError,TypeError,ImportError) as e:
+                    self.footer.set_text("Création impossible : "+str(e));return
+                self.catalogue_page=0;self.catalogue_store=None
+                self.footer.set_text("Catalogue enregistré : "+path.name)
+                self.render();self.open_local_pdf(path)
+            add(form,button("Générer le catalogue PDF",generate,"primary"))
+            add(self.content,form)
+            add(self.content,label("Éditions enregistrées","story-title"))
+            filtrer=Gtk.ComboBoxText();filtrer.append("all","Toutes les enseignes")
+            for key,store in catalogues.STORES.items():filtrer.append(key,store[0])
+            filtrer.set_active_id(self.catalogue_store or "all");add(self.content,filtrer)
+            bar=box(8,vertical=False);status=label("","subtitle");add(bar,status,True)
+            def move(delta):self.catalogue_page=max(0,self.catalogue_page+delta);populate()
+            prev=button("◀ Précédent",lambda *_:move(-1));nxt=button("Suivant ▶",lambda *_:move(1))
+            add(bar,prev);add(bar,nxt);add(self.content,bar)
+            add(self.content,button("Ouvrir le dossier des catalogues",lambda *_:self.open_local_pdf(catalogues.directory())))
+            cards=box(8);add(self.content,cards)
+            def populate(*_):
+                for child in cards.get_children():cards.remove(child)
+                try:rows,n,page,last=catalogues.list_catalogues(self.catalogue_store,self.catalogue_page)
+                except (OSError,ValueError) as e:
+                    status.set_text("Archives indisponibles : "+str(e));return
+                self.catalogue_page=page;status.set_text(f"{n} édition(s) · Page {page+1}/{last+1}")
+                prev.set_sensitive(page>0);nxt.set_sensitive(page<last)
+                if not rows:add(cards,label("Aucun catalogue enregistré pour cette enseigne.","subtitle"))
+                for row in rows:
+                    card=box(5,"panel");add(card,label(row["title"],"story-title"))
+                    add(card,label(row["created"].strftime("%d/%m/%Y à %H:%M:%S")+" · "+row["reference"],"subtitle"))
+                    add(card,button("Ouvrir / imprimer le PDF",lambda _w,row=row:self.open_local_pdf(row["path"])))
+                    add(cards,card)
+                cards.show_all()
+            def changed(*_):
+                self.catalogue_store=filtrer.get_active_id()
+                if self.catalogue_store=="all":self.catalogue_store=None
+                self.catalogue_page=0;populate()
+            filtrer.connect("changed",changed);populate()
+
         def archive_view(self):
             self.heading("Archives de la Zone","Décisions enregistrées sur cet ordinateur, jamais envoyées à GitHub.")
             try:rows=core.read_archive()
@@ -464,6 +513,11 @@ def gui(smoke=False):
                 assert len(core.read_archive())==len(SECTORS)
                 win.navigate("canon")
                 win.navigate("cerfa")
+                win.navigate("catalogues")
+                assert catalogues.list_catalogues()[1]==0
+                catalogues.generate("pigloo")
+                win.render()
+                assert catalogues.list_catalogues()[1]==1
                 win.navigate("jour")
                 win.new_story()
                 prior=win.story["id"]

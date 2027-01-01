@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 10,
-  "source": "Registre général de la Présipauté de Caussens. Édition du 1er janvier 2027 : 425 habitants répertoriés sur une population de 700. Univers narratif de la Présipauté ; toute ressemblance avec des personnes réelles est fortuite.",
+  "revision": 12,
+  "source": "Registre général de la Présipauté de Caussens. Édition du 1er janvier 2027 : 488 habitants répertoriés sur une population de 700. Univers narratif de la Présipauté ; toute ressemblance avec des personnes réelles est fortuite.",
   "group_url": "https://www.facebook.com/groups/182669237891358",
   "characters": [
     {
@@ -230,7 +230,7 @@
       "id": "leonie-picotelle",
       "name": "Léonie Picotelle",
       "role": "Caissière historique du Présimarché.",
-      "note": "Âge : 47 ans\nRubrique : Les commerçants, artisans et professionnels\nNotice : Caissière historique du Présimarché. Elle reconnaît les habitués à leur panier et commente les achats avec une précision redoutable."
+      "note": "Âge : 47 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Caissière historique du Présimarché. Elle reconnaît les habitués à leur panier et commente les achats avec une précision redoutable. Elle travaille depuis 22 ans au Présimarché et tient la caisse n° 3."
     },
     {
       "id": "louis-touchebrault",
@@ -620,7 +620,7 @@
       "id": "malo-pousse-caddie",
       "name": "Malo Pousse-Caddie",
       "role": "Stagiaire au Présimarché ; a constitué une équipe nationale de rangement des chariots.",
-      "note": "Âge : 17 ans\nRubrique : Nouvelle génération : enfants et jeunes adultes\nNotice : Stagiaire au Présimarché ; a constitué une équipe nationale de rangement des chariots. Il considère le rangement des chariots comme une discipline sportive qui mérite son propre championnat."
+      "note": "Âge : 17 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Stagiaire au Présimarché ; a constitué une équipe nationale de rangement des chariots. Il considère le rangement des chariots comme une discipline sportive qui mérite son propre championnat."
     },
     {
       "id": "celestin-rapiecot",
@@ -692,7 +692,7 @@
       "id": "mireille-floconnet",
       "name": "Mireille Floconnet",
       "role": "Commerciale chez Pigloo ; propose une gamme de glaçons tièdes destinée aux personnes frileuses.",
-      "note": "Âge : 45 ans\nRubrique : Commerces et métiers improbables\nNotice : Commerciale chez Pigloo ; propose une gamme de glaçons tièdes destinée aux personnes frileuses. Elle organise des dégustations destinées à déterminer la température idéale du glaçon sans frisson."
+      "note": "Âge : 45 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Commerciale chez Pigloo ; propose une gamme de glaçons tièdes destinée aux personnes frileuses. Elle organise des dégustations destinées à déterminer la température idéale du glaçon sans frisson."
     },
     {
       "id": "lucette-tourniboule",
@@ -1364,7 +1364,7 @@
       "id": "christine-girard",
       "name": "Christine Girard",
       "role": "Responsable du cahier de réclamations du Présimarché.",
-      "note": "Âge : 57 ans\nRubrique : Les nouveaux empêcheurs de vivre en rond\nNotice : Elle réclame un cahier de réclamations pour se plaindre de l’ancien cahier. Elle trouve que les promotions attirent trop de clients et souhaite un magasin moins commerçant. Elle numérote les réclamations avant de décider si elles sont recevables ou simplement chiantes."
+      "note": "Âge : 57 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Elle réclame un cahier de réclamations pour se plaindre de l’ancien cahier. Elle trouve que les promotions attirent trop de clients et souhaite un magasin moins commerçant. Elle numérote les réclamations avant de décider si elles sont recevables ou simplement chiantes."
     },
     {
       "id": "stephane-bonnet",
@@ -2553,6 +2553,384 @@
       "name": "Laura Hoffmann",
       "role": "Violoniste et professeure de musique, habitante issue d'une famille manouche.",
       "note": "Âge : 24 ans\nRubrique : Les artistes et le spectacle\nNotice : Violoniste et professeure de musique, habitante issue d'une famille manouche. Elle donne des cours aux enfants et anime les soirées du village. Elle a juré de ne plus participer aux cérémonies officielles tant que Fulbert Caniveau s'obstinera à vouloir l'accompagner à l'accordéon."
+    },
+    {
+      "id": "jeanine-barthez",
+      "name": "Jeanine Barthez",
+      "role": "Directrice de l’école primaire ; éducation civique et gestion de la récréation.",
+      "note": "Âge : 57 ans\nRubrique : Enseignement primaire\nNotice : Directrice de l’école primaire ; éducation civique et gestion de la récréation. Elle enseigne le fonctionnement des institutions avec un bac à sable et un tampon officiel. Elle a créé un ministère des goûters dont les comptes sont contrôlés par les élèves de CM2."
+    },
+    {
+      "id": "lucette-roumagnac",
+      "name": "Lucette Roumagnac",
+      "role": "Institutrice de petite section ; motricité et maîtrise du coloriage présidentiel.",
+      "note": "Âge : 49 ans\nRubrique : Enseignement primaire\nNotice : Institutrice de petite section ; motricité et maîtrise du coloriage présidentiel. Elle a remplacé le traditionnel rond par le groin comme première figure géométrique. Elle accepte les dépassements de traits lorsqu’ils sont accompagnés d’une demande de dérogation."
+    },
+    {
+      "id": "marc-bonrepos",
+      "name": "Marc Bonrepos",
+      "role": "Instituteur de grande section ; langage, comptines et initiation aux grognements porcins.",
+      "note": "Âge : 42 ans\nRubrique : Enseignement primaire\nNotice : Instituteur de grande section ; langage, comptines et initiation aux grognements porcins. Il fait distinguer aux enfants le grognement du cochon content de celui qui réclame sa ration. Au spectacle de fin d’année, les parents doivent participer au chœur de grognements."
+    },
+    {
+      "id": "helene-durandelle",
+      "name": "Hélène Durandelle",
+      "role": "Enseignante de CP ; lecture, écriture et déchiffrage des formulaires administratifs.",
+      "note": "Âge : 38 ans\nRubrique : Enseignement primaire\nNotice : Enseignante de CP ; lecture, écriture et déchiffrage des formulaires administratifs. Elle commence par les lettres A, B et C avant d’introduire les lettres recommandées. Elle considère qu’un enfant sachant lire une notice de montage peut prétendre au baccalauréat."
+    },
+    {
+      "id": "patrick-cazeneuve",
+      "name": "Patrick Cazeneuve",
+      "role": "Instituteur de CE1 ; calcul mental et arithmétique des portions de cantine.",
+      "note": "Âge : 46 ans\nRubrique : Enseignement primaire\nNotice : Instituteur de CE1 ; calcul mental et arithmétique des portions de cantine. Il fait résoudre les problèmes à partir de parts de flan disparues. Il est régulièrement convoqué par le cuisinier quand ses élèves réclament une deuxième portion au nom de la division euclidienne."
+    },
+    {
+      "id": "martine-labarthe",
+      "name": "Martine Labarthe",
+      "role": "Institutrice de CE2 ; découverte du monde et cartographie des flaques.",
+      "note": "Âge : 52 ans\nRubrique : Enseignement primaire\nNotice : Institutrice de CE2 ; découverte du monde et cartographie des flaques. Les élèves apprennent le relief avec les trous de la voirie. Son atlas de Caussens contient davantage de mares temporaires que de rues, ce qui lui vaut une subvention du Centre de recherche."
+    },
+    {
+      "id": "thomas-cassagnac",
+      "name": "Thomas Cassagnac",
+      "role": "Instituteur de CM1 ; sciences naturelles et observation du compost.",
+      "note": "Âge : 31 ans\nRubrique : Enseignement primaire\nNotice : Instituteur de CM1 ; sciences naturelles et observation du compost. Il a demandé aux élèves de tenir un journal de bord des vers de terre de la cour. Il refuse de noter les lombrics absents sans justificatif et attribue une mention très bien aux taupes particulièrement actives."
+    },
+    {
+      "id": "sylvie-montel",
+      "name": "Sylvie Montel",
+      "role": "Institutrice de CM2 ; français, grammaire et rédaction de décrets.",
+      "note": "Âge : 44 ans\nRubrique : Enseignement primaire\nNotice : Institutrice de CM2 ; français, grammaire et rédaction de décrets. Elle fait conjuguer « emmerder » à l’imparfait du subjonctif et enseigne la lettre de réclamation. Les élèves obtiennent un point supplémentaire s’ils parviennent à faire rire Berthe Point-Virgule."
+    },
+    {
+      "id": "christophe-marmande",
+      "name": "Christophe Marmande",
+      "role": "Professeur de mathématiques ; géométrie des ronds-points et fractions de saucisson.",
+      "note": "Âge : 45 ans\nRubrique : Enseignement secondaire\nNotice : Professeur de mathématiques ; géométrie des ronds-points et fractions de saucisson. Il démontre le théorème de Pythagore avec des triangles de pâté. Les copies sont évaluées sur le raisonnement, sauf celles comportant des traces de moutarde."
+    },
+    {
+      "id": "francoise-bellanger",
+      "name": "Françoise Bellanger",
+      "role": "Professeure de français ; littérature, argumentation et art de la mauvaise foi.",
+      "note": "Âge : 58 ans\nRubrique : Enseignement secondaire\nNotice : Professeure de français ; littérature, argumentation et art de la mauvaise foi. Elle analyse les discours de Firmin comme des œuvres de littérature fantastique. Son sujet préféré consiste à défendre une chose puis son contraire avec exactement les mêmes arguments."
+    },
+    {
+      "id": "olivier-lacour",
+      "name": "Olivier Lacour",
+      "role": "Professeur d’histoire-géographie ; frontières imaginaires et catastrophes administratives.",
+      "note": "Âge : 36 ans\nRubrique : Enseignement secondaire\nNotice : Professeur d’histoire-géographie ; frontières imaginaires et catastrophes administratives. Il enseigne les grandes batailles du parking communal et les origines de la Présipauté. Il fait apprendre les pays du monde en fonction de leur distance avec la cantine."
+    },
+    {
+      "id": "caroline-larroque",
+      "name": "Caroline Larroque",
+      "role": "Professeure de physique-chimie ; acoustique des flatulences et conservation de l’énergie.",
+      "note": "Âge : 41 ans\nRubrique : Enseignement secondaire\nNotice : Professeure de physique-chimie ; acoustique des flatulences et conservation de l’énergie. Elle commence chaque chapitre par un phénomène observé au village, avant de rappeler les véritables lois physiques. Elle refuse les expériences produisant davantage de bruit que de résultats."
+    },
+    {
+      "id": "david-pelou",
+      "name": "David Pelou",
+      "role": "Professeur de sciences de la vie et de la Terre ; éthologie porcine et géologie des nids-de-poule.",
+      "note": "Âge : 39 ans\nRubrique : Enseignement secondaire\nNotice : Professeur de sciences de la vie et de la Terre ; éthologie porcine et géologie des nids-de-poule. Il fait comparer le comportement des cochons à celui des élus en réunion. Il a retiré un point à un élève qui avait confondu une stalactite avec un adjoint municipal."
+    },
+    {
+      "id": "beatrice-moulinet",
+      "name": "Béatrice Moulinet",
+      "role": "Professeure d’anglais ; traduction des insultes diplomatiques et correspondance internationale.",
+      "note": "Âge : 47 ans\nRubrique : Enseignement secondaire\nNotice : Professeure d’anglais ; traduction des insultes diplomatiques et correspondance internationale. Elle apprend à protester poliment dans une langue étrangère. Ses élèves doivent rédiger une demande de visa pour la planète Mars sans employer le mot Brexit."
+    },
+    {
+      "id": "sebastien-vergnes",
+      "name": "Sébastien Vergnes",
+      "role": "Professeur d’éducation physique ; endurance administrative et pétanque synchronisée.",
+      "note": "Âge : 34 ans\nRubrique : Enseignement secondaire\nNotice : Professeur d’éducation physique ; endurance administrative et pétanque synchronisée. Il entraîne les élèves à tenir une file d’attente sans perdre patience. Son championnat annuel de course en sac avec dossier sous le bras est homologué par le ministère des Déplacements inutiles."
+    },
+    {
+      "id": "nathalie-bourbon",
+      "name": "Nathalie Bourbon",
+      "role": "Professeure de technologie ; mécanique des objets inutiles et informatique de secours.",
+      "note": "Âge : 50 ans\nRubrique : Enseignement secondaire\nNotice : Professeure de technologie ; mécanique des objets inutiles et informatique de secours. Elle organise un concours de machines accomplissant une tâche d’une seconde en vingt minutes. Elle exige que chaque invention comporte un bouton d’arrêt, surtout celles dont personne n’a compris l’utilité."
+    },
+    {
+      "id": "pr-bernard-lagrange",
+      "name": "Pr Bernard Lagrange",
+      "role": "Professeur universitaire de droit public ; droit présipautaire et jurisprudence du tampon.",
+      "note": "Âge : 63 ans\nRubrique : Enseignement supérieur\nNotice : Professeur universitaire de droit public ; droit présipautaire et jurisprudence du tampon. Il dirige une chaire sur l’incompétence administrative comparée. Ses étudiants doivent produire un mémoire démontrant pourquoi un formulaire annulé doit néanmoins être rempli."
+    },
+    {
+      "id": "pr-marie-claude-delbos",
+      "name": "Pr Marie-Claude Delbos",
+      "role": "Professeure d’économie ; finances publiques et économie du pognon introuvable.",
+      "note": "Âge : 56 ans\nRubrique : Enseignement supérieur\nNotice : Professeure d’économie ; finances publiques et économie du pognon introuvable. Elle modélise les budgets dont les dépenses précèdent les recettes de plusieurs décennies. Elle consulte Henri Duvallon pour ses exemples de comptabilité particulièrement aventureuse."
+    },
+    {
+      "id": "pr-jean-marie-roussel",
+      "name": "Pr Jean-Marie Roussel",
+      "role": "Professeur de sociologie ; comportements collectifs et conflits de voisinage.",
+      "note": "Âge : 60 ans\nRubrique : Enseignement supérieur\nNotice : Professeur de sociologie ; comportements collectifs et conflits de voisinage. Il étudie les grandes disputes du village à partir du nombre de personnes qui prétendent ne pas s’en mêler. Son laboratoire est installé près du bar d’en haut pour des raisons méthodologiques."
+    },
+    {
+      "id": "pr-isabelle-maurens",
+      "name": "Pr Isabelle Maurens",
+      "role": "Professeure de philosophie ; métaphysique porcine et éthique de la connerie.",
+      "note": "Âge : 48 ans\nRubrique : Enseignement supérieur\nNotice : Professeure de philosophie ; métaphysique porcine et éthique de la connerie. Elle demande si une décision stupide reste stupide lorsqu’elle est votée à l’unanimité. Sa thèse sur l’existence du groin en l’absence du cochon a provoqué trois colloques."
+    },
+    {
+      "id": "pr-antoine-pouget",
+      "name": "Pr Antoine Pouget",
+      "role": "Professeur d’astrophysique ; cosmologie administrative et trajectoires extraterrestres.",
+      "note": "Âge : 54 ans\nRubrique : Enseignement supérieur\nNotice : Professeur d’astrophysique ; cosmologie administrative et trajectoires extraterrestres. Il calcule le temps nécessaire à une demande de renseignement pour traverser l’Univers. Il tient à distinguer les véritables calculs scientifiques des hypothèses parfaitement foireuses de la Zone 32."
+    },
+    {
+      "id": "pr-catherine-lambertin",
+      "name": "Pr Catherine Lambertin",
+      "role": "Professeure de biologie ; comportement animal et sciences de la sieste porcine.",
+      "note": "Âge : 51 ans\nRubrique : Enseignement supérieur\nNotice : Professeure de biologie ; comportement animal et sciences de la sieste porcine. Elle observe les cochons dans leur environnement et compare leurs cycles de repos à ceux des membres du gouvernement. Les premiers obtiennent régulièrement de meilleurs résultats."
+    },
+    {
+      "id": "pr-frederic-montclar",
+      "name": "Pr Frédéric Montclar",
+      "role": "Professeur d’ingénierie ; robotique, intelligence artificielle et automatisation de la paperasse.",
+      "note": "Âge : 43 ans\nRubrique : Enseignement supérieur\nNotice : Professeur d’ingénierie ; robotique, intelligence artificielle et automatisation de la paperasse. Il a créé un robot capable de refuser un formulaire plus vite qu’un employé. Son prochain prototype devra être capable de justifier un refus sans expliquer ce qui manque."
+    },
+    {
+      "id": "pr-valerie-bessieres",
+      "name": "Pr Valérie Bessières",
+      "role": "Professeure de sciences de la communication ; rhétorique politique et analyse du baratin.",
+      "note": "Âge : 46 ans\nRubrique : Enseignement supérieur\nNotice : Professeure de sciences de la communication ; rhétorique politique et analyse du baratin. Elle mesure le rapport entre le nombre de mots prononcés et la quantité d’information transmise. Les conférences de presse de Firmin constituent une source inépuisable de résultats proches de zéro."
+    },
+    {
+      "id": "jean-marc-brissac",
+      "name": "Jean-Marc Brissac",
+      "role": "Producteur de films pour adultes et présentateur de Brissac Productions.",
+      "note": "Âge : 59 ans\nRubrique : Familles et vie quotidienne\nNotice : Producteur de films pour adultes et présentateur de Brissac Productions. Avec sa compagne Chantal, il s’est lancé dans le divertissement réservé aux adultes avec des participants majeurs et consentants. Ses films sont tellement mal cadrés qu’on y voit surtout le plafond, une pantoufle et les notices de la télécommande. Il prétend être le Spielberg du cul et vend ses autographes au prix d’un DVD."
+    },
+    {
+      "id": "chantal-brissac",
+      "name": "Chantal Brissac",
+      "role": "Productrice, réalisatrice et responsable des costumes de Brissac Productions.",
+      "note": "Âge : 56 ans\nRubrique : Familles et vie quotidienne\nNotice : Productrice, réalisatrice et responsable des costumes de Brissac Productions. Elle dirige le tournage, le montage et les annonces publicitaires de leur entreprise pour adultes. Elle a créé un festival du cinéma coquin où le jury distribue des médailles pour les plus mauvais dialogues ; le maire leur a refusé la salle des fêtes, au grand soulagement du comité de nettoyage."
+    },
+    {
+      "id": "marcel-bourguignon",
+      "name": "Marcel Bourguignon",
+      "role": "Directeur général du Présimarché.",
+      "note": "Âge : 61 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Directeur général du Présimarché. Il dirige l’hypermarché de la Présipauté avec la conviction qu’un rayon vide est simplement un rayon dont toutes les ventes ont été réalisées. Son bureau dispose d’un bouton qui déclenche une réunion de crise pour chaque caddie égaré."
+    },
+    {
+      "id": "corinne-delmas",
+      "name": "Corinne Delmas",
+      "role": "Directrice adjointe et responsable des promotions.",
+      "note": "Âge : 49 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Directrice adjointe et responsable des promotions. Elle invente des offres dont il faut lire les conditions pendant vingt minutes avant de comprendre qu’on a économisé trois centimes. Elle tient à ce que les affichettes soient plus grandes que les articles."
+    },
+    {
+      "id": "rene-tranchecouenne",
+      "name": "René Tranchecouenne",
+      "role": "Boucher historique, vedette de la publicité du Présimarché.",
+      "note": "Âge : 73 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Boucher historique, vedette de la publicité du Présimarché. Il connaît le cochon de la tête au pied et se souvient de Bernard, la vedette porcine de la campagne publicitaire. Il exige un discours d’adieu avant chaque découpe importante et juge les promotions sur la qualité de la couenne."
+    },
+    {
+      "id": "sandrine-rousselot",
+      "name": "Sandrine Rousselot",
+      "role": "Cheffe des caisses et de l’accueil.",
+      "note": "Âge : 42 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Cheffe des caisses et de l’accueil. Elle sait quelle caisse fermer au moment exact où un client y dépose son dernier article. Elle dirige Léonie Picotelle avec beaucoup de tact, mais n’a jamais réussi à lui faire abandonner sa caisse numéro 3."
+    },
+    {
+      "id": "philippe-montaut",
+      "name": "Philippe Montaut",
+      "role": "Responsable des fruits, légumes et produits réglementaires.",
+      "note": "Âge : 53 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Responsable des fruits, légumes et produits réglementaires. Il mesure la courbure des concombres et classe les carottes par degré de conformité présipautaire. Les pommes de terre particulièrement moches sont vendues comme « modèles de collection »."
+    },
+    {
+      "id": "agnes-castel",
+      "name": "Agnès Castel",
+      "role": "Responsable du rayon frais et des yaourts Belle des Prés.",
+      "note": "Âge : 39 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Responsable du rayon frais et des yaourts Belle des Prés. Elle organise les dégustations du célèbre yaourt Mouche aux morceaux et conserve les commentaires des clients les plus courageux dans un classeur. Son slogan est que la fraîcheur se reconnaît avant même de lire l’étiquette."
+    },
+    {
+      "id": "julien-lapeyre",
+      "name": "Julien Lapeyre",
+      "role": "Responsable du drive en charrette et des livraisons par hirondelle.",
+      "note": "Âge : 32 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Responsable du drive en charrette et des livraisons par hirondelle. Il prépare les commandes en tenant compte de la mauvaise humeur des chevaux et de la météo des hirondelles. Il refuse de leur confier des packs de lait depuis un incident logistique mémorable."
+    },
+    {
+      "id": "bernard-bonnet",
+      "name": "Bernard Bonnet",
+      "role": "Chef de réception, des stocks et des palettes.",
+      "note": "Âge : 56 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Chef de réception, des stocks et des palettes. Il effectue ses inventaires à la main malgré trois logiciels installés sur son ordinateur. Il a commandé deux cents boîtes vides pour stocker celles qui encombraient son quai."
+    },
+    {
+      "id": "karine-delpech",
+      "name": "Karine Delpech",
+      "role": "Responsable de la sécurité et de la surveillance des caddies.",
+      "note": "Âge : 36 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Responsable de la sécurité et de la surveillance des caddies. Elle organise des rondes autour des chariots réputés défectueux et distingue une roue bruyante d’une alarme. Elle entretient une liaison professionnelle permanente avec Malo pour les retours de caddies."
+    },
+    {
+      "id": "michel-courreges",
+      "name": "Michel Courrèges",
+      "role": "Agent d’entretien, spécialiste des accidents au rayon confiture.",
+      "note": "Âge : 64 ans\nRubrique : Magasins d’État - Présimarché\nNotice : Agent d’entretien, spécialiste des accidents au rayon confiture. Il connaît le bruit de chaque produit lorsqu’il tombe par terre. Il ne commence à râler qu’une fois le rayon nettoyé, ce qui lui laisse beaucoup de temps pour accumuler ses arguments."
+    },
+    {
+      "id": "dominique-froidure",
+      "name": "Dominique Froidure",
+      "role": "Directrice générale de Pigloo, enseigne nationale de surgelés.",
+      "note": "Âge : 58 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Directrice générale de Pigloo, enseigne nationale de surgelés. Elle impose aux directeurs de rayon un briefing dans une salle chauffée à la température d’un congélateur symbolique. Sa devise est « Chez nous, même le porc a la chair de poule », qu’elle déclame sans jamais cesser de frissonner."
+    },
+    {
+      "id": "gerard-coustel",
+      "name": "Gérard Coustel",
+      "role": "Chef du rayon boucherie porcine surgelée.",
+      "note": "Âge : 54 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Chef du rayon boucherie porcine surgelée. Il classe les côtes de porc selon leur expression supposée avant congélation. Il a proposé une collection de jambons d’hiver dont les tranches portent des noms de stations de ski."
+    },
+    {
+      "id": "brigitte-mazieres",
+      "name": "Brigitte Mazières",
+      "role": "Cheffe de la poissonnerie nationale.",
+      "note": "Âge : 48 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Cheffe de la poissonnerie nationale. Elle organise les arrivages par espèce et par tempérament imaginaire. Ses filets de poisson sans arêtes administratives font l’objet d’interminables vérifications documentaires."
+    },
+    {
+      "id": "herve-souquet",
+      "name": "Hervé Souquet",
+      "role": "Responsable des légumes réglementaires.",
+      "note": "Âge : 41 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Responsable des légumes réglementaires. Il garantit que chaque petit pois entre dans la moyenne statistique du sachet. Les légumes atypiques sont orientés vers une gamme spéciale pour consommateurs particulièrement tolérants."
+    },
+    {
+      "id": "monique-serres",
+      "name": "Monique Serres",
+      "role": "Responsable des plats cuisinés et du traiteur présidentiel.",
+      "note": "Âge : 55 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Responsable des plats cuisinés et du traiteur présidentiel. Elle présente ses cassoulets comme des dossiers complets, avec historique des ingrédients et recommandation de sieste. Elle fait goûter ses créations à un jury dont les membres signent un procès-verbal avant de reprendre du dessert."
+    },
+    {
+      "id": "laurent-brunet",
+      "name": "Laurent Brunet",
+      "role": "Chef du rayon apéritif.",
+      "note": "Âge : 37 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Chef du rayon apéritif. Il a conçu des petits fours au diamètre réglementaire pour entrer parfaitement dans la bouche d’un ministre. Il affirme que les amuse-bouches sans sujet de conversation sont commercialement inutiles."
+    },
+    {
+      "id": "claudine-pujade",
+      "name": "Claudine Pujade",
+      "role": "Responsable des desserts et des glaces.",
+      "note": "Âge : 50 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Responsable des desserts et des glaces. Elle vend des bûchettes tellement bien emballées que certains clients ont oublié de les déballer. Sa glace à la mauvaise humeur a remporté le prix du parfum le plus présipautaire."
+    },
+    {
+      "id": "romain-valette",
+      "name": "Romain Valette",
+      "role": "Responsable du rayon Zone 32 et produits expérimentaux imaginaires.",
+      "note": "Âge : 29 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Responsable du rayon Zone 32 et produits expérimentaux imaginaires. Il propose les sorbets à la poussière de lune et autres inventions de catalogue, sans prétendre les commercialiser réellement. Il tient un registre des clients qui demandent si l'emballage provient de Mars."
+    },
+    {
+      "id": "alain-montalban",
+      "name": "Alain Montalban",
+      "role": "Responsable de la chaîne du froid et des chambres frigorifiques.",
+      "note": "Âge : 60 ans\nRubrique : Magasins d’État - Pigloo\nNotice : Responsable de la chaîne du froid et des chambres frigorifiques. Il vérifie les températures conformément aux règles et a baptisé les congélateurs d’après les anciens ministres. Il cherche depuis dix ans celui qui aurait coupé le chauffage de son propre bureau."
+    },
+    {
+      "id": "christian-larive",
+      "name": "Christian Larive",
+      "role": "Directeur du grand magasin Pigazar.",
+      "note": "Âge : 59 ans\nRubrique : Magasins d’État - Pigazar\nNotice : Directeur du grand magasin Pigazar. Il vend de tout, même des accessoires pour des objets qui n’existent pas. Il considère qu’un client qui ressort les mains vides est un client auquel on n’a pas proposé assez de gadgets."
+    },
+    {
+      "id": "martine-lacaze",
+      "name": "Martine Lacaze",
+      "role": "Responsable des arts ménagers et des objets ordinaires.",
+      "note": "Âge : 46 ans\nRubrique : Magasins d’État - Pigazar\nNotice : Responsable des arts ménagers et des objets ordinaires. Elle vend notamment des égouttoirs pour vaisselle déjà sèche et des boîtes destinées à ranger les boîtes. Chaque article dispose d’une fiche décrivant son utilité supposée."
+    },
+    {
+      "id": "pascal-garrigues",
+      "name": "Pascal Garrigues",
+      "role": "Chef de rayon bricolage, quincaillerie et vis de provenance incertaine.",
+      "note": "Âge : 51 ans\nRubrique : Magasins d’État - Pigazar\nNotice : Chef de rayon bricolage, quincaillerie et vis de provenance incertaine. Il sait immédiatement si une vis est trop longue, mais doit consulter un catalogue pour savoir dans quel sens elle se visse. Il remet les notices dans le bon ordre après leur impression."
+    },
+    {
+      "id": "nathalie-barthe",
+      "name": "Nathalie Barthe",
+      "role": "Responsable décoration, mobilier et accessoires improbables.",
+      "note": "Âge : 34 ans\nRubrique : Magasins d’État - Pigazar\nNotice : Responsable décoration, mobilier et accessoires improbables. Elle prépare des vitrines où les lampes éclairent les objets les plus moches. Sa collection de coussins de réunion administrative a été achetée par trois ministères."
+    },
+    {
+      "id": "franck-lescure",
+      "name": "Franck Lescure",
+      "role": "Responsable électroménager et innovations sans intérêt.",
+      "note": "Âge : 45 ans\nRubrique : Magasins d’État - Pigazar\nNotice : Responsable électroménager et innovations sans intérêt. Il démontre les performances des appareils en leur trouvant des fonctions qui n’avaient pas été prévues. Son grille-pain connecté donne l’heure mais il ignore encore comment éteindre son écran."
+    },
+    {
+      "id": "sophie-castagne",
+      "name": "Sophie Castagne",
+      "role": "Responsable du service après-vente et des objets incompris.",
+      "note": "Âge : 40 ans\nRubrique : Magasins d’État - Pigazar\nNotice : Responsable du service après-vente et des objets incompris. Elle accepte les retours lorsque le client prouve que l’objet a réellement existé dans son panier. Elle dispose d’un tiroir réservé aux pièces détachées dont personne ne reconnaît l’appareil d’origine."
+    },
+    {
+      "id": "georges-le-magnifique",
+      "name": "Georges « le Magnifique »",
+      "role": "Fondateur et directeur de La PrésiBazar, grand magasin multiservice de 4 500 m².",
+      "note": "Âge : 60 ans\nRubrique : Magasins d’État - La PrésiBazar\nNotice : Fondateur et directeur de La PrésiBazar, grand magasin multiservice de 4 500 m². Il a imaginé un commerce où l’on peut acheter une tondeuse, faire réparer une chaussure et remplir un formulaire sans quitter le bâtiment. Il affirme que son escalier de service constitue à lui seul un service public."
+    },
+    {
+      "id": "veronique-cazalis",
+      "name": "Véronique Cazalis",
+      "role": "Directrice d’exploitation et coordinatrice des services.",
+      "note": "Âge : 52 ans\nRubrique : Magasins d’État - La PrésiBazar\nNotice : Directrice d’exploitation et coordinatrice des services. Elle répartit les espaces entre les métiers les plus incompatibles et tente de garder un plan de circulation intelligible. Son talent consiste à retrouver Georges avant l’ouverture du magasin."
+    },
+    {
+      "id": "eric-dumas",
+      "name": "Éric Dumas",
+      "role": "Responsable réparations, clés et petits services.",
+      "note": "Âge : 47 ans\nRubrique : Magasins d’État - La PrésiBazar\nNotice : Responsable réparations, clés et petits services. Il reproduit les clés en prenant soin de demander à quelle serrure elles appartiennent. Il a ouvert un atelier de réparation de télécommandes dont les clients ont oublié les piles."
+    },
+    {
+      "id": "carole-lavigne",
+      "name": "Carole Lavigne",
+      "role": "Responsable mode présipautaire et confection.",
+      "note": "Âge : 38 ans\nRubrique : Magasins d’État - La PrésiBazar\nNotice : Responsable mode présipautaire et confection. Elle propose des vêtements d’apparat adaptés aux longues séances de réunion, y compris les pantalons à poche pour formulaires. Elle refuse de confectionner un uniforme avant que les ministres se soient mis d’accord sur sa couleur."
+    },
+    {
+      "id": "bernard-pomies",
+      "name": "Bernard Pomiès",
+      "role": "Responsable jardinage, outillage et équipements saisonniers.",
+      "note": "Âge : 55 ans\nRubrique : Magasins d’État - La PrésiBazar\nNotice : Responsable jardinage, outillage et équipements saisonniers. Il explique la différence entre une pelle et une bêche avec le sérieux d’un professeur d’université. Il organise le concours annuel de la brouette dont les roues tournent le moins mal."
+    },
+    {
+      "id": "catherine-loubet",
+      "name": "Catherine Loubet",
+      "role": "Responsable des services administratifs et du guichet multiservice.",
+      "note": "Âge : 50 ans\nRubrique : Magasins d’État - La PrésiBazar\nNotice : Responsable des services administratifs et du guichet multiservice. Elle fournit sur place les copies nécessaires à la demande d’une copie. Son guichet est devenu indispensable pour les clients sortis du magasin sans savoir ce qu’ils étaient venus faire."
+    },
+    {
+      "id": "patrice-delrieu",
+      "name": "Patrice Delrieu",
+      "role": "Directeur de PIGOUJOU, vente de jouets par correspondance.",
+      "note": "Âge : 57 ans\nRubrique : Magasins d’État - PIGOUJOU\nNotice : Directeur de PIGOUJOU, vente de jouets par correspondance. Il supervise le grand catalogue de 128 pages promis aux familles caussensoises. Il considère que les adultes sont les meilleurs testeurs de jeux, car ils sont les premiers à se disputer la règle."
+    },
+    {
+      "id": "emilie-riviere",
+      "name": "Émilie Rivière",
+      "role": "Responsable des jouets éducatifs.",
+      "note": "Âge : 33 ans\nRubrique : Magasins d’État - PIGOUJOU\nNotice : Responsable des jouets éducatifs. Elle crée des jeux qui apprennent à patienter au guichet, classer des dossiers et reconnaître les cochons. Ses notices distinguent les vrais objectifs pédagogiques des conneries destinées aux parents."
+    },
+    {
+      "id": "olivier-bessac",
+      "name": "Olivier Bessac",
+      "role": "Responsable des jeux de société et puzzles.",
+      "note": "Âge : 44 ans\nRubrique : Magasins d’État - PIGOUJOU\nNotice : Responsable des jeux de société et puzzles. Il a inventé un jeu de l’oie administrative dans lequel les joueurs reviennent au départ dès qu’un justificatif manque. Il organise des parties de démonstration qui se terminent rarement avant la fermeture."
+    },
+    {
+      "id": "marie-louise-daste",
+      "name": "Marie-Louise Dasté",
+      "role": "Responsable des peluches, poupées et jouets traditionnels.",
+      "note": "Âge : 62 ans\nRubrique : Magasins d’État - PIGOUJOU\nNotice : Responsable des peluches, poupées et jouets traditionnels. Elle inspecte les coutures et l’étiquetage avec sérieux avant d’inventer une biographie à chaque peluche de la collection. Les cochons en peluche reçoivent parfois un titre honorifique."
+    },
+    {
+      "id": "mathieu-delmasse",
+      "name": "Mathieu Delmasse",
+      "role": "Responsable du catalogue et des photographies commerciales.",
+      "note": "Âge : 28 ans\nRubrique : Magasins d’État - PIGOUJOU\nNotice : Responsable du catalogue et des photographies commerciales. Il dispose les jouets sur des fonds colorés et demande aux modèles de cochon de faire une tête aimable. Il a photographié le même puzzle huit fois avant de découvrir qu’il manquait une pièce."
+    },
+    {
+      "id": "sandra-pelissier",
+      "name": "Sandra Pélissier",
+      "role": "Responsable des expéditions, des commandes et des retours.",
+      "note": "Âge : 40 ans\nRubrique : Magasins d’État - PIGOUJOU\nNotice : Responsable des expéditions, des commandes et des retours. Elle contrôle les colis des familles et conserve un carnet des réclamations les plus absurdes. Elle a prévu une case spéciale pour les lettres au Père Noël reçues par erreur en plein mois de juillet."
     }
   ],
   "events": [

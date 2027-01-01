@@ -74,3 +74,14 @@ la taille de l'archive. Remplir une copie préserve le document antérieur.
 Aucune donnée de formulaire n’est envoyée sur GitHub ou Internet.
 Le registre des habitants est paginé afin de ne pas créer des centaines
 de cartes GTK dans un unique viewport.
+
+## Catalogues d’État (0.3.6)
+
+Le nouveau menu « Catalogues d’État » propose les cinq magasins : Présimarché,
+Pigloo, Pigazar, La PrésiBazar et PIGOUJOU. Chaque enseigne dispose d'un
+assortiment propre et d'éditions PDF avec trois offres variables. Chaque création
+possède une référence unique et reste dans le dossier XDG local `pigzone32/catalogues`.
+Aucune purge automatique : rechercher par enseigne et parcourir les pages
+permet d'ouvrir et d'imprimer toutes les éditions. Les catalogues sont générés
+hors connexion ; ils ne sont pas envoyés à GitHub et ne sont pas synchronisés
+entre les machines. Les deux PC reçoivent le même programme de génération.
