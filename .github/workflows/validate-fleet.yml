@@ -82,7 +82,7 @@ jobs:
       - name: Contrôler les versions et l'immuabilité du pool
         run: |
           python3 - <<'PY'
-          import os, runpy
+          import os, runpy, subprocess
           from pathlib import Path
           helpers = runpy.run_path("tools/fleet-publish.py")
           current = Path(os.environ["RUNNER_TEMP"]) / "archive" / "pool"
