@@ -1,6 +1,6 @@
 # pigOracle — Le lien entre le vrai et le Caussens
 
-**Pilote 0.1.1**, application native GTK3/France, sans abonnement et sans compte
+**Pilote 0.1.2**, application native GTK3/France, sans abonnement et sans compte
 obligatoire. Les profils facultatifs et les PDF importés restent sur l'ordinateur.
 Le thème natal, les horoscopes et les tirages fonctionnent hors connexion.
 
