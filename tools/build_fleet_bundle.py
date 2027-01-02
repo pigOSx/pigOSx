@@ -5,6 +5,7 @@ This package gets authenticated by the APT archive, never by a JSON catalogue.
 It is intentionally not built for pilot releases.
 """
 import argparse
+import json
 import os
 from pathlib import Path
 import re
@@ -114,7 +115,7 @@ Architecture: all
 Section: metapackages
 Priority: optional
 Maintainer: pigOSx <contact@pigosx.invalid>
-Depends: systemd, {deps}
+Depends: systemd, python3, python3-gi, {deps}
 Description: Ensemble des applications stables pigOSx
  Installe et actualise automatiquement les applications du canal stable.
  La nouvelle version du paquet collectif fait installer les nouvelles dépendances.
@@ -122,6 +123,37 @@ Description: Ensemble des applications stables pigOSx
         write(root, "usr/lib/pigosx-suite/sync", SYNC, 0o755)
         write(root, "usr/lib/systemd/system/pigosx-suite-sync.service", SERVICE)
         write(root, "usr/lib/systemd/system/pigosx-suite-sync.timer", TIMER)
+        # Legacy locally installed pigWord is eligible immediately; the other
+        # applications are eligible only in the authenticated stable package set.
+        office = ["pigword"] + [p for p in ("pigexcel", "pigslides", "pigpdf") if p in packages]
+        write(root, "usr/lib/pigosx-suite/office-apps.json", json.dumps(office) + "\n")
+        write(root, "usr/lib/pigosx-suite/office-defaults.py",
+              Path(__file__).with_name("office_defaults.py").read_text(), 0o755)
+        write(root, "etc/xdg/autostart/pigosx-office-defaults.desktop", """[Desktop Entry]
+Type=Application
+Name=pigOSx — applications bureautiques par défaut
+Exec=/usr/bin/python3 /usr/lib/pigosx-suite/office-defaults.py
+NoDisplay=true
+Terminal=false
+""")
+        write(root, "usr/lib/systemd/user/pigosx-office-defaults.service", """[Unit]
+Description=pigOSx — associations bureautiques
+[Service]
+Type=oneshot
+Environment=XDG_CURRENT_DESKTOP=X-Cinnamon
+ExecStart=/usr/bin/python3 /usr/lib/pigosx-suite/office-defaults.py
+""")
+        write(root, "usr/lib/systemd/user/pigosx-office-defaults.timer", """[Unit]
+Description=pigOSx — vérifier les nouvelles applications bureautiques
+[Timer]
+OnStartupSec=2min
+OnUnitInactiveSec=15min
+[Install]
+WantedBy=timers.target
+""")
+        wants = root / "usr/lib/systemd/user/timers.target.wants"
+        wants.mkdir(parents=True, exist_ok=True)
+        (wants / "pigosx-office-defaults.timer").symlink_to("../pigosx-office-defaults.timer")
         for name, script in (("postinst", POSTINST), ("prerm", PRERM), ("postrm", POSTRM)):
             write(root, "DEBIAN/" + name, script, 0o755)
         epoch = int(os.environ.get("SOURCE_DATE_EPOCH", "1798675200"))

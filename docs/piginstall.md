@@ -33,3 +33,19 @@ Cette étape existe et est testable indépendamment ; l'orchestrateur global et 
 Le parcours complet est corrigé dans la [source de distribution 0.1.12](https://github.com/pigOSx/pigOSx/tree/fleet-source-icons-0.1.12/piginstall/full). Il utilise le correctif fourni par pigHub Central 0.1.7 et non l’ancien script d’icônes embarqué. Lors d’une installation neuve, l'inscription au canal APT signé demande une fois l'empreinte publique vérifiée indépendamment ; passer `--empreinte-fleet` pour la fournir à l’installateur. Le timer de synchronisation est ensuite activé, et la migration des icônes s’effectue dans la session utilisateur.
 
 La reconstruction monofichier contenant les composants privés reste une opération de construction distincte ; cette modification ne prétend pas avoir republié cette archive.
+
+## Suite bureautique officielle
+
+pigWord, pigExcel, pigSlides et pigPDF sont les applications par défaut de pigOSx.
+Les paquets validés sont intégrés dans le canal APT signé et deviennent automatiquement
+des dépendances de `pigosx-suite`. Ne pas ajouter les pilotes au canal stable avant
+validation. pigWord historiquement installé dans le compte utilisateur peut aussi être détecté
+sans réinstallation. pigPDF attend le paquet stable 1.3.0 pour l’ouverture directe.
+
+À la première ouverture de session après livraison de la politique, les associations
+sont adoptées une fois par type de fichier, uniquement lorsqu'un lanceur fonctionnel
+annonce le type concerné. Les préférences précédentes sont sauvegardées dans
+`~/.local/state/pigosx/office-defaults/backups`. Les changements de logiciel effectués
+ensuite par l'utilisateur sont conservés. Une application absente n'est pas choisie.
+Les PDF ouverts depuis le gestionnaire de fichiers démarrent en mode édition; le
+lancement sans document conserve l'atelier pigPDF et ses outils.

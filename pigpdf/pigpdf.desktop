@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=pigPDF
+GenericName=Lecteur et éditeur PDF
+Comment=Modifier et imprimer les documents PDF
+Exec=/usr/bin/pigpdf %F
+TryExec=/usr/bin/pigpdf
+Icon=pigpdf
+Terminal=false
+Categories=Office;Viewer;
+MimeType=application/pdf;
+StartupWMClass=pigpdf
+StartupNotify=true
